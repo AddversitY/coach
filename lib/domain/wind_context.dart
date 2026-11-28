@@ -1,16 +1,54 @@
-/// Wind as context for passing and kicking. The chance is not adjusted.
-String? windContext(Object? wind, {String? roof}) {
+/// Pre-kickoff forecast as context. The chance is not adjusted.
+String? forecastContext({
+  Object? wind,
+  Object? temp,
+  Object? rain,
+  String? roof,
+}) {
   if (roof == 'dome' || roof == 'closed') return null;
-  double? mph;
-  if (wind is num) {
-    mph = wind.toDouble();
-  } else {
-    final match = RegExp(r'(\d+(?:\.\d+)?)').firstMatch('${wind ?? ''}');
-    if (match != null) mph = double.tryParse(match.group(1)!);
+  final mph = _number(wind, fromText: true);
+  final degrees = temp is num ? temp.toDouble() : null;
+  final mm = rain is num ? rain.toDouble() : null;
+  if (mph == null && degrees == null && mm == null) return null;
+  String show(double value) =>
+      value == value.roundToDouble() ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
+  final parts = [
+    mph == null ? 'wind unavailable' : '${show(mph)} mph wind',
+    degrees == null ? 'temperature unavailable' : '${show(degrees)} F',
+    mm == null ? 'rain unavailable' : '${show(mm)} mm rain',
+  ];
+  return 'Forecast context: ${parts.join(', ')} at kickoff. '
+      'Passing, kicking, and the game total are being read against that forecast. '
+      'This is a comparison, not a pick. The chance is not changed.';
+}
+
+double? _number(Object? value, {bool fromText = false}) {
+  if (value is num) return value.toDouble();
+  if (!fromText) return null;
+  final match = RegExp(r'(\d+(?:\.\d+)?)').firstMatch('${value ?? ''}');
+  if (match == null) return null;
+  return double.tryParse(match.group(1)!);
+}
+
+String? windContext(Object? wind, {String? roof, Object? temp, Object? rain}) {
+  return forecastContext(wind: wind, temp: temp, rain: rain, roof: roof);
+}
+
+bool asksForecastContext(String question) {
+  return RegExp(
+    r'\b(passing|pass yards|pass attempts|kicker|kicking|field goals?|game total|totals?)\b',
+    caseSensitive: false,
+  ).hasMatch(question);
+}
+
+String? forecastNote(Iterable<Map>? observations, String question, {String? eventId}) {
+  if (!asksForecastContext(question) || observations == null || eventId == null) return null;
+  for (final row in observations) {
+    if (row['kind'] != 'weather') continue;
+    if (row['eventId'] != eventId) continue;
+    final value = row['value'];
+    final text = value is Map ? value['context'] : null;
+    if (text is String && text.contains('The chance is not changed')) return text;
   }
-  if (mph == null || mph < 15) return null;
-  final shown = mph == mph.roundToDouble() ? mph.toStringAsFixed(0) : mph.toStringAsFixed(1);
-  return 'Wind context: $shown mph at kickoff. Passing and kicking are being read in that wind. '
-      'This is a comparison, not a pick. The chance on the card is not changed for the wind. '
-      'Kicker prop prices are unavailable unless a book posts field goals or kicking points.';
+  return null;
 }

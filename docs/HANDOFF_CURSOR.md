@@ -265,9 +265,13 @@ In past games without the top player, the next receiver averaged 20.8% of the re
 
 ## Wind and kickers (November 28, 2026)
 
-Outdoor forecasts already come from Open-Meteo, with the National Weather Service when it has an hourly forecast. At 15 mph or more, the card now says passing and kicking are being read in that wind. The chance on the card is not changed. A dome or a closed roof stays out of that sentence.
+A passing, kicking, or game-total answer now carries the pre-kickoff forecast: wind, temperature, and rain. The sentence says the chance is not changed. A dome or a closed roof stays out. The live card reads Open-Meteo (wind, temperature, and rain). The National Weather Service hourly forecast still supplies wind and temperature when Open-Meteo is down; rain on that path stays unavailable.
 
-Saved price history through the current file has no kicker rows. Collectors now keep a posted "kicking points" or "field goals made" price (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script) and the prop comparison can read it. A longest-field-goal label is not that market. Until a book posts one, the kicker price is unavailable. This changes `hosting/worker.mjs`.
+The test uses the free Open-Meteo Historical Forecast API, the model run from about a day before kickoff (`previous_day1`). It does not use the archive and it does not use the wind recorded on game day. Outdoor games only. The closing number is scored as a 50% chance. A push is left out. Week-based walk-forward, trained only on earlier weeks, 2024 included so 2025 week 1 has history. A season wins only with at least 30 games and a better Brier score and a better log loss than 0.5.
+
+Totals, 2025: n=180, Brier 0.2511 vs 0.25, log loss 0.6954 vs 0.6931, does not beat the close. Totals, 2026: n=115, Brier 0.2477 vs 0.25, log loss 0.6885 vs 0.6931, beats the close. Passing yards, 2025: n=21, Brier 0.2746 vs 0.25, log loss 0.7434 vs 0.6931, does not beat the close (also under 30 games). Passing yards, 2026: n=47, Brier 0.2444 vs 0.25, log loss 0.6818 vs 0.6931, beats the close. Field goals made: unavailable. No free closing line for field goals made is in the saved samples. It does not pass both seasons, so the served chance is not changed. The log is `assets/wind-forecast.json`. Going forward, `tools/weather_watch.py` keeps saving the pre-kickoff Open-Meteo forecast (wind, temperature, rain) for upcoming outdoor games. This changes `hosting/worker.mjs`. Book collectors are unchanged.
+
+Saved price history through the current file has no kicker rows. Collectors now keep a posted "kicking points" or "field goals made" price (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script) and the prop comparison can read it. A longest-field-goal label is not that market. Until a book posts one, the kicker price is unavailable.
 
 ## Next steps (in order)
 

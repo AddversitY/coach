@@ -1,0 +1,54 @@
+{
+  "schema": "coach-wind-forecast-v1",
+  "affectsServedNumber": false,
+  "adopted": false,
+  "shownAsPick": false,
+  "passesBothSeasons": false,
+  "reason": "The previous-day wind forecast did not beat the closing line on both Brier and log loss in both 2025 and 2026 for totals, passing yards. Field-goal closing lines are unavailable. The served chance is not changed.",
+  "source": "Open-Meteo Historical Forecast API, previous-day model run, at outdoor stadiums. Not the archive and not the wind recorded on game day. Open-Meteo.com.",
+  "baseline": "The closing number is scored as a 50% chance. A push is left out.",
+  "totals": {
+    "2025": {
+      "n": 180,
+      "brierForecast": 0.2511,
+      "brierClose": 0.25,
+      "logLossForecast": 0.6954,
+      "logLossClose": 0.6931,
+      "beatsClose": false
+    },
+    "2026": {
+      "n": 115,
+      "brierForecast": 0.2477,
+      "brierClose": 0.25,
+      "logLossForecast": 0.6885,
+      "logLossClose": 0.6931,
+      "beatsClose": true
+    }
+  },
+  "passingYards": {
+    "2025": {
+      "n": 21,
+      "brierForecast": 0.2746,
+      "brierClose": 0.25,
+      "logLossForecast": 0.7434,
+      "logLossClose": 0.6931,
+      "beatsClose": false
+    },
+    "2026": {
+      "n": 47,
+      "brierForecast": 0.2444,
+      "brierClose": 0.25,
+      "logLossForecast": 0.6818,
+      "logLossClose": 0.6931,
+      "beatsClose": true
+    }
+  },
+  "fieldGoals": "unavailable",
+  "fieldGoalsNote": "No free closing line for field goals made is in the saved samples.",
+  "coverage": {
+    "outdoorGamesWithAClosingTotal": 296,
+    "gamesWithAPreviousDayForecast": 473,
+    "stadiumsSkipped": 0
+  },
+  "notice": "Context only unless the forecast beats the close on both seasons. A comparison, not a pick. The chance is not changed."
+}
