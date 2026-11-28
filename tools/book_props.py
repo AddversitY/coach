@@ -457,7 +457,7 @@ def _kambi_market(label):
     for key, market in KAMBI_MARKETS.items():
         if key.lower() == lowered:
             return market
-    return None
+    return kicker_kind(lowered)
 
 
 def _bovada_market(label):
@@ -468,7 +468,7 @@ def _bovada_market(label):
     for prefix, market in BOVADA_MARKETS:
         if cleaned.startswith(prefix):
             return market
-    return None
+    return kicker_kind(cleaned)
 
 
 def _bovada_player(label):
@@ -539,6 +539,18 @@ def _mentions_yards(text):
     return 'yard' in text or re.search(r'\byds?\b', text) is not None
 
 
+def kicker_kind(label):
+    """Field goals made and kicking points, only when the label says so."""
+    lowered = str(label or '').lower()
+    if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
+        return None
+    if 'kicking point' in lowered or 'kicker point' in lowered:
+        return 'player_kicking_points'
+    if 'field goals made' in lowered or 'fg made' in lowered:
+        return 'player_field_goals'
+    return None
+
+
 def _fanduel_market(label):
     text = str(label or '')
     lowered = text.lower()
@@ -548,6 +560,9 @@ def _fanduel_market(label):
     )):
         return None, ''
     player = text.split(' - ', 1)[0].strip() if ' - ' in text else ''
+    kick = kicker_kind(lowered)
+    if kick:
+        return kick, player
     if 'pass' in lowered and _mentions_yards(lowered) and 'rush' not in lowered:
         return 'player_pass_yds', player
     if 'rush' in lowered and _mentions_yards(lowered) and 'receiv' not in lowered and 'pass' not in lowered:

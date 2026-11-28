@@ -214,3 +214,9 @@ class BetMgmParseTests(unittest.TestCase):
             ('player_pass_yds', 'Under', 258.5, 1.8), ('player_pass_yds', 'Under', 300.5, 1.35),
         ])
         self.assertEqual({(r['away'], r['home'], r['book']) for r in rows}, {('TEN', 'JAX', 'betmgm')})
+
+    def test_kicker_labels_are_kept(self):
+        self.assertEqual(home_collector.dk_kind('Justin Tucker Kicking Points O/U'), 'player_kicking_points')
+        self.assertEqual(home_collector.dk_kind('Field Goals Made O/U'), 'player_field_goals')
+        self.assertIsNone(home_collector.dk_kind('Longest Field Goal'))
+        self.assertIsNone(home_collector.kicker_kind('Passing Yards'))

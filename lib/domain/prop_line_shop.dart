@@ -23,6 +23,8 @@ const _twoSided = {
   'player_pass_attempts',
   'player_pass_completions',
   'player_pass_tds',
+  'player_kicking_points',
+  'player_field_goals',
 };
 
 class PropConsensusRecord {
@@ -85,7 +87,7 @@ class PropConsensusFlag {
 bool asksPropComparison(String question, {bool hasPlayer = false}) {
   final q = question.toLowerCase();
   final prop = RegExp(
-    r'\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?)\b',
+    r'\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?)\b',
   ).hasMatch(q);
   if (!prop) return false;
   if (hasPlayer) return true;
@@ -110,6 +112,10 @@ String? namedPlayer(String question, Iterable<String> names) {
 
 String? marketFromQuestion(String question) {
   final text = question.toLowerCase();
+  if (text.contains('kicking point') || text.contains('kicker point')) {
+    return 'player_kicking_points';
+  }
+  if (text.contains('field goal')) return 'player_field_goals';
   if (text.contains('reception') && !text.contains('yard')) {
     return 'player_receptions';
   }

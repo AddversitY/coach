@@ -7,6 +7,7 @@ from book_props import (
     build_roster,
     consensus_adoption,
     coverage_document,
+    kicker_kind,
     match_player,
     parse_bovada,
     parse_fanduel_page,
@@ -229,6 +230,11 @@ class BookPropTests(unittest.TestCase):
         coverage = coverage_document(private)
         self.assertFalse(coverage['consensusAdopted'])
         self.assertNotIn(secret, json.dumps(coverage))
+
+    def test_kicker_labels_are_kept_when_posted(self):
+        self.assertEqual(kicker_kind('Kicking Points'), 'player_kicking_points')
+        self.assertEqual(kicker_kind('Field Goals Made'), 'player_field_goals')
+        self.assertIsNone(kicker_kind('Longest Field Goal'))
 
     def test_a_one_sided_price_is_not_turned_into_a_pair(self):
         self.assertEqual(select_main_lines([{

@@ -154,17 +154,24 @@ export function parseKambiEvent(payload, now) {
   }
   return selectMainLines(rows);
 }
+export function kickerKind(label) {
+  const lowered = String(label || '').toLowerCase();
+  if (['longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th'].some(word => lowered.includes(word))) return null;
+  if (lowered.includes('kicking point') || lowered.includes('kicker point')) return 'player_kicking_points';
+  if (lowered.includes('field goals made') || lowered.includes('fg made')) return 'player_field_goals';
+  return null;
+}
 function kambiMarket(label) {
   const lowered = String(label || '').replace(/\s+/g, ' ').trim().toLowerCase();
   if (['longest', 'quarter', 'half', 'most '].some(word => lowered.includes(word))) return null;
   const cleaned = lowered.replace(/^alternate\s+/, '');
-  return Object.entries(KAMBI).find(([key]) => key.toLowerCase() === cleaned)?.[1] || null;
+  return Object.entries(KAMBI).find(([key]) => key.toLowerCase() === cleaned)?.[1] || kickerKind(cleaned);
 }
 function bovadaMarket(label) {
   const text = String(label);
   if (['Longest', '&', 'Most '].some(word => text.includes(word))) return null;
   const cleaned = text.replace(/^alternate\s+/i, '');
-  return BOVADA.find(([prefix]) => cleaned.startsWith(prefix))?.[1] || null;
+  return BOVADA.find(([prefix]) => cleaned.startsWith(prefix))?.[1] || kickerKind(cleaned);
 }
 export function parseBovada(payload, now) {
   const rows = [];
@@ -200,6 +207,8 @@ function fanduelMarket(label) {
   if (['longest', 'quarter', 'half', 'most ', 'combined', '1st', '2nd', '3rd', '4th', 'team total'].some(word => lowered.includes(word))) return [null, ''];
   const player = text.includes(' - ') ? text.split(' - ')[0].trim() : '';
   const yards = lowered.includes('yard') || /\byds?\b/.test(lowered);
+  const kick = kickerKind(lowered);
+  if (kick) return [kick, player];
   if (lowered.includes('pass') && yards && !lowered.includes('rush')) return ['player_pass_yds', player];
   if (lowered.includes('rush') && yards && !lowered.includes('receiv') && !lowered.includes('pass')) return ['player_rush_yds', player];
   if (lowered.includes('receiv') && yards) return ['player_reception_yds', player];

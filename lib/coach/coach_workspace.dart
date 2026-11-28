@@ -36,6 +36,8 @@ import '../domain/line_movement.dart';
 import '../domain/price_history.dart';
 import '../domain/prop_line_shop.dart';
 import '../domain/slow_book.dart';
+import '../domain/usage_redistribution.dart';
+import '../domain/wind_context.dart';
 import '../domain/prop_depth.dart';
 import '../domain/team_trends.dart';
 import '../domain/trades.dart';
@@ -161,6 +163,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
   PropConsensusRecord? propConsensus;
   PropConsensusRecord? propCrossline;
   SlowBookReport? slowBook;
+  Map<String, Object?>? usageReport;
   AccuracyScorecard? scorecard;
   LineMoveBook? lineMoves;
   MatchupContext? matchupContext;
@@ -361,6 +364,12 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       } catch (_) {
         slow = null;
       }
+      Map<String, Object?>? usage;
+      try {
+        usage = await loadBundledUsage();
+      } catch (_) {
+        usage = null;
+      }
       if (prices != null && api != null) {
         prices = mergeLiveBookPrices(prices, await api!.loggedOutBookPrices());
       }
@@ -400,6 +409,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
         propConsensus = consensus;
         propCrossline = crossline;
         slowBook = slow;
+        usageReport = usage;
         scorecard = accuracy;
         lineMoves = moves;
         ratingBook ??= RatingBook.build(data?.rows ?? const []);
@@ -3529,7 +3539,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
                         ? '${v['participant'] ?? 'Market'} · ${v['outcome'] ?? ''}'
                         : 'Saved price snapshot',
                 };
-                final detail = switch (row.kind) {
+                var detail = switch (row.kind) {
                   'injury' =>
                     row.confirmed &&
                             row.source == 'NFL.com official inactive report'
@@ -3546,6 +3556,20 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
                         ? '${v['book'] ?? 'Book'}\nFirst saved · ${v['fromLine'] ?? ''} at ${v['fromDecimal']} · ${_reportTime(v['fromSourceAt'])}\nLatest saved · ${v['toLine'] ?? ''} at ${v['toDecimal']} · ${_reportTime(v['toSourceAt'])}$alternative'
                         : '${v['quoteCount'] ?? 0} saved observations. Original snapshot ${_reportTime(v['snapshotAt'])}.',
                 };
+                if (row.kind == 'injury') {
+                  final extra = usageContextText(usageReport, 'injury');
+                  if (extra != null && !detail.contains('does not change the chance')) {
+                    detail = '$detail\n$extra';
+                  }
+                }
+                if (row.kind == 'weather') {
+                  final extra = v['context'] is String
+                      ? v['context'] as String
+                      : windContext(v['windSpeed'], roof: v['roof']?.toString());
+                  if (extra != null && !detail.contains('Wind context')) {
+                    detail = '$detail $extra';
+                  }
+                }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
