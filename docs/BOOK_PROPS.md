@@ -16,7 +16,7 @@ The snapshot is the games inside 26 hours of the check: 10 games. Together that 
 
 These did not return a logged-out prop feed: DraftKings (HTTP 403), BetMGM (the page had no prices), Caesars (HTTP 403), ESPN Bet (HTTP 400), Fanatics (HTTP 403), Hard Rock (HTTP 404), Pinnacle (HTTP 403). They are checked again after 20 hours. They are not polled on every run.
 
-Markets saved when the book posts them: passing yards, rushing yards, receiving yards, receptions, pass attempts, pass completions, passing touchdowns, and a single player's anytime touchdown. Combo props ("A or B") and team defenses are left out. Alternate lines are not stored. The line kept for a player is the posted over/under closest to an even price. No line is invented.
+Markets saved when the book posts them: passing yards, rushing yards, receiving yards, receptions, pass attempts, pass completions, passing touchdowns, and a single player's anytime touchdown. Combo props ("A or B") and team defenses are left out. Every two-sided line is stored, including alternates. A one-sided price is not stored. No line is invented. The store keeps main lines first if it would otherwise pass 5,000 rows.
 
 Pass attempts and completions came from BetRivers and Bovada. FanDuel's passing page had yards and passing touchdowns, not attempts or completions.
 
@@ -53,3 +53,5 @@ Checked from a Cloudflare Worker on November 21, 2026: BetRivers, Bovada, and Fa
 A multi-book no-vig price is not on the card. The rule is the same as the rest of the prop work: it has to beat the current chance on Brier and log loss in both 2025 and 2026. This store has no 2025 closes, so that comparison is unavailable. `consensusAdopted` is false.
 
 A separate comparison, `prop-consensus`, looks at the logged-out prices already in `/v1/book-prices`. It takes the margin out of each book that posts both sides of the same line, averages those chances, and names a book when its price pays at least 3% more than a fair payout at that chance. At least 3 books have to be on that exact line. It does not change the served chance, and it is not a pick. The running count is `assets/prop-consensus.json`. It becomes a signal only after 200 scored bets beat the closing line, with the low end of the range above zero.
+
+`prop-crossline` is the same comparison when the books post different lines. Each book's two-sided prices are turned into a curve (a normal curve for yards, attempts and completions; a Poisson curve for receptions and passing touchdowns). A yards price with no ladder on that player stays unavailable. A book whose main line disagrees with its own other lines is named the same way. The words are still "Best price vs other books". The log is `assets/prop-crossline.json`, graded like prop-consensus. It is not a pick.

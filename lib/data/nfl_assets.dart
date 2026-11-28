@@ -58,6 +58,13 @@ Future<PropConsensusRecord> loadBundledPropConsensus() async {
   return PropConsensusRecord.fromJson(Map<String, dynamic>.from(decoded));
 }
 
+Future<PropConsensusRecord> loadBundledPropCrossline() async {
+  final json = await rootBundle.loadString('assets/prop-crossline.json');
+  final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));
+  if (decoded is! Map) return PropConsensusRecord.unavailable;
+  return PropConsensusRecord.fromJson(Map<String, dynamic>.from(decoded));
+}
+
 Future<BookPriceCoverage> loadBundledBookPrices() async {
   final json = await rootBundle.loadString('assets/book-price-coverage.json');
   final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));

@@ -1,4 +1,5 @@
 import 'package:odds_edge/domain/price_history.dart';
+import 'package:odds_edge/domain/prop_crossline.dart';
 import 'package:odds_edge/domain/prop_line_shop.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -78,6 +79,41 @@ void main() {
     );
     expect(asksPropComparison('How good is Coach at receiving yards props?'), isFalse);
     expect(asksPropComparison('best prop prices'), isTrue);
+  });
+
+  test('a different line is named when a ladder exists, and a missing ladder stays unavailable', () {
+    final ladder = <SavedBookPrice>[];
+    for (final line in [200.5, 240.5, 280.5]) {
+      final chance = normalOver(line, 240, 40)!;
+      final over = 1 / (chance * 1.045);
+      final under = 1 / ((1 - chance) * 1.045);
+      ladder.add(row('fanduel', 'Over', over, line: line));
+      ladder.add(row('fanduel', 'Under', under, line: line));
+    }
+    final bovadaChance = normalOver(230.5, 242, 40)!;
+    ladder.add(row('bovada', 'Over', 1 / (bovadaChance * 1.045), line: 230.5));
+    ladder.add(row('bovada', 'Under', 1 / ((1 - bovadaChance) * 1.045), line: 230.5));
+    ladder.add(row('draftkings', 'Over', 1.7, line: 250.5));
+    ladder.add(row('draftkings', 'Under', 2.3, line: 250.5));
+    final text = bestPriceVsOtherBooksSentence(
+      prices: ladder,
+      question: 'Brock Purdy passing yards',
+      record: record,
+      knownNames: const ['Brock Purdy'],
+    );
+    expect(text, contains('DraftKings, Brock Purdy Under 250.5'));
+    expect(text, contains('at other lines'));
+    expect(text, contains('a comparison, not a pick'));
+    final moved = [
+      row('fanduel', 'Over', 1.91),
+      row('fanduel', 'Under', 1.91),
+      row('bovada', 'Over', 1.91, line: 250.5),
+      row('bovada', 'Under', 1.91, line: 250.5),
+    ];
+    expect(
+      bestPriceVsOtherBooksSentence(prices: moved, question: 'Brock Purdy passing yards', record: record, knownNames: const ['Brock Purdy']),
+      contains('Fewer than 3 books'),
+    );
   });
 
   test('the empty log is a real zero, and a missing log stays unavailable', () {

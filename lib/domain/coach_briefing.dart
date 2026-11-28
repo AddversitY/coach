@@ -131,6 +131,7 @@ CoachBrief? interpretQuestion({
   AccuracyScorecard? scorecard,
   EloRatings? elo,
   PropConsensusRecord? propConsensus,
+  PropConsensusRecord? propCrossline,
 }) {
   final eloBrief = eloQuestionBrief(
     question: question,
@@ -172,6 +173,7 @@ CoachBrief? interpretQuestion({
           ? contextPlayer
           : null,
       record: propConsensus,
+      crossRecord: propCrossline,
     );
     return CoachBrief(
       title: 'Book prices',

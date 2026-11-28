@@ -1,0 +1,20 @@
+{
+  "schema": "coach-prop-crossline-v1",
+  "signal": "prop-crossline",
+  "adopted": false,
+  "passes": false,
+  "notice": "A comparison of a saved prop price with the no-vig chance read off other books at different lines, or with that book's own other lines. Not a pick. A flag is a signal only after 200 scored bets beat the closing line.",
+  "rule": {
+    "minBooks": 3,
+    "minEdge": 0.03,
+    "fairRange": [0.1, 0.9],
+    "sameLineOnly": false
+  },
+  "summary": {
+    "clv": {"n": 0, "mean": null, "low": null, "high": null},
+    "passes": false,
+    "reason": "only 0 scored bets; 200 are needed"
+  },
+  "alerts": [],
+  "current": []
+}

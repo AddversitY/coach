@@ -144,9 +144,10 @@ def event_wanted(kickoff, windows, now, hours=26):
 
 
 def select_main_lines(rows):
-    """One posted line per player. The closest-to-even over is the main line.
+    """Every two-sided posted line. One-sided prices are dropped.
 
-    Anytime touchdowns stay as posted. No line is created.
+    Anytime touchdowns stay as posted. No line is created. The comparison
+    treats the closest-to-even over as the main line and the rest as alternates.
     """
     singles = []
     groups = {}
@@ -158,21 +159,11 @@ def select_main_lines(rows):
             continue
         key = (row['book'], row['eventId'], row['market'], row['player'], row['line'])
         groups.setdefault(key, []).append(row)
-    chosen = {}
-    for key, sides in groups.items():
+    kept = list(singles)
+    for sides in groups.values():
         outcomes = {row['outcome'] for row in sides}
-        if outcomes != {'Over', 'Under'} and 'Over' not in outcomes:
-            continue
         if 'Over' not in outcomes or 'Under' not in outcomes:
             continue
-        over = next(row for row in sides if row['outcome'] == 'Over')
-        identity = key[:4]
-        distance = abs(over['decimal'] - EVEN_DECIMAL)
-        current = chosen.get(identity)
-        if current is None or (distance, key[4]) < current[0]:
-            chosen[identity] = ((distance, key[4]), sides)
-    kept = list(singles)
-    for _identity, (_score, sides) in chosen.items():
         kept.extend(sides)
     return kept
 
@@ -388,7 +379,7 @@ def parse_kambi_event(payload, now=None):
     for offer in (payload or {}).get('betOffers') or []:
         if not isinstance(offer, dict):
             continue
-        market = KAMBI_MARKETS.get((offer.get('criterion') or {}).get('englishLabel') or '')
+        market = _kambi_market((offer.get('criterion') or {}).get('englishLabel') or '')
         event = events.get(offer.get('eventId')) or {}
         if market is None and event:
             _note_unmapped('betrivers', (offer.get('criterion') or {}).get('englishLabel'))
@@ -457,12 +448,25 @@ def parse_bovada(payload, now=None):
     return select_main_lines(rows)
 
 
+def _kambi_market(label):
+    text = re.sub(r'\s+', ' ', str(label or '')).strip()
+    lowered = text.lower()
+    if any(word in lowered for word in ('longest', 'quarter', 'half', 'most ')):
+        return None
+    lowered = re.sub(r'^alternate\s+', '', lowered)
+    for key, market in KAMBI_MARKETS.items():
+        if key.lower() == lowered:
+            return market
+    return None
+
+
 def _bovada_market(label):
     text = str(label)
-    if any(word in text for word in ('Longest', 'Alternate', '&', 'Most ')):
+    if any(word in text for word in ('Longest', '&', 'Most ')):
         return None
+    cleaned = re.sub(r'(?i)^alternate\s+', '', text)
     for prefix, market in BOVADA_MARKETS:
-        if text.startswith(prefix):
+        if cleaned.startswith(prefix):
             return market
     return None
 
@@ -539,7 +543,7 @@ def _fanduel_market(label):
     text = str(label or '')
     lowered = text.lower()
     if any(word in lowered for word in (
-        'alt ', 'alternate', 'longest', 'quarter', 'half', 'most ', 'combined',
+        'longest', 'quarter', 'half', 'most ', 'combined',
         '1st', '2nd', '3rd', '4th', 'team total',
     )):
         return None, ''

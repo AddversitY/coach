@@ -26,6 +26,7 @@ from pathlib import Path
 
 import edge_log
 import line_shop
+import prop_crossline
 
 SCHEMA = 'coach-prop-consensus-v1'
 SIGNAL = 'prop-consensus'
@@ -97,7 +98,7 @@ def consensus_groups(rows):
         who = _identity(row)
         if not side or not who or not row.get('book') or not row.get('player'):
             continue
-        key = (who[0], row.get('book'), row.get('market'), row.get('player'), side)
+        key = (who[0], row.get('book'), row.get('market'), row.get('player'), side, line)
         prev = latest.get(key)
         if prev is None or _newer(row.get('at'), prev['row'].get('at')):
             latest[key] = {'row': row, 'who': who, 'side': side, 'line': line}
@@ -217,7 +218,13 @@ def market_from_question(question):
     return ''
 
 
-def format_consensus(rows, player='', market='', line=None, event_id='', record=None):
+def format_consensus(rows, player='', market='', line=None, event_id='', record=None, cross_record=None):
+    text = _format_same_line(rows, player, market, line, event_id, record)
+    extra = prop_crossline.sentences(rows, player=player, market=market, line=line, event_id=event_id)
+    return prop_crossline.apply_cross_text(text, extra, cross_record)
+
+
+def _format_same_line(rows, player='', market='', line=None, event_id='', record=None):
     groups = consensus_groups(rows)
     wanted = player.lower() if player else ''
     if wanted:
