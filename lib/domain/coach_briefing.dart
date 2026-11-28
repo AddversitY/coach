@@ -10,6 +10,7 @@ import 'player_stats.dart';
 import 'accuracy_scorecard.dart';
 import 'price_history.dart';
 import 'prop_line_shop.dart';
+import 'slow_book.dart';
 import 'recent_evidence.dart';
 import 'rematch.dart';
 import 'trades.dart';
@@ -111,6 +112,12 @@ final _props = RegExp(
   caseSensitive: false,
 );
 
+String _withSlow(String text, String question, SlowBookReport? slowBook, String? home, String? away) {
+  final extra = slowBookText(slowBook, question, DateTime.now().toUtc(), home: home, away: away);
+  if (extra == null || text.contains("hasn't moved yet")) return text;
+  return '$text\n\n$extra';
+}
+
 /// A question this layer should answer itself. Null leaves the normal path.
 CoachBrief? interpretQuestion({
   required String question,
@@ -132,6 +139,7 @@ CoachBrief? interpretQuestion({
   EloRatings? elo,
   PropConsensusRecord? propConsensus,
   PropConsensusRecord? propCrossline,
+  SlowBookReport? slowBook,
 }) {
   final eloBrief = eloQuestionBrief(
     question: question,
@@ -177,7 +185,7 @@ CoachBrief? interpretQuestion({
     );
     return CoachBrief(
       title: 'Book prices',
-      text: '$sentence\n\n$shop',
+      text: _withSlow('$sentence\n\n$shop', question, slowBook, contextHome, contextAway),
       handlesQuestion: true,
       props: propBoardForBookPrices(
         coverage,
@@ -190,13 +198,18 @@ CoachBrief? interpretQuestion({
     final book = moves ?? LineMoveBook.empty;
     return CoachBrief(
       title: 'Line movement',
-      text:
-          book.sentenceFor(
-            home: contextHome,
-            away: contextAway,
-            question: question,
-          ) ??
-          'Line movement is unavailable. This is a comparison, not a pick.',
+      text: _withSlow(
+        book.sentenceFor(
+              home: contextHome,
+              away: contextAway,
+              question: question,
+            ) ??
+            'Line movement is unavailable. This is a comparison, not a pick.',
+        question,
+        slowBook,
+        contextHome,
+        contextAway,
+      ),
       handlesQuestion: true,
     );
   }

@@ -15,6 +15,7 @@ import {gameContext,contextEvidence} from './game-context.mjs';
 import {collectInjuries,collectNews,injuryReports,marketMovements,marketSplitReports,recent} from './live-sources.mjs';
 import {collectSlice,dueCohort,mergeObservations,priceIdentity as priceKey,trimPriceRows} from './book-collect.mjs';
 import {answerPropConsensus,asksPropComparison,isPropQuestion} from './prop-consensus.mjs';
+import {slowBookText} from './slow-book.mjs';
 /* Coach's bounded hosted interpreter and telemetry coordinator. No bookmaker
  * credential is needed here: reading published observations spends no odds credits. */
 export const VERSION = 'coach-live-sources-v2';
@@ -143,6 +144,20 @@ async function publishedPropCrossline(env, now=Date.now()){
     return record;
   }catch{return null;}
 }
+async function publishedSlowBook(env, now=Date.now()){
+  if(slowBookCache&&now-slowBookCache.at<10*60*1000)return slowBookCache.doc;
+  try{
+    const base=env.PUBLIC_BASE||BASE_DEFAULT;
+    if(new URL(base).origin!=='https://addversity.github.io')return null;
+    const doc=await sourceJson(new URL('assets/slow-book.json',base),800_000);
+    slowBookCache={at:now,doc};
+    return doc;
+  }catch{return null;}
+}
+function slowBookNote(doc, question){
+  if(!doc)return null;
+  return slowBookText(doc.current,question,doc.summary,new Date());
+}
 async function propConsensusNote(env, question, players){
   if(!isPropQuestion(question)||!env.STATE)return '';
   try{
@@ -159,8 +174,8 @@ async function sourceJson(url, limit) {
 }
 let evidenceCache;
 let propConsensusCache;
-let propCrosslineCache;
-export function resetSourceCacheForTests(){evidenceCache=undefined;propConsensusCache=undefined;propCrosslineCache=undefined;}
+let propCrosslineCache,slowBookCache;
+export function resetSourceCacheForTests(){evidenceCache=undefined;propConsensusCache=undefined;propCrosslineCache=undefined;slowBookCache=undefined;}
 export async function published(env, clock=Date.now()) {
   if(evidenceCache && clock-evidenceCache.at<60_000) return evidenceCache;
   const base=env.PUBLIC_BASE||BASE_DEFAULT;
@@ -645,6 +660,11 @@ export default {
             if(next.length<=2000)report.summary=next;
           }
         }
+        const slowNote=slowBookNote(await publishedSlowBook(env),question,event?.home,event?.away);
+        if(slowNote&&!String(report.summary||'').includes("hasn't moved yet")){
+          const next=`${report.summary}\n\n${slowNote}`;
+          if(next.length<=2000)report.summary=next;
+        }
         // The frozen evaluation record is always the all-books view; a user's book filter only scopes the answer.
         const frozen=scope==null?report:analyzeGame(source,event,{now,telemetry:observations,bookIds:null});
         const snapshot=await captureForecast(env,frozen,source);
@@ -682,6 +702,11 @@ export default {
       const note=provided.bestPriceVsOtherBooks?.text;
       if(typeof note==='string'&&note&&!result.answer.includes('Best price vs other books')){
         const next=`${result.answer.trim()}\n\n${note}`;
+        if(next.length<=4000)result.answer=next;
+      }
+      const slowNote=slowBookNote(await publishedSlowBook(env),question);
+      if(typeof slowNote==='string'&&slowNote&&!result.answer.includes("hasn't moved yet")){
+        const next=`${result.answer.trim()}\n\n${slowNote}`;
         if(next.length<=4000)result.answer=next;
       }
       return reply({available:true,answer:result.answer,cited},200,allowed);

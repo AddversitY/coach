@@ -13,6 +13,7 @@ import '../domain/line_movement.dart';
 import '../domain/accuracy_scorecard.dart';
 import '../domain/price_history.dart';
 import '../domain/prop_line_shop.dart';
+import '../domain/slow_book.dart';
 import '../domain/recent_evidence.dart';
 import '../domain/prop_context.dart';
 import '../domain/trades.dart';
@@ -63,6 +64,13 @@ Future<PropConsensusRecord> loadBundledPropCrossline() async {
   final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));
   if (decoded is! Map) return PropConsensusRecord.unavailable;
   return PropConsensusRecord.fromJson(Map<String, dynamic>.from(decoded));
+}
+
+Future<SlowBookReport> loadBundledSlowBook() async {
+  final json = await rootBundle.loadString('assets/slow-book.json');
+  final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));
+  if (decoded is! Map) return SlowBookReport.unavailable;
+  return SlowBookReport.fromJson(Map<String, dynamic>.from(decoded));
 }
 
 Future<BookPriceCoverage> loadBundledBookPrices() async {

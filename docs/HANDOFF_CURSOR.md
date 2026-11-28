@@ -237,6 +237,14 @@ What is left:
 
 `prop-consensus` still needs 3 books on the exact same line. `prop-crossline` reads main and alternate lines already saved in `/v1/book-prices`, takes the margin out, and fits a curve (normal for yards, attempts and completions; Poisson for receptions and passing touchdowns). It names a price that pays at least 3% more than the fair chance read off the other books, when that chance is between 10% and 90%. A yards price with no ladder for that player stays unavailable. A main line that disagrees with that book's own other lines is named too. The words stay "Best price vs other books". The log is `assets/prop-crossline.json`, graded like prop-consensus (Pinnacle no-vig close, otherwise the book median). Scored bets on November 28: 0. It is not a pick. The served chance does not change. Collectors now keep alternate lines (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script). This changes `hosting/worker.mjs`, so the live prices do not include the new lines until the Worker is deployed.
 
+## Slow book (November 28, 2026)
+
+`assets/book-lag.json` already measured a different rule: a book still on a number after any two other books moved. That log has 10 scored bets, closing-line value -1.8% (-3.7 to +0.1). It does not clear the bar.
+
+`tools/slow_book.py` is the separate comparison. A sharp move is Pinnacle when Pinnacle posted both sides. Kalshi is used only when a Kalshi price series is in the saved rows. Otherwise the reference is the median of at least 3 other books. The sentence is "This book hasn't moved yet." It is a comparison, not a pick. The log is `assets/slow-book.json`, graded by closing line value the same way. This changes `hosting/worker.mjs`.
+
+Measured on the price history saved through 2026-11-27T14:12:56.889530Z. Kalshi series: unavailable. Scored closing-line bets: 0. Pinnacle follow times were measured for 8 book-and-market rows (37 moves, 23 still open in that count). The median of those median hours is 10.93, shortest 8.32, longest 18.41. The other-books reference was measured for 14 rows. The median of those median hours is 13.23, shortest 4.47, longest 33.46. At that run, 13 current flags were against Pinnacle and 41 were against the other books. These hours are not a claim that the stale price wins.
+
 ## Next steps (in order)
 
 1. Fix the 2 failing tests in `hosting/answer-quality.test.mjs`.
