@@ -11,6 +11,11 @@ own lines very closely), but they do **not** beat the closing line, for games
 or for props. Under rule 6 (beat it in both 2025 and 2026) they are **not
 adopted** into any chance the app shows.
 
+A later pass (November 28, 2026) changed only how the points rating moves
+after a game. The write-up is [ELO_REVIEW.md](ELO_REVIEW.md). That change
+still does not beat the closing price in both seasons, so it is not part of
+any chance.
+
 ## What was built
 
 All code is in `model/`. Inputs are free nflverse files (CC BY 4.0):
@@ -34,6 +39,13 @@ The few tuning choices for the team model (how fast ratings move, how much
 carries over between seasons) were picked on 2009-2014 games only. The
 player-rating settings were checked on 2015-2018. Later seasons were not
 used to choose anything.
+
+The points rating used to treat any margin past 28 points as 28. As of the
+November 28 review it uses a fixed curve instead: big margins count less
+than the raw score, an expected blowout counts less still, and an upset
+counts more. The curve was not fit on 2025 or 2026. Home field, rest, the
+separate quarterback rating, and the flat between-season pull are unchanged.
+See [ELO_REVIEW.md](ELO_REVIEW.md).
 
 ### What free data cannot do
 

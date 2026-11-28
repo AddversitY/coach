@@ -18,6 +18,16 @@ Ratings interact: a pass play's result updates the passer, the team's cast
 and the opposing pass defense together, each by its own share.
 
 Only data from before a game is used to predict that game.
+
+The points rating uses a log margin curve (mov_curve "mismatch"). A blowout
+the ratings already expected moves them less, and an upset moves them more.
+That replaced a flat cap at 28 points after it beat the cap on both the 2025
+and 2026 seasons. The cap remains available as mov_curve "clip".
+
+continuity_spread recenters the flat between-season pull on whether the
+coach and the quarterback returned. It stays at 0: the same test did not
+beat the flat pull. The quarterback's own rating is never recentered; that
+number belongs to the player. See docs/ELO_REVIEW.md.
 """
 
 from __future__ import annotations
@@ -48,6 +58,15 @@ class Params:
     # Share of a rating kept from one season to the next.
     season_keep: float = 0.5
     qb_season_keep: float = 0.8
+    # "mismatch" is the shipped log curve (docs/ELO_REVIEW.md). "clip" is
+    # the old ±28 cap. Curve constants are the published FiveThirtyEight
+    # shape, not a fit on 2025 or 2026.
+    mov_curve: str = "mismatch"
+    mov_bend: float = 2.2
+    mov_elo_per_point: float = 25.0
+    # 0 keeps season_keep flat. 0.5 recenters it on coach and quarterback
+    # continuity (see continuity_keep_factors). Not fit on 2025 or 2026.
+    continuity_spread: float = 0.0
 
 
 class RatingBook:
@@ -61,6 +80,16 @@ class RatingBook:
         self.var: dict = {}
         self.week: dict = {}
         self.season: dict = {}
+        # Optional (key, from_season, to_season) -> keep. None uses self.keep.
+        self.keep_for = None
+
+    def _carry(self, key, gap: int, season: int) -> float:
+        if self.keep_for is None:
+            return self.keep ** (season - gap)
+        factor = 1.0
+        for year in range(gap, season):
+            factor *= float(self.keep_for(key, year, year + 1))
+        return factor
 
     def get(self, key, season: int, week_index: int) -> tuple[float, float]:
         if key not in self.mean:
@@ -68,10 +97,11 @@ class RatingBook:
         m, v = self.mean[key], self.var[key]
         gap = self.season.get(key, season)
         if gap < season:
-            years = season - gap
-            m *= self.keep**years
+            factor = self._carry(key, gap, season)
+            m *= factor
             # Shrink toward the prior variance as the rating is regressed.
-            v = (self.keep ** (2 * years)) * v + (1 - self.keep ** (2 * years)) * self.prior_var
+            kept = factor ** 2
+            v = kept * v + (1 - kept) * self.prior_var
         weeks = max(0, week_index - self.week.get(key, week_index))
         v = min(self.prior_var, v + self.drift * min(weeks, 4))
         return m, v
@@ -79,6 +109,141 @@ class RatingBook:
     def set(self, key, season: int, week_index: int, m: float, v: float) -> None:
         self.mean[key], self.var[key] = m, v
         self.season[key], self.week[key] = season, week_index
+
+
+def mismatch_margin(raw: float, predicted: float, bend: float = 2.2, elo_per_point: float = 25.0) -> float:
+    """Points observation after a log margin curve and a mismatch discount.
+
+    A 10-point win in a toss-up stays 10 points, so the rating stays in
+    points. Larger margins grow slower than the raw score. The same margin
+    counts less when the winner was already expected to win by a lot, and
+    more when the winner was expected to lose. `bend` and the 0.001 elo
+    term are the published FiveThirtyEight margin curve, not a fit on
+    later seasons. `elo_per_point` is the usual 25 rating points per point
+    of spread.
+    """
+    if not math.isfinite(raw) or raw == 0:
+        return 0.0
+    if not math.isfinite(predicted):
+        predicted = 0.0
+    sign = 1.0 if raw > 0 else -1.0
+    winner_elo = (predicted * sign) * elo_per_point
+    denom = winner_elo * 0.001 + bend
+    if denom < 0.05:
+        denom = 0.05
+    auto = bend / denom
+    gap = abs(raw)
+    # Weight is 1 when the game was a toss-up decided by 10 points.
+    weight = auto * (math.log(gap + 1.0) / math.log(11.0)) * (10.0 / gap)
+    return predicted + (raw - predicted) * weight
+
+
+def points_observation(raw: float, predicted: float, params: Params) -> float:
+    """The margin the points rating treats as the result."""
+    if params.mov_curve == "clip":
+        return float(np.clip(raw, -28, 28))
+    if params.mov_curve == "mismatch":
+        return mismatch_margin(raw, predicted, params.mov_bend, params.mov_elo_per_point)
+    raise ValueError(f"unknown mov_curve {params.mov_curve!r}")
+
+
+def _clean_id(value):
+    if value is None:
+        return None
+    try:
+        if pd.isna(value):
+            return None
+    except (TypeError, ValueError):
+        pass
+    text = str(value).strip()
+    if not text or text.lower() == "nan":
+        return None
+    return text
+
+
+def _mode(values) -> str | None:
+    """Most common id. A tie uses the one that appeared first."""
+    counts: dict[str, int] = {}
+    first: dict[str, int] = {}
+    for i, value in enumerate(values):
+        cleaned = _clean_id(value)
+        if cleaned is None:
+            continue
+        counts[cleaned] = counts.get(cleaned, 0) + 1
+        first.setdefault(cleaned, i)
+    if not counts:
+        return None
+    return max(counts, key=lambda name: (counts[name], -first[name]))
+
+
+def continuity_keep_factors(games: pd.DataFrame, spread: float = 0.5) -> dict:
+    """(team, season) -> share of the rating kept into that season.
+
+    The flat keep is 0.5. This recenters it. A team whose week-1 coach and
+    quarterback both match last year's regular-season regulars keeps more.
+    A team that changed both keeps less. The average team in that offseason
+    stays at 0.5, except where the 0.15 to 0.85 cap binds.
+
+    Uses listed identities only. Scores are not read. Last year's regular
+    is the regular-season mode. This year's identity is that team's first
+    regular-season game, which is known before the result. Spread was not
+    fit on 2025 or 2026.
+    """
+    if spread < 0:
+        raise ValueError("continuity spread must be >= 0")
+    frame = games
+    if "game_type" in frame.columns:
+        frame = frame[frame["game_type"].isin(["REG"])]
+    if frame.empty:
+        return {}
+    pieces = []
+    for side in ("home", "away"):
+        item = {
+            "season": frame["season"].astype(int),
+            "week": frame["week"].astype(int),
+            "gameday": frame["gameday"].astype(str),
+            "game_id": frame["game_id"].astype(str),
+            "team": frame[f"{side}_team"].astype(str),
+            "qb": frame[f"{side}_qb_id"] if f"{side}_qb_id" in frame.columns else None,
+        }
+        if f"{side}_coach" in frame.columns:
+            item["coach"] = frame[f"{side}_coach"]
+        else:
+            item["coach"] = None
+        pieces.append(pd.DataFrame(item))
+    ident = pd.concat(pieces, ignore_index=True)
+    ident = ident.sort_values(["season", "week", "gameday", "game_id", "team"])
+    primary: dict[tuple[int, str], tuple] = {}
+    first: dict[tuple[int, str], tuple] = {}
+    for (season, team), block in ident.groupby(["season", "team"], sort=False):
+        key = (int(season), str(team))
+        primary[key] = (_mode(block["qb"]), _mode(block["coach"]))
+        row = block.iloc[0]
+        first[key] = (_clean_id(row["qb"]), _clean_id(row["coach"]))
+    factors: dict[tuple[str, int], float] = {}
+    seasons = sorted({season for season, _team in first})
+    for dest in seasons:
+        measured = []
+        for team in {team for season, team in first if season == dest}:
+            prev = primary.get((dest - 1, team))
+            if prev is None:
+                continue
+            arrived = first[(dest, team)]
+            parts = []
+            if prev[0] and arrived[0]:
+                parts.append(1.0 if prev[0] == arrived[0] else 0.0)
+            if prev[1] and arrived[1]:
+                parts.append(1.0 if prev[1] == arrived[1] else 0.0)
+            if parts:
+                measured.append((team, sum(parts) / len(parts)))
+        if not measured:
+            continue
+        center = sum(value for _team, value in measured) / len(measured)
+        for team, value in measured:
+            keep = 0.5 + spread * (value - center)
+            keep = min(0.85, max(0.15, keep))
+            factors[(team, dest)] = float(keep)
+    return factors
 
 
 def kalman_update(books_keys_signs, y: float, base: float, noise_var: float, season: int, week_index: int):
@@ -170,9 +335,10 @@ class TeamRatings:
         kalman_update([(self.st, home["team"], 1), (self.st, away["team"], -1)],
                       home["st_epa"], 0.0, p.st_game_sd**2, season, wi)
         hfa = 0.0 if neutral else self.hfa_pts
-        margin = row["home_score"] - row["away_score"]
-        # Cap blowouts the way margin-Elo systems do.
-        margin = float(np.clip(margin, -28, 28))
+        raw = float(row["home_score"] - row["away_score"])
+        predicted = hfa + self.pts.get(home["team"], season, wi)[0] - self.pts.get(away["team"], season, wi)[0]
+        # Log curve by default. "clip" keeps the old ±28 cap.
+        margin = points_observation(raw, predicted, p)
         pred = kalman_update([(self.pts, home["team"], 1), (self.pts, away["team"], -1)],
                              margin, hfa, p.margin_sd**2, season, wi)
         if not neutral:
@@ -185,7 +351,19 @@ def week_index(season: int, week: int) -> int:
 
 def run_team_ratings(games: pd.DataFrame, team_games: pd.DataFrame, params: Params | None = None):
     """Walk the schedule in order. Returns one pregame feature row per game, and the final ratings."""
-    tr = TeamRatings(params or Params())
+    params = params or Params()
+    tr = TeamRatings(params)
+    if params.continuity_spread:
+        factors = continuity_keep_factors(games, params.continuity_spread)
+        default = params.season_keep
+
+        def keep_for(key, _src, dest, factors=factors, default=default):
+            return factors.get((str(key), int(dest)), default)
+
+        # Team ratings regress with the roster. The quarterback book does not:
+        # a new starter brings his own rating, already kept at qb_season_keep.
+        for book in (tr.cast, tr.dpass, tr.orun, tr.drun, tr.st, tr.pts):
+            book.keep_for = keep_for
     tg = {(r.game_id, r.team): r._asdict() for r in team_games.itertuples(index=False)}
     games = games.sort_values(["season", "week", "gameday", "game_id"])
     rows = []
