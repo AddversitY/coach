@@ -31,7 +31,7 @@ export function windContext(wind, roof, temp, rain) {
 }
 
 export function asksForecastContext(question) {
-  return /\b(passing|pass yards|pass attempts|kicker|kicking|field goals?|game total|totals?)\b/i.test(String(question || ''));
+  return /\b(passing|pass yards|pass attempts|kicker|kicking|field goals?|game total|totals?|wind|weather|rain|temperature)\b/i.test(String(question || ''));
 }
 
 function storedForecast(value) {

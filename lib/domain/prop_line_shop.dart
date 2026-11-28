@@ -376,20 +376,22 @@ String bestPriceVsOtherBooksSentence({
     final reason = matched.isEmpty
         ? 'No saved price for this prop.'
         : 'Fewer than 3 books have a two-sided price on the same line. A different line is not treated as the same chance.';
-    if (groups == 1) {
-      final detail = _singleConsensus(
+    const lead = 'no book currently pays meaningfully above the fair price.';
+    if (groups >= 1) {
+      final details = _consensusDetails(
         prices,
         player: resolved,
         market: resolvedMarket,
         line: resolvedLine,
         eventId: scoped,
       );
-      if (detail != null) {
-        return finish('Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. Consensus fair chance on the over at ${detail.$1} is ${_percent(detail.$2)} from ${detail.$3} books. $framing $recordText');
+      if (details.isNotEmpty) {
+        final listed = details.take(3).map((detail) {
+          final saved = detail.$4.isEmpty ? '' : ' ${detail.$4}';
+          return 'Consensus fair chance on the over at ${detail.$1} is ${_percent(detail.$2)} from ${detail.$3} books.$saved';
+        }).join(' ');
+        return finish('Best price vs other books: $lead $listed $framing $recordText');
       }
-    }
-    if (groups > 1) {
-      return finish('Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. $framing $recordText');
     }
     return finish('Best price vs other books: unavailable. $reason $framing $recordText');
   }
@@ -422,25 +424,7 @@ int _consensusCount(
   ).length;
 }
 
-(double, double, int)? _singleConsensus(
-  List<SavedBookPrice> prices, {
-  String? player,
-  String? market,
-  double? line,
-  String? eventId,
-}) {
-  final details = _consensusDetails(
-    prices,
-    player: player,
-    market: market,
-    line: line,
-    eventId: eventId,
-  );
-  if (details.length != 1) return null;
-  return details.single;
-}
-
-List<(double, double, int)> _consensusDetails(
+List<(double, double, int, String)> _consensusDetails(
   List<SavedBookPrice> prices, {
   String? player,
   String? market,
@@ -471,7 +455,7 @@ List<(double, double, int)> _consensusDetails(
         )
         .add(item);
   }
-  final out = <(double, double, int)>[];
+  final out = <(double, double, int, String)>[];
   for (final items in buckets.values) {
     if (player != null &&
         player.isNotEmpty &&
@@ -491,16 +475,22 @@ List<(double, double, int)> _consensusDetails(
       byBook.putIfAbsent(item.row.book, () => {})[item.side] = item;
     }
     final chances = <double>[];
-    for (final sides in byBook.values) {
+    final quotes = <({String book, double line, double decimal})>[];
+    for (final entry in byBook.entries) {
+      final sides = entry.value;
       final over = sides['Over'];
       final under = sides['Under'];
       if (over == null || under == null) continue;
       final chance = _noVig(over.row.decimal, under.row.decimal);
-      if (chance != null) chances.add(chance);
+      if (chance == null) continue;
+      chances.add(chance);
+      quotes.add((book: entry.key, line: over.line, decimal: over.row.decimal));
     }
     if (chances.length < propConsensusMinBooks) continue;
     final consensus = chances.reduce((a, b) => a + b) / chances.length;
-    out.add((items.first.line, consensus, chances.length));
+    quotes.sort((a, b) => a.book.compareTo(b.book));
+    final saved = quotes.map((item) => '${bookDisplayName(item.book)} Over ${item.line} at ${americanLabel(item.decimal)} (decimal ${_decimalLabel(item.decimal)})').join('; ');
+    out.add((items.first.line, consensus, chances.length, saved.isEmpty ? '' : 'Saved prices: $saved.'));
   }
   return out;
 }

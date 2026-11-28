@@ -18,6 +18,12 @@ void main() {
     expect(forecastNote([
       {'kind': 'weather', 'eventId': 'g', 'value': {'context': text}},
     ], 'Who covers the spread?', eventId: 'g'), isNull);
+    expect(forecastNote([
+      {'kind': 'weather', 'eventId': 'g', 'value': {'context': text}},
+    ], 'What is the wind?', eventId: 'g'), contains('18 mph'));
+    expect(asksForecastContext('What is the temperature?'), isTrue);
+    expect(asksForecastContext('Will it rain?'), isTrue);
+    expect(asksForecastContext('What is the weather?'), isTrue);
     final events = [
       {'id': 'nflverse:2026_13_TEN_JAX', 'away': 'Tennessee Titans', 'home': 'Jacksonville Jaguars'},
       {'id': 'nflverse:2026_13_NO_CIN', 'away': 'New Orleans Saints', 'home': 'Cincinnati Bengals'},
@@ -29,6 +35,11 @@ void main() {
     expect(stored, contains('9 mph wind'));
     expect(stored, contains('65 F'));
     expect(stored, isNot(contains('20 mph')));
+    final wind = forecastNote([
+      {'kind': 'weather', 'eventId': 'nflverse:2026_13_TEN_JAX', 'value': {'windSpeed': '9 mph', 'temperature': 65}},
+    ], 'What is the wind for the Titans at Jaguars?', events: events);
+    expect(wind, contains('9 mph wind'));
+    expect(wind, contains('65 F'));
     expect(forecastNote([
       {'kind': 'weather', 'eventId': 'nflverse:2026_13_TEN_JAX', 'value': {'notice': 'none'}},
     ], 'Titans at Jaguars game total', events: events), isNull);

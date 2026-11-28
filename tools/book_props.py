@@ -61,7 +61,7 @@ BOVADA_MARKETS = (
     ('Total Passing Touchdowns O/U', 'player_pass_tds'),
 )
 
-FANDUEL_TABS = ('passing-props', 'rushing-props', 'receiving-props', 'td-scorer-props')
+FANDUEL_TABS = ('passing-props', 'rushing-props', 'receiving-props', 'td-scorer-props', 'kicking-props')
 
 # Market names a public feed offered that Coach does not parse yet, counted per
 # run. Published in the coverage file so niche markets (longest reception,
@@ -540,13 +540,13 @@ def _mentions_yards(text):
 
 
 def kicker_kind(label):
-    """Field goals made and kicking points, only when the label says so."""
+    """Field goals and kicking points, including a tab or group named only that."""
     lowered = str(label or '').lower()
     if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
         return None
-    if 'kicking point' in lowered or 'kicker point' in lowered:
+    if 'kicking point' in lowered or 'kicker point' in lowered or re.search(r'\bkicking\b', lowered):
         return 'player_kicking_points'
-    if 'field goals made' in lowered or 'fg made' in lowered:
+    if 'field goals made' in lowered or 'fg made' in lowered or re.search(r'\bfield goals\b', lowered):
         return 'player_field_goals'
     return None
 

@@ -182,13 +182,13 @@ def parse_draftkings(payload, now):
 
 
 def kicker_kind(label):
-    """Field goals made and kicking points, only when the label says so."""
+    """Field goals and kicking points, including a group named only Field Goals or Kicking."""
     lowered = str(label or '').lower()
     if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
         return None
-    if 'kicking point' in lowered or 'kicker point' in lowered:
+    if 'kicking point' in lowered or 'kicker point' in lowered or re.search(r'\bkicking\b', lowered):
         return 'player_kicking_points'
-    if 'field goals made' in lowered or 'fg made' in lowered:
+    if 'field goals made' in lowered or 'fg made' in lowered or re.search(r'\bfield goals\b', lowered):
         return 'player_field_goals'
     return None
 

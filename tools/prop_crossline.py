@@ -521,16 +521,37 @@ def _quote_at(market, books, curves, line):
     return {'line': line, 'consensus': consensus, 'books': len(estimates)}
 
 
-def _fair_sentence(quote, lead):
-    shown = round(float(quote['line']), 3)
-    text = f'{shown:.3f}'.rstrip('0').rstrip('.')
+def _line_text(line):
+    shown = round(float(line), 3)
+    return f'{shown:.3f}'.rstrip('0').rstrip('.')
+
+
+def _posted_prices(market, books, curves, line):
+    parts = []
+    for book in sorted(books):
+        points = books[book]
+        pairs = [(item['line'], item['chance']) for item in points]
+        if estimate_over(market, pairs, line, curves.get(book)) is None:
+            continue
+        main = _main_point(points)
+        decimal = main['sides']['Over']['row'].get('decimal')
+        parts.append(
+            f"{book_label(book)} Over {_line_text(main['line'])} at {american_label(decimal)} "
+            f"(decimal {decimal_label(decimal)})"
+        )
+    return f"Saved prices: {'; '.join(parts)}." if parts else ''
+
+
+def _fair_sentence(market, books, curves, quote, lead):
+    text = _line_text(quote['line'])
     chance = (
         f"Consensus fair chance on the over at {text} is {percent_label(quote['consensus'])} "
         f"from {quote['books']} books at other lines."
     )
     if not lead:
         return chance
-    return f'no saved price pays 3% more than a fair payout at the consensus chance. {chance}'
+    prices = _posted_prices(market, books, curves, quote['line'])
+    return f"no book currently pays meaningfully above the fair price. {chance}{(' ' + prices) if prices else ''}"
 
 
 def _prepared(rows, player='', market=''):
@@ -585,7 +606,7 @@ def sentences(rows, player='', market='', line=None, event_id=''):
             quote = _quote_at(board_market, books, curves, target)
             if quote is None:
                 continue
-            found.append(_fair_sentence(quote, not named))
+            found.append(_fair_sentence(board_market, books, curves, quote, not named))
             named = True
     found.extend(flag_sentence(flag) for flag in flags)
     return found

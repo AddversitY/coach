@@ -143,11 +143,15 @@ def consensus_groups(rows):
                     'eventId': item['who'][0],
                 })
         flags.sort(key=lambda flag: (-flag['edge'], str(flag['book'])))
+        quotes = sorted((
+            {'book': book, 'line': sides['Over']['line'], 'decimal': sides['Over']['row'].get('decimal')}
+            for book, _, sides in fairs
+        ), key=lambda item: str(item['book']))
         first = items[0]
         groups.append({
             'player': first['row'].get('player'), 'market': first['row'].get('market'), 'line': first['line'],
             'eventId': first['who'][0], 'away': first['who'][1], 'home': first['who'][2],
-            'consensus': consensus, 'books': len(fairs), 'flags': flags,
+            'consensus': consensus, 'books': len(fairs), 'flags': flags, 'quotes': quotes,
         })
     return groups
 
@@ -171,6 +175,16 @@ def american_label(decimal):
 
 def percent_label(chance):
     return f'{chance * 100:.1f}%'
+
+
+def saved_price_sentence(quotes):
+    parts = []
+    for item in quotes or []:
+        parts.append(
+            f"{book_label(item['book'])} Over {item['line']} at {american_label(item['decimal'])} "
+            f"(decimal {decimal_label(item['decimal'])})"
+        )
+    return f"Saved prices: {'; '.join(parts)}." if parts else ''
 
 
 def record_sentence(record):
@@ -265,14 +279,15 @@ def _format_same_line(rows, player='', market='', line=None, event_id='', record
         return f'Best price vs other books: unavailable. {reason} {framing} {record_text}'
     flags = sorted((flag for group in groups for flag in group['flags']), key=lambda flag: (-flag['edge'], str(flag['book'])))
     if not flags:
-        if len(groups) == 1:
-            group = groups[0]
-            return (
-                'Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. '
-                f"Consensus fair chance on the over at {group['line']} is {percent_label(group['consensus'])} from {group['books']} books. "
-                f'{framing} {record_text}'
+        lead = 'no book currently pays meaningfully above the fair price.'
+        listed = []
+        for group in groups[:3]:
+            prices = saved_price_sentence(group.get('quotes'))
+            listed.append(
+                f"Consensus fair chance on the over at {group['line']} is {percent_label(group['consensus'])} "
+                f"from {group['books']} books.{' ' + prices if prices else ''}"
             )
-        return f'Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. {framing} {record_text}'
+        return f"Best price vs other books: {lead} {' '.join(listed)} {framing} {record_text}"
     shown = ' '.join(_flag_sentence(flag) for flag in flags[:4])
     extra = f' {len(flags) - 4} more are not listed.' if len(flags) > 4 else ''
     return f'Best price vs other books: {shown}{extra} {framing} {record_text}'

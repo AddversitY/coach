@@ -415,10 +415,23 @@ function isMainLine(board, book, line) {
   if (!points?.length) return false;
   return Math.abs(mainPoint(points).line - line) < 1e-6;
 }
-function fairLineSentence(quote, lead) {
+function postedPrices(board, line) {
+  const parts = [];
+  for (const book of [...board.books.keys()].sort()) {
+    const points = board.books.get(book);
+    const pairs = points.map(item => [item.line, item.chance]);
+    if (estimateOver(board.market, pairs, line, board.curves.get(book)) == null) continue;
+    const main = mainPoint(points);
+    const decimal = main.sides.Over.row.decimal;
+    parts.push(`${bookLabel(book)} Over ${lineText(main.line)} at ${americanLabel(decimal)} (decimal ${decimalLabel(decimal)})`);
+  }
+  return parts.length ? `Saved prices: ${parts.join('; ')}.` : '';
+}
+function fairLineSentence(board, quote, lead) {
   const chance = `Consensus fair chance on the over at ${lineText(quote.line)} is ${percentLabel(quote.consensus)} from ${quote.books} books at other lines.`;
   if (!lead) return chance;
-  return `no saved price pays 3% more than a fair payout at the consensus chance. ${chance}`;
+  const prices = postedPrices(board, quote.line);
+  return `no book currently pays meaningfully above the fair price. ${chance}${prices ? ` ${prices}` : ''}`;
 }
 export function crossSentences(observations, filter = {}) {
   let boards = preparedBoards(observations, filter);
@@ -449,7 +462,7 @@ export function crossSentences(observations, filter = {}) {
       if (flags.some(flag => flag.eventId === board.event && flag.player === board.player && Math.abs(flag.line - line) < 1e-6)) continue;
       const quote = quoteAt(board, line);
       if (!quote) continue;
-      sentences.push(fairLineSentence(quote, !named));
+      sentences.push(fairLineSentence(board, quote, !named));
       named = true;
     }
   }

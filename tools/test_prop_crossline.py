@@ -199,10 +199,14 @@ class FlagTests(unittest.TestCase):
         for item in rows:
             item['eventId'] = event
         text = prop_consensus.format_consensus(rows, player='Joe Burrow', market='player_pass_yds', line=282.5, record={'scored': 0})
+        self.assertIn('no book currently pays meaningfully above the fair price', text)
         self.assertIn('from 5 books at other lines', text)
         self.assertIn('282.5', text)
+        self.assertIn('Saved prices:', text)
+        self.assertIn('FanDuel Over 281.5', text)
+        self.assertIn('DraftKings Over 283.5', text)
         self.assertNotIn('A different line is not treated as the same chance', text)
-        self.assertNotIn('Best price vs other books: unavailable', text)
+        self.assertNotIn('unavailable', text)
         rich = [dict(item, decimal=2.3) if item['book'] == 'draftkings' and item['outcome'] == 'Over' else item for item in rows]
         named = prop_consensus.format_consensus(rich, player='Joe Burrow', market='player_pass_yds', line=282.5, record={'scored': 0})
         self.assertIn('DraftKings, Joe Burrow Over 283.5', named)

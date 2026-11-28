@@ -499,11 +499,27 @@ _Point _mainPoint(List<_Point> points) {
   return (consensus: consensus, books: estimates.length);
 }
 
-String _fairSentence(double line, double consensus, int books, bool lead) {
+String _postedPrices(_View board, double line) {
+  final parts = <String>[];
+  final books = board.books.keys.toList()..sort();
+  for (final book in books) {
+    final points = board.books[book]!;
+    final chance = _estimate(board.market, [for (final item in points) (item.line, item.chance)], line, board.curves[book]);
+    if (chance == null) continue;
+    final main = _mainPoint(points);
+    final shown = (main.line * 1000).round() / 1000;
+    parts.add('${bookDisplayName(book)} Over $shown at ${americanLabel(main.over.row.decimal)} (decimal ${_decimal(main.over.row.decimal)})');
+  }
+  if (parts.isEmpty) return '';
+  return 'Saved prices: ${parts.join('; ')}.';
+}
+
+String _fairSentence(_View board, double line, double consensus, int books, bool lead) {
   final shown = (line * 1000).round() / 1000;
   final chance = 'Consensus fair chance on the over at $shown is ${(consensus * 100).toStringAsFixed(1)}% from $books books at other lines.';
   if (!lead) return chance;
-  return 'no saved price pays 3% more than a fair payout at the consensus chance. $chance';
+  final prices = _postedPrices(board, line);
+  return 'no book currently pays meaningfully above the fair price. $chance${prices.isEmpty ? '' : ' $prices'}';
 }
 
 List<String> crossSentences(
@@ -551,7 +567,7 @@ List<String> crossSentences(
       if (flags.any((flag) => flag.eventId == board.event && flag.player == board.player && (flag.line - target).abs() < 1e-6)) continue;
       final quote = _quoteAt(board, target);
       if (quote == null) continue;
-      sentences.add(_fairSentence(target, quote.consensus, quote.books, !named));
+      sentences.add(_fairSentence(board, target, quote.consensus, quote.books, !named));
       named = true;
     }
   }

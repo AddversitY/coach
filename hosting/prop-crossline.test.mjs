@@ -88,11 +88,17 @@ test('staggered main lines use one ladder and do not require the same number', (
   const question = 'Which books have the best price on Joe Burrow over 282.5 passing yards?';
   const text = answerPropConsensus(rows, question, [{name: 'Joe Burrow'}], record);
   assert.match(text, /Best price vs other books:/);
+  assert.match(text, /no book currently pays meaningfully above the fair price/);
   assert.match(text, /282\.5/);
   assert.match(text, /from 5 books at other lines/);
+  assert.match(text, /Saved prices:.*FanDuel Over 281\.5/);
+  assert.match(text, /DraftKings Over 283\.5/);
+  assert.match(text, /BetMGM Over 286\.5/);
+  assert.match(text, /BetRivers Over 287\.5/);
+  assert.match(text, /Bovada Over /);
   assert.match(text, /This is a comparison, not a pick/);
   assert.doesNotMatch(text, /A different line is not treated as the same chance/);
-  assert.doesNotMatch(text, /Best price vs other books: unavailable/);
+  assert.doesNotMatch(text, /unavailable/);
   const rich = rows.map(item => item.book === 'draftkings' && item.outcome === 'Over' ? {...item, decimal: 2.3} : item);
   const named = answerPropConsensus(rich, question, [{name: 'Joe Burrow'}], record);
   assert.match(named, /DraftKings, Joe Burrow Over 283\.5/);
