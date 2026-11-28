@@ -116,6 +116,46 @@ void main() {
     );
   });
 
+  test('staggered main lines compare through one ladder', () {
+    final prices = <SavedBookPrice>[];
+    void add(String book, double line, double chance) {
+      prices.add(row(book, 'Over', 1 / (chance * 1.045), line: line));
+      prices.add(row(book, 'Under', 1 / ((1 - chance) * 1.045), line: line));
+    }
+
+    for (final line in [252.5, 262.5, 272.5, 282.5, 292.5, 302.5, 312.5]) {
+      add('bovada', line, normalOver(line, 283, 55)!);
+    }
+    add('fanduel', 281.5, 0.5);
+    add('draftkings', 283.5, 0.5);
+    add('betmgm', 286.5, 0.5);
+    add('betrivers', 287.5, 0.5);
+    final burrow = [
+      for (final price in prices)
+        SavedBookPrice(
+          book: price.book,
+          market: price.market,
+          outcome: price.outcome,
+          player: 'Joe Burrow',
+          decimal: price.decimal,
+          line: price.line,
+          eventId: 'nflverse:2026_13_NO_CIN',
+          at: price.at,
+        ),
+    ];
+    final text = bestPriceVsOtherBooksSentence(
+      prices: burrow,
+      question: 'Which books have the best price on Joe Burrow over 282.5 passing yards?',
+      record: record,
+      knownNames: const ['Joe Burrow'],
+    );
+    expect(text, contains('282.5'));
+    expect(text, contains('from 5 books at other lines'));
+    expect(text, contains('a comparison, not a pick'));
+    expect(text, isNot(contains('A different line is not treated as the same chance')));
+    expect(text, isNot(contains('Best price vs other books: unavailable')));
+  });
+
   test('the empty log is a real zero, and a missing log stays unavailable', () {
     expect(recordSentence(record), contains('0 scored bets'));
     expect(recordSentence(null), contains('unavailable'));

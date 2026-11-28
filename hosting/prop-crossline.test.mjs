@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {applyCrossText, crosslineFlags, fitNormal, fitPoisson, isotonicAt, normalOver, normCdf, normPpf, poissonOver} from './prop-crossline.mjs';
-import {formatConsensus} from './prop-consensus.mjs';
+import {answerPropConsensus, formatConsensus} from './prop-consensus.mjs';
 
 const at = '2026-11-28T18:00:00Z';
 const kickoff = '2026-11-29T18:00:00Z';
@@ -69,6 +69,35 @@ test('yards with no ladder stay unavailable, and a main line can disagree with i
   const own = crosslineFlags(ladderRows).filter(flag => flag.source === 'own-ladder');
   assert.ok(own.length);
   assert.match(formatConsensus(ladderRows, {record}), /its other lines say/);
+});
+
+test('staggered main lines use one ladder and do not require the same number', () => {
+  const event = 'nflverse:2026_13_NO_CIN';
+  const mu = 283;
+  const sigma = 55;
+  const ladderLines = [252.5, 262.5, 272.5, 282.5, 292.5, 302.5, 312.5];
+  const bovada = ladder('bovada', ladderLines.map(line => [line, normalOver(line, mu, sigma)]));
+  const main = (book, line, chance = 0.5) => ladder(book, [[line, chance]]);
+  const rows = [
+    ...bovada.map(item => ({...item, player: 'Joe Burrow', eventId: event})),
+    ...main('fanduel', 281.5).map(item => ({...item, player: 'Joe Burrow', eventId: event})),
+    ...main('draftkings', 283.5).map(item => ({...item, player: 'Joe Burrow', eventId: event})),
+    ...main('betmgm', 286.5).map(item => ({...item, player: 'Joe Burrow', eventId: event})),
+    ...main('betrivers', 287.5).map(item => ({...item, player: 'Joe Burrow', eventId: event})),
+  ];
+  const question = 'Which books have the best price on Joe Burrow over 282.5 passing yards?';
+  const text = answerPropConsensus(rows, question, [{name: 'Joe Burrow'}], record);
+  assert.match(text, /Best price vs other books:/);
+  assert.match(text, /282\.5/);
+  assert.match(text, /from 5 books at other lines/);
+  assert.match(text, /This is a comparison, not a pick/);
+  assert.doesNotMatch(text, /A different line is not treated as the same chance/);
+  assert.doesNotMatch(text, /Best price vs other books: unavailable/);
+  const rich = rows.map(item => item.book === 'draftkings' && item.outcome === 'Over' ? {...item, decimal: 2.3} : item);
+  const named = answerPropConsensus(rich, question, [{name: 'Joe Burrow'}], record);
+  assert.match(named, /DraftKings, Joe Burrow Over 283\.5/);
+  assert.match(named, /at other lines/);
+  assert.doesNotMatch(named, /A different line is not treated as the same chance/);
 });
 
 test('the same-line sentence is unchanged when there is no cross-line price', () => {

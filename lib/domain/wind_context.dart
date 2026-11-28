@@ -41,14 +41,63 @@ bool asksForecastContext(String question) {
   ).hasMatch(question);
 }
 
-String? forecastNote(Iterable<Map>? observations, String question, {String? eventId}) {
-  if (!asksForecastContext(question) || observations == null || eventId == null) return null;
-  for (final row in observations) {
-    if (row['kind'] != 'weather') continue;
-    if (row['eventId'] != eventId) continue;
-    final value = row['value'];
-    final text = value is Map ? value['context'] : null;
-    if (text is String && text.contains('The chance is not changed')) return text;
+String? _storedForecast(Object? value) {
+  if (value is! Map) return null;
+  final context = value['context'];
+  if (context is String && context.contains('The chance is not changed')) return context;
+  final wind = value['wind'] ?? value['windMph'] ?? value['windSpeed'];
+  final temp = value['temp'] is num
+      ? value['temp']
+      : value['temperature'] is num
+      ? value['temperature']
+      : null;
+  final rain = value['rain'] is num
+      ? value['rain']
+      : value['rainMm'] is num
+      ? value['rainMm']
+      : value['precipitation'] is num
+      ? value['precipitation']
+      : null;
+  return forecastContext(wind: wind, temp: temp, rain: rain, roof: value['roof']?.toString());
+}
+
+bool _mentions(String question, Object? name) {
+  final text = '${name ?? ''}'.trim();
+  if (text.length < 3) return false;
+  final q = ' ${question.toLowerCase().replaceAll(RegExp(r'[^a-z0-9 ]'), ' ').replaceAll(RegExp(r'\s+'), ' ')} ';
+  if (q.contains(' ${text.toLowerCase()} ')) return true;
+  final nick = text.split(RegExp(r'\s+')).last;
+  return nick.length >= 3 && q.contains(' ${nick.toLowerCase()} ');
+}
+
+/// The one game both teams in the question name. Two matches stay unresolved.
+String? eventIdFromQuestion(String question, Iterable<Map>? events) {
+  final hits = <String>[];
+  final seen = <String>{};
+  for (final event in events ?? const <Map>[]) {
+    final id = event['id'];
+    if (id is! String || !seen.add(id)) continue;
+    final away = _mentions(question, event['away']) || _mentions(question, event['awayCode']);
+    final home = _mentions(question, event['home']) || _mentions(question, event['homeCode']);
+    if (away && home) hits.add(id);
+  }
+  return hits.length == 1 ? hits.single : null;
+}
+
+String? forecastNote(
+  Iterable<Map>? observations,
+  String question, {
+  String? eventId,
+  Iterable<Map>? events,
+}) {
+  if (!asksForecastContext(question) || observations == null) return null;
+  final id = (eventId != null && eventId.isNotEmpty) ? eventId : eventIdFromQuestion(question, events);
+  if (id == null) return null;
+  final rows = observations.where((row) => row['kind'] == 'weather' && row['eventId'] == id && row['value'] != null).toList()
+    ..sort((a, b) => '${b['observedAt'] ?? ''}'.compareTo('${a['observedAt'] ?? ''}'));
+  for (final row in rows) {
+    final text = _storedForecast(row['value']);
+    if (text != null) return text;
   }
   return null;
 }

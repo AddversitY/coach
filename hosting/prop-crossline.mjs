@@ -3,8 +3,9 @@
  * Yards, attempts and completions use a normal curve. Receptions and passing
  * touchdowns use a Poisson curve. A book with one yards price can use the
  * spread measured on another book's ladder for that same player. A missing
- * ladder stays unavailable. Same-line prices with 3 books stay on
- * prop-consensus. This is a comparison, not a pick.
+ * ladder stays unavailable. Books whose main lines differ by a yard or two are still compared: each book's
+ * two-sided price is read on that curve, at the asked line or at the book's own line. Three books on the exact
+ * same number are not required. Same-line prices with 3 books stay on prop-consensus. This is a comparison, not a pick.
  */
 export const MIN_BOOKS = 3;
 export const MIN_EDGE = 0.03;
@@ -376,13 +377,84 @@ function wanted(flag, {player = '', market = '', line = null, eventId = ''} = {}
   if (eventId && flag.eventId !== eventId) return false;
   return true;
 }
+function lineText(line) {
+  return String(Math.round(Number(line) * 1000) / 1000);
+}
+function boardMatches(board, {player = '', market = ''} = {}) {
+  if (player) {
+    const name = String(board.player).toLowerCase();
+    const text = String(player).toLowerCase();
+    if (!name.includes(text) && !text.includes(name)) return false;
+  }
+  if (market && board.market !== market) return false;
+  return true;
+}
+function preparedBoards(observations, filter) {
+  return ladders(observations)
+    .filter(board => boardMatches(board, filter))
+    .map(board => ({...board, curves: curvesFor(board.market, board.books)}));
+}
+function quoteAt(board, line) {
+  const estimates = [];
+  let usedOtherLine = false;
+  for (const [book, otherPoints] of board.books) {
+    const pairs = otherPoints.map(item => [item.line, item.chance]);
+    const exact = otherPoints.some(item => Math.abs(item.line - line) < 1e-6);
+    const chance = estimateOver(board.market, pairs, line, board.curves.get(book));
+    if (chance == null) continue;
+    estimates.push(chance);
+    if (!exact) usedOtherLine = true;
+  }
+  if (!usedOtherLine || estimates.length < MIN_BOOKS) return null;
+  const consensus = estimates.reduce((sum, chance) => sum + chance, 0) / estimates.length;
+  if (!(consensus > 0) || !(consensus < 1)) return null;
+  return {line, consensus, books: estimates.length};
+}
+function isMainLine(board, book, line) {
+  const points = board.books.get(book);
+  if (!points?.length) return false;
+  return Math.abs(mainPoint(points).line - line) < 1e-6;
+}
+function fairLineSentence(quote, lead) {
+  const chance = `Consensus fair chance on the over at ${lineText(quote.line)} is ${percentLabel(quote.consensus)} from ${quote.books} books at other lines.`;
+  if (!lead) return chance;
+  return `no saved price pays 3% more than a fair payout at the consensus chance. ${chance}`;
+}
 export function crossSentences(observations, filter = {}) {
-  let flags = crosslineFlags(observations).filter(flag => wanted(flag, filter));
+  let boards = preparedBoards(observations, filter);
+  if (filter.eventId) {
+    const scoped = boards.filter(board => board.event === filter.eventId);
+    if (scoped.length) boards = scoped;
+  }
+  let flags = crosslineFlags(observations).filter(flag => wanted(flag, {player: filter.player, market: filter.market}));
+  if (filter.line != null) {
+    flags = flags.filter(flag => Math.abs(flag.line - filter.line) < 1e-6 || boards.some(board =>
+      board.event === flag.eventId && board.player === flag.player && board.market === flag.market && isMainLine(board, flag.book, flag.line)));
+  }
   if (filter.eventId) {
     const scoped = flags.filter(flag => flag.eventId === filter.eventId);
     if (scoped.length) flags = scoped;
   }
-  return flags.map(flagSentence);
+  const sentences = [];
+  const seen = new Set();
+  let named = flags.length > 0;
+  for (const board of boards) {
+    const targets = filter.line != null
+      ? [filter.line]
+      : (flags.length ? [] : [...board.books.values()].map(points => mainPoint(points).line));
+    for (const line of targets) {
+      const key = `${board.event}|${board.player}|${board.market}|${Math.round(line * 10000)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      if (flags.some(flag => flag.eventId === board.event && flag.player === board.player && Math.abs(flag.line - line) < 1e-6)) continue;
+      const quote = quoteAt(board, line);
+      if (!quote) continue;
+      sentences.push(fairLineSentence(quote, !named));
+      named = true;
+    }
+  }
+  sentences.push(...flags.map(flagSentence));
+  return sentences;
 }
 export function crossRecordSentence(record) {
   if (!record || !Number.isFinite(record.scored)) return 'Prop-crossline closing-line record: unavailable.';

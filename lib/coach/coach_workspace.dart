@@ -285,10 +285,14 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
     final extra = forecastNote(
       [
         for (final row in telemetry?.observations ?? const [])
-          {'kind': row.kind, 'eventId': row.eventId, 'value': row.value},
+          {'kind': row.kind, 'eventId': row.eventId, 'value': row.value, 'observedAt': row.observedAt.toIso8601String()},
       ],
       question,
       eventId: conversation.event?.id,
+      events: [
+        for (final event in snapshot?.board.events ?? const <NflEvent>[])
+          {'id': event.id, 'away': event.away, 'home': event.home},
+      ],
     );
     if (extra == null || brief.text.contains('Forecast context')) return brief;
     return CoachBrief(

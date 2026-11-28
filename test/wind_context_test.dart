@@ -18,5 +18,19 @@ void main() {
     expect(forecastNote([
       {'kind': 'weather', 'eventId': 'g', 'value': {'context': text}},
     ], 'Who covers the spread?', eventId: 'g'), isNull);
+    final events = [
+      {'id': 'nflverse:2026_13_TEN_JAX', 'away': 'Tennessee Titans', 'home': 'Jacksonville Jaguars'},
+      {'id': 'nflverse:2026_13_NO_CIN', 'away': 'New Orleans Saints', 'home': 'Cincinnati Bengals'},
+    ];
+    final stored = forecastNote([
+      {'kind': 'weather', 'eventId': 'nflverse:2026_13_TEN_JAX', 'value': {'windSpeed': '9 mph', 'temperature': 65}},
+      {'kind': 'weather', 'eventId': 'nflverse:2026_13_NO_CIN', 'value': {'windSpeed': '20 mph', 'temperature': 40}},
+    ], 'Titans at Jaguars passing yards', events: events);
+    expect(stored, contains('9 mph wind'));
+    expect(stored, contains('65 F'));
+    expect(stored, isNot(contains('20 mph')));
+    expect(forecastNote([
+      {'kind': 'weather', 'eventId': 'nflverse:2026_13_TEN_JAX', 'value': {'notice': 'none'}},
+    ], 'Titans at Jaguars game total', events: events), isNull);
   });
 }
