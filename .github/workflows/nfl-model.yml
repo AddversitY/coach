@@ -35,6 +35,9 @@ jobs:
       - name: Install model packages
         run: pip install -r model/requirements.txt
 
+      - name: Test the residual search math
+        run: python -m unittest discover -s tools -p 'test_residual_search.py' -t tools
+
       - name: Test the rating math and the walk-forward split
         run: python -m unittest discover -s model -t model
 
