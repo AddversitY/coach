@@ -21,7 +21,7 @@ NOW = datetime(2026, 11, 21, 22, 0, tzinfo=timezone.utc)
 
 
 class BookPropTests(unittest.TestCase):
-    def test_kambi_main_line_is_scaled_and_the_even_price_wins(self):
+    def test_kambi_keeps_every_two_sided_line_and_scales_milli_odds(self):
         rows = parse_kambi_event({
             'events': [{
                 'id': 7,
@@ -41,11 +41,12 @@ class BookPropTests(unittest.TestCase):
                 ],
             }],
         }, NOW)
-        self.assertEqual(len(rows), 2)
-        self.assertEqual(rows[0]['line'], 242.5)
-        self.assertEqual(rows[0]['decimal'], 1.91)
-        self.assertEqual(rows[0]['market'], 'player_pass_yds')
+        self.assertEqual({row['line'] for row in rows}, {199.5, 242.5})
+        main = next(row for row in rows if row['line'] == 242.5)
+        self.assertEqual(main['decimal'], 1.91)
+        self.assertEqual(main['market'], 'player_pass_yds')
         self.assertEqual({row['outcome'] for row in rows}, {'Over', 'Under'})
+        self.assertEqual(len(rows), 4)
 
     def test_bovada_and_fanduel_keep_posted_props_only(self):
         bovada = parse_bovada([{
@@ -117,6 +118,40 @@ class BookPropTests(unittest.TestCase):
         }, NOW)
         self.assertEqual([row['player'] for row in combos], ['Nico Collins'])
         self.assertEqual(parse_bovada({'events': []}, NOW), [])
+        alternate = parse_bovada([{
+            'events': [{
+                'id': '1',
+                'type': 'GAMEEVENT',
+                'description': 'Indianapolis Colts @ Houston Texans',
+                'startTime': 1795370400000,
+                'displayGroups': [{'markets': [{
+                    'descriptionKey': 'Alternate Total Receptions O/U - Nico Collins',
+                    'status': 'O',
+                    'period': {'description': 'Game'},
+                    'outcomes': [
+                        {'description': 'Over', 'status': 'O', 'price': {'handicap': '6.5', 'decimal': '2.10'}},
+                        {'description': 'Under', 'status': 'O', 'price': {'handicap': '6.5', 'decimal': '1.74'}},
+                    ],
+                }]}],
+            }],
+        }], NOW)
+        self.assertEqual(alternate[0]['market'], 'player_receptions')
+        self.assertEqual(alternate[0]['line'], 6.5)
+        alt_yards = parse_fanduel_page({
+            'attachments': {
+                'events': {'9': {'name': 'Indianapolis Colts @ Houston Texans', 'openDate': '2026-11-22T18:00:00Z'}},
+                'markets': {'4': {
+                    'eventId': '9',
+                    'marketName': 'Nico Collins - Alt Receiving Yds',
+                    'runners': [
+                        {'runnerName': 'Over', 'handicap': 80.5, 'winRunnerOdds': {'trueOdds': {'decimalOdds': {'decimalOdds': 2.4}}}},
+                        {'runnerName': 'Under', 'handicap': 80.5, 'winRunnerOdds': {'trueOdds': {'decimalOdds': {'decimalOdds': 1.57}}}},
+                    ],
+                }},
+            },
+        }, NOW)
+        self.assertEqual({row['line'] for row in alt_yards}, {80.5})
+        self.assertEqual(alt_yards[0]['market'], 'player_reception_yds')
 
     def test_player_id_uses_the_team_when_names_collide(self):
         roster = build_roster([

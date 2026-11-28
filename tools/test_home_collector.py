@@ -100,6 +100,11 @@ class HomeCollectorTests(unittest.TestCase):
         new = {**old, 'decimal': 1.9, 'at': '2026-11-22T22:50:00Z'}
         merged = merge_store({'observations': [old, other, stale]}, [new], NOW)['observations']
         self.assertEqual(sorted((r['book'], r['decimal']) for r in merged), [('draftkings', 1.9), ('fanduel', 2.0)])
+        priced = {**new, 'line': 241.5}
+        alt = {**priced, 'line': 261.5, 'decimal': 2.4}
+        alt_under = {**alt, 'outcome': 'Under', 'decimal': 1.6}
+        both = merge_store({'observations': []}, [priced, alt, alt_under], NOW)['observations']
+        self.assertEqual(sorted(r['line'] for r in both), [241.5, 261.5, 261.5])
 
     def test_run_merges_into_the_worker_store_and_marks_the_window(self):
         calls = []
@@ -126,7 +131,7 @@ class HomeCollectorTests(unittest.TestCase):
                 posted = json.loads(calls[-1][1])
                 self.assertEqual({r['book'] for r in posted['observations']}, {'draftkings', 'fanduel'})
                 self.assertEqual(calls[-1][2]['Authorization'], 'Bearer test-secret')
-                self.assertEqual(sum('draftkings' in c[0] for c in calls), 7)
+                self.assertEqual(sum('draftkings' in c[0] for c in calls), 8)
                 calls.clear()
                 again = run(args, fetch=fetch, pause=lambda _s: None, now=NOW)
                 self.assertIn('No pre-kickoff window open', again)
@@ -194,6 +199,7 @@ class BetMgmParseTests(unittest.TestCase):
             'participants': [{'id': 1, 'name': {'value': 'Trevor Lawrence'}}],
             'optionMarkets': [
                 market('Trevor Lawrence - Passing Yards', 'PassingYards', '258.5', [option('Over 258.5', 'Over', 1.95), option('Under 258.5', 'Under', 1.8)]),
+                market('Trevor Lawrence - Passing Yards', 'PassingYards', '300.5', [option('Over 300.5', 'Over', 3.2), option('Under 300.5', 'Under', 1.35)]),
                 market('Trevor Lawrence to throw 300+ passing yards', 'PassingYards', '300', [option('Yes', 'Over', 9)], sub='YesNo'),
                 market('Trevor Lawrence to score 1+ TDs', 'Touchdown', '0.5', [option('Yes', 'Over', 6.5)], sub='PlayerTD'),
                 market('Trevor Lawrence to score 2+ TDs', 'Touchdown', '1.5', [option('Yes', 'Over', 30)], sub='PlayerTD'),
@@ -202,5 +208,9 @@ class BetMgmParseTests(unittest.TestCase):
     def test_main_lines_and_anytime_td_only(self):
         rows = home_collector.parse_betmgm(self.fixture(), datetime(2026, 11, 28, tzinfo=timezone.utc))
         got = sorted((r['market'], r['outcome'], r['line'], r['decimal']) for r in rows)
-        self.assertEqual(got, [('player_anytime_td', 'Yes', 0.5, 6.5), ('player_pass_yds', 'Over', 258.5, 1.95), ('player_pass_yds', 'Under', 258.5, 1.8)])
+        self.assertEqual(got, [
+            ('player_anytime_td', 'Yes', 0.5, 6.5),
+            ('player_pass_yds', 'Over', 258.5, 1.95), ('player_pass_yds', 'Over', 300.5, 3.2),
+            ('player_pass_yds', 'Under', 258.5, 1.8), ('player_pass_yds', 'Under', 300.5, 1.35),
+        ])
         self.assertEqual({(r['away'], r['home'], r['book']) for r in rows}, {('TEN', 'JAX', 'betmgm')})

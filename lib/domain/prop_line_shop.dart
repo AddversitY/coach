@@ -1,5 +1,6 @@
 import 'odds.dart';
 import 'price_history.dart';
+import 'prop_crossline.dart';
 
 /// A saved prop price compared with the no-vig average of the books on the
 /// same line. A comparison, not a pick.
@@ -170,7 +171,7 @@ List<PropConsensusFlag> propConsensusFlags(
     if (point == null || who == null || side.isEmpty || row.player.isEmpty) {
       continue;
     }
-    final key = '${who.$1}|${row.book}|${row.market}|${row.player}|$side';
+    final key = '${who.$1}|${row.book}|${row.market}|${row.player}|$side|$point';
     final prev = latest[key];
     if (prev == null || (row.at ?? '').compareTo(prev.row.at ?? '') >= 0) {
       latest[key] = _Quote(row, who.$1, who.$2, who.$3, side, point);
@@ -291,6 +292,7 @@ String bestPriceVsOtherBooksSentence({
   double? line,
   String? eventId,
   PropConsensusRecord? record,
+  PropConsensusRecord? crossRecord,
   Iterable<String> knownNames = const [],
 }) {
   final resolved = (player != null && player.trim().isNotEmpty)
@@ -302,8 +304,27 @@ String bestPriceVsOtherBooksSentence({
   final resolvedLine = line ?? _lineFromQuestion(question);
   const framing = 'This is a comparison, not a pick.';
   final recordText = recordSentence(record);
+  String finish(String text) {
+    final lines = crossSentences(
+      prices,
+      player: resolved,
+      market: resolvedMarket,
+      line: resolvedLine,
+      eventId: eventId,
+    );
+    final crossText = crossRecord == null
+        ? null
+        : crossRecordSentence(
+            scored: crossRecord.scored,
+            mean: crossRecord.mean,
+            low: crossRecord.low,
+            high: crossRecord.high,
+            passes: crossRecord.passes,
+          );
+    return applyCrossText(text, lines, recordText: lines.isEmpty ? null : crossText);
+  }
   if (resolvedMarket == 'player_anytime_td') {
-    return 'Best price vs other books: unavailable. Anytime touchdown is one-sided, so there is no two-sided consensus to compare. $framing $recordText';
+    return finish('Best price vs other books: unavailable. Anytime touchdown is one-sided, so there is no two-sided consensus to compare. $framing $recordText');
   }
   String? scoped = (eventId != null && eventId.isNotEmpty) ? eventId : null;
   var flags = propConsensusFlags(
@@ -358,17 +379,17 @@ String bestPriceVsOtherBooksSentence({
         eventId: scoped,
       );
       if (detail != null) {
-        return 'Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. Consensus fair chance on the over at ${detail.$1} is ${_percent(detail.$2)} from ${detail.$3} books. $framing $recordText';
+        return finish('Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. Consensus fair chance on the over at ${detail.$1} is ${_percent(detail.$2)} from ${detail.$3} books. $framing $recordText');
       }
     }
     if (groups > 1) {
-      return 'Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. $framing $recordText';
+      return finish('Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. $framing $recordText');
     }
-    return 'Best price vs other books: unavailable. $reason $framing $recordText';
+    return finish('Best price vs other books: unavailable. $reason $framing $recordText');
   }
   final shown = flags.take(4).map(_flagSentence).join(' ');
   final extra = flags.length > 4 ? ' ${flags.length - 4} more are not listed.' : '';
-  return 'Best price vs other books: $shown$extra $framing $recordText';
+  return finish('Best price vs other books: $shown$extra $framing $recordText');
 }
 
 double? _lineFromQuestion(String question) {
@@ -429,7 +450,7 @@ List<(double, double, int)> _consensusDetails(
     final who = _identity(row);
     final side = _side(row.outcome);
     if (point == null || who == null || side.isEmpty || row.player.isEmpty) continue;
-    final key = '${who.$1}|${row.book}|${row.market}|${row.player}|$side';
+    final key = '${who.$1}|${row.book}|${row.market}|${row.player}|$side|$point';
     final prev = latest[key];
     if (prev == null || (row.at ?? '').compareTo(prev.row.at ?? '') >= 0) {
       latest[key] = _Quote(row, who.$1, who.$2, who.$3, side, point);

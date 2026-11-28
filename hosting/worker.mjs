@@ -13,7 +13,7 @@ import {evaluationState} from './evaluation-state.mjs';
 import {shadowGame,regimeShadowGame,footballShadowGame} from './shadow-forecast.mjs';
 import {gameContext,contextEvidence} from './game-context.mjs';
 import {collectInjuries,collectNews,injuryReports,marketMovements,marketSplitReports,recent} from './live-sources.mjs';
-import {collectSlice,dueCohort,mergeObservations} from './book-collect.mjs';
+import {collectSlice,dueCohort,mergeObservations,priceIdentity as priceKey,trimPriceRows} from './book-collect.mjs';
 import {answerPropConsensus,asksPropComparison,isPropQuestion} from './prop-consensus.mjs';
 /* Coach's bounded hosted interpreter and telemetry coordinator. No bookmaker
  * credential is needed here: reading published observations spends no odds credits. */
@@ -49,9 +49,6 @@ export function cleanBookPrices(body){
 function priceAt(row){
   const parsed=Date.parse(row?.at||'');
   return Number.isFinite(parsed)?parsed:0;
-}
-function priceKey(row){
-  return [row?.book,row?.eventId,row?.market,row?.player||'',row?.outcome].join('|');
 }
 /** Replace rows for books in the post. A stored row newer than that post is kept.
  * Books absent from the post stay. Kickoff more than 36 hours ago is dropped. */
@@ -91,9 +88,7 @@ export function mergeBookIngest(stored, incoming, now=Date.now()){
     if(existing&&priceAt(existing)>priceAt(row))continue;
     kept.set(key,row);
   }
-  let observations=[...kept.values()];
-  observations.sort((a,b)=>priceAt(b)-priceAt(a)||String(a.book||'').localeCompare(String(b.book||''))||priceKey(a).localeCompare(priceKey(b)));
-  if(observations.length>5000)observations=observations.slice(0,5000);
+  const observations=trimPriceRows([...kept.values()]);
   return {schema:'coach-book-prices-v1',updatedAt:new Date(now).toISOString(),observations,notice:incoming?.notice||stored?.notice||'Logged-out prices. A missing price is unavailable. This is a comparison, not a pick.'};
 }
 export function reply(data, status=200, origin='') {
@@ -136,13 +131,25 @@ async function publishedPropConsensus(env, now=Date.now()){
     return record;
   }catch{return null;}
 }
+async function publishedPropCrossline(env, now=Date.now()){
+  if(propCrosslineCache&&now-propCrosslineCache.at<10*60*1000)return propCrosslineCache.record;
+  try{
+    const base=env.PUBLIC_BASE||BASE_DEFAULT;
+    if(new URL(base).origin!=='https://addversity.github.io')return null;
+    const doc=await sourceJson(new URL('assets/prop-crossline.json',base),800_000);
+    const clv=doc?.summary?.clv||{};
+    const record={scored:Number.isFinite(clv.n)?clv.n:null,mean:typeof clv.mean==='number'?clv.mean:null,low:typeof clv.low==='number'?clv.low:null,high:typeof clv.high==='number'?clv.high:null,passes:doc?.summary?.passes===true};
+    propCrosslineCache={at:now,record};
+    return record;
+  }catch{return null;}
+}
 async function propConsensusNote(env, question, players){
   if(!isPropQuestion(question)||!env.STATE)return '';
   try{
     const saved=await (await state(env).fetch(new Request('https://internal/book-prices'))).json();
     const names=[...(players||[]).map(player=>player?.name),...(saved?.observations||[]).map(row=>row?.player)];
     if(!asksPropComparison(question,names))return '';
-    return answerPropConsensus(saved?.observations,question,players,await publishedPropConsensus(env));
+    return answerPropConsensus(saved?.observations,question,players,await publishedPropConsensus(env),await publishedPropCrossline(env));
   }catch{return '';}
 }
 async function sourceJson(url, limit) {
@@ -152,7 +159,8 @@ async function sourceJson(url, limit) {
 }
 let evidenceCache;
 let propConsensusCache;
-export function resetSourceCacheForTests(){evidenceCache=undefined;propConsensusCache=undefined;}
+let propCrosslineCache;
+export function resetSourceCacheForTests(){evidenceCache=undefined;propConsensusCache=undefined;propCrosslineCache=undefined;}
 export async function published(env, clock=Date.now()) {
   if(evidenceCache && clock-evidenceCache.at<60_000) return evidenceCache;
   const base=env.PUBLIC_BASE||BASE_DEFAULT;

@@ -1,3 +1,5 @@
+import {applyCrossText, crossSentences} from './prop-crossline.mjs';
+
 /** Cross-book prop comparison. A saved price versus the no-vig average of the
  * other books on the same line. A comparison, not a pick.
  *
@@ -89,7 +91,7 @@ export function consensusGroups(observations) {
     const side = sideOf(row.outcome);
     const who = identity(row);
     if (!side || !who || !row.book || !row.player) continue;
-    const key = [who.event, row.book, row.market, row.player, side].join('|');
+    const key = [who.event, row.book, row.market, row.player, side, line].join('|');
     const prev = latest.get(key);
     if (!prev || quoteNewer(row.at, prev.row.at)) latest.set(key, {row, who, side, line});
   }
@@ -220,7 +222,12 @@ function lineFromQuestion(question) {
   return Number.isFinite(line) ? line : null;
 }
 
-export function formatConsensus(observations, {player = '', market = '', line = null, eventId = '', record = null} = {}) {
+export function formatConsensus(observations, {player = '', market = '', line = null, eventId = '', record = null, crossRecord = null} = {}) {
+  const text = formatSameLine(observations, {player, market, line, eventId, record});
+  return applyCrossText(text, crossSentences(observations, {player, market, line, eventId}), crossRecord);
+}
+
+function formatSameLine(observations, {player = '', market = '', line = null, eventId = '', record = null} = {}) {
   let groups = consensusGroups(observations);
   if (player) {
     const wanted = player.toLowerCase();
@@ -261,7 +268,7 @@ export function formatConsensus(observations, {player = '', market = '', line = 
   return `Best price vs other books: ${shown}${extra} ${framing} ${recordText}`;
 }
 
-export function answerPropConsensus(observations, question, players, record) {
+export function answerPropConsensus(observations, question, players, record, crossRecord = null) {
   const names = [
     ...(players || []).map(player => player?.name),
     ...(observations || []).map(row => row?.player),
@@ -269,5 +276,5 @@ export function answerPropConsensus(observations, question, players, record) {
   const player = namesInQuestion(question, names);
   const market = marketFromQuestion(question);
   const line = lineFromQuestion(question);
-  return formatConsensus(observations, {player, market, line, record});
+  return formatConsensus(observations, {player, market, line, record, crossRecord});
 }

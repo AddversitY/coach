@@ -233,6 +233,10 @@ What is left:
 - Show a fair same-game-parlay price in parlay answers.
 - Refit `propModelWeight` as more two-sided closes arrive.
 
+## Cross-line prop comparison (November 28, 2026)
+
+`prop-consensus` still needs 3 books on the exact same line. `prop-crossline` reads main and alternate lines already saved in `/v1/book-prices`, takes the margin out, and fits a curve (normal for yards, attempts and completions; Poisson for receptions and passing touchdowns). It names a price that pays at least 3% more than the fair chance read off the other books, when that chance is between 10% and 90%. A yards price with no ladder for that player stays unavailable. A main line that disagrees with that book's own other lines is named too. The words stay "Best price vs other books". The log is `assets/prop-crossline.json`, graded like prop-consensus (Pinnacle no-vig close, otherwise the book median). Scored bets on November 28: 0. It is not a pick. The served chance does not change. Collectors now keep alternate lines (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script). This changes `hosting/worker.mjs`, so the live prices do not include the new lines until the Worker is deployed.
+
 ## Next steps (in order)
 
 1. Fix the 2 failing tests in `hosting/answer-quality.test.mjs`.

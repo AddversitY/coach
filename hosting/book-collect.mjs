@@ -61,6 +61,7 @@ function row(book, eventId, kickoff, away, home, market, outcome, player, line, 
   if (!(decimal > 1) || decimal > 100 || !outcome || !market) return null;
   return {at: new Date(now).toISOString(), book, eventId: String(eventId || ''), kickoff, away, home, market, outcome, player: player || '', line, decimal: Math.round(decimal * 1e6) / 1e6};
 }
+/** Every two-sided posted line. One-sided prices are dropped. No line is created. */
 export function selectMainLines(rows) {
   const singles = [];
   const groups = new Map();
@@ -72,18 +73,59 @@ export function selectMainLines(rows) {
     list.push(item);
     groups.set(key, list);
   }
-  const chosen = new Map();
-  for (const [key, sides] of groups) {
+  const kept = [...singles];
+  for (const sides of groups.values()) {
     const outcomes = new Set(sides.map(item => item.outcome));
     if (!outcomes.has('Over') || !outcomes.has('Under')) continue;
-    const over = sides.find(item => item.outcome === 'Over');
-    const parts = key.split('|');
-    const identity = parts.slice(0, 4).join('|');
-    const score = [Math.abs(over.decimal - EVEN), Number(parts[4])];
-    const current = chosen.get(identity);
-    if (!current || score[0] < current.score[0] || (score[0] === current.score[0] && score[1] < current.score[1])) chosen.set(identity, {score, sides});
+    kept.push(...sides);
   }
-  return singles.concat(...[...chosen.values()].map(item => item.sides));
+  return kept;
+}
+export function priceIdentity(row) {
+  const line = row?.line == null || !Number.isFinite(Number(row.line)) ? '' : String(Number(row.line));
+  return [row?.book, row?.eventId, row?.market, row?.player || '', row?.outcome, line].join('|');
+}
+export function ladderIdentity(row) {
+  return [row?.book, row?.eventId, row?.market, row?.player || ''].join('|');
+}
+/** Mains stay. Extra lines nearest the main stay, up to 8 lines per player, then the store cap. */
+export function trimPriceRows(rows, cap = 5000) {
+  const groups = new Map();
+  for (const row of rows || []) {
+    const key = ladderIdentity(row);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(row);
+  }
+  const ranked = [];
+  for (const list of groups.values()) {
+    let main = null;
+    let score = null;
+    for (const row of list) {
+      if (row?.outcome !== 'Over' || !Number.isFinite(Number(row.line)) || !(row.decimal > 1)) continue;
+      const next = [Math.abs(row.decimal - EVEN), Number(row.line)];
+      if (!score || next[0] < score[0] || (next[0] === score[0] && next[1] < score[1])) {
+        score = next;
+        main = Number(row.line);
+      }
+    }
+    const lines = [...new Set(list.map(row => Number(row.line)).filter(line => Number.isFinite(line)))];
+    lines.sort((a, b) => Math.abs(a - (main ?? a)) - Math.abs(b - (main ?? b)) || a - b);
+    const keepLines = new Set(lines.slice(0, 8));
+    for (const row of list) {
+      const line = Number(row.line);
+      if (row?.market !== 'player_anytime_td' && Number.isFinite(line) && !keepLines.has(line)) continue;
+      const alt = row?.market !== 'player_anytime_td' && main != null && Number.isFinite(line) && Math.abs(line - main) > 1e-6;
+      ranked.push({row, alt, distance: alt ? Math.abs(line - main) : 0});
+    }
+  }
+  ranked.sort((a, b) => {
+    if (a.alt !== b.alt) return a.alt ? 1 : -1;
+    if (a.distance !== b.distance) return a.distance - b.distance;
+    const at = (Date.parse(b.row.at || '') || 0) - (Date.parse(a.row.at || '') || 0);
+    if (at) return at;
+    return priceIdentity(a.row).localeCompare(priceIdentity(b.row));
+  });
+  return ranked.slice(0, cap).map(item => item.row);
 }
 function onePlayer(name) {
   const text = String(name || '').trim();
@@ -94,7 +136,7 @@ export function parseKambiEvent(payload, now) {
   const events = new Map((payload?.events || []).filter(event => event && typeof event === 'object').map(event => [event.id, event]));
   const rows = [];
   for (const offer of payload?.betOffers || []) {
-    const market = KAMBI[(offer?.criterion || {}).englishLabel || ''];
+    const market = kambiMarket((offer?.criterion || {}).englishLabel || '');
     const event = events.get(offer?.eventId);
     if (!market || !event) continue;
     for (const outcome of offer.outcomes || []) {
@@ -112,10 +154,17 @@ export function parseKambiEvent(payload, now) {
   }
   return selectMainLines(rows);
 }
+function kambiMarket(label) {
+  const lowered = String(label || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  if (['longest', 'quarter', 'half', 'most '].some(word => lowered.includes(word))) return null;
+  const cleaned = lowered.replace(/^alternate\s+/, '');
+  return Object.entries(KAMBI).find(([key]) => key.toLowerCase() === cleaned)?.[1] || null;
+}
 function bovadaMarket(label) {
   const text = String(label);
-  if (['Longest', 'Alternate', '&', 'Most '].some(word => text.includes(word))) return null;
-  return BOVADA.find(([prefix]) => text.startsWith(prefix))?.[1] || null;
+  if (['Longest', '&', 'Most '].some(word => text.includes(word))) return null;
+  const cleaned = text.replace(/^alternate\s+/i, '');
+  return BOVADA.find(([prefix]) => cleaned.startsWith(prefix))?.[1] || null;
 }
 export function parseBovada(payload, now) {
   const rows = [];
@@ -148,7 +197,7 @@ export function parseBovada(payload, now) {
 function fanduelMarket(label) {
   const text = String(label || '');
   const lowered = text.toLowerCase();
-  if (['alt ', 'alternate', 'longest', 'quarter', 'half', 'most ', 'combined', '1st', '2nd', '3rd', '4th', 'team total'].some(word => lowered.includes(word))) return [null, ''];
+  if (['longest', 'quarter', 'half', 'most ', 'combined', '1st', '2nd', '3rd', '4th', 'team total'].some(word => lowered.includes(word))) return [null, ''];
   const player = text.includes(' - ') ? text.split(' - ')[0].trim() : '';
   const yards = lowered.includes('yard') || /\byds?\b/.test(lowered);
   if (lowered.includes('pass') && yards && !lowered.includes('rush')) return ['player_pass_yds', player];
@@ -359,18 +408,15 @@ export async function collectSlice(cursor, cohort, players, schedule, fetchImpl,
   return {rows, cursor: state, fetches: budget.used};
 }
 export function mergeObservations(stored, rows, now) {
+  const incoming = new Set((rows || []).map(ladderIdentity));
   const map = new Map();
   const cutoff = now - 36 * 3600 * 1000;
   for (const item of stored?.observations || []) {
     const kick = Date.parse(item?.kickoff || '');
     if (Number.isFinite(kick) && kick < cutoff) continue;
-    map.set([item.book, item.eventId, item.market, item.player, item.outcome].join('|'), item);
+    if (incoming.has(ladderIdentity(item))) continue;
+    map.set(priceIdentity(item), item);
   }
-  for (const item of rows || []) map.set([item.book, item.eventId, item.market, item.player, item.outcome].join('|'), item);
-  let observations = [...map.values()];
-  if (observations.length > 5000) {
-    observations.sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
-    observations = observations.slice(0, 5000);
-  }
-  return {observations};
+  for (const item of rows || []) map.set(priceIdentity(item), item);
+  return {observations: trimPriceRows([...map.values()])};
 }

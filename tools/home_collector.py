@@ -150,7 +150,7 @@ def parse_draftkings(payload, now):
         market = markets.get(str(selection.get('marketId')))
         if not market:
             continue
-        kind = DK_MARKETS.get(str((market.get('marketType') or {}).get('name') or ''))
+        kind = dk_kind((market.get('marketType') or {}).get('name'))
         event = events.get(str(market.get('eventId')))
         if not kind or not event or str(event.get('status') or 'NOT_STARTED') != 'NOT_STARTED':
             continue
@@ -181,28 +181,74 @@ def parse_draftkings(payload, now):
     return select_main_lines(rows)
 
 
+def dk_kind(name):
+    """Map a DraftKings market name, including an alternate ladder, to a Coach market."""
+    text = str(name or '').strip()
+    if text in DK_MARKETS:
+        return DK_MARKETS[text]
+    lowered = text.lower()
+    if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
+        return None
+    yards = 'yard' in lowered
+    if 'anytime' in lowered and 'touchdown' in lowered:
+        return 'player_anytime_td'
+    if 'pass' in lowered and yards and 'rush' not in lowered:
+        return 'player_pass_yds'
+    if 'rush' in lowered and yards:
+        return 'player_rush_yds'
+    if 'receiv' in lowered and yards:
+        return 'player_reception_yds'
+    if 'reception' in lowered:
+        return 'player_receptions'
+    if 'attempt' in lowered:
+        return 'player_pass_attempts'
+    if 'completion' in lowered:
+        return 'player_pass_completions'
+    if 'pass' in lowered and ('touchdown' in lowered or re.search(r'\btds?\b', lowered)):
+        return 'player_pass_tds'
+    return None
+
+
+def extra_subcategories(payload):
+    """Subcategory ids named on the league feed. No id is guessed."""
+    found = []
+    seen = set()
+
+    def add(category_id, sub_id, name):
+        if category_id is None or sub_id is None or not dk_kind(name):
+            return
+        try:
+            pair = (int(category_id), int(sub_id))
+        except (TypeError, ValueError):
+            return
+        if pair not in seen:
+            seen.add(pair)
+            found.append(pair)
+
+    for category in (payload or {}).get('categories') or []:
+        if not isinstance(category, dict):
+            continue
+        for sub in category.get('subcategories') or category.get('subCategories') or []:
+            if isinstance(sub, dict):
+                add(category.get('id'), sub.get('id'), sub.get('name') or sub.get('subcategoryName'))
+    for sub in (payload or {}).get('subcategories') or []:
+        if isinstance(sub, dict):
+            add(sub.get('categoryId') or sub.get('category'), sub.get('id'), sub.get('name'))
+    return found[:12]
+
+
 def select_main_lines(rows):
-    """One line per player: the posted over/under whose over is closest to even."""
+    """Every two-sided posted line. One-sided prices are dropped."""
     singles, groups = [], {}
     for row in rows:
         if row['market'] == 'player_anytime_td':
             singles.append(row)
             continue
         groups.setdefault((row['book'], row['eventId'], row['market'], row['player'], row['line']), []).append(row)
-    chosen = {}
-    for key, sides in groups.items():
-        over = next((r for r in sides if r['outcome'] == 'Over'), None)
-        if not over or not any(r['outcome'] == 'Under' for r in sides):
-            continue
-        score = (abs(over['decimal'] - EVEN), key[4])
-        if key[:4] not in chosen or score < chosen[key[:4]][0]:
-            chosen[key[:4]] = (score, sides)
-    seen, kept = set(), []
-    for row in singles + [r for _, sides in chosen.values() for r in sides]:
-        ident = (row['eventId'], row['market'], row['player'], row['outcome'])
-        if ident not in seen:
-            seen.add(ident)
-            kept.append(row)
+    kept = list(singles)
+    for sides in groups.values():
+        if any(r['outcome'] == 'Over' for r in sides) and any(r['outcome'] == 'Under' for r in sides):
+            kept.extend(sides)
     return kept
 
 
@@ -264,17 +310,28 @@ def due_games(index, state, now):
     return due
 
 
+def _price_key(row):
+    return (row.get('book'), row.get('eventId'), row.get('market'), row.get('player'), row.get('outcome'), row.get('line'))
+
+
+def _ladder_key(row):
+    return (row.get('book'), row.get('eventId'), row.get('market'), row.get('player'))
+
+
 def merge_store(stored, rows, now):
-    """Keep the cron's prices; replace only the same book/game/market/player/side."""
+    """Keep other books. A fresh ladder replaces that player's old lines, including alternates."""
     cutoff = now.timestamp() - 36 * 3600
+    incoming = {_ladder_key(row) for row in rows}
     merged = {}
     for item in (stored or {}).get('observations') or []:
         kick = parse_time(item.get('kickoff'))
         if kick and kick.timestamp() < cutoff:
             continue
-        merged[(item.get('book'), item.get('eventId'), item.get('market'), item.get('player'), item.get('outcome'))] = item
+        if _ladder_key(item) in incoming:
+            continue
+        merged[_price_key(item)] = item
     for item in rows:
-        merged[(item['book'], item['eventId'], item['market'], item['player'], item['outcome'])] = item
+        merged[_price_key(item)] = item
     observations = sorted(merged.values(), key=lambda r: str(r.get('at') or ''), reverse=True)[:STORE_CAP]
     return {'schema': 'coach-book-prices-v1', 'observations': observations}
 
@@ -291,15 +348,23 @@ def http_json(url, data=None, headers=None, timeout=25):
 
 
 def collect_draftkings(fetch, pause, now):
+    """Known prop groups, plus alternate groups named on the league feed. No id is guessed."""
     rows, statuses = [], []
-    for number, (category, sub) in enumerate(DK_SUBCATEGORIES):
-        if number:
-            pause(PAUSE_SECONDS)
+    status, body = fetch(DK_BASE)
+    statuses.append(status)
+    targets = list(DK_SUBCATEGORIES)
+    if status == 200 and body:
+        rows.extend(parse_draftkings(body, now))
+        for pair in extra_subcategories(body):
+            if pair not in targets:
+                targets.append(pair)
+    for category, sub in targets:
+        pause(PAUSE_SECONDS)
         status, body = fetch(f'{DK_BASE}/categories/{category}/subcategories/{sub}')
         statuses.append(status)
         if status == 200 and body:
             rows.extend(parse_draftkings(body, now))
-    unique = {(r['eventId'], r['market'], r['player'], r['outcome']): r for r in rows}
+    unique = {(r['eventId'], r['market'], r['player'], r['outcome'], r.get('line')): r for r in rows}
     return list(unique.values()), statuses
 
 
@@ -319,7 +384,7 @@ def _bm_params(market):
 
 
 def parse_betmgm(payload, now):
-    """BetMGM cds-api fixtures -> rows in the coach-book-prices-v1 shape (main lines only)."""
+    """BetMGM cds-api fixtures -> rows in the coach-book-prices-v1 shape, main and alternate lines."""
     rows = []
     for fixture in (payload or {}).get('fixtures') or []:
         name = str((fixture.get('name') or {}).get('value') or '')

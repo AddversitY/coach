@@ -4,7 +4,7 @@ import {attachIdentity, collectSlice, dueCohort, mergeObservations, parseBovada,
 
 const NOW = Date.parse('2026-11-21T22:00:00Z');
 
-test('kambi keeps the even posted line and scales milli-odds', () => {
+test('kambi keeps every two-sided line and scales milli-odds', () => {
   const rows = parseKambiEvent({
     events: [{id: 7, start: '2026-11-22T18:00:00Z', awayName: 'IND Colts', homeName: 'HOU Texans'}],
     betOffers: [{eventId: 7, criterion: {englishLabel: 'Total Passing Yards by the Player - Including Overtime'}, outcomes: [
@@ -14,9 +14,9 @@ test('kambi keeps the even posted line and scales milli-odds', () => {
       {englishLabel: 'Under', participant: 'C. J. Stroud', odds: 1910, line: 242500, status: 'OPEN'},
     ]}],
   }, NOW);
-  assert.equal(rows.length, 2);
-  assert.equal(rows[0].line, 242.5);
-  assert.equal(rows[0].decimal, 1.91);
+  assert.equal(rows.length, 4);
+  assert.deepEqual([...new Set(rows.map(row => row.line))].sort(), [199.5, 242.5]);
+  assert.equal(rows.find(row => row.line === 242.5).decimal, 1.91);
   assert.equal(rows[0].market, 'player_pass_yds');
 });
 
@@ -81,4 +81,5 @@ test('a slice makes one polite bovada request and a later price replaces the sid
   const over = merged.observations.find(row => row.outcome === 'Over');
   assert.equal(over.decimal, 1.87);
   assert.equal(over.line, 5.5);
+  assert.equal(merged.observations.some(row => row.line === 4.5), false);
 });

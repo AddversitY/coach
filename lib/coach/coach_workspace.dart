@@ -158,6 +158,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
   SelfGradeReport? selfGrade;
   BookPriceCoverage? bookPrices;
   PropConsensusRecord? propConsensus;
+  PropConsensusRecord? propCrossline;
   AccuracyScorecard? scorecard;
   LineMoveBook? lineMoves;
   MatchupContext? matchupContext;
@@ -268,6 +269,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       bookPrices: bookPrices,
       elo: eloRatings,
       propConsensus: propConsensus,
+      propCrossline: propCrossline,
     );
   }
 
@@ -344,6 +346,12 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       } catch (_) {
         consensus = null;
       }
+      PropConsensusRecord? crossline;
+      try {
+        crossline = await loadBundledPropCrossline();
+      } catch (_) {
+        crossline = null;
+      }
       if (prices != null && api != null) {
         prices = mergeLiveBookPrices(prices, await api!.loggedOutBookPrices());
       }
@@ -381,6 +389,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
         selfGrade = grades;
         bookPrices = prices;
         propConsensus = consensus;
+        propCrossline = crossline;
         scorecard = accuracy;
         lineMoves = moves;
         ratingBook ??= RatingBook.build(data?.rows ?? const []);
@@ -1505,18 +1514,35 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       for (final row in bookPrices?.prices ?? const <SavedBookPrice>[])
         row.player,
     };
-    final shop = asksPropComparison(
-              turn.question,
-              hasPlayer: namedPlayer(turn.question, shopNames) != null,
-            ) &&
-            !shown.contains('Best price vs other books') &&
-            !(turn.brief?.text.contains('Best price vs other books') ?? false)
+    final shopSentence = asksPropComparison(
+      turn.question,
+      hasPlayer: namedPlayer(turn.question, shopNames) != null,
+    )
         ? bestPriceVsOtherBooksSentence(
             prices: bookPrices?.prices ?? const [],
             question: turn.question,
             record: propConsensus,
+            crossRecord: propCrossline,
             knownNames: shopNames,
           )
+        : null;
+    final alreadyCompared =
+        shown.contains('at other lines') ||
+        shown.contains('its other lines') ||
+        (turn.brief?.text.contains('at other lines') ?? false) ||
+        (turn.brief?.text.contains('its other lines') ?? false);
+    final workerSaidSameLineOnly =
+        shown.contains('A different line is not treated as the same chance') ||
+        (turn.brief?.text.contains('A different line is not treated as the same chance') ?? false);
+    final localFoundAnotherLine =
+        shopSentence != null &&
+        (shopSentence.contains('at other lines') || shopSentence.contains('its other lines'));
+    final shop = shopSentence != null &&
+            !alreadyCompared &&
+            (!shown.contains('Best price vs other books') &&
+                    !(turn.brief?.text.contains('Best price vs other books') ?? false) ||
+                (workerSaidSameLineOnly && localFoundAnotherLine))
+        ? shopSentence
         : null;
     return Padding(
       key: turn.anchor,
