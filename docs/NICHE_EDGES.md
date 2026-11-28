@@ -72,6 +72,10 @@ angle with the 200-bet gate.
 - `assets/book-lag.json` — idea 5. Median hours each book takes to match a
   line move made first by two or more books, per market, and books still on
   the old number now (logged as a bet on the side the stale number favors).
+- `assets/slow-book.json` — a book still on a number Pinnacle has left, or
+  Kalshi when a Kalshi series is saved, or the median of at least 3 other
+  books. The phone says "This book hasn't moved yet." It is a comparison,
+  not a pick. The older book-lag log is a different rule and is left as it is.
 
 ## Rebuild
 

@@ -35,6 +35,7 @@ import '../domain/player_stats.dart';
 import '../domain/line_movement.dart';
 import '../domain/price_history.dart';
 import '../domain/prop_line_shop.dart';
+import '../domain/slow_book.dart';
 import '../domain/prop_depth.dart';
 import '../domain/team_trends.dart';
 import '../domain/trades.dart';
@@ -159,6 +160,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
   BookPriceCoverage? bookPrices;
   PropConsensusRecord? propConsensus;
   PropConsensusRecord? propCrossline;
+  SlowBookReport? slowBook;
   AccuracyScorecard? scorecard;
   LineMoveBook? lineMoves;
   MatchupContext? matchupContext;
@@ -270,6 +272,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       elo: eloRatings,
       propConsensus: propConsensus,
       propCrossline: propCrossline,
+      slowBook: slowBook,
     );
   }
 
@@ -352,6 +355,12 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       } catch (_) {
         crossline = null;
       }
+      SlowBookReport? slow;
+      try {
+        slow = await loadBundledSlowBook();
+      } catch (_) {
+        slow = null;
+      }
       if (prices != null && api != null) {
         prices = mergeLiveBookPrices(prices, await api!.loggedOutBookPrices());
       }
@@ -390,6 +399,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
         bookPrices = prices;
         propConsensus = consensus;
         propCrossline = crossline;
+        slowBook = slow;
         scorecard = accuracy;
         lineMoves = moves;
         ratingBook ??= RatingBook.build(data?.rows ?? const []);
@@ -1537,6 +1547,18 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
     final localFoundAnotherLine =
         shopSentence != null &&
         (shopSentence.contains('at other lines') || shopSentence.contains('its other lines'));
+    final slowSentence = slowBookText(
+      slowBook,
+      turn.question,
+      DateTime.now().toUtc(),
+      home: turn.game?.event.home,
+      away: turn.game?.event.away,
+    );
+    final slow = slowSentence != null &&
+            !shown.contains("hasn't moved yet") &&
+            !(turn.brief?.text.contains("hasn't moved yet") ?? false)
+        ? slowSentence
+        : null;
     final shop = shopSentence != null &&
             !alreadyCompared &&
             (!shown.contains('Best price vs other books') &&
@@ -1642,6 +1664,11 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
             Padding(
               padding: const EdgeInsets.only(top: 12),
               child: SelectableText(shop, style: CoachType.body),
+            ),
+          if (slow != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: SelectableText(slow, style: CoachType.body),
             ),
           if (turn.game?.raw['decision'] is Map &&
               turn.invalidation == null &&
