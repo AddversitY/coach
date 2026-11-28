@@ -181,12 +181,27 @@ def parse_draftkings(payload, now):
     return select_main_lines(rows)
 
 
+def kicker_kind(label):
+    """Field goals made and kicking points, only when the label says so."""
+    lowered = str(label or '').lower()
+    if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
+        return None
+    if 'kicking point' in lowered or 'kicker point' in lowered:
+        return 'player_kicking_points'
+    if 'field goals made' in lowered or 'fg made' in lowered:
+        return 'player_field_goals'
+    return None
+
+
 def dk_kind(name):
     """Map a DraftKings market name, including an alternate ladder, to a Coach market."""
     text = str(name or '').strip()
     if text in DK_MARKETS:
         return DK_MARKETS[text]
     lowered = text.lower()
+    kick = kicker_kind(lowered)
+    if kick:
+        return kick
     if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
         return None
     yards = 'yard' in lowered
@@ -410,7 +425,7 @@ def parse_betmgm(payload, now):
                     rows.append({'at': iso(now), 'book': 'betmgm', 'eventId': fixture.get('id'), 'kickoff': iso(kickoff) if kickoff else None,
                                  'away': away, 'home': home, 'market': 'player_anytime_td', 'outcome': 'Yes', 'player': player, 'line': 0.5, 'decimal': round(float(price), 6)})
                 continue
-            kind = BM_HAPPENING.get(params.get('Happening'))
+            kind = BM_HAPPENING.get(params.get('Happening')) or kicker_kind(str((market.get('name') or {}).get('value') or ''))
             if not kind or params.get('MarketSubType') == 'YesNo' or len(options) != 2:
                 continue
             if kind == 'player_reception_yds' and 'Reception Yards' not in str((market.get('name') or {}).get('value')):

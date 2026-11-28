@@ -1,0 +1,392 @@
+{
+  "schema": "coach-star-unders-v1",
+  "signal": "star-unders",
+  "adopted": false,
+  "shown": false,
+  "notice": "Logged test only. Not shown as a pick. A comparison, not a pick.",
+  "definition": "Star: prior-season fantasy rank, top 12 QB and TE, top 24 RB and WR. Popular teams: DAL, GB, PIT, KC, SF, PHI.",
+  "clv": {
+    "n": 0,
+    "mean": null,
+    "low": null,
+    "high": null,
+    "passes": false,
+    "reason": "The saved quote is the closing price. An earlier price is unavailable, so closing-line value is unavailable."
+  },
+  "lineShopPropUnders": "unavailable",
+  "lineShopNote": "The line-shop log is game moneylines and spreads, not player-prop unders.",
+  "savedClosingPrices": {
+    "stars": {
+      "2024": {
+        "n": 67,
+        "underHitRate": 0.3134,
+        "meanUnderFair": 0.4943,
+        "profitAtSavedUnderPrice": {
+          "n": 67,
+          "mean": -0.4084,
+          "low": -0.5812,
+          "high": -0.2378
+        },
+        "closeMinusOpen": {
+          "n": 67,
+          "mean": 1.4478,
+          "low": 0.8955,
+          "high": 2.0597
+        }
+      },
+      "all": {
+        "n": 267,
+        "underHitRate": 0.4457,
+        "meanUnderFair": 0.4965,
+        "profitAtSavedUnderPrice": {
+          "n": 267,
+          "mean": -0.1595,
+          "low": -0.2514,
+          "high": -0.0624
+        },
+        "closeMinusOpen": {
+          "n": 267,
+          "mean": 0.588,
+          "low": 0.3371,
+          "high": 0.839
+        }
+      },
+      "2025": {
+        "n": 200,
+        "underHitRate": 0.49,
+        "meanUnderFair": 0.4972,
+        "profitAtSavedUnderPrice": {
+          "n": 200,
+          "mean": -0.0761,
+          "low": -0.1843,
+          "high": 0.0372
+        },
+        "closeMinusOpen": {
+          "n": 200,
+          "mean": 0.3,
+          "low": 0.025,
+          "high": 0.57
+        }
+      }
+    },
+    "popularTeams": {
+      "2024": {
+        "n": 12,
+        "underHitRate": 0.5,
+        "meanUnderFair": 0.4871,
+        "profitAtSavedUnderPrice": {
+          "n": 12,
+          "mean": -0.048,
+          "low": -0.5227,
+          "high": 0.4202
+        },
+        "closeMinusOpen": {
+          "n": 12,
+          "mean": 0.6667,
+          "low": 0.0,
+          "high": 1.4167
+        }
+      },
+      "all": {
+        "n": 44,
+        "underHitRate": 0.5227,
+        "meanUnderFair": 0.4907,
+        "profitAtSavedUnderPrice": {
+          "n": 44,
+          "mean": -0.0205,
+          "low": -0.2611,
+          "high": 0.1988
+        },
+        "closeMinusOpen": {
+          "n": 44,
+          "mean": 0.6818,
+          "low": 0.3182,
+          "high": 1.0909
+        }
+      },
+      "2025": {
+        "n": 32,
+        "underHitRate": 0.5312,
+        "meanUnderFair": 0.492,
+        "profitAtSavedUnderPrice": {
+          "n": 32,
+          "mean": -0.0101,
+          "low": -0.2836,
+          "high": 0.2698
+        },
+        "closeMinusOpen": {
+          "n": 32,
+          "mean": 0.6875,
+          "low": 0.2188,
+          "high": 1.2188
+        }
+      }
+    },
+    "everyone": {
+      "2024": {
+        "n": 108,
+        "underHitRate": 0.3889,
+        "meanUnderFair": 0.4947,
+        "profitAtSavedUnderPrice": {
+          "n": 108,
+          "mean": -0.2663,
+          "low": -0.4035,
+          "high": -0.1225
+        },
+        "closeMinusOpen": {
+          "n": 108,
+          "mean": 1.4815,
+          "low": 0.9722,
+          "high": 1.9815
+        }
+      },
+      "all": {
+        "n": 357,
+        "underHitRate": 0.4454,
+        "meanUnderFair": 0.4953,
+        "profitAtSavedUnderPrice": {
+          "n": 357,
+          "mean": -0.1607,
+          "low": -0.2443,
+          "high": -0.0818
+        },
+        "closeMinusOpen": {
+          "n": 357,
+          "mean": 0.6499,
+          "low": 0.4146,
+          "high": 0.888
+        }
+      },
+      "2025": {
+        "n": 249,
+        "underHitRate": 0.4699,
+        "meanUnderFair": 0.4955,
+        "profitAtSavedUnderPrice": {
+          "n": 249,
+          "mean": -0.1149,
+          "low": -0.2109,
+          "high": -0.015
+        },
+        "closeMinusOpen": {
+          "n": 249,
+          "mean": 0.2892,
+          "low": 0.0442,
+          "high": 0.5542
+        }
+      }
+    }
+  },
+  "fairCloses": {
+    "stars": {
+      "2024": {
+        "n": 63,
+        "underHitRate": 0.4444,
+        "meanUnderFair": 0.5018,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "all": {
+        "n": 394,
+        "underHitRate": 0.5431,
+        "meanUnderFair": 0.5035,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "2025": {
+        "n": 295,
+        "underHitRate": 0.5525,
+        "meanUnderFair": 0.5031,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "2026": {
+        "n": 36,
+        "underHitRate": 0.6389,
+        "meanUnderFair": 0.5097,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      }
+    },
+    "popularTeams": {
+      "2024": {
+        "n": 61,
+        "underHitRate": 0.5902,
+        "meanUnderFair": 0.5076,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "all": {
+        "n": 351,
+        "underHitRate": 0.5043,
+        "meanUnderFair": 0.5038,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "2025": {
+        "n": 271,
+        "underHitRate": 0.4797,
+        "meanUnderFair": 0.5024,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "2026": {
+        "n": 19,
+        "underHitRate": 0.5789,
+        "meanUnderFair": 0.5119,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      }
+    },
+    "everyone": {
+      "2024": {
+        "n": 157,
+        "underHitRate": 0.4904,
+        "meanUnderFair": 0.5045,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "all": {
+        "n": 1367,
+        "underHitRate": 0.5318,
+        "meanUnderFair": 0.5036,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "2025": {
+        "n": 1051,
+        "underHitRate": 0.5414,
+        "meanUnderFair": 0.5037,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      },
+      "2026": {
+        "n": 159,
+        "underHitRate": 0.5094,
+        "meanUnderFair": 0.5021,
+        "profitAtSavedUnderPrice": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        },
+        "closeMinusOpen": {
+          "n": 0,
+          "mean": null,
+          "low": null,
+          "high": null
+        }
+      }
+    }
+  },
+  "sourceNote": "History files have a closing American price and an opening line. Fair-close files have a no-vig chance and no price. Raw rows are not stored here."
+}

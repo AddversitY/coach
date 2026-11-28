@@ -66,6 +66,13 @@ Future<PropConsensusRecord> loadBundledPropCrossline() async {
   return PropConsensusRecord.fromJson(Map<String, dynamic>.from(decoded));
 }
 
+Future<Map<String, Object?>?> loadBundledUsage() async {
+  final json = await rootBundle.loadString('assets/usage-redistribution.json');
+  final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));
+  if (decoded is! Map) return null;
+  return Map<String, Object?>.from(decoded);
+}
+
 Future<SlowBookReport> loadBundledSlowBook() async {
   final json = await rootBundle.loadString('assets/slow-book.json');
   final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));

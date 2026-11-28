@@ -22,18 +22,21 @@ const _normal = {
   'player_reception_yds',
   'player_pass_attempts',
   'player_pass_completions',
+  'player_kicking_points',
 };
-const _poisson = {'player_pass_tds', 'player_receptions'};
+const _poisson = {'player_pass_tds', 'player_receptions', 'player_field_goals'};
 const _sigma = {
   'player_pass_yds': [10.0, 160.0],
   'player_rush_yds': [4.0, 90.0],
   'player_reception_yds': [4.0, 90.0],
   'player_pass_attempts': [1.5, 25.0],
   'player_pass_completions': [1.5, 22.0],
+  'player_kicking_points': [0.8, 8.0],
 };
 const _lambda = {
   'player_pass_tds': [0.05, 6.0],
   'player_receptions': [0.2, 15.0],
+  'player_field_goals': [0.2, 6.0],
 };
 
 double _erf(double value) {
@@ -236,7 +239,7 @@ double? _estimate(String market, List<(double, double)> points, double line, (St
     }
   } else if (curve != null && curve.$1 == 'poisson') {
     final low = -0.5;
-    final high = market == 'player_pass_tds' ? 10.0 : 40.0;
+    final high = market == 'player_pass_tds' || market == 'player_field_goals' ? 10.0 : 40.0;
     if (line >= low && line <= high) return poissonOver(line, curve.$2);
   }
   return _isotonicAt(points, line);

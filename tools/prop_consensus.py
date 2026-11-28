@@ -37,6 +37,7 @@ MAX_FAIR = line_shop.MAX_FAIR
 TWO_SIDED = {
     'player_pass_yds', 'player_rush_yds', 'player_reception_yds', 'player_receptions',
     'player_pass_attempts', 'player_pass_completions', 'player_pass_tds',
+    'player_kicking_points', 'player_field_goals',
 }
 BOOK_NAMES = {
     'fanduel': 'FanDuel', 'bovada': 'Bovada', 'betrivers': 'BetRivers',
@@ -199,6 +200,10 @@ def _flag_sentence(flag):
 
 def market_from_question(question):
     text = str(question or '').lower()
+    if 'kicking point' in text or 'kicker point' in text:
+        return 'player_kicking_points'
+    if 'field goal' in text:
+        return 'player_field_goals'
     if 'reception' in text and 'yard' not in text:
         return 'player_receptions'
     if 'receiving' in text:

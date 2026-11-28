@@ -245,6 +245,30 @@ What is left:
 
 Measured on the price history saved through 2026-11-27T14:12:56.889530Z. Kalshi series: unavailable. Scored closing-line bets: 0. Pinnacle follow times were measured for 8 book-and-market rows (37 moves, 23 still open in that count). The median of those median hours is 10.93, shortest 8.32, longest 18.41. The other-books reference was measured for 14 rows. The median of those median hours is 13.23, shortest 4.47, longest 33.46. At that run, 13 current flags were against Pinnacle and 41 were against the other books. These hours are not a claim that the stale price wins.
 
+## Star and popular-team unders (November 28, 2026)
+
+Logged test only. Not shown as a pick. `assets/star-unders.json`. Closing-line value is unavailable: the saved Endzone history quote is the closing price, and there is no earlier price. The line-shop log is game moneylines and spreads, so prop-under closing-line value there is unavailable.
+
+Profit of betting the under at the saved closing price. Stars (prior-season fantasy rank, top 12 QB and TE, top 24 RB and WR): 2024 n=67, mean -0.4084 (90% range -0.5812 to -0.2378), under hit rate 0.3134 against a no-vig under chance of 0.4943. 2025 n=200, mean -0.0761 (-0.1843 to 0.0372), hit rate 0.49 against 0.4972. No 2026 rows in those history-price files. All star rows n=267, mean -0.1595 (-0.2514 to -0.0624). The closing number was higher than the opening number (against the under): stars 2025 mean close-minus-open 0.3 (0.025 to 0.57).
+
+Popular teams (DAL, GB, PIT, KC, SF, PHI): 2024 n=12, mean -0.048 (-0.5227 to 0.4202). 2025 n=32, mean -0.0101 (-0.2836 to 0.2698). All n=44, mean -0.0205 (-0.2611 to 0.1988).
+
+Fair closes with no price, so profit is unavailable. Star under hit rate: 2024 n=63, 0.4444 against 0.5018. 2025 n=295, 0.5525 against 0.5031. 2026 n=36, 0.6389 against 0.5097. Popular teams: 2025 n=271, 0.4797 against 0.5024. 2026 n=19, 0.5789 against 0.5119. Unders on stars do not beat the close.
+
+## Usage when a top player is out (November 28, 2026)
+
+Week-by-week check on the free nflverse stats, 2025 and 2026. The share forecast is compared with the player's own recent average (Brier 0.25 and log loss 0.6931 for a coin flip at that average). It does not win both seasons, so it does not change a served number. `assets/usage-redistribution.json`. Closing-line value is unavailable: these games are not paired with a prop price.
+
+Receiving targets when the top receiver is out: 2025 n=558, Brier 0.2667 against 0.25, log loss 0.7525 against 0.6931. 2026 n=455, Brier 0.2634 against 0.25, log loss 0.7452 against 0.6931. Carries when the top back is out: 2025 n=197, Brier 0.2819, log loss 0.802. 2026 n=101, Brier 0.2696, log loss 0.7852. Targets when the top tight end is out: 2025 n=846, Brier 0.3007, log loss 0.8414. 2026 n=205, Brier 0.2914, log loss 0.8035. Quarterback attempts when the top receiver is out: 2025 n=40, Brier 0.19 against 0.25, log loss 0.5458 against 0.6931. 2026 n=49, Brier 0.2394 against 0.25, log loss 0.7198 against 0.6931. The 2026 log loss did not win.
+
+In past games without the top player, the next receiver averaged 20.8% of the remaining work over 388 games, the third receiver 13.9% over 367, the top tight end 18.2% over 197, and the next back 47.3% over 210. That sentence is context on an injury listing. It is a comparison, not a pick. This changes `hosting/worker.mjs`.
+
+## Wind and kickers (November 28, 2026)
+
+Outdoor forecasts already come from Open-Meteo, with the National Weather Service when it has an hourly forecast. At 15 mph or more, the card now says passing and kicking are being read in that wind. The chance on the card is not changed. A dome or a closed roof stays out of that sentence.
+
+Saved price history through the current file has no kicker rows. Collectors now keep a posted "kicking points" or "field goals made" price (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script) and the prop comparison can read it. A longest-field-goal label is not that market. Until a book posts one, the kicker price is unavailable. This changes `hosting/worker.mjs`.
+
 ## Next steps (in order)
 
 1. Fix the 2 failing tests in `hosting/answer-quality.test.mjs`.
@@ -254,9 +278,9 @@ Measured on the price history saved through 2026-11-27T14:12:56.889530Z. Kalshi 
 3. Help Vincent finish the home DraftKings collector (section above), one
    step at a time, so prop prices include DraftKings.
 4. When QB-news and backup step-in alerts get scored, check their CLV.
-5. Map `unmappedMarketLabels` from `tools/book_props.py` after a game-day run
-   (niche props), and look for free kicker prop prices for the wind/cold
-   kicking under.
+5. After a game-day run, map any new `unmappedMarketLabels`. Kicker labels
+   that say "kicking points" or "field goals made" are already kept. A
+   kicker price is still unavailable until a book posts one.
 6. Refit `propModelWeight` as more two-sided closes arrive
    (`assets/self-grade.json` has 861 prop closes; gate is 1,000).
 

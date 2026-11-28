@@ -12,6 +12,7 @@ const propStatMetrics = <String, String>{
   'player_reception_yds': 'receiving_yards',
   'player_reception_tds': 'receiving_tds',
   'player_anytime_td': 'anytime_td',
+  'player_field_goals': 'fg_made',
 };
 
 const propMarketLabels = <String, String>{
@@ -23,6 +24,8 @@ const propMarketLabels = <String, String>{
   'player_reception_yds': 'Receiving yards',
   'player_reception_tds': 'Receiving touchdowns',
   'player_anytime_td': 'Anytime touchdown',
+  'player_kicking_points': 'Kicking points',
+  'player_field_goals': 'Field goals made',
 };
 
 /// Season clear rate minus the books' fee-free chance.

@@ -15,14 +15,15 @@ const MAX_RESIDUAL = 0.08;
 const EXTRAPOLATE_SIGMAS = 1.5;
 const NORMAL = new Set([
   'player_pass_yds', 'player_rush_yds', 'player_reception_yds',
-  'player_pass_attempts', 'player_pass_completions',
+  'player_pass_attempts', 'player_pass_completions', 'player_kicking_points',
 ]);
-const POISSON = new Set(['player_pass_tds', 'player_receptions']);
+const POISSON = new Set(['player_pass_tds', 'player_receptions', 'player_field_goals']);
 const SIGMA = {
   player_pass_yds: [10, 160], player_rush_yds: [4, 90], player_reception_yds: [4, 90],
   player_pass_attempts: [1.5, 25], player_pass_completions: [1.5, 22],
+  player_kicking_points: [0.8, 8],
 };
-const LAMBDA = {player_pass_tds: [0.05, 6], player_receptions: [0.2, 15]};
+const LAMBDA = {player_pass_tds: [0.05, 6], player_receptions: [0.2, 15], player_field_goals: [0.2, 6]};
 const BOOK_NAMES = {
   fanduel: 'FanDuel', bovada: 'Bovada', betrivers: 'BetRivers',
   draftkings: 'DraftKings', betmgm: 'BetMGM', pinnacle: 'Pinnacle',
@@ -177,7 +178,7 @@ function estimateOver(market, points, line, curve) {
     const [mu, sigma] = curve[1];
     if (inWindow(points, line, sigma)) return normalOver(line, mu, sigma);
   } else if (curve?.[0] === 'poisson') {
-    const [low, high] = market === 'player_pass_tds' ? [-0.5, 10] : [-0.5, 40];
+    const [low, high] = market === 'player_pass_tds' || market === 'player_field_goals' ? [-0.5, 10] : [-0.5, 40];
     if (line >= low && line <= high) return poissonOver(line, curve[1]);
   }
   return isotonicAt(points, line);

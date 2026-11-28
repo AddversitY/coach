@@ -1,0 +1,90 @@
+{
+  "schema": "coach-usage-redistribution-v1",
+  "affectsServedNumber": false,
+  "adopted": false,
+  "shownAsPick": false,
+  "walkForwardWinsBothSeasons": false,
+  "reason": "The share forecast did not beat the player's own recent average on both Brier and log loss in both 2025 and 2026, so it does not change a served number.",
+  "clv": {
+    "n": 0,
+    "mean": null,
+    "passes": false,
+    "reason": "No prop price is paired with these games, so closing-line value is unavailable."
+  },
+  "byRole": {
+    "TE": {
+      "2025": {
+        "n": 846,
+        "brierProjection": 0.3007,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.8414,
+        "logLossRecent": 0.6931,
+        "beatsRecent": false
+      },
+      "2026": {
+        "n": 205,
+        "brierProjection": 0.2914,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.8035,
+        "logLossRecent": 0.6931,
+        "beatsRecent": false
+      }
+    },
+    "RB": {
+      "2025": {
+        "n": 197,
+        "brierProjection": 0.2819,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.802,
+        "logLossRecent": 0.6931,
+        "beatsRecent": false
+      },
+      "2026": {
+        "n": 101,
+        "brierProjection": 0.2696,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.7852,
+        "logLossRecent": 0.6931,
+        "beatsRecent": false
+      }
+    },
+    "WR": {
+      "2025": {
+        "n": 558,
+        "brierProjection": 0.2667,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.7525,
+        "logLossRecent": 0.6931,
+        "beatsRecent": false
+      },
+      "2026": {
+        "n": 455,
+        "brierProjection": 0.2634,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.7452,
+        "logLossRecent": 0.6931,
+        "beatsRecent": false
+      }
+    },
+    "QB": {
+      "2025": {
+        "n": 40,
+        "brierProjection": 0.19,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.5458,
+        "logLossRecent": 0.6931,
+        "beatsRecent": true
+      },
+      "2026": {
+        "n": 49,
+        "brierProjection": 0.2394,
+        "brierRecent": 0.25,
+        "logLossProjection": 0.7198,
+        "logLossRecent": 0.6931,
+        "beatsRecent": false
+      }
+    }
+  },
+  "context": "Context from past games without the top player: the next receiver averaged 20.8% of the remaining work over 388 games; the third receiver averaged 13.9% of the remaining work over 367 games; the top tight end averaged 18.2% of the remaining work over 197 games; the next back averaged 47.3% of the remaining work over 210 games. This does not change the chance. A comparison, not a pick.",
+  "notice": "Context only. Not a pick. The served chance is unchanged."
+}

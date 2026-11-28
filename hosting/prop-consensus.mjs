@@ -18,6 +18,7 @@ export const MAX_FAIR = 0.90;
 const TWO_SIDED = new Set([
   'player_pass_yds', 'player_rush_yds', 'player_reception_yds', 'player_receptions',
   'player_pass_attempts', 'player_pass_completions', 'player_pass_tds',
+  'player_kicking_points', 'player_field_goals',
 ]);
 const BOOK_NAMES = {
   fanduel: 'FanDuel', bovada: 'Bovada', betrivers: 'BetRivers',
@@ -25,7 +26,7 @@ const BOOK_NAMES = {
 };
 
 export function isPropQuestion(question) {
-  return /\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?)\b/i.test(String(question || ''));
+  return /\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?)\b/i.test(String(question || ''));
 }
 
 function namesInQuestion(question, names) {
@@ -204,6 +205,8 @@ function flagSentence(flag) {
 
 export function marketFromQuestion(question) {
   const text = String(question || '').toLowerCase();
+  if (text.includes('kicking point') || text.includes('kicker point')) return 'player_kicking_points';
+  if (text.includes('field goal')) return 'player_field_goals';
   if (text.includes('reception') && !text.includes('yard')) return 'player_receptions';
   if (text.includes('receiving')) return 'player_reception_yds';
   if (text.includes('rush')) return 'player_rush_yds';

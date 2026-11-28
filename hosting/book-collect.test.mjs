@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {attachIdentity, collectSlice, dueCohort, mergeObservations, parseBovada, parseFanduelPage, parseKambiEvent, slotsToCapture} from './book-collect.mjs';
+import {attachIdentity, collectSlice, dueCohort, kickerKind, mergeObservations, parseBovada, parseFanduelPage, parseKambiEvent, slotsToCapture} from './book-collect.mjs';
 
 const NOW = Date.parse('2026-11-21T22:00:00Z');
 
@@ -82,4 +82,11 @@ test('a slice makes one polite bovada request and a later price replaces the sid
   assert.equal(over.decimal, 1.87);
   assert.equal(over.line, 5.5);
   assert.equal(merged.observations.some(row => row.line === 4.5), false);
+});
+
+test('field goals and kicking points are collected when a book posts them', () => {
+  assert.equal(kickerKind('Justin Tucker - Kicking Points'), 'player_kicking_points');
+  assert.equal(kickerKind('Field Goals Made'), 'player_field_goals');
+  assert.equal(kickerKind('Longest Field Goal'), null);
+  assert.equal(kickerKind('Passing Yards'), null);
 });
