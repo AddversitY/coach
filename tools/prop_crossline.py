@@ -501,13 +501,94 @@ def _wanted(flag, player='', market='', line=None, event_id=''):
     return True
 
 
+def _quote_at(market, books, curves, line):
+    estimates = []
+    used_other = False
+    for book, points in books.items():
+        pairs = [(item['line'], item['chance']) for item in points]
+        exact = any(abs(item['line'] - line) < 1e-6 for item in points)
+        chance = estimate_over(market, pairs, line, curves.get(book))
+        if chance is None:
+            continue
+        estimates.append(chance)
+        if not exact:
+            used_other = True
+    if not used_other or len(estimates) < MIN_BOOKS:
+        return None
+    consensus = sum(estimates) / len(estimates)
+    if not 0 < consensus < 1:
+        return None
+    return {'line': line, 'consensus': consensus, 'books': len(estimates)}
+
+
+def _fair_sentence(quote, lead):
+    shown = round(float(quote['line']), 3)
+    text = f'{shown:.3f}'.rstrip('0').rstrip('.')
+    chance = (
+        f"Consensus fair chance on the over at {text} is {percent_label(quote['consensus'])} "
+        f"from {quote['books']} books at other lines."
+    )
+    if not lead:
+        return chance
+    return f'no saved price pays 3% more than a fair payout at the consensus chance. {chance}'
+
+
+def _prepared(rows, player='', market=''):
+    boards = []
+    for (event, board_market, board_player), books in _ladders(rows).items():
+        if player:
+            name = str(board_player).lower()
+            wanted = player.lower()
+            if wanted not in name and name not in wanted:
+                continue
+        if market and board_market != market:
+            continue
+        boards.append((event, board_market, board_player, books, _curves(board_market, books)))
+    return boards
+
+
 def sentences(rows, player='', market='', line=None, event_id=''):
-    flags = [flag for flag in crossline_flags(rows) if _wanted(flag, player, market, line)]
+    boards = _prepared(rows, player, market)
+    if event_id:
+        scoped = [board for board in boards if board[0] == event_id]
+        if scoped:
+            boards = scoped
+    flags = [flag for flag in crossline_flags(rows) if _wanted(flag, player, market)]
+    if line is not None:
+        def own_main(flag):
+            for event, board_market, board_player, books, _curves_for in boards:
+                if event != flag['eventId'] or board_player != flag['player'] or board_market != flag['market']:
+                    continue
+                points = books.get(flag['book'])
+                if points and abs(_main_point(points)['line'] - flag['line']) < 1e-6:
+                    return True
+            return False
+        flags = [flag for flag in flags if abs(flag['line'] - line) < 1e-6 or own_main(flag)]
     if event_id:
         scoped = [flag for flag in flags if flag['eventId'] == event_id]
         if scoped:
             flags = scoped
-    return [flag_sentence(flag) for flag in flags]
+    found = []
+    seen = set()
+    named = bool(flags)
+    for event, board_market, board_player, books, curves in boards:
+        targets = [line] if line is not None else ([] if flags else [_main_point(points)['line'] for points in books.values()])
+        for target in targets:
+            if target is None:
+                continue
+            key = (event, board_player, board_market, round(float(target), 4))
+            if key in seen:
+                continue
+            seen.add(key)
+            if any(flag['eventId'] == event and flag['player'] == board_player and abs(flag['line'] - target) < 1e-6 for flag in flags):
+                continue
+            quote = _quote_at(board_market, books, curves, target)
+            if quote is None:
+                continue
+            found.append(_fair_sentence(quote, not named))
+            named = True
+    found.extend(flag_sentence(flag) for flag in flags)
+    return found
 
 
 def record_sentence(record):

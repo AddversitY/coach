@@ -406,6 +406,106 @@ String _sentence(_Flag flag) {
   return '${price}fair chance $chance from ${flag.books} books at other lines, price saved $saved.';
 }
 
+class _View {
+  _View(this.event, this.market, this.player, this.books, this.curves);
+  final String event, market, player;
+  final Map<String, List<_Point>> books;
+  final Map<String, (String, double)> curves;
+}
+
+List<_View> _views(List<SavedBookPrice> prices) {
+  final latest = <String, _Side>{};
+  for (final row in prices) {
+    if (!_normal.contains(row.market) && !_poisson.contains(row.market)) continue;
+    if (row.decimal <= 1 || row.decimal > 100 || row.line == null || row.player.isEmpty) continue;
+    final side = row.outcome.toLowerCase();
+    if (side != 'over' && side != 'under') continue;
+    final event = _eventOf(row);
+    if (event == null) continue;
+    final key = '$event|${row.book}|${row.market}|${row.player}|$side|${row.line}';
+    final prev = latest[key];
+    if (prev == null || (row.at ?? '').compareTo(prev.row.at ?? '') >= 0) latest[key] = _Side(row, event, row.line!);
+  }
+  final grouped = <String, Map<String, Map<double, Map<String, _Side>>>>{};
+  for (final item in latest.values) {
+    final board = '${item.event}|${item.row.market}|${item.row.player}';
+    grouped.putIfAbsent(board, () => {}).putIfAbsent(item.row.book, () => {}).putIfAbsent(item.line, () => {})[item.row.outcome.toLowerCase()] = item;
+  }
+  final views = <_View>[];
+  for (final entry in grouped.entries) {
+    final parts = entry.key.split('|');
+    final market = parts[1];
+    final books = <String, List<_Point>>{};
+    for (final book in entry.value.entries) {
+      final points = <_Point>[];
+      for (final line in book.value.entries) {
+        final over = line.value['over'];
+        final under = line.value['under'];
+        if (over == null || under == null) continue;
+        final a = 1 / over.row.decimal;
+        final b = 1 / under.row.decimal;
+        points.add(_Point(line.key, a / (a + b), over, under));
+      }
+      if (points.isNotEmpty) books[book.key] = points;
+    }
+    if (books.isEmpty) continue;
+    final curves = <String, (String, double)>{};
+    final sigmas = <double>[];
+    for (final book in books.entries) {
+      final pairs = [for (final point in book.value) (point.line, point.chance)];
+      final curve = _fitCurve(market, pairs);
+      if (curve != null && curve.$1.startsWith('normal') && _average(pairs).length >= 2) sigmas.add(curve.$2);
+      if (curve != null) curves[book.key] = curve;
+    }
+    double? borrowed;
+    if (sigmas.isNotEmpty) {
+      sigmas.sort();
+      final mid = sigmas.length ~/ 2;
+      borrowed = sigmas.length.isOdd ? sigmas[mid] : (sigmas[mid - 1] + sigmas[mid]) / 2;
+    }
+    for (final book in books.entries) {
+      if (curves.containsKey(book.key)) continue;
+      final curve = _fitCurve(market, [for (final point in book.value) (point.line, point.chance)], borrow: borrowed);
+      if (curve != null) curves[book.key] = curve;
+    }
+    views.add(_View(parts[0], market, parts.sublist(2).join('|'), books, curves));
+  }
+  return views;
+}
+
+_Point _mainPoint(List<_Point> points) {
+  var main = points.first;
+  for (final point in points.skip(1)) {
+    final score = (point.over.row.decimal - _even).abs();
+    final best = (main.over.row.decimal - _even).abs();
+    if (score < best || (score == best && point.line < main.line)) main = point;
+  }
+  return main;
+}
+
+({double consensus, int books})? _quoteAt(_View board, double line) {
+  final estimates = <double>[];
+  var usedOther = false;
+  for (final other in board.books.entries) {
+    final exact = other.value.any((item) => (item.line - line).abs() < 1e-6);
+    final chance = _estimate(board.market, [for (final item in other.value) (item.line, item.chance)], line, board.curves[other.key]);
+    if (chance == null) continue;
+    estimates.add(chance);
+    if (!exact) usedOther = true;
+  }
+  if (!usedOther || estimates.length < crosslineMinBooks) return null;
+  final consensus = estimates.reduce((a, b) => a + b) / estimates.length;
+  if (consensus <= 0 || consensus >= 1) return null;
+  return (consensus: consensus, books: estimates.length);
+}
+
+String _fairSentence(double line, double consensus, int books, bool lead) {
+  final shown = (line * 1000).round() / 1000;
+  final chance = 'Consensus fair chance on the over at $shown is ${(consensus * 100).toStringAsFixed(1)}% from $books books at other lines.';
+  if (!lead) return chance;
+  return 'no saved price pays 3% more than a fair payout at the consensus chance. $chance';
+}
+
 List<String> crossSentences(
   List<SavedBookPrice> prices, {
   String? player,
@@ -413,21 +513,50 @@ List<String> crossSentences(
   double? line,
   String? eventId,
 }) {
+  bool playerOk(String name) {
+    if (player == null || player.isEmpty) return true;
+    final wanted = player.toLowerCase();
+    final text = name.toLowerCase();
+    return text.contains(wanted) || wanted.contains(text);
+  }
+
+  var views = _views(prices).where((board) => playerOk(board.player) && (market == null || market.isEmpty || board.market == market)).toList();
+  if (eventId != null && eventId.isNotEmpty) {
+    final scoped = views.where((board) => board.event == eventId).toList();
+    if (scoped.isNotEmpty) views = scoped;
+  }
   var flags = _crosslineFlags(prices).where((flag) {
-    if (player != null && player.isNotEmpty) {
-      final name = flag.player.toLowerCase();
-      final wanted = player.toLowerCase();
-      if (!name.contains(wanted) && !wanted.contains(name)) return false;
-    }
+    if (!playerOk(flag.player)) return false;
     if (market != null && market.isNotEmpty && flag.market != market) return false;
-    if (line != null && (flag.line - line).abs() > 1e-6) return false;
+    if (line != null && (flag.line - line).abs() > 1e-6) {
+      final ownMain = views.any((board) => board.event == flag.eventId && board.player == flag.player && board.market == flag.market && board.books[flag.book] != null && (_mainPoint(board.books[flag.book]!).line - flag.line).abs() < 1e-6);
+      if (!ownMain) return false;
+    }
     return true;
   }).toList();
   if (eventId != null && eventId.isNotEmpty) {
     final scoped = flags.where((flag) => flag.eventId == eventId).toList();
     if (scoped.isNotEmpty) flags = scoped;
   }
-  return flags.map(_sentence).toList();
+  final sentences = <String>[];
+  final seen = <String>{};
+  var named = flags.isNotEmpty;
+  for (final board in views) {
+    final targets = line != null
+        ? [line]
+        : (flags.isEmpty ? [for (final points in board.books.values) _mainPoint(points).line] : const <double>[]);
+    for (final target in targets) {
+      final key = '${board.event}|${board.player}|${board.market}|${(target * 10000).round()}';
+      if (!seen.add(key)) continue;
+      if (flags.any((flag) => flag.eventId == board.event && flag.player == board.player && (flag.line - target).abs() < 1e-6)) continue;
+      final quote = _quoteAt(board, target);
+      if (quote == null) continue;
+      sentences.add(_fairSentence(target, quote.consensus, quote.books, !named));
+      named = true;
+    }
+  }
+  sentences.addAll(flags.map(_sentence));
+  return sentences;
 }
 
 String crossRecordSentence({

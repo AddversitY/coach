@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {asksForecastContext, forecastContext, forecastNote, windContext} from './wind-context.mjs';
+import {asksForecastContext, eventIdFromQuestion, forecastContext, forecastNote, windContext} from './wind-context.mjs';
 
 test('an outdoor forecast names wind, temperature and rain and does not change the chance', () => {
   const text = forecastContext({wind: 18, temp: 48, rain: 1.2, roof: 'outdoors'});
@@ -25,4 +25,23 @@ test('the sentence is added only on passing, kicking and total questions', () =>
   assert.equal(forecastNote(observations, 'Who covers the spread?', 'g'), null);
   assert.equal(forecastNote(observations, 'What is the game total?'), null);
   assert.equal(asksForecastContext('injury report'), false);
+});
+
+test('a question names the game when no event id is sent, and stored wind is not invented', () => {
+  const events = [
+    {id: 'nflverse:2026_13_TEN_JAX', away: 'Tennessee Titans', home: 'Jacksonville Jaguars', awayCode: 'TEN', homeCode: 'JAX'},
+    {id: 'nflverse:2026_13_NO_CIN', away: 'New Orleans Saints', home: 'Cincinnati Bengals', awayCode: 'NO', homeCode: 'CIN'},
+  ];
+  const observations = [
+    {kind: 'weather', eventId: 'nflverse:2026_13_TEN_JAX', observedAt: '2026-11-28T18:00:00Z', value: {windSpeed: '9 mph', temperature: 65, unit: 'F'}},
+    {kind: 'weather', eventId: 'nflverse:2026_13_NO_CIN', observedAt: '2026-11-28T18:00:00Z', value: {windSpeed: '20 mph', temperature: 40}},
+  ];
+  const text = forecastNote(observations, 'Titans at Jaguars passing yards', null, events);
+  assert.match(text, /9 mph wind/);
+  assert.match(text, /65 F/);
+  assert.match(text, /The chance is not changed/);
+  assert.doesNotMatch(text, /20 mph/);
+  assert.equal(forecastNote([{kind: 'weather', eventId: 'nflverse:2026_13_TEN_JAX', value: {notice: 'none'}}], 'Titans at Jaguars game total', null, events), null);
+  assert.equal(forecastNote(observations, 'passing yards', null, events), null);
+  assert.equal(eventIdFromQuestion('Titans at Jaguars', events), 'nflverse:2026_13_TEN_JAX');
 });

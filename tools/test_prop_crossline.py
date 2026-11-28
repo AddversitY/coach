@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import edge_log
+import prop_consensus
 import prop_crossline
 
 AT = '2026-11-28T18:00:00Z'
@@ -188,6 +189,24 @@ class FlagTests(unittest.TestCase):
         self.assertGreaterEqual(log['summary']['clv']['n'], 1)
         self.assertFalse(log['passes'])
         self.assertIn(log['alerts'][0]['clvReference'], ('book consensus', 'pinnacle'))
+
+    def test_staggered_mains_compare_through_one_ladder(self):
+        event = 'nflverse:2026_13_NO_CIN'
+        lines = (252.5, 262.5, 272.5, 282.5, 292.5, 302.5, 312.5)
+        rows = ladder('bovada', [(line, prop_crossline.normal_over(line, 283, 55)) for line in lines], player='Joe Burrow')
+        for book, line in (('fanduel', 281.5), ('draftkings', 283.5), ('betmgm', 286.5), ('betrivers', 287.5)):
+            rows += ladder(book, [(line, 0.5)], player='Joe Burrow')
+        for item in rows:
+            item['eventId'] = event
+        text = prop_consensus.format_consensus(rows, player='Joe Burrow', market='player_pass_yds', line=282.5, record={'scored': 0})
+        self.assertIn('from 5 books at other lines', text)
+        self.assertIn('282.5', text)
+        self.assertNotIn('A different line is not treated as the same chance', text)
+        self.assertNotIn('Best price vs other books: unavailable', text)
+        rich = [dict(item, decimal=2.3) if item['book'] == 'draftkings' and item['outcome'] == 'Over' else item for item in rows]
+        named = prop_consensus.format_consensus(rich, player='Joe Burrow', market='player_pass_yds', line=282.5, record={'scored': 0})
+        self.assertIn('DraftKings, Joe Burrow Over 283.5', named)
+        self.assertNotIn('A different line is not treated as the same chance', named)
 
     def test_a_bad_price_file_does_not_wipe_the_log(self):
         with tempfile.TemporaryDirectory() as folder:

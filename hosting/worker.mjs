@@ -689,7 +689,7 @@ export default {
           const next=`${report.summary}\n\n${usage}`;
           if(next.length<=2000)report.summary=next;
         }
-        const forecast=forecastNote(observations?.observations,question,event?.id);
+        const forecast=forecastNote(observations?.observations,question,event?.id,source.index?.events);
         if(forecast&&!String(report.summary||'').includes('Forecast context')){
           const next=`${report.summary}\n\n${forecast}`;
           if(next.length<=2000)report.summary=next;
@@ -743,7 +743,7 @@ export default {
         const next=`${result.answer.trim()}\n\n${usage}`;
         if(next.length<=4000)result.answer=next;
       }
-      const forecast=forecastNote((await telemetry(env))?.observations,question,context?.eventId);
+      const forecast=forecastNote((await telemetry(env))?.observations,question,context?.eventId,source.index?.events);
       if(typeof forecast==='string'&&forecast&&!result.answer.includes('Forecast context')){
         const next=`${result.answer.trim()}\n\n${forecast}`;
         if(next.length<=4000)result.answer=next;
