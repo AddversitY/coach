@@ -245,7 +245,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
   }
 
   CoachBrief? _askedBrief(String question) {
-    return interpretQuestion(
+    final brief = interpretQuestion(
       question: question,
       evidence: recentEvidence,
       players: data,
@@ -276,6 +276,32 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       propConsensus: propConsensus,
       propCrossline: propCrossline,
       slowBook: slowBook,
+    );
+    return _withForecast(brief, question);
+  }
+
+  CoachBrief? _withForecast(CoachBrief? brief, String question) {
+    if (brief == null) return null;
+    final extra = forecastNote(
+      [
+        for (final row in telemetry?.observations ?? const [])
+          {'kind': row.kind, 'eventId': row.eventId, 'value': row.value},
+      ],
+      question,
+      eventId: conversation.event?.id,
+    );
+    if (extra == null || brief.text.contains('Forecast context')) return brief;
+    return CoachBrief(
+      title: brief.title,
+      text: '${brief.text}\n\n$extra',
+      handlesQuestion: brief.handlesQuestion,
+      change: brief.change,
+      splits: brief.splits,
+      ratings: brief.ratings,
+      formNotes: brief.formNotes,
+      props: brief.props,
+      eloLines: brief.eloLines,
+      eloNote: brief.eloNote,
     );
   }
 
@@ -3565,8 +3591,13 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
                 if (row.kind == 'weather') {
                   final extra = v['context'] is String
                       ? v['context'] as String
-                      : windContext(v['windSpeed'], roof: v['roof']?.toString());
-                  if (extra != null && !detail.contains('Wind context')) {
+                      : forecastContext(
+                          wind: v['windSpeed'],
+                          temp: v['temperature'],
+                          rain: v['rainMm'],
+                          roof: v['roof']?.toString(),
+                        );
+                  if (extra != null && !detail.contains('Forecast context')) {
                     detail = '$detail $extra';
                   }
                 }

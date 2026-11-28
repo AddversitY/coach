@@ -17,7 +17,7 @@ import {collectSlice,dueCohort,mergeObservations,priceIdentity as priceKey,trimP
 import {answerPropConsensus,asksPropComparison,isPropQuestion} from './prop-consensus.mjs';
 import {slowBookText} from './slow-book.mjs';
 import {usageContext} from './usage-redistribution.mjs';
-import {windContext} from './wind-context.mjs';
+import {forecastContext, forecastNote} from './wind-context.mjs';
 /* Coach's bounded hosted interpreter and telemetry coordinator. No bookmaker
  * credential is needed here: reading published observations spends no odds credits. */
 export const VERSION = 'coach-live-sources-v2';
@@ -303,6 +303,7 @@ export function readOpenMeteo(body, event, clock) {
   const times = body?.hourly?.time;
   const temps = body?.hourly?.temperature_2m;
   const winds = body?.hourly?.wind_speed_10m;
+  const rains = body?.hourly?.precipitation;
   if (!Array.isArray(times) || !Array.isArray(temps)) throw new Error('Kickoff forecast unavailable');
   const kick = Date.parse(event.startsAt);
   let best = -1;
@@ -317,8 +318,9 @@ export function readOpenMeteo(body, event, clock) {
   }
   if (best < 0 || bestGap > 90 * 60 * 1000 || !Number.isFinite(temps[best])) throw new Error('Kickoff forecast unavailable');
   const wind = Array.isArray(winds) && Number.isFinite(winds[best]) ? winds[best] : null;
+  const rain = Array.isArray(rains) && Number.isFinite(rains[best]) ? rains[best] : null;
   return {id:`weather:${event.id}`,kind:'weather',eventId:event.id,source:'Open-Meteo forecast',observedAt:new Date(clock).toISOString(),confirmed:false,
-    value:{forecastFor:times[best],temperature:temps[best],unit:'F',windSpeed:wind==null?null:`${wind} mph`,context:windContext(wind, event.roof),notice:'Forecast only; no automatic prop adjustment. Open-Meteo.com.'}};
+    value:{forecastFor:times[best],temperature:temps[best],unit:'F',windSpeed:wind==null?null:`${wind} mph`,rainMm:rain,context:forecastContext({wind, temp:temps[best], rain, roof:event.roof}),notice:'Forecast only; no automatic prop adjustment. Open-Meteo.com.'}};
 }
 
 export async function weatherFor(event,clock=Date.now()) {
@@ -334,12 +336,12 @@ export async function weatherFor(event,clock=Date.now()) {
     if(!period||!Number.isFinite(period.temperature))throw new Error('Kickoff forecast unavailable');
     const windSpeed = String(period.windSpeed).slice(0, 50);
     return {id:`weather:${event.id}`,kind:'weather',eventId:event.id,source:'National Weather Service hourly forecast',observedAt:new Date(clock).toISOString(),confirmed:false,
-      value:{forecastFor:period.startTime,temperature:period.temperature,unit:period.temperatureUnit,windSpeed,context:windContext(windSpeed, event.roof),forecast:String(period.shortForecast).slice(0,160),notice:'Forecast only; no automatic prop adjustment or roof inference'}};
+      value:{forecastFor:period.startTime,temperature:period.temperature,unit:period.temperatureUnit,windSpeed,context:forecastContext({wind:windSpeed, temp:period.temperature, roof:event.roof}),forecast:String(period.shortForecast).slice(0,160),notice:'Forecast only; no automatic prop adjustment or roof inference. Rain is unavailable on this hourly forecast.'}};
   } catch {
     const query=new URL('https://api.open-meteo.com/v1/forecast');
     query.searchParams.set('latitude', String(event.latitude));
     query.searchParams.set('longitude', String(event.longitude));
-    query.searchParams.set('hourly', 'temperature_2m,wind_speed_10m');
+    query.searchParams.set('hourly', 'temperature_2m,wind_speed_10m,precipitation');
     query.searchParams.set('temperature_unit', 'fahrenheit');
     query.searchParams.set('wind_speed_unit', 'mph');
     query.searchParams.set('forecast_days', '3');
@@ -687,6 +689,11 @@ export default {
           const next=`${report.summary}\n\n${usage}`;
           if(next.length<=2000)report.summary=next;
         }
+        const forecast=forecastNote(observations?.observations,question,event?.id);
+        if(forecast&&!String(report.summary||'').includes('Forecast context')){
+          const next=`${report.summary}\n\n${forecast}`;
+          if(next.length<=2000)report.summary=next;
+        }
         // The frozen evaluation record is always the all-books view; a user's book filter only scopes the answer.
         const frozen=scope==null?report:analyzeGame(source,event,{now,telemetry:observations,bookIds:null});
         const snapshot=await captureForecast(env,frozen,source);
@@ -734,6 +741,11 @@ export default {
       const usage=usageNote(await publishedUsage(env),question);
       if(typeof usage==='string'&&usage&&!result.answer.includes('does not change the chance')){
         const next=`${result.answer.trim()}\n\n${usage}`;
+        if(next.length<=4000)result.answer=next;
+      }
+      const forecast=forecastNote((await telemetry(env))?.observations,question,context?.eventId);
+      if(typeof forecast==='string'&&forecast&&!result.answer.includes('Forecast context')){
+        const next=`${result.answer.trim()}\n\n${forecast}`;
         if(next.length<=4000)result.answer=next;
       }
       return reply({available:true,answer:result.answer,cited},200,allowed);

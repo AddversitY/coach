@@ -31,5 +31,8 @@ test('Open-Meteo uses the hour nearest kickoff and does not invent a missing hou
   assert.equal(row.value.temperature, 48);
   assert.equal(row.value.windSpeed, '18 mph');
   assert.match(row.value.notice, /no automatic prop adjustment/);
+  assert.equal(row.value.rainMm, null);
+  assert.match(row.value.context, /18 mph wind, 48 F, rain unavailable/);
+  assert.match(row.value.context, /The chance is not changed/);
   assert.throws(() => readOpenMeteo({hourly: {time: [], temperature_2m: []}}, event, clock));
 });

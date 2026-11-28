@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import line_shop
+import wind_forecast
 
 SCHEMA = 'coach-weather-watch-v1'
 FORECAST = 'https://api.open-meteo.com/v1/forecast'
@@ -93,7 +94,9 @@ def build(index, history, now, fetch=None):
         home = HISTORY_CODES.get(event.get('homeCode'), event.get('homeCode'))
         first, latest, best = _totals(history, away, home, event['startsAt'])
         row = {'away': away, 'home': home, 'kickoff': event['startsAt'], 'checkedAt': now.isoformat().replace('+00:00', 'Z'),
-               **window, 'firstTotal': first, 'totalNow': latest, 'windy': (window['windMph'] or 0) >= WINDY_MPH}
+               **window, 'firstTotal': first, 'totalNow': latest, 'windy': (window['windMph'] or 0) >= WINDY_MPH,
+               'context': wind_forecast.forecast_context(window.get('windMph'), window.get('tempF'), window.get('rainMm'), event.get('roof')),
+               'forecastKind': 'pre-kickoff'}
         if row['windy'] and best:
             row['bet'] = {'market': 'totals', 'side': 'under', 'outcome': 'Under', 'line': best['line'],
                           'book': best['book'], 'decimal': best['decimal'], 'priceAt': best['at']}
