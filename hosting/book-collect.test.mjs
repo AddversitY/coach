@@ -87,6 +87,20 @@ test('a slice makes one polite bovada request and a later price replaces the sid
 test('field goals and kicking points are collected when a book posts them', () => {
   assert.equal(kickerKind('Justin Tucker - Kicking Points'), 'player_kicking_points');
   assert.equal(kickerKind('Field Goals Made'), 'player_field_goals');
+  assert.equal(kickerKind('Field Goals'), 'player_field_goals');
+  assert.equal(kickerKind('Kicking'), 'player_kicking_points');
   assert.equal(kickerKind('Longest Field Goal'), null);
   assert.equal(kickerKind('Passing Yards'), null);
+});
+
+test('fanduel asks for the kicking tab', async () => {
+  const cohort = {key: 'game|T-24h', slot: 'T-24h', events: [{id: 'nflverse:2026_13_TEN_JAX', startsAt: '2026-11-22T18:00:00Z', awayCode: 'TEN', homeCode: 'JAX'}]};
+  const cursor = {key: cohort.key, slot: 'T-24h', stage: 'fanduel', cursor: 0, games: [{id: '9', kickoff: '2026-11-22T18:00:00Z'}], cohort: cohort.events, completed: [], retried: false};
+  const urls = [];
+  await collectSlice(cursor, cohort, [], cohort.events, async url => {
+    urls.push(String(url));
+    return {status: 200, async text() { return '{"attachments":{"events":{},"markets":{}}}'; }};
+  }, NOW);
+  assert.equal(urls.some(url => url.includes('tab=kicking-props')), true);
+  assert.equal(urls.some(url => url.includes('tab=passing-props')), true);
 });

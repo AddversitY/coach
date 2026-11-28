@@ -36,7 +36,7 @@ String? windContext(Object? wind, {String? roof, Object? temp, Object? rain}) {
 
 bool asksForecastContext(String question) {
   return RegExp(
-    r'\b(passing|pass yards|pass attempts|kicker|kicking|field goals?|game total|totals?)\b',
+    r'\b(passing|pass yards|pass attempts|kicker|kicking|field goals?|game total|totals?|wind|weather|rain|temperature)\b',
     caseSensitive: false,
   ).hasMatch(question);
 }

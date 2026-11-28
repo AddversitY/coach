@@ -146,6 +146,11 @@ export function consensusGroups(observations) {
       }
     }
     flags.sort((a, b) => b.edge - a.edge || String(a.book).localeCompare(String(b.book)));
+    const quotes = fairs.map(item => ({
+      book: item.book,
+      line: item.sides.Over.line,
+      decimal: item.sides.Over.row.decimal,
+    })).sort((a, b) => String(a.book).localeCompare(String(b.book)));
     groups.push({
       player: items[0].row.player,
       market: items[0].row.market,
@@ -156,6 +161,7 @@ export function consensusGroups(observations) {
       consensus,
       books: fairs.length,
       flags,
+      quotes,
     });
   }
   return groups;
@@ -183,6 +189,11 @@ export function percentLabel(chance) {
 
 export function lineLabel(line) {
   return String(line);
+}
+
+export function savedPriceSentence(quotes) {
+  const parts = (quotes || []).map(item => `${bookLabel(item.book)} Over ${lineLabel(item.line)} at ${americanLabel(item.decimal)} (decimal ${decimalLabel(item.decimal)})`);
+  return parts.length ? `Saved prices: ${parts.join('; ')}.` : '';
 }
 
 export function recordSentence(record) {
@@ -260,11 +271,12 @@ function formatSameLine(observations, {player = '', market = '', line = null, ev
   }
   const flags = groups.flatMap(group => group.flags).sort((a, b) => b.edge - a.edge || String(a.book).localeCompare(String(b.book)));
   if (!flags.length) {
-    if (groups.length === 1) {
-      const group = groups[0];
-      return `Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. Consensus fair chance on the over at ${lineLabel(group.line)} is ${percentLabel(group.consensus)} from ${group.books} books. ${framing} ${recordText}`;
-    }
-    return `Best price vs other books: no saved price pays 3% more than a fair payout at the consensus chance. ${framing} ${recordText}`;
+    const lead = 'no book currently pays meaningfully above the fair price.';
+    const listed = groups.slice(0, 3).map(group => {
+      const prices = savedPriceSentence(group.quotes);
+      return `Consensus fair chance on the over at ${lineLabel(group.line)} is ${percentLabel(group.consensus)} from ${group.books} books.${prices ? ` ${prices}` : ''}`;
+    }).join(' ');
+    return `Best price vs other books: ${lead} ${listed} ${framing} ${recordText}`;
   }
   const shown = flags.slice(0, 4).map(flagSentence).join(' ');
   const extra = flags.length > 4 ? ` ${flags.length - 4} more are not listed.` : '';

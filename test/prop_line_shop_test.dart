@@ -149,11 +149,15 @@ void main() {
       record: record,
       knownNames: const ['Joe Burrow'],
     );
+    expect(text, contains('no book currently pays meaningfully above the fair price'));
     expect(text, contains('282.5'));
     expect(text, contains('from 5 books at other lines'));
+    expect(text, contains('Saved prices:'));
+    expect(text, contains('FanDuel Over 281.5'));
+    expect(text, contains('DraftKings Over 283.5'));
     expect(text, contains('a comparison, not a pick'));
     expect(text, isNot(contains('A different line is not treated as the same chance')));
-    expect(text, isNot(contains('Best price vs other books: unavailable')));
+    expect(text, isNot(contains('unavailable')));
   });
 
   test('the empty log is a real zero, and a missing log stays unavailable', () {

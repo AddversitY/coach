@@ -58,8 +58,11 @@ class PropConsensusTests(unittest.TestCase):
             row('betrivers', 'Over', 1.91), row('betrivers', 'Under', 1.91),
         ]
         text = prop_consensus.format_consensus(even, record=RECORD)
-        self.assertIn('no saved price pays 3% more than a fair payout', text)
+        self.assertIn('no book currently pays meaningfully above the fair price', text)
         self.assertIn('50.0%', text)
+        self.assertIn('Saved prices:', text)
+        self.assertIn('FanDuel Over 241.5', text)
+        self.assertNotIn('unavailable', text)
         self.assertIn('Anytime touchdown is one-sided', prop_consensus.format_consensus(slate(), market='player_anytime_td', record=RECORD))
         self.assertIn('No saved price for this prop', prop_consensus.format_consensus([], record=RECORD))
 

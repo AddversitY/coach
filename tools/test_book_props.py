@@ -234,7 +234,30 @@ class BookPropTests(unittest.TestCase):
     def test_kicker_labels_are_kept_when_posted(self):
         self.assertEqual(kicker_kind('Kicking Points'), 'player_kicking_points')
         self.assertEqual(kicker_kind('Field Goals Made'), 'player_field_goals')
+        self.assertEqual(kicker_kind('Field Goals'), 'player_field_goals')
+        self.assertEqual(kicker_kind('Kicking'), 'player_kicking_points')
         self.assertIsNone(kicker_kind('Longest Field Goal'))
+
+    def test_fanduel_requests_the_kicking_tab(self):
+        import book_props
+        urls = []
+        now = datetime(2026, 11, 22, 12, tzinfo=timezone.utc)
+
+        def fetch(url, headers):
+            urls.append(url)
+            if 'navigation/nfl' in url:
+                return type('R', (), {'status': 200, 'body': ''})()
+            if 'content-managed-page' in url:
+                body = json.dumps({'attachments': {'events': {'1': {
+                    'eventId': 9, 'name': 'Tennessee Titans @ Jacksonville Jaguars',
+                    'openDate': '2026-11-22T18:00:00Z',
+                }}}})
+                return type('R', (), {'status': 200, 'body': body})()
+            return type('R', (), {'status': 200, 'body': '{"attachments":{"events":{},"markets":{}}}'})()
+
+        book_props.collect_fanduel(fetch, lambda _seconds: None, None, now, 26)
+        self.assertTrue(any('tab=kicking-props' in url for url in urls))
+        self.assertTrue(any('tab=passing-props' in url for url in urls))
 
     def test_a_one_sided_price_is_not_turned_into_a_pair(self):
         self.assertEqual(select_main_lines([{

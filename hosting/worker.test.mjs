@@ -1,7 +1,7 @@
 import test from 'node:test';
 import {deterministicGameRoute} from './worker.mjs';
 import assert from 'node:assert/strict';
-import worker,{CoachState,normalizeInjuries,validatePlan,retrieve,parseModel,boundedJson,published,resetSourceCacheForTests} from './worker.mjs';
+import worker,{CoachState,SYSTEM,answerWithBestPrice,normalizeInjuries,validatePlan,retrieve,parseModel,boundedJson,published,resetSourceCacheForTests} from './worker.mjs';
 
 const time=Date.now(),at=new Date(time).toISOString();
 const event={id:'e',home:'Buffalo Bills',away:'Kansas City Chiefs',startsAt:new Date(time+3600000).toISOString()};
@@ -139,6 +139,40 @@ test('market ingestion requires its own credential before any source access',asy
     const response=await worker.fetch(new Request('https://coach.example/v1/ingest',{method:'POST',headers:{Authorization:'Bearer news-only'},body:JSON.stringify({kind:'market_splits'})}),{INGEST_SECRET:'news-only',MARKET_INGEST_SECRET:'market-only'});
     assert.equal(response.status,401);assert.equal(network,0);
   }finally{globalThis.fetch=original;}
+});
+
+test('weather for the asked game comes before the first five games', () => {
+  const games = ['A', 'B', 'C', 'D', 'E'].map((name, index) => ({
+    id: `early-${index}`, home: `${name} Home`, away: `${name} Away`, homeCode: `H${index}`, awayCode: `A${index}`,
+    startsAt: new Date(time + (index + 2) * 3600000).toISOString(),
+  }));
+  const titans = {id: 'nflverse:2026_13_TEN_JAX', home: 'Jacksonville Jaguars', away: 'Tennessee Titans', homeCode: 'JAX', awayCode: 'TEN', startsAt: new Date(time + 8 * 3600000).toISOString()};
+  const events = [...games, titans];
+  const observations = events.map(event => ({
+    id: `weather:${event.id}`, kind: 'weather', eventId: event.id, observedAt: at,
+    value: event.id === titans.id ? {windSpeed: '9 mph', temperature: 65} : {windSpeed: '3 mph', temperature: 70},
+  }));
+  const data = {index: {events, players: [], cutoff: at.slice(0, 10)}, snapshot: {props: {quotes: []}}};
+  const telemetry = {checkedAt: at, sources: [{id: 'weather', state: 'forecast_only'}], observations};
+  const result = retrieve('What is the wind for the Titans at Jaguars?', {}, data, telemetry, time).team_evidence[0];
+  assert.equal(result.events[0].id, titans.id);
+  assert.equal(result.events.some(event => event.id === 'early-4'), false);
+  assert.equal(result.telemetry[0].eventId, titans.id);
+  assert.equal(result.telemetry[0].value.windSpeed, '9 mph');
+  assert.equal(result.telemetry[0].value.temperature, 65);
+  const rain = retrieve('What is the temperature for the Titans at Jaguars?', {}, data, telemetry, time).team_evidence[0];
+  assert.equal(rain.events[0].id, titans.id);
+});
+
+test('a consensus without a 3 percent price leads the answer and is not called unavailable', () => {
+  const note = 'Best price vs other books: no book currently pays meaningfully above the fair price. Consensus fair chance on the over at 282.5 is 50.2% from 5 books at other lines. Saved prices: FanDuel Over 281.5 at -110 (decimal 1.91). This is a comparison, not a pick.';
+  const led = answerWithBestPrice('The best price on Joe Burrow passing yards is unavailable. The books disagree.', note);
+  assert.match(led, /^Best price vs other books: no book currently pays meaningfully above the fair price/);
+  assert.match(led, /50\.2%/);
+  assert.match(led, /FanDuel Over 281\.5/);
+  assert.doesNotMatch(led, /best price on Joe Burrow passing yards is unavailable/i);
+  assert.match(SYSTEM, /no book currently pays meaningfully above the fair price/);
+  assert.match(SYSTEM, /Do not call that comparison unavailable/);
 });
 
 test('news retrieval excludes unrelated injury, weather and price evidence',()=>{

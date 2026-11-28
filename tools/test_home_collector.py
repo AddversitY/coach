@@ -220,3 +220,14 @@ class BetMgmParseTests(unittest.TestCase):
         self.assertEqual(home_collector.dk_kind('Field Goals Made O/U'), 'player_field_goals')
         self.assertIsNone(home_collector.dk_kind('Longest Field Goal'))
         self.assertIsNone(home_collector.kicker_kind('Passing Yards'))
+
+    def test_field_goals_and_kicking_groups_are_included(self):
+        payload = {'categories': [{'id': 1004, 'subcategories': [
+            {'id': 111, 'name': 'Field Goals'},
+            {'id': 112, 'name': 'Kicking'},
+            {'id': 113, 'name': 'Longest Field Goal'},
+            {'id': 114, 'name': 'Sacks'},
+        ]}]}
+        self.assertEqual(home_collector.extra_subcategories(payload), [(1004, 111), (1004, 112)])
+        self.assertEqual(home_collector.dk_kind('Field Goals'), 'player_field_goals')
+        self.assertEqual(home_collector.dk_kind('Kicking'), 'player_kicking_points')

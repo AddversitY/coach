@@ -157,8 +157,8 @@ export function parseKambiEvent(payload, now) {
 export function kickerKind(label) {
   const lowered = String(label || '').toLowerCase();
   if (['longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th'].some(word => lowered.includes(word))) return null;
-  if (lowered.includes('kicking point') || lowered.includes('kicker point')) return 'player_kicking_points';
-  if (lowered.includes('field goals made') || lowered.includes('fg made')) return 'player_field_goals';
+  if (lowered.includes('kicking point') || lowered.includes('kicker point') || /\bkicking\b/.test(lowered)) return 'player_kicking_points';
+  if (lowered.includes('field goals made') || lowered.includes('fg made') || /\bfield goals\b/.test(lowered)) return 'player_field_goals';
   return null;
 }
 function kambiMarket(label) {
@@ -404,7 +404,7 @@ export async function collectSlice(cursor, cohort, players, schedule, fetchImpl,
     const game = (state.games || [])[state.cursor || 0];
     if (!game) state.stage = 'done';
     else {
-      for (const tab of ['passing-props', 'rushing-props', 'receiving-props', 'td-scorer-props']) {
+      for (const tab of ['passing-props', 'rushing-props', 'receiving-props', 'td-scorer-props', 'kicking-props']) {
         const result = await pull(`https://sbapi.nj.sportsbook.fanduel.com/api/event-page?_ak=${FANDUEL_CLIENT}&eventId=${game.id}&tab=${tab}`, {'x-sportsbook-region': 'NJ'}, budget);
         if (result?.status === 200 && result.body) rows.push(...keep(parseFanduelPage(result.body, now)));
       }

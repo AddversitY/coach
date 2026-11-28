@@ -47,7 +47,11 @@ test('no saved price, an even market, and a one-sided anytime price stay a compa
     row('bovada', 'Over', 1.91), row('bovada', 'Under', 1.91),
     row('betrivers', 'Over', 1.91), row('betrivers', 'Under', 1.91),
   ];
-  assert.match(formatConsensus(even, {record}), /no saved price pays 3% more than a fair payout at the consensus chance\. Consensus fair chance on the over at 241\.5 is 50\.0% from 3 books/);
+  const evenText = formatConsensus(even, {record});
+  assert.match(evenText, /no book currently pays meaningfully above the fair price\. Consensus fair chance on the over at 241\.5 is 50\.0% from 3 books/);
+  assert.match(evenText, /Saved prices: BetRivers Over 241\.5/);
+  assert.match(evenText, /FanDuel Over 241\.5/);
+  assert.doesNotMatch(evenText, /unavailable/);
   assert.match(formatConsensus(priced, {market: 'player_anytime_td', record}), /Anytime touchdown is one-sided/);
 });
 
