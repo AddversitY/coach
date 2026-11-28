@@ -1,0 +1,307 @@
+{
+ "shipped": "mismatch",
+ "continuityKeep": {
+  "2025": {
+   "teams": 32,
+   "meanKeep": 0.500146484375,
+   "minKeep": 0.15,
+   "maxKeep": 0.6484375
+  },
+  "2026": {
+   "teams": 32,
+   "meanKeep": 0.503125,
+   "minKeep": 0.15,
+   "maxKeep": 0.625
+  }
+ },
+ "reports": {
+  "current": {
+   "2025": {
+    "games": 285,
+    "marginRmse": {
+     "ratings": 12.833419915948332,
+     "closingLine": 12.24479839439173
+    },
+    "totalRmse": {
+     "ratings": 13.701178906987446,
+     "closingLine": 13.237274590960604
+    },
+    "cover": {
+     "n": 284,
+     "brier": 0.25124777827481104,
+     "coinBrier": 0.25,
+     "logLoss": 0.6956458898245478,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.4859154929577465
+    },
+    "over": {
+     "n": 285,
+     "brier": 0.2516551134631881,
+     "coinBrier": 0.25,
+     "logLoss": 0.6964695327924606,
+     "hitRateWhenPicking": 0.48771929824561405
+    },
+    "win": {
+     "n": 284,
+     "marketBrier": 0.21109228171680658,
+     "marketLogLoss": 0.6072001062423785,
+     "ratingsBrier": 0.224237676723785,
+     "ratingsLogLoss": 0.6378538961666406,
+     "blendBrier": 0.2116462692558287,
+     "blendLogLoss": 0.6085731554218764
+    }
+   },
+   "2026": {
+    "games": 168,
+    "marginRmse": {
+     "ratings": 12.158018309138992,
+     "closingLine": 11.961122538497479
+    },
+    "totalRmse": {
+     "ratings": 14.459310469945722,
+     "closingLine": 13.30100246848585
+    },
+    "cover": {
+     "n": 161,
+     "brier": 0.24883345538258764,
+     "coinBrier": 0.25,
+     "logLoss": 0.6908135777586663,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.546583850931677
+    },
+    "over": {
+     "n": 168,
+     "brier": 0.25452532294056535,
+     "coinBrier": 0.25,
+     "logLoss": 0.7022317915786451,
+     "hitRateWhenPicking": 0.44642857142857145
+    },
+    "win": {
+     "n": 167,
+     "marketBrier": 0.21308252028650185,
+     "marketLogLoss": 0.6153222288426016,
+     "ratingsBrier": 0.2097175313044248,
+     "ratingsLogLoss": 0.6062178861287728,
+     "blendBrier": 0.21263748998847784,
+     "blendLogLoss": 0.614147477731494
+    }
+   }
+  },
+  "mismatch": {
+   "2025": {
+    "games": 285,
+    "marginRmse": {
+     "ratings": 12.830251189122043,
+     "closingLine": 12.24479839439173
+    },
+    "totalRmse": {
+     "ratings": 13.701178906987446,
+     "closingLine": 13.237274590960604
+    },
+    "cover": {
+     "n": 284,
+     "brier": 0.2509959961080997,
+     "coinBrier": 0.25,
+     "logLoss": 0.695141215427656,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.4859154929577465
+    },
+    "over": {
+     "n": 285,
+     "brier": 0.2516551134631881,
+     "coinBrier": 0.25,
+     "logLoss": 0.6964695327924606,
+     "hitRateWhenPicking": 0.48771929824561405
+    },
+    "win": {
+     "n": 284,
+     "marketBrier": 0.21109228171680658,
+     "marketLogLoss": 0.6072001062423785,
+     "ratingsBrier": 0.22355794410167956,
+     "ratingsLogLoss": 0.6365643949105347,
+     "blendBrier": 0.21149600211895728,
+     "blendLogLoss": 0.6081690441591032
+    }
+   },
+   "2026": {
+    "games": 168,
+    "marginRmse": {
+     "ratings": 12.216684614692355,
+     "closingLine": 11.961122538497479
+    },
+    "totalRmse": {
+     "ratings": 14.459310469945722,
+     "closingLine": 13.30100246848585
+    },
+    "cover": {
+     "n": 161,
+     "brier": 0.24872107797315438,
+     "coinBrier": 0.25,
+     "logLoss": 0.690588616107881,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.546583850931677
+    },
+    "over": {
+     "n": 168,
+     "brier": 0.25452532294056535,
+     "coinBrier": 0.25,
+     "logLoss": 0.7022317915786451,
+     "hitRateWhenPicking": 0.44642857142857145
+    },
+    "win": {
+     "n": 167,
+     "marketBrier": 0.21308252028650185,
+     "marketLogLoss": 0.6153222288426016,
+     "ratingsBrier": 0.2081571673054846,
+     "ratingsLogLoss": 0.6024707891742959,
+     "blendBrier": 0.21259892115485624,
+     "blendLogLoss": 0.6140964602803687
+    }
+   }
+  },
+  "continuity": {
+   "2025": {
+    "games": 285,
+    "marginRmse": {
+     "ratings": 12.854609309619116,
+     "closingLine": 12.24479839439173
+    },
+    "totalRmse": {
+     "ratings": 13.684892077436624,
+     "closingLine": 13.237274590960604
+    },
+    "cover": {
+     "n": 284,
+     "brier": 0.2512133269648877,
+     "coinBrier": 0.25,
+     "logLoss": 0.6955765957534912,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.49295774647887325
+    },
+    "over": {
+     "n": 285,
+     "brier": 0.2515696171582822,
+     "coinBrier": 0.25,
+     "logLoss": 0.6962984855538992,
+     "hitRateWhenPicking": 0.48771929824561405
+    },
+    "win": {
+     "n": 284,
+     "marketBrier": 0.21109228171680658,
+     "marketLogLoss": 0.6072001062423785,
+     "ratingsBrier": 0.22507335621015281,
+     "ratingsLogLoss": 0.63955509513312,
+     "blendBrier": 0.21157611679769064,
+     "blendLogLoss": 0.6083824406375009
+    }
+   },
+   "2026": {
+    "games": 168,
+    "marginRmse": {
+     "ratings": 12.191869018143912,
+     "closingLine": 11.961122538497479
+    },
+    "totalRmse": {
+     "ratings": 14.48351677542452,
+     "closingLine": 13.30100246848585
+    },
+    "cover": {
+     "n": 161,
+     "brier": 0.24886708543565883,
+     "coinBrier": 0.25,
+     "logLoss": 0.6908807271003783,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.5341614906832298
+    },
+    "over": {
+     "n": 168,
+     "brier": 0.2546016059885546,
+     "coinBrier": 0.25,
+     "logLoss": 0.7023851028047354,
+     "hitRateWhenPicking": 0.42857142857142855
+    },
+    "win": {
+     "n": 167,
+     "marketBrier": 0.21308252028650185,
+     "marketLogLoss": 0.6153222288426016,
+     "ratingsBrier": 0.21084362313771537,
+     "ratingsLogLoss": 0.6089956790367013,
+     "blendBrier": 0.21279019490601447,
+     "blendLogLoss": 0.6145386695197332
+    }
+   }
+  },
+  "both": {
+   "2025": {
+    "games": 285,
+    "marginRmse": {
+     "ratings": 12.841032787785732,
+     "closingLine": 12.24479839439173
+    },
+    "totalRmse": {
+     "ratings": 13.684892077436624,
+     "closingLine": 13.237274590960604
+    },
+    "cover": {
+     "n": 284,
+     "brier": 0.25093751291620736,
+     "coinBrier": 0.25,
+     "logLoss": 0.69502385460591,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.4894366197183099
+    },
+    "over": {
+     "n": 285,
+     "brier": 0.2515696171582822,
+     "coinBrier": 0.25,
+     "logLoss": 0.6962984855538992,
+     "hitRateWhenPicking": 0.48771929824561405
+    },
+    "win": {
+     "n": 284,
+     "marketBrier": 0.21109228171680658,
+     "marketLogLoss": 0.6072001062423785,
+     "ratingsBrier": 0.22423902064926582,
+     "ratingsLogLoss": 0.6379205761772617,
+     "blendBrier": 0.21136734302920582,
+     "blendLogLoss": 0.6078440980393565
+    }
+   },
+   "2026": {
+    "games": 168,
+    "marginRmse": {
+     "ratings": 12.223779340429457,
+     "closingLine": 11.961122538497479
+    },
+    "totalRmse": {
+     "ratings": 14.48351677542452,
+     "closingLine": 13.30100246848585
+    },
+    "cover": {
+     "n": 161,
+     "brier": 0.24873932075407787,
+     "coinBrier": 0.25,
+     "logLoss": 0.6906251155322163,
+     "coinLogLoss": 0.6931471805599453,
+     "hitRateWhenPicking": 0.5590062111801242
+    },
+    "over": {
+     "n": 168,
+     "brier": 0.2546016059885546,
+     "coinBrier": 0.25,
+     "logLoss": 0.7023851028047354,
+     "hitRateWhenPicking": 0.42857142857142855
+    },
+    "win": {
+     "n": 167,
+     "marketBrier": 0.21308252028650185,
+     "marketLogLoss": 0.6153222288426016,
+     "ratingsBrier": 0.2086822006446254,
+     "ratingsLogLoss": 0.6038263554716798,
+     "blendBrier": 0.21283988767363887,
+     "blendLogLoss": 0.6146967365170208
+    }
+   }
+  }
+ }
+}

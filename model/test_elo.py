@@ -5,7 +5,11 @@ import pandas as pd
 
 from elo_backtest import logistic_fit, logistic_predict, ridge_fit, ridge_predict
 from elo_props import over_chance
-from elo_ratings import Params, RatingBook, kalman_update, run_team_ratings
+from elo_ideas_backtest import beats_current, ship_decision
+from elo_ratings import (
+    Params, RatingBook, continuity_keep_factors, kalman_update, mismatch_margin,
+    points_observation, run_team_ratings, week_index,
+)
 
 
 def tiny_schedule():
@@ -184,3 +188,110 @@ class AngleTest(unittest.TestCase):
         london = pd.DataFrame([{"game_id": "x", "home_team": "JAX", "away_team": "BUF", "stadium_id": "LON02",
                                 "location": "Neutral", "gametime": "09:30", "home_rest": 7, "away_rest": 7}])
         self.assertGreater(ea.travel_rows(london).iloc[0].home_miles, 3000)
+
+
+def _score(ratings_brier, ratings_log, blend_brier, blend_log, cover_brier, cover_log):
+    return {
+        "win": {"ratingsBrier": ratings_brier, "ratingsLogLoss": ratings_log,
+                "blendBrier": blend_brier, "blendLogLoss": blend_log},
+        "cover": {"brier": cover_brier, "logLoss": cover_log},
+    }
+
+
+class NewIdeaTest(unittest.TestCase):
+    def test_clip_still_caps_blowouts_and_curve_does_not(self):
+        self.assertEqual(Params().mov_curve, "mismatch")
+        self.assertEqual(Params().continuity_spread, 0.0)
+        clip = Params(mov_curve="clip")
+        self.assertEqual(points_observation(40, 0, clip), 28)
+        self.assertEqual(points_observation(-40, 0, clip), -28)
+        self.assertAlmostEqual(mismatch_margin(10, 0), 10)
+        self.assertAlmostEqual(mismatch_margin(-10, 0), -10)
+        # Same 28-point win. The upset (dog by 14) is a bigger surprise than the favorite's blowout.
+        expected = mismatch_margin(28, 14)
+        upset = mismatch_margin(28, -14)
+        self.assertGreater(abs(upset - (-14)), abs(expected - 14))
+        self.assertLess(abs(expected - 14), 28 - 14)
+
+    def test_upset_moves_the_points_rating_more(self):
+        def home_move(home_rating, margin):
+            tr_params = Params(mov_curve="mismatch")
+            from elo_ratings import TeamRatings
+            tr = TeamRatings(tr_params)
+            wi = week_index(2024, 1)
+            tr.pts.set("H", 2024, wi, home_rating, 1.0)
+            tr.pts.set("A", 2024, wi, 0.0, 1.0)
+            tr.hfa_pts = 0.0
+            row = {"home_score": 28, "away_score": 0} if margin > 0 else {"home_score": 0, "away_score": 28}
+            side = {"pass_n": 0, "run_n": 0, "st_epa": 0.0, "passer": None}
+            tr.update_game(row, {"team": "H", **side}, {"team": "A", **side}, 2024, wi, True)
+            return tr.pts.mean["H"] - home_rating
+
+        self.assertGreater(home_move(-14, 28), home_move(14, 28))
+
+    def test_flat_keep_still_matches_a_fixed_carry(self):
+        book = RatingBook(0.01, 0.0, 0.5)
+        book.keep_for = lambda key, src, dest: 0.5
+        book.set("x", 2020, 1, 0.2, 0.001)
+        m, v = book.get("x", 2022, 1)
+        self.assertAlmostEqual(m, 0.2 * 0.25)
+        self.assertGreater(v, 0.001)
+
+    def test_continuity_recenters_on_returning_coach_and_quarterback(self):
+        def row(season, week, home, away, home_qb, away_qb, home_coach, away_coach):
+            return {"season": season, "week": week, "gameday": f"{season}-09-{week:02d}",
+                    "game_id": f"{season}_{week}_{away}_{home}", "game_type": "REG",
+                    "home_team": home, "away_team": away, "home_qb_id": home_qb, "away_qb_id": away_qb,
+                    "home_coach": home_coach, "away_coach": away_coach, "home_score": 30, "result": 7}
+
+        games = pd.DataFrame([
+            row(2024, 1, "AAA", "BBB", "qa", "qb", "ca", "cb"),
+            row(2024, 2, "BBB", "AAA", "qb", "qa", "cb", "ca"),
+            row(2025, 1, "AAA", "BBB", "qa", "qnew", "ca", "cnew"),
+        ])
+        scored = games.copy()
+        scored["result"] = 40
+        self.assertEqual(continuity_keep_factors(games, 0.5), continuity_keep_factors(scored, 0.5))
+        factors = continuity_keep_factors(games, 0.5)
+        # AAA brought the same coach and quarterback back. BBB changed both.
+        self.assertGreater(factors[("AAA", 2025)], factors[("BBB", 2025)])
+        self.assertAlmostEqual((factors[("AAA", 2025)] + factors[("BBB", 2025)]) / 2, 0.5)
+        self.assertNotIn(("AAA", 2024), factors)
+
+    def test_new_rules_do_not_look_ahead(self):
+        games = tiny_schedule()
+        games["game_type"] = "REG"
+        params = Params(mov_curve="mismatch", continuity_spread=0.5)
+        base, _ = run_team_ratings(games, tiny_team_games(games), params)
+        changed = games.copy()
+        target = changed.index[(changed.season == 2021) & (changed.week == 3)][0]
+        changed.loc[target, ["home_score", "result"]] = [60, 43]
+        after, _ = run_team_ratings(changed, tiny_team_games(games), params)
+        cols = ["f_pass", "f_run", "f_pts", "f_qb"]
+        same = base[(base.season < 2021) | (base.week <= 3)]
+        np.testing.assert_allclose(same[cols].values, after.loc[same.index, cols].values)
+
+    def test_player_rating_constants_stay_put(self):
+        from elo_players import PlayerParams
+        p = PlayerParams()
+        self.assertEqual(p.prior_sd, 0.025)
+        self.assertEqual(p.prior_sd_qb, 0.10)
+        self.assertEqual(p.season_keep, 0.8)
+        self.assertEqual(p.weekly_drift, 0.01)
+        self.assertEqual(p.recent_games, 4)
+
+    def test_ship_rule_needs_both_seasons_and_picks_one(self):
+        current = {2025: _score(0.22, 0.64, 0.21, 0.61, 0.25, 0.70),
+                   2026: _score(0.22, 0.64, 0.21, 0.61, 0.25, 0.70)}
+        better = {2025: _score(0.21, 0.63, 0.20, 0.60, 0.24, 0.69),
+                  2026: _score(0.21, 0.63, 0.20, 0.60, 0.24, 0.69)}
+        # Wins 2025, loses 2026. Must not ship.
+        one_season = {2025: _score(0.21, 0.63, 0.20, 0.60, 0.24, 0.69),
+                      2026: _score(0.23, 0.63, 0.20, 0.60, 0.24, 0.69)}
+        reports = {"current": current, "mismatch": one_season, "continuity": better}
+        self.assertFalse(beats_current(reports, "mismatch"))
+        self.assertTrue(beats_current(reports, "continuity"))
+        self.assertEqual(ship_decision(reports), "continuity")
+        reports["both"] = {2025: _score(0.20, 0.62, 0.19, 0.59, 0.23, 0.68),
+                           2026: _score(0.20, 0.62, 0.19, 0.59, 0.23, 0.68)}
+        self.assertEqual(ship_decision(reports), "both")
