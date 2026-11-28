@@ -96,6 +96,54 @@
     "book": "fanduel",
     "decimal": 1.91
    }
+  },
+  {
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "team": "SF",
+   "starter": "Brock Purdy",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:25Z",
+   "backup": null,
+   "starterRating": 98,
+   "backupRating": null,
+   "away": "SF",
+   "home": "NYG",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "homeSpreadBeforeReport": 6.5,
+   "homeSpreadNow": 6.5,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "New York Giants",
+    "line": 6.5,
+    "book": "ballybet",
+    "decimal": 1.91
+   }
+  },
+  {
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "team": "LAC",
+   "starter": "Justin Herbert",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:24Z",
+   "backup": null,
+   "starterRating": 60,
+   "backupRating": null,
+   "away": "LAC",
+   "home": "TB",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "homeSpreadBeforeReport": -5.5,
+   "homeSpreadNow": -5.5,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Tampa Bay Buccaneers",
+    "line": -5.5,
+    "book": "draftkings",
+    "decimal": 1.91
+   }
   }
  ],
  "starters": [
@@ -450,16 +498,6 @@
    "expectedLineMovePoints": 0.13
   },
   {
-   "team": "CAR",
-   "player": "Tetairoa McMillan",
-   "group": "WR",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-11-27T18:33Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
    "team": "GB",
    "player": "Christian Watson",
    "group": "WR",
@@ -478,6 +516,16 @@
    "reportedAt": "2026-11-27T17:13Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "CAR",
+   "player": "Bobby Okereke",
+   "group": "LB",
+   "rating": 44,
+   "status": "Out",
+   "reportedAt": "2026-11-28T00:11Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.11
   },
   {
    "team": "LAC",
@@ -555,7 +603,7 @@
    "group": "TE",
    "rating": 96,
    "status": "Doubtful",
-   "reportedAt": "2026-11-27T18:04Z",
+   "reportedAt": "2026-11-28T18:18Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -590,12 +638,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "CAR",
-   "player": "Bobby Okereke",
+   "team": "MIN",
+   "player": "Blake Cashman",
    "group": "LB",
-   "rating": 44,
+   "rating": 98,
    "status": "Questionable",
-   "reportedAt": "2026-11-28T00:11Z",
+   "reportedAt": "2026-11-28T18:06Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -630,32 +678,12 @@
    "expectedLineMovePoints": 0.02
   },
   {
-   "team": "CAR",
-   "player": "Tommy Tremble",
-   "group": "TE",
-   "rating": 75,
-   "status": "Questionable",
-   "reportedAt": "2026-11-27T20:51Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
-  },
-  {
    "team": "MIN",
    "player": "Harrison Smith",
    "group": "S",
    "rating": 98,
    "status": "Questionable",
    "reportedAt": "2026-11-28T00:21Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": -0.01
-  },
-  {
-   "team": "TB",
-   "player": "Antoine Winfield Jr.",
-   "group": "S",
-   "rating": 80,
-   "status": "Questionable",
-   "reportedAt": "2026-11-28T00:34Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -670,6 +698,16 @@
    "expectedLineMovePoints": -0.01
   },
   {
+   "team": "TB",
+   "player": "Antoine Winfield Jr.",
+   "group": "S",
+   "rating": 80,
+   "status": "Out",
+   "reportedAt": "2026-11-28T17:13Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": -0.04
+  },
+  {
    "team": "DET",
    "player": "Chuck Clark",
    "group": "S",
@@ -682,12 +720,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-11-28T11:59:23.323255Z"
+  "checkedAt": "2026-11-28T19:54:27.657584Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-11-28T11:59:23.323255Z",
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
    "team": "SF",
    "starter": "Brock Purdy",
    "status": "Out",
@@ -711,7 +749,31 @@
    }
   },
   {
-   "loggedAt": "2026-11-28T11:59:23.323255Z",
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "team": "SF",
+   "starter": "Brock Purdy",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:25Z",
+   "backup": null,
+   "starterRating": 98,
+   "backupRating": null,
+   "away": "SF",
+   "home": "NYG",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "homeSpreadBeforeReport": 6.5,
+   "homeSpreadNow": 6.5,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "New York Giants",
+    "line": 6.5,
+    "book": "ballybet",
+    "decimal": 1.91
+   }
+  },
+  {
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
@@ -735,7 +797,7 @@
    }
   },
   {
-   "loggedAt": "2026-11-28T11:59:23.323255Z",
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
    "team": "LAC",
    "starter": "Justin Herbert",
    "status": "Out",
@@ -755,6 +817,30 @@
     "outcome": "New England Patriots",
     "line": -1.5,
     "book": "fanduel",
+    "decimal": 1.91
+   }
+  },
+  {
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "team": "LAC",
+   "starter": "Justin Herbert",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:24Z",
+   "backup": null,
+   "starterRating": 60,
+   "backupRating": null,
+   "away": "LAC",
+   "home": "TB",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "homeSpreadBeforeReport": -5.5,
+   "homeSpreadNow": -5.5,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Tampa Bay Buccaneers",
+    "line": -5.5,
+    "book": "draftkings",
     "decimal": 1.91
    }
   }
