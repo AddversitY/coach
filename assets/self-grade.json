@@ -1,6 +1,6 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-11-27T14:12:56.889530Z",
+  "updatedAt": "2026-11-28T21:52:21.709029Z",
   "propCloses": 861,
   "realCloseGate": 1000,
   "sources": [
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "83 new prices, 81 with a player id",
-      "checkedAt": "2026-11-27T14:12:43.533161Z"
+      "detail": "586 new prices, 568 with a player id",
+      "checkedAt": "2026-11-28T21:52:05.172450Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "96 new prices, 94 with a player id",
-      "checkedAt": "2026-11-27T14:12:43.390334Z"
+      "detail": "1366 new prices, 1366 with a player id",
+      "checkedAt": "2026-11-28T21:52:04.165952Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "138 new prices, 134 with a player id",
-      "checkedAt": "2026-11-27T14:12:43.734538Z"
+      "detail": "1000 new prices, 1038 with a player id",
+      "checkedAt": "2026-11-28T21:52:07.014231Z"
     },
     {
       "source": "hardrock-public",
@@ -73,8 +73,8 @@
     {
       "source": "the-odds-api-dense",
       "status": "ok",
-      "detail": "900 game prices, 3 credits",
-      "checkedAt": "2026-11-27T14:12:56.752257Z"
+      "detail": "792 game prices, 3 credits",
+      "checkedAt": "2026-11-28T21:52:21.711138Z"
     },
     {
       "source": "the-odds-api-props",
@@ -183,7 +183,7 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 4122,
+      "savedPrices": 4386,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -195,7 +195,7 @@
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 4128,
+      "savedPrices": 4392,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -207,7 +207,7 @@
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 4124,
+      "savedPrices": 4388,
       "cards": 0,
       "graded": 0,
       "hits": 0,

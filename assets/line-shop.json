@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-11-28T14:01:43.716301Z",
+  "updatedAt": "2026-11-28T21:52:23.122647Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -12,15 +12,15 @@
     "gateMinBets": 200
   },
   "adopted": false,
-  "adoptedReason": "only 11 scored bets; 200 are needed",
+  "adoptedReason": "only 12 scored bets; 200 are needed",
   "live": {
     "clv": {
-      "n": 11,
-      "mean": 0.0403,
-      "low": 0.0225,
-      "high": 0.058
+      "n": 12,
+      "mean": 0.0651,
+      "low": 0.0401,
+      "high": 0.0898
     },
-    "beatClose": 0.9091,
+    "beatClose": 0.9167,
     "recent": [
       {
         "at": "2026-11-25T09:01:54.075962Z",
@@ -36,7 +36,7 @@
         "decimal": 3.8,
         "fairChance": 0.278,
         "edge": 0.0564,
-        "clv": 0.1148
+        "clv": 0.1558
       },
       {
         "at": "2026-11-25T09:01:54.075962Z",
@@ -68,7 +68,7 @@
         "decimal": 9.0,
         "fairChance": 0.1163,
         "edge": 0.047,
-        "clv": 0.0548
+        "clv": 0.1136
       },
       {
         "at": "2026-11-25T19:32:34.581220Z",
@@ -100,7 +100,7 @@
         "decimal": 3.61,
         "fairChance": 0.2848,
         "edge": 0.0282,
-        "clv": 0.059
+        "clv": 0.098
       },
       {
         "at": "2026-11-26T02:44:06.580629Z",
@@ -116,7 +116,7 @@
         "decimal": 9.0,
         "fairChance": 0.1162,
         "edge": 0.0458,
-        "clv": 0.0548
+        "clv": 0.1136
       },
       {
         "at": "2026-11-26T02:44:06.580629Z",
@@ -180,7 +180,7 @@
         "decimal": 8.8,
         "fairChance": 0.117,
         "edge": 0.0292,
-        "clv": 0.0314
+        "clv": 0.0889
       },
       {
         "at": "2026-11-26T21:51:22.435671Z",
@@ -197,6 +197,22 @@
         "fairChance": 0.4936,
         "edge": 0.0217,
         "clv": 0.0217
+      },
+      {
+        "at": "2026-11-27T14:12:34.917108Z",
+        "kickoff": "2026-11-29T18:00:00Z",
+        "away": "TEN",
+        "home": "JAX",
+        "market": "h2h",
+        "player": "",
+        "side": "away",
+        "outcome": "Tennessee Titans",
+        "line": null,
+        "book": "betmgm",
+        "decimal": 8.75,
+        "fairChance": 0.1172,
+        "edge": 0.0255,
+        "clv": 0.0827
       }
     ]
   },
@@ -301,21 +317,5 @@
       }
     }
   },
-  "flags": [
-    {
-      "at": "2026-11-27T14:12:34.917108Z",
-      "kickoff": "2026-11-29T18:00:00Z",
-      "away": "TEN",
-      "home": "JAX",
-      "market": "h2h",
-      "player": "",
-      "side": "away",
-      "outcome": "Tennessee Titans",
-      "line": null,
-      "book": "betmgm",
-      "decimal": 8.75,
-      "fairChance": 0.1172,
-      "edge": 0.0255
-    }
-  ]
+  "flags": []
 }

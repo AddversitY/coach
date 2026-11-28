@@ -3,18 +3,117 @@
   "signal": "prop-crossline",
   "adopted": false,
   "passes": false,
-  "notice": "A comparison of a saved prop price with the no-vig chance read off other books at different lines, or with that book's own other lines. Not a pick. A flag is a signal only after 200 scored bets beat the closing line.",
+  "notice": "A comparison of a saved prop price with the no-vig chance read off other books at different lines, or with that book's own other lines. Not a pick. Listed only when the price pays at least 3% more than a fair payout and the chance is between 10% and 90%.",
   "rule": {
     "minBooks": 3,
     "minEdge": 0.03,
-    "fairRange": [0.1, 0.9],
-    "sameLineOnly": false
+    "fairRange": [
+      0.1,
+      0.9
+    ],
+    "sameLineOnly": false,
+    "why": "Same-line prices with 3 books stay on prop-consensus. This log is a different line, read off a fitted curve, or a main line that disagrees with that book's own other lines. The 3% bar and the 10% to 90% window match prop-consensus."
   },
   "summary": {
-    "clv": {"n": 0, "mean": null, "low": null, "high": null},
+    "clv": {
+      "n": 0,
+      "mean": null,
+      "low": null,
+      "high": null
+    },
     "passes": false,
-    "reason": "only 0 scored bets; 200 are needed"
+    "reason": "only 0 scored bets; 200 are needed",
+    "byAngle": {}
   },
-  "alerts": [],
-  "current": []
+  "alerts": [
+    {
+      "away": "NYG",
+      "home": "IND",
+      "kickoff": "2026-11-29T18:00:00Z",
+      "player": "Jonathan Taylor",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 76.5,
+      "book": "betrivers",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-11-28T21:52:24.926028Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 76.5,
+        "book": "betrivers",
+        "decimal": 1.85,
+        "priceAt": "2026-11-28T21:40:51.443Z",
+        "player": "Jonathan Taylor",
+        "fairChance": 0.5621,
+        "books": 5,
+        "edge": 0.0399,
+        "source": "cross-line"
+      }
+    },
+    {
+      "away": "NYG",
+      "home": "IND",
+      "kickoff": "2026-11-29T18:00:00Z",
+      "player": "Jonathan Taylor",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 66.5,
+      "book": "betmgm",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-11-28T21:52:24.926028Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 66.5,
+        "book": "betmgm",
+        "decimal": 1.87,
+        "priceAt": "2026-11-28T18:40:43Z",
+        "player": "Jonathan Taylor",
+        "fairChance": 0.5558,
+        "books": 5,
+        "edge": 0.0393,
+        "source": "cross-line"
+      }
+    }
+  ],
+  "current": [
+    {
+      "book": "betrivers",
+      "player": "Jonathan Taylor",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 76.5,
+      "decimal": 1.85,
+      "fairChance": 0.5621,
+      "books": 5,
+      "source": "cross-line",
+      "at": "2026-11-28T21:40:51.443Z",
+      "away": "NYG",
+      "home": "IND",
+      "kickoff": "2026-11-29T18:00:00Z"
+    },
+    {
+      "book": "betmgm",
+      "player": "Jonathan Taylor",
+      "market": "player_rush_yds",
+      "outcome": "Over",
+      "line": 66.5,
+      "decimal": 1.87,
+      "fairChance": 0.5558,
+      "books": 5,
+      "source": "cross-line",
+      "at": "2026-11-28T18:40:43Z",
+      "away": "NYG",
+      "home": "IND",
+      "kickoff": "2026-11-29T18:00:00Z"
+    }
+  ],
+  "checkedAt": "2026-11-28T21:52:24.926028Z"
 }
