@@ -21,6 +21,7 @@ prop chance is unchanged.
 """
 
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -38,6 +39,7 @@ TWO_SIDED = {
     'player_pass_yds', 'player_rush_yds', 'player_reception_yds', 'player_receptions',
     'player_pass_attempts', 'player_pass_completions', 'player_pass_tds',
     'player_kicking_points', 'player_field_goals',
+  'player_rush_attempts', 'player_longest_reception', 'player_longest_rush', 'player_tackles_assists',
 }
 BOOK_NAMES = {
     'fanduel': 'FanDuel', 'bovada': 'Bovada', 'betrivers': 'BetRivers',
@@ -218,13 +220,21 @@ def market_from_question(question):
         return 'player_kicking_points'
     if 'field goal' in text:
         return 'player_field_goals'
+    if 'longest' in text and 'reception' in text:
+        return 'player_longest_reception'
+    if 'longest' in text and 'rush' in text:
+        return 'player_longest_rush'
+    if 'tackle' in text and 'assist' in text:
+        return 'player_tackles_assists'
     if 'reception' in text and 'yard' not in text:
         return 'player_receptions'
     if 'receiving' in text:
         return 'player_reception_yds'
+    if 'rush' in text and 'attempt' in text:
+        return 'player_rush_attempts'
     if 'rush' in text:
         return 'player_rush_yds'
-    if 'anytime' in text:
+    if 'anytime' in text or re.search(r'\bto score a (td|touchdown)\b', text):
         return 'player_anytime_td'
     if 'attempt' in text:
         return 'player_pass_attempts'

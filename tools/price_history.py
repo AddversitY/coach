@@ -43,6 +43,10 @@ PROP_MARKETS = {
     'player_pass_completions': 'pass completion props',
     'player_pass_tds': 'passing touchdown props',
     'player_anytime_td': 'anytime touchdown props',
+    'player_rush_attempts': 'rush attempt props',
+    'player_longest_reception': 'longest reception props',
+    'player_longest_rush': 'longest rush props',
+    'player_tackles_assists': 'tackles and assists props',
 }
 GAME_MARKETS = {
     'h2h': 'moneylines',

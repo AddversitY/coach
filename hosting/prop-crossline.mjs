@@ -17,14 +17,16 @@ const EXTRAPOLATE_SIGMAS = 1.5;
 const NORMAL = new Set([
   'player_pass_yds', 'player_rush_yds', 'player_reception_yds',
   'player_pass_attempts', 'player_pass_completions', 'player_kicking_points',
+  'player_rush_attempts', 'player_longest_reception', 'player_longest_rush',
 ]);
-const POISSON = new Set(['player_pass_tds', 'player_receptions', 'player_field_goals']);
+const POISSON = new Set(['player_pass_tds', 'player_receptions', 'player_field_goals', 'player_tackles_assists']);
 const SIGMA = {
   player_pass_yds: [10, 160], player_rush_yds: [4, 90], player_reception_yds: [4, 90],
   player_pass_attempts: [1.5, 25], player_pass_completions: [1.5, 22],
   player_kicking_points: [0.8, 8],
+  player_rush_attempts: [1.5, 30], player_longest_reception: [4, 90], player_longest_rush: [4, 90],
 };
-const LAMBDA = {player_pass_tds: [0.05, 6], player_receptions: [0.2, 15], player_field_goals: [0.2, 6]};
+const LAMBDA = {player_pass_tds: [0.05, 6], player_receptions: [0.2, 15], player_field_goals: [0.2, 6], player_tackles_assists: [0.5, 20]};
 const BOOK_NAMES = {
   fanduel: 'FanDuel', bovada: 'Bovada', betrivers: 'BetRivers',
   draftkings: 'DraftKings', betmgm: 'BetMGM', pinnacle: 'Pinnacle',

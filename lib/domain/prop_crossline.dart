@@ -23,8 +23,11 @@ const _normal = {
   'player_pass_attempts',
   'player_pass_completions',
   'player_kicking_points',
+  'player_rush_attempts',
+  'player_longest_reception',
+  'player_longest_rush',
 };
-const _poisson = {'player_pass_tds', 'player_receptions', 'player_field_goals'};
+const _poisson = {'player_pass_tds', 'player_receptions', 'player_field_goals', 'player_tackles_assists'};
 const _sigma = {
   'player_pass_yds': [10.0, 160.0],
   'player_rush_yds': [4.0, 90.0],
@@ -32,11 +35,15 @@ const _sigma = {
   'player_pass_attempts': [1.5, 25.0],
   'player_pass_completions': [1.5, 22.0],
   'player_kicking_points': [0.8, 8.0],
+  'player_rush_attempts': [1.5, 30.0],
+  'player_longest_reception': [4.0, 90.0],
+  'player_longest_rush': [4.0, 90.0],
 };
 const _lambda = {
   'player_pass_tds': [0.05, 6.0],
   'player_receptions': [0.2, 15.0],
   'player_field_goals': [0.2, 6.0],
+  'player_tackles_assists': [0.5, 20.0],
 };
 
 double _erf(double value) {

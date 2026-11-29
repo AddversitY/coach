@@ -69,13 +69,19 @@ FANDUEL_TABS = ('passing-props', 'rushing-props', 'receiving-props', 'td-scorer-
 UNMAPPED_LABELS = {}
 
 
+_PERIOD_SUFFIX = re.compile(r'(?i)^(including overtime|inc\.?\s*ot|regular time)$')
+
+
 def _note_unmapped(book, label):
     label = re.sub(r'\s+', ' ', str(label or '')).strip()
     if not label:
         return
-    # Drop the player's name from "Name - Market" so labels group by market.
+    # Drop a leading player name ("Joe Smith - Longest Field Goal"). Keep the
+    # full Kambi label when the suffix is only a period, such as Including Overtime.
     if ' - ' in label:
-        label = label.split(' - ', 1)[1]
+        left, right = label.split(' - ', 1)
+        if not _PERIOD_SUFFIX.match(right.strip()):
+            label = right
     key = f'{book}: {label[:80]}'
     UNMAPPED_LABELS[key] = UNMAPPED_LABELS.get(key, 0) + 1
 
@@ -433,9 +439,22 @@ def parse_bovada(payload, now=None):
                         if str(outcome.get('status') or 'O').upper() in ('S', 'SUSPENDED', 'CLOSED'):
                             continue
                         side = outcome.get('description') or ''
+                        price = outcome.get('price') or {}
+                        if kind == 'player_anytime_td':
+                            who = side if side not in ('Yes', 'No', 'Over', 'Under') else player
+                            if side in ('No', 'Under') or not _one_player(who):
+                                continue
+                            row = _row(
+                                'bovada', 'bovada-public', str(event.get('id')),
+                                kickoff, away, home, kind, 'Yes', who, 0.5,
+                                price_history._number(price.get('decimal')),
+                                now,
+                            )
+                            if row:
+                                rows.append(row)
+                            continue
                         if side not in ('Over', 'Under'):
                             continue
-                        price = outcome.get('price') or {}
                         row = _row(
                             'bovada', 'bovada-public', str(event.get('id')),
                             kickoff, away, home, kind, side, player,
@@ -448,27 +467,69 @@ def parse_bovada(payload, now=None):
     return select_main_lines(rows)
 
 
-def _kambi_market(label):
+def prop_kind(label):
+    """Map a book market name to a Coach player-prop key, or None if unclear."""
     text = re.sub(r'\s+', ' ', str(label or '')).strip()
-    lowered = text.lower()
-    if any(word in lowered for word in ('longest', 'quarter', 'half', 'most ')):
+    lowered = re.sub(r'^alternate\s+', '', text.lower())
+    if not lowered:
         return None
-    lowered = re.sub(r'^alternate\s+', '', lowered)
+    if any(word in lowered for word in (
+        'quarter', 'half', '1st', '2nd', '3rd', '4th',
+        'first touchdown', 'first td', 'last touchdown', 'last td',
+        'most ', 'combined', 'team total', 'milestone',
+    )):
+        return None
+    if re.search(r'\bto score \d', lowered) or re.search(r'\d\+\s*touchdowns?', lowered):
+        return None
+    if 'longest' in lowered:
+        if 'reception' in lowered:
+            return 'player_longest_reception'
+        if 'rush' in lowered:
+            return 'player_longest_rush'
+        return None
+    if 'tackle' in lowered and 'assist' in lowered:
+        return 'player_tackles_assists'
+    kick = kicker_kind(lowered)
+    if kick:
+        return kick
+    yards = 'yard' in lowered or re.search(r'\byds?\b', lowered)
+    if 'pass' in lowered and yards and 'rush' not in lowered:
+        return 'player_pass_yds'
+    if 'rush' in lowered and yards and 'receiv' not in lowered and 'pass' not in lowered:
+        return 'player_rush_yds'
+    if 'receiv' in lowered and yards:
+        return 'player_reception_yds'
+    if 'reception' in lowered:
+        return 'player_receptions'
+    if 'rush' in lowered and 'attempt' in lowered:
+        return 'player_rush_attempts'
+    if 'attempt' in lowered:
+        return 'player_pass_attempts'
+    if 'completion' in lowered:
+        return 'player_pass_completions'
+    if 'pass' in lowered and ('touchdown' in lowered or re.search(r'\btds?\b', lowered)):
+        return 'player_pass_tds'
+    if 'anytime' in lowered or 'any time' in lowered:
+        return 'player_anytime_td'
+    if re.search(r'\bto score a (td|touchdown)\b', lowered):
+        return 'player_anytime_td'
+    if re.search(r'\b(anytime )?touchdown scorer\b', lowered):
+        return 'player_anytime_td'
     for key, market in KAMBI_MARKETS.items():
         if key.lower() == lowered:
             return market
-    return kicker_kind(lowered)
+    for prefix, market in BOVADA_MARKETS:
+        if text.startswith(prefix) or lowered.startswith(prefix.lower()):
+            return market
+    return None
+
+
+def _kambi_market(label):
+    return prop_kind(label)
 
 
 def _bovada_market(label):
-    text = str(label)
-    if any(word in text for word in ('Longest', '&', 'Most ')):
-        return None
-    cleaned = re.sub(r'(?i)^alternate\s+', '', text)
-    for prefix, market in BOVADA_MARKETS:
-        if cleaned.startswith(prefix):
-            return market
-    return kicker_kind(cleaned)
+    return prop_kind(label)
 
 
 def _bovada_player(label):
@@ -504,9 +565,14 @@ def parse_fanduel_page(payload, now=None):
             name = runner.get('runnerName') or ''
             side = 'Over' if name == 'Over' or name.endswith(' Over') else 'Under' if name == 'Under' or name.endswith(' Under') else None
             if kind == 'player_anytime_td' and side is None:
-                if not _one_player(name):
+                if name in ('Yes', 'No'):
+                    if name == 'No' or not _one_player(player):
+                        continue
+                    side, who, line = 'Yes', player, 0.5
+                elif _one_player(name):
+                    side, who, line = 'Yes', name, 0.5
+                else:
                     continue
-                side, who, line = 'Yes', name, 0.5
             elif side:
                 who, line = player, price_history._number(runner.get('handicap'))
             else:
@@ -553,33 +619,8 @@ def kicker_kind(label):
 
 def _fanduel_market(label):
     text = str(label or '')
-    lowered = text.lower()
-    if any(word in lowered for word in (
-        'longest', 'quarter', 'half', 'most ', 'combined',
-        '1st', '2nd', '3rd', '4th', 'team total',
-    )):
-        return None, ''
     player = text.split(' - ', 1)[0].strip() if ' - ' in text else ''
-    kick = kicker_kind(lowered)
-    if kick:
-        return kick, player
-    if 'pass' in lowered and _mentions_yards(lowered) and 'rush' not in lowered:
-        return 'player_pass_yds', player
-    if 'rush' in lowered and _mentions_yards(lowered) and 'receiv' not in lowered and 'pass' not in lowered:
-        return 'player_rush_yds', player
-    if 'receiv' in lowered and _mentions_yards(lowered):
-        return 'player_reception_yds', player
-    if 'reception' in lowered:
-        return 'player_receptions', player
-    if 'pass' in lowered and 'attempt' in lowered:
-        return 'player_pass_attempts', player
-    if 'completion' in lowered:
-        return 'player_pass_completions', player
-    if 'pass' in lowered and ('touchdown' in lowered or re.search(r'\btds?\b', lowered)):
-        return 'player_pass_tds', player
-    if 'any time' in lowered or 'anytime' in lowered:
-        return 'player_anytime_td', player
-    return None, ''
+    return prop_kind(text), player
 
 
 def _json(body):

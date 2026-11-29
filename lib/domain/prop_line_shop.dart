@@ -25,6 +25,10 @@ const _twoSided = {
   'player_pass_tds',
   'player_kicking_points',
   'player_field_goals',
+  'player_rush_attempts',
+  'player_longest_reception',
+  'player_longest_rush',
+  'player_tackles_assists',
 };
 
 class PropConsensusRecord {
@@ -87,7 +91,7 @@ class PropConsensusFlag {
 bool asksPropComparison(String question, {bool hasPlayer = false}) {
   final q = question.toLowerCase();
   final prop = RegExp(
-    r'\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?)\b',
+    r'\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?|longest|tackles?|attempts?)\b',
   ).hasMatch(q);
   if (!prop) return false;
   if (hasPlayer) return true;
@@ -116,12 +120,27 @@ String? marketFromQuestion(String question) {
     return 'player_kicking_points';
   }
   if (text.contains('field goal')) return 'player_field_goals';
+  if (text.contains('longest') && text.contains('reception')) {
+    return 'player_longest_reception';
+  }
+  if (text.contains('longest') && text.contains('rush')) {
+    return 'player_longest_rush';
+  }
+  if (text.contains('tackle') && text.contains('assist')) {
+    return 'player_tackles_assists';
+  }
   if (text.contains('reception') && !text.contains('yard')) {
     return 'player_receptions';
   }
   if (text.contains('receiving')) return 'player_reception_yds';
+  if (text.contains('rush') && text.contains('attempt')) {
+    return 'player_rush_attempts';
+  }
   if (text.contains('rush')) return 'player_rush_yds';
-  if (text.contains('anytime')) return 'player_anytime_td';
+  if (text.contains('anytime') ||
+      RegExp(r'\bto score a (td|touchdown)\b').hasMatch(text)) {
+    return 'player_anytime_td';
+  }
   if (text.contains('attempt')) return 'player_pass_attempts';
   if (text.contains('completion')) return 'player_pass_completions';
   if (text.contains('touchdown') || RegExp(r'\btds?\b').hasMatch(text)) {
