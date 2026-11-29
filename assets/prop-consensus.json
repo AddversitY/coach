@@ -16,14 +16,25 @@
   },
   "summary": {
     "clv": {
-      "n": 0,
-      "mean": null,
-      "low": null,
-      "high": null
+      "n": 3,
+      "mean": 0.1041,
+      "low": 0.0564,
+      "high": 0.1519
     },
     "passes": false,
-    "reason": "only 0 scored bets; 200 are needed",
-    "byAngle": {}
+    "reason": "only 3 scored bets; 200 are needed",
+    "byAngle": {
+      "prop-consensus": {
+        "clv": {
+          "n": 3,
+          "mean": 0.1041,
+          "low": 0.0564,
+          "high": 0.1519
+        },
+        "passes": false,
+        "reason": "only 3 scored bets; 200 are needed"
+      }
+    }
   },
   "alerts": [
     {
@@ -50,7 +61,9 @@
         "fairChance": 0.3498,
         "consensusBooks": 5,
         "edge": 0.0425
-      }
+      },
+      "clv": 0.1664,
+      "clvReference": "book consensus"
     },
     {
       "away": "NYJ",
@@ -76,24 +89,54 @@
         "fairChance": 0.3567,
         "consensusBooks": 5,
         "edge": 0.0344
-      }
+      },
+      "clv": 0.1229,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "BAL",
+      "home": "HOU",
+      "kickoff": "2026-11-29T18:00:00Z",
+      "player": "C.J. Stroud",
+      "market": "player_pass_tds",
+      "side": "under",
+      "line": 1.5,
+      "book": "draftkings",
+      "angle": "prop-consensus",
+      "signal": "prop-consensus",
+      "checkedAt": "2026-11-29T20:22:12.137499Z",
+      "bet": {
+        "market": "player_pass_tds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "draftkings",
+        "decimal": 2.74,
+        "priceAt": "2026-11-29T17:41:02Z",
+        "player": "C.J. Stroud",
+        "fairChance": 0.3786,
+        "consensusBooks": 4,
+        "edge": 0.0375
+      },
+      "clv": 0.0231,
+      "clvReference": "book consensus"
     }
   ],
   "current": [
     {
-      "book": "bovada",
-      "player": "Kyle McCord",
+      "book": "draftkings",
+      "player": "C.J. Stroud",
       "market": "player_pass_tds",
       "outcome": "Under",
-      "line": 0.5,
-      "decimal": 2.9,
-      "fairChance": 0.3567,
-      "books": 5,
-      "at": "2026-11-29T01:02:41.427Z",
-      "away": "NYJ",
-      "home": "MIA",
+      "line": 1.5,
+      "decimal": 2.74,
+      "fairChance": 0.3786,
+      "books": 4,
+      "at": "2026-11-29T17:41:02Z",
+      "away": "BAL",
+      "home": "HOU",
       "kickoff": "2026-11-29T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-11-29T11:48:13.851186Z"
+  "checkedAt": "2026-11-29T20:22:12.137499Z"
 }
