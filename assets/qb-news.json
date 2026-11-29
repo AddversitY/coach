@@ -23,7 +23,8 @@
     "line": -3.0,
     "book": "ballybet",
     "decimal": 1.93
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-11-23T21:15:34.904321Z",
@@ -47,7 +48,8 @@
     "line": -1.0,
     "book": "betmgm",
     "decimal": 1.93
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-11-28T03:16:01.633328Z",
@@ -71,7 +73,8 @@
     "line": 3.0,
     "book": "betmgm",
     "decimal": 1.89
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-11-28T03:16:01.633328Z",
@@ -95,7 +98,8 @@
     "line": -1.5,
     "book": "fanduel",
     "decimal": 1.91
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-11-28T19:54:27.657584Z",
@@ -187,7 +191,7 @@
    "group": "RB",
    "rating": 97,
    "status": "Out",
-   "reportedAt": "2026-11-27T00:01Z",
+   "reportedAt": "2026-11-29T20:10Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -217,7 +221,7 @@
    "group": "DL",
    "rating": 78,
    "status": "Out",
-   "reportedAt": "2026-11-28T01:49Z",
+   "reportedAt": "2026-11-29T20:03Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -287,7 +291,7 @@
    "group": "WR",
    "rating": 67,
    "status": "Out",
-   "reportedAt": "2026-11-27T23:00Z",
+   "reportedAt": "2026-11-29T20:00Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -337,7 +341,7 @@
    "group": "OL",
    "rating": 52,
    "status": "Out",
-   "reportedAt": "2026-11-29T16:36Z",
+   "reportedAt": "2026-11-29T17:06Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -347,7 +351,7 @@
    "group": "OL",
    "rating": 42,
    "status": "Out",
-   "reportedAt": "2026-11-29T16:36Z",
+   "reportedAt": "2026-11-29T17:09Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -387,7 +391,7 @@
    "group": "OL",
    "rating": 68,
    "status": "Out",
-   "reportedAt": "2026-11-26T00:44Z",
+   "reportedAt": "2026-11-29T20:03Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -397,7 +401,7 @@
    "group": "OL",
    "rating": 83,
    "status": "Out",
-   "reportedAt": "2026-11-26T00:47Z",
+   "reportedAt": "2026-11-29T20:03Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -467,7 +471,7 @@
    "group": "CB",
    "rating": 91,
    "status": "Out",
-   "reportedAt": "2026-11-27T23:50Z",
+   "reportedAt": "2026-11-29T19:59Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -478,6 +482,16 @@
    "rating": 89,
    "status": "Injured Reserve",
    "reportedAt": "2026-11-25T00:42Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "LAC",
+   "player": "Tarheeb Still",
+   "group": "CB",
+   "rating": 69,
+   "status": "Out",
+   "reportedAt": "2026-11-29T19:50Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -502,22 +516,22 @@
    "expectedLineMovePoints": 0.23
   },
   {
-   "team": "DAL",
-   "player": "DaRon Bland",
-   "group": "CB",
-   "rating": 53,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-11-23T21:40Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.23
+   "team": "HOU",
+   "player": "Will Anderson Jr.",
+   "group": "DL",
+   "rating": 99,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T21:49Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
   },
   {
-   "team": "NE",
-   "player": "Christian Barmore",
+   "team": "NYJ",
+   "player": "David Bailey",
    "group": "DL",
-   "rating": 93,
+   "rating": 67,
    "status": "Questionable",
-   "reportedAt": "2026-11-28T01:58Z",
+   "reportedAt": "2026-11-29T21:42Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -538,6 +552,16 @@
    "rating": 91,
    "status": "Questionable",
    "reportedAt": "2026-11-29T15:56Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "MIA",
+   "player": "Malik Washington",
+   "group": "WR",
+   "rating": 74,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T20:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -577,7 +601,7 @@
    "group": "LB",
    "rating": 71,
    "status": "Out",
-   "reportedAt": "2026-11-28T01:08Z",
+   "reportedAt": "2026-11-29T19:37Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -592,16 +616,6 @@
    "expectedLineMovePoints": 0.11
   },
   {
-   "team": "NE",
-   "player": "Alijah Vera-Tucker",
-   "group": "OL",
-   "rating": 72,
-   "status": "Questionable",
-   "reportedAt": "2026-11-29T01:43Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "KC",
    "player": "Trey Smith",
    "group": "OL",
@@ -612,22 +626,52 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "WAS",
-   "player": "Lucas Patrick",
-   "group": "OL",
-   "rating": 52,
-   "status": "Questionable",
-   "reportedAt": "2026-11-29T16:47Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "CLE",
    "player": "Austin Barber",
    "group": "OL",
    "rating": 50,
    "status": "Questionable",
    "reportedAt": "2026-11-28T02:28Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "HOU",
+   "player": "Ed Ingram",
+   "group": "OL",
+   "rating": 91,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T22:42Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "MIA",
+   "player": "Austin Jackson",
+   "group": "OL",
+   "rating": 48,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T20:04Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "LAC",
+   "player": "Logan Taylor",
+   "group": "OL",
+   "rating": 53,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T22:23Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "JAX",
+   "player": "Walker Little",
+   "group": "OL",
+   "rating": 81,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T20:29Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -652,6 +696,16 @@
    "expectedLineMovePoints": 0.06
   },
   {
+   "team": "JAX",
+   "player": "Jarrian Jones",
+   "group": "CB",
+   "rating": 91,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T20:37Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.06
+  },
+  {
    "team": "PHI",
    "player": "Cooper DeJean",
    "group": "CB",
@@ -662,32 +716,32 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "LAC",
-   "player": "Tarheeb Still",
+   "team": "NO",
+   "player": "Quincy Riley",
    "group": "CB",
-   "rating": 69,
+   "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-11-28T01:22Z",
+   "reportedAt": "2026-11-29T19:48Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "LAC",
-   "player": "Tuli Tuipulotu",
-   "group": "LB",
-   "rating": 80,
+   "team": "TEN",
+   "player": "Alontae Taylor",
+   "group": "CB",
+   "rating": 65,
    "status": "Questionable",
-   "reportedAt": "2026-11-28T01:31Z",
+   "reportedAt": "2026-11-29T20:37Z",
    "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
+   "expectedLineMovePoints": 0.06
   },
   {
-   "team": "SF",
-   "player": "Dre Greenlaw",
+   "team": "HOU",
+   "player": "Jake Hansen",
    "group": "LB",
-   "rating": 71,
+   "rating": 62,
    "status": "Questionable",
-   "reportedAt": "2026-11-28T01:50Z",
+   "reportedAt": "2026-11-29T19:43Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -698,6 +752,16 @@
    "rating": 91,
    "status": "Questionable",
    "reportedAt": "2026-11-27T02:30Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.02
+  },
+  {
+   "team": "JAX",
+   "player": "Brenton Strange",
+   "group": "TE",
+   "rating": 89,
+   "status": "Questionable",
+   "reportedAt": "2026-11-29T21:02Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -734,36 +798,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-11-29T17:13:27.379773Z"
+  "checkedAt": "2026-11-29T23:11:55.549850Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-11-29T17:13:27.379773Z",
-   "team": "SF",
-   "starter": "Brock Purdy",
-   "status": "Out",
-   "reportedAt": "2026-11-29T15:14Z",
-   "backup": null,
-   "starterRating": 98,
-   "backupRating": null,
-   "away": "SEA",
-   "home": "SF",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "homeSpreadBeforeReport": 1.0,
-   "homeSpreadNow": 1.0,
-   "priceAt": "2026-11-29T11:47:12.732437Z",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Seattle Seahawks",
-    "line": -1.0,
-    "book": "betmgm",
-    "decimal": 1.91
-   }
-  },
-  {
-   "loggedAt": "2026-11-29T17:13:27.379773Z",
+   "loggedAt": "2026-11-29T23:11:55.549850Z",
    "team": "SF",
    "starter": "Brock Purdy",
    "status": "Out",
@@ -787,42 +827,18 @@
    }
   },
   {
-   "loggedAt": "2026-11-29T17:13:27.379773Z",
+   "loggedAt": "2026-11-29T23:11:55.549850Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
-   "reportedAt": "2026-11-23T20:26Z",
-   "backup": null,
-   "starterRating": 86,
-   "backupRating": null,
-   "away": "NE",
-   "home": "LAC",
-   "kickoff": "2026-11-29T21:05:00Z",
-   "homeSpreadBeforeReport": -1.5,
-   "homeSpreadNow": 3.5,
-   "priceAt": "2026-11-29T11:47:12.732437Z",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Los Angeles Chargers",
-    "line": 3.5,
-    "book": "hardrockbet",
-    "decimal": 1.87
-   }
-  },
-  {
-   "loggedAt": "2026-11-29T17:13:27.379773Z",
-   "team": "NE",
-   "starter": "Drake Maye",
-   "status": "Out",
-   "reportedAt": "2026-11-23T20:26Z",
+   "reportedAt": "2026-11-29T19:42Z",
    "backup": null,
    "starterRating": 86,
    "backupRating": null,
    "away": "BUF",
    "home": "NE",
    "kickoff": "2026-12-06T21:25:00Z",
-   "homeSpreadBeforeReport": null,
+   "homeSpreadBeforeReport": 12.5,
    "homeSpreadNow": 12.5,
    "priceAt": "2026-11-29T11:47:12.732437Z",
    "bet": {
@@ -835,35 +851,11 @@
    }
   },
   {
-   "loggedAt": "2026-11-29T17:13:27.379773Z",
+   "loggedAt": "2026-11-29T23:11:55.549850Z",
    "team": "LAC",
    "starter": "Justin Herbert",
    "status": "Out",
-   "reportedAt": "2026-11-27T22:24Z",
-   "backup": null,
-   "starterRating": 60,
-   "backupRating": null,
-   "away": "NE",
-   "home": "LAC",
-   "kickoff": "2026-11-29T21:05:00Z",
-   "homeSpreadBeforeReport": 1.75,
-   "homeSpreadNow": 3.5,
-   "priceAt": "2026-11-29T11:47:12.732437Z",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "New England Patriots",
-    "line": -3.0,
-    "book": "fanduel",
-    "decimal": 1.86
-   }
-  },
-  {
-   "loggedAt": "2026-11-29T17:13:27.379773Z",
-   "team": "LAC",
-   "starter": "Justin Herbert",
-   "status": "Out",
-   "reportedAt": "2026-11-27T22:24Z",
+   "reportedAt": "2026-11-29T19:37Z",
    "backup": null,
    "starterRating": 60,
    "backupRating": null,
