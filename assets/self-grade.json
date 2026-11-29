@@ -1,6 +1,6 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-11-28T21:52:21.709029Z",
+  "updatedAt": "2026-11-29T02:56:57.677977Z",
   "propCloses": 861,
   "realCloseGate": 1000,
   "sources": [
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "586 new prices, 568 with a player id",
-      "checkedAt": "2026-11-28T21:52:05.172450Z"
+      "detail": "117 new prices, 114 with a player id",
+      "checkedAt": "2026-11-29T02:56:43.740621Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "1366 new prices, 1366 with a player id",
-      "checkedAt": "2026-11-28T21:52:04.165952Z"
+      "detail": "199 new prices, 175 with a player id",
+      "checkedAt": "2026-11-29T02:56:43.414357Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "1000 new prices, 1038 with a player id",
-      "checkedAt": "2026-11-28T21:52:07.014231Z"
+      "detail": "100 new prices, 108 with a player id",
+      "checkedAt": "2026-11-29T02:56:44.059929Z"
     },
     {
       "source": "hardrock-public",
@@ -73,8 +73,8 @@
     {
       "source": "the-odds-api-dense",
       "status": "ok",
-      "detail": "792 game prices, 3 credits",
-      "checkedAt": "2026-11-28T21:52:21.711138Z"
+      "detail": "804 game prices, 3 credits",
+      "checkedAt": "2026-11-29T02:56:57.679860Z"
     },
     {
       "source": "the-odds-api-props",
@@ -180,10 +180,58 @@
       "clvSum": null,
       "clvCount": 0
     },
+    "player_rush_attempts": {
+      "market": "player_rush_attempts",
+      "label": "rush attempt props",
+      "savedPrices": 0,
+      "cards": 0,
+      "graded": 0,
+      "hits": 0,
+      "pushes": 0,
+      "chanceSum": null,
+      "clvSum": null,
+      "clvCount": 0
+    },
+    "player_longest_reception": {
+      "market": "player_longest_reception",
+      "label": "longest reception props",
+      "savedPrices": 0,
+      "cards": 0,
+      "graded": 0,
+      "hits": 0,
+      "pushes": 0,
+      "chanceSum": null,
+      "clvSum": null,
+      "clvCount": 0
+    },
+    "player_longest_rush": {
+      "market": "player_longest_rush",
+      "label": "longest rush props",
+      "savedPrices": 0,
+      "cards": 0,
+      "graded": 0,
+      "hits": 0,
+      "pushes": 0,
+      "chanceSum": null,
+      "clvSum": null,
+      "clvCount": 0
+    },
+    "player_tackles_assists": {
+      "market": "player_tackles_assists",
+      "label": "tackles and assists props",
+      "savedPrices": 0,
+      "cards": 0,
+      "graded": 0,
+      "hits": 0,
+      "pushes": 0,
+      "chanceSum": null,
+      "clvSum": null,
+      "clvCount": 0
+    },
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 4386,
+      "savedPrices": 4654,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -195,7 +243,7 @@
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 4392,
+      "savedPrices": 4660,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -207,7 +255,7 @@
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 4388,
+      "savedPrices": 4656,
       "cards": 0,
       "graded": 0,
       "hits": 0,

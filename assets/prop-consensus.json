@@ -51,23 +51,49 @@
         "consensusBooks": 5,
         "edge": 0.0425
       }
+    },
+    {
+      "away": "NYJ",
+      "home": "MIA",
+      "kickoff": "2026-11-29T18:00:00Z",
+      "player": "Kyle McCord",
+      "market": "player_pass_tds",
+      "side": "under",
+      "line": 0.5,
+      "book": "bovada",
+      "angle": "prop-consensus",
+      "signal": "prop-consensus",
+      "checkedAt": "2026-11-29T02:57:02.835345Z",
+      "bet": {
+        "market": "player_pass_tds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 0.5,
+        "book": "bovada",
+        "decimal": 2.9,
+        "priceAt": "2026-11-29T01:02:41.427Z",
+        "player": "Kyle McCord",
+        "fairChance": 0.3567,
+        "consensusBooks": 5,
+        "edge": 0.0344
+      }
     }
   ],
   "current": [
     {
-      "book": "fanduel",
+      "book": "bovada",
       "player": "Kyle McCord",
       "market": "player_pass_tds",
       "outcome": "Under",
       "line": 0.5,
-      "decimal": 2.98,
-      "fairChance": 0.3498,
+      "decimal": 2.9,
+      "fairChance": 0.3567,
       "books": 5,
-      "at": "2026-11-28T17:58:43.542Z",
+      "at": "2026-11-29T01:02:41.427Z",
       "away": "NYJ",
       "home": "MIA",
-      "kickoff": "2026-11-29T18:01:00Z"
+      "kickoff": "2026-11-29T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-11-28T21:52:24.609930Z"
+  "checkedAt": "2026-11-29T02:57:02.835345Z"
 }

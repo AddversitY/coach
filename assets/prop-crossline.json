@@ -81,9 +81,52 @@
         "edge": 0.0393,
         "source": "cross-line"
       }
+    },
+    {
+      "away": "NYJ",
+      "home": "MIA",
+      "kickoff": "2026-11-29T18:00:00Z",
+      "player": "Ollie Gordon II",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 50.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-11-29T02:57:03.166747Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 50.5,
+        "book": "bovada",
+        "decimal": 3.65,
+        "priceAt": "2026-11-29T01:02:41.427Z",
+        "player": "Ollie Gordon II",
+        "fairChance": 0.2868,
+        "books": 5,
+        "edge": 0.0469,
+        "source": "cross-line"
+      }
     }
   ],
   "current": [
+    {
+      "book": "bovada",
+      "player": "Ollie Gordon II",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 50.5,
+      "decimal": 3.65,
+      "fairChance": 0.2868,
+      "books": 5,
+      "source": "cross-line",
+      "at": "2026-11-29T01:02:41.427Z",
+      "away": "NYJ",
+      "home": "MIA",
+      "kickoff": "2026-11-29T18:00:00Z"
+    },
     {
       "book": "betrivers",
       "player": "Jonathan Taylor",
@@ -91,10 +134,10 @@
       "outcome": "Under",
       "line": 76.5,
       "decimal": 1.85,
-      "fairChance": 0.5621,
+      "fairChance": 0.5639,
       "books": 5,
       "source": "cross-line",
-      "at": "2026-11-28T21:40:51.443Z",
+      "at": "2026-11-29T01:09:02.667Z",
       "away": "NYG",
       "home": "IND",
       "kickoff": "2026-11-29T18:00:00Z"
@@ -106,7 +149,7 @@
       "outcome": "Over",
       "line": 66.5,
       "decimal": 1.87,
-      "fairChance": 0.5558,
+      "fairChance": 0.554,
       "books": 5,
       "source": "cross-line",
       "at": "2026-11-28T18:40:43Z",
@@ -115,5 +158,5 @@
       "kickoff": "2026-11-29T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-11-28T21:52:24.926028Z"
+  "checkedAt": "2026-11-29T02:57:03.166747Z"
 }
