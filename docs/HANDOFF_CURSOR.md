@@ -273,6 +273,16 @@ Totals, 2025: n=180, Brier 0.2511 vs 0.25, log loss 0.6954 vs 0.6931, does not b
 
 Saved price history through the current file has no kicker rows. Collectors now keep a posted "kicking points" or "field goals made" price (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script) and the prop comparison can read it. A longest-field-goal label is not that market. Until a book posts one, the kicker price is unavailable.
 
+## Feature gate (November 29, 2026)
+
+Player efficiency, injuries, rest, and weather were scored one at a time in `tools/feature_gate.py`. The write-up is `research/feature-registry.json`. This is a comparison, not a pick. A feature is promoted only when Brier and log loss both beat the closing no-vig chance in 2025 and in 2026. Closing-line value is unavailable, so nothing is a betting signal.
+
+`travel_zones` is the only promotion. 2025 win n=271, Brier 0.21208 against 0.21214, log loss 0.60923 against 0.60938. 2025 cover n=271, Brier 0.24925 against 0.24959, log loss 0.69164 against 0.69232. 2026 win n=166, Brier 0.21369 against 0.21421, log loss 0.617 against 0.61782. 2026 cover n=160, Brier 0.24864 against 0.25025, log loss 0.69035 against 0.69365. The stored weight is -0.0544322 on the closing win chance (mean 0.08701186, scale 1.57739165, 1232 completed rows). It is not added on top of Coach's Line, which already has a travel term. The card number is unchanged.
+
+Every other feature was rejected. Yards after contact and charted yards per route are unavailable: those columns are not in the free play-by-play files. 2025 prop closes are unavailable in the saved prop file. The full table is in the registry.
+
+Required inputs, 2025: 272 played games, injury 272 available, rest 272 available, weather 180 available and 92 neutral, none unavailable. 2026: 168 played games, injury 168 available, rest 167 available and 1 unavailable (`2026_11_MIN_SF`, Estadio Banorte is not in the stadium list), weather 115 available, 52 neutral, 1 unavailable (same game). A missing input widens the shown band from 13 to 14.95 and does not change the served chance.
+
 ## Next steps (in order)
 
 1. Fix the 2 failing tests in `hosting/answer-quality.test.mjs`.

@@ -139,6 +139,26 @@ List<double> scaleAndCap(List<double> parts, List<double> scales, double cap) {
   return scaled;
 }
 
+/// Log-odds change for a feature the gate scored against the closing chance.
+///
+/// `travel_zones` is the one name this list currently holds. The shift is
+/// `beta * (value - mean) / scale`. It is not added on top of Coach's Line.
+/// That line already has its own travel points, and the two were not tested together.
+double closeFeatureLogit(
+  String feature,
+  double? value,
+  double? beta,
+  double? mean,
+  double? scale,
+) {
+  const travelZones = 'travel_zones';
+  if (feature != travelZones || value == null || beta == null || mean == null || scale == null) {
+    return 0;
+  }
+  if (scale == 0) return 0;
+  return beta * ((value - mean) / scale);
+}
+
 double shiftedProbability(double? marketProbability, double deltaPoints, double sigma) {
   if (sigma <= 0) throw ArgumentError('sigma must be positive.');
   final base = (marketProbability ?? 0.5).clamp(0.02, 0.98).toDouble();

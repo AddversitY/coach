@@ -41,6 +41,11 @@ jobs:
       - name: Test the rating math and the walk-forward split
         run: python -m unittest discover -s model -t model
 
+      - name: Reject an unpromoted feature in production
+        run: |
+          python -m unittest discover -s tools -p 'test_feature_gate.py' -t tools
+          python tools/feature_gate.py --check
+
       - name: Train from a clean checkout
         run: python model/train.py
 

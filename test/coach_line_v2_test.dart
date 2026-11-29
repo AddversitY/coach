@@ -9,6 +9,12 @@ void main() {
     expect(normalCdf(-1), closeTo(1 - normalCdf(1), 1e-9));
   });
 
+  test('travel_zones log-odds use the stored scale and nothing else', () {
+    expect(closeFeatureLogit('travel_zones', 2, -0.5, 0, 1), closeTo(-1, 1e-9));
+    expect(closeFeatureLogit('qb_epa_diff', 2, -0.5, 0, 1), 0);
+    expect(closeFeatureLogit('travel_zones', null, -0.5, 0, 1), 0);
+  });
+
   test('a zero residual leaves the market chance where it was', () {
     expect(shiftedProbability(0.53, 0, 13), closeTo(0.53, 1e-6));
     expect(shiftedProbability(null, 0, 13), closeTo(0.5, 1e-6));

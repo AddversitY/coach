@@ -555,6 +555,129 @@ def _planned_qb(
     return LiveQb(starter_id, starter_name or starter_id, BACKUP_EPA, 0.0)
 
 
+def _gated_features() -> dict:
+    from production_features import publication_block
+
+    return publication_block()
+
+
+def _required_slate(schedule, forecasts, snaps, outs, live) -> dict:
+    """Injury, rest, and weather for the next slate. A gap is marked unavailable."""
+    from required_inputs import injury_weeks_in_file, rest_days, slate_from_parts, team_injury_points, travel_zones
+    from weather import STADIUMS, open_roof
+    from nfl_model_v2 import names_match
+
+    frame = schedule[(schedule["game_type"] == "REG") & schedule["home_score"].isna()]
+    if frame.empty:
+        return slate_from_parts([])
+    season = int(frame["season"].min())
+    week = int(frame.loc[frame["season"] == season, "week"].min())
+    slate = frame[(frame["season"] == season) & (frame["week"] == week)]
+    last_played: dict[str, date] = {}
+    played = schedule[schedule["home_score"].notna()]
+    for row in played.itertuples(index=False):
+        played_on = row.played_on if isinstance(row.played_on, date) else pd.Timestamp(row.gameday).date()
+        for team in (canon_team(str(row.home_team)), canon_team(str(row.away_team))):
+            previous = last_played.get(team)
+            if previous is None or played_on > previous:
+                last_played[team] = played_on
+    weeks = injury_weeks_in_file(CACHE / f"injuries_{season}.csv")
+    report_ready = weeks is not None and week in weeks
+    snap_rows = [
+        {
+            "season": snap.season,
+            "week": snap.week,
+            "team": snap.team,
+            "name": snap.name,
+            "position": snap.position,
+            "share": snap.snap_share,
+        }
+        for snap in snaps
+    ]
+    out_rows = [
+        {
+            "season": out.season,
+            "week": out.week,
+            "team": out.team,
+            "name": out.name,
+            "position": out.position,
+        }
+        for out in outs
+    ]
+    forecasts_by_pair = {(item.get("home"), item.get("away")): item for item in forecasts}
+    games = []
+    for row in slate.itertuples(index=False):
+        home = canon_team(str(row.home_team))
+        away = canon_team(str(row.away_team))
+        played_on = row.played_on if isinstance(row.played_on, date) else pd.Timestamp(row.gameday).date()
+        forecast = forecasts_by_pair.get((home, away))
+        stadium = "" if pd.isna(getattr(row, "stadium", None)) else str(row.stadium)
+        point = STADIUMS.get(stadium)
+        game_lon = None if point is None else point[1]
+        if forecast and forecast.get("longitude") is not None:
+            game_lon = forecast["longitude"]
+        away_team = live.teams.get(away)
+        zones = travel_zones(game_lon, None if away_team is None else away_team.home_lon)
+        home_points = away_points = None
+        home_qb = away_qb = None
+        if report_ready:
+            home_points = team_injury_points(
+                snap_rows,
+                [out for out in out_rows if out["team"] == home and out["season"] == season and out["week"] == week],
+                home,
+                season,
+                week,
+            )
+            away_points = team_injury_points(
+                snap_rows,
+                [out for out in out_rows if out["team"] == away and out["season"] == season and out["week"] == week],
+                away,
+                season,
+                week,
+            )
+            home_qb = _qb_out(live, home, out_rows, season, week, names_match)
+            away_qb = _qb_out(live, away, out_rows, season, week, names_match)
+        roof = "" if pd.isna(getattr(row, "roof", None)) else str(row.roof)
+        if forecast and open_roof(roof):
+            wind, temp, precip, source = forecast.get("windMph"), forecast.get("tempF"), forecast.get("precipMm"), forecast.get("source")
+        else:
+            wind = temp = precip = source = None
+        games.append(
+            {
+                "game_id": str(row.game_id),
+                "home": home,
+                "away": away,
+                "roof": roof,
+                "wind": wind,
+                "temp": temp,
+                "precip": precip,
+                "weather_source": source,
+                "home_days": rest_days(_number(row.home_rest), last_played.get(home), played_on),
+                "away_days": rest_days(_number(row.away_rest), last_played.get(away), played_on),
+                "zones": zones,
+                "report_ready": report_ready,
+                "home_points": home_points,
+                "away_points": away_points,
+                "home_qb_out": home_qb,
+                "away_qb_out": away_qb,
+            }
+        )
+    return slate_from_parts(games)
+
+
+def _qb_out(live, team: str, outs, season: int, week: int, names_match) -> float | None:
+    side = live.teams.get(team)
+    usual = None if side is None else side.usual
+    if usual is None or not usual.name:
+        return None
+    listed = [
+        out["name"]
+        for out in outs
+        if out["team"] == team and out["season"] == season and out["week"] == week
+    ]
+    return 1.0 if any(names_match(usual.name, name) for name in listed) else 0.0
+
+
 def version_two(schedule, games, v1) -> dict:
     """Fit version 2 on the same completed games and describe the next week."""
     print("Building version 2 features...", flush=True)
@@ -628,6 +751,7 @@ def version_two(schedule, games, v1) -> dict:
     ]
     print("Reading forecasts...", flush=True)
     forecasts = upcoming_forecasts(extra, CACHE / "weather")
+    required = _required_slate(schedule, forecasts, snaps, detailed_outs, live)
     scales = result.scales
     summary = v2_plain(result, adopted, helped)
     block = {
@@ -714,6 +838,8 @@ def version_two(schedule, games, v1) -> dict:
         "teams": teams,
         "players": players,
         "forecasts": forecasts,
+        "gatedFeatures": _gated_features(),
+        "requiredInputs": required,
     }
     print(
         "v2 games",
