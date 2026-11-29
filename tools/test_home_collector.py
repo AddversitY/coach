@@ -231,3 +231,52 @@ class BetMgmParseTests(unittest.TestCase):
         self.assertEqual(home_collector.extra_subcategories(payload), [(1004, 111), (1004, 112)])
         self.assertEqual(home_collector.dk_kind('Field Goals'), 'player_field_goals')
         self.assertEqual(home_collector.dk_kind('Kicking'), 'player_kicking_points')
+
+    def test_rush_attempts_longest_reception_and_tackles_are_mapped(self):
+        self.assertEqual(home_collector.dk_kind('Rushing Attempts O/U'), 'player_rush_attempts')
+        self.assertEqual(home_collector.dk_kind('Rush Attempts O/U'), 'player_rush_attempts')
+        self.assertEqual(home_collector.dk_kind('Longest Reception O/U'), 'player_longest_reception')
+        self.assertEqual(home_collector.dk_kind('Longest Rush'), 'player_longest_rush')
+        self.assertEqual(home_collector.dk_kind('Tackles + Assists O/U'), 'player_tackles_assists')
+        self.assertEqual(home_collector.dk_kind('Tackles and Assists'), 'player_tackles_assists')
+        self.assertEqual(home_collector.dk_kind('Pass Attempts O/U'), 'player_pass_attempts')
+        self.assertIsNone(home_collector.dk_kind('Sacks'))
+        self.assertIsNone(home_collector.dk_kind('First Touchdown Scorer'))
+        payload = {'categories': [{'id': 1005, 'subcategories': [
+            {'id': 201, 'name': 'Rush Attempts O/U'},
+            {'id': 202, 'name': 'Longest Reception O/U'},
+            {'id': 203, 'name': 'Tackles + Assists O/U'},
+            {'id': 204, 'name': 'Sacks'},
+        ]}]}
+        self.assertEqual(home_collector.extra_subcategories(payload), [(1005, 201), (1005, 202), (1005, 203)])
+
+    def test_betmgm_rush_attempts_and_longest_reception_keep_two_sided_lines(self):
+        def market(name, happening, value, options, participant='2'):
+            params = [{'key': 'DecimalValue', 'value': value}, {'key': 'FixtureParticipant', 'value': participant},
+                      {'key': 'Happening', 'value': happening}, {'key': 'Period', 'value': 'FullTime'}]
+            return {'name': {'value': name}, 'status': 'Visible', 'parameters': params, 'options': options}
+
+        def option(label, side, odds):
+            return {'name': {'value': label}, 'price': {'odds': odds}, 'parameters': {'optionTypes': [side]}}
+
+        fixture = self.fixture()
+        fixture['fixtures'][0]['participants'].append({'id': 2, 'name': {'value': 'Tony Pollard'}})
+        fixture['fixtures'][0]['optionMarkets'].extend([
+            market('Tony Pollard - Rushing Attempts', 'RushingAttempt', '14.5', [option('Over 14.5', 'Over', 1.91), option('Under 14.5', 'Under', 1.91)]),
+            market('Tony Pollard to record 15+ rushing attempts', 'RushingAttempt', '15', [option('Yes', 'Over', 2.1)],),
+            market('Carnell Tate - Longest Reception', 'LongestReception', '19.5', [option('Over 19.5', 'Over', 1.9), option('Under 19.5', 'Under', 1.9)], participant='3'),
+        ])
+        fixture['fixtures'][0]['participants'].append({'id': 3, 'name': {'value': 'Carnell Tate'}})
+        # The YesNo rushing-attempt milestone has no MarketSubType in this helper unless added;
+        # parse_betmgm also drops MarketSubType YesNo. Give that milestone the subtype.
+        milestone = fixture['fixtures'][0]['optionMarkets'][-2]
+        milestone['parameters'].append({'key': 'MarketSubType', 'value': 'YesNo'})
+        rows = home_collector.parse_betmgm(fixture, datetime(2026, 11, 28, tzinfo=timezone.utc))
+        got = sorted((r['market'], r['player'], r['outcome'], r['line']) for r in rows if r['market'] in ('player_rush_attempts', 'player_longest_reception'))
+        self.assertEqual(got, [
+            ('player_longest_reception', 'Carnell Tate', 'Over', 19.5),
+            ('player_longest_reception', 'Carnell Tate', 'Under', 19.5),
+            ('player_rush_attempts', 'Tony Pollard', 'Over', 14.5),
+            ('player_rush_attempts', 'Tony Pollard', 'Under', 14.5),
+        ])
+

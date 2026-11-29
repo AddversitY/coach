@@ -19,6 +19,7 @@ const TWO_SIDED = new Set([
   'player_pass_yds', 'player_rush_yds', 'player_reception_yds', 'player_receptions',
   'player_pass_attempts', 'player_pass_completions', 'player_pass_tds',
   'player_kicking_points', 'player_field_goals',
+  'player_rush_attempts', 'player_longest_reception', 'player_longest_rush', 'player_tackles_assists',
 ]);
 const BOOK_NAMES = {
   fanduel: 'FanDuel', bovada: 'Bovada', betrivers: 'BetRivers',
@@ -26,7 +27,7 @@ const BOOK_NAMES = {
 };
 
 export function isPropQuestion(question) {
-  return /\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?)\b/i.test(String(question || ''));
+  return /\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?|longest|tackles?|attempts?)\b/i.test(String(question || ''));
 }
 
 function namesInQuestion(question, names) {
@@ -218,10 +219,14 @@ export function marketFromQuestion(question) {
   const text = String(question || '').toLowerCase();
   if (text.includes('kicking point') || text.includes('kicker point')) return 'player_kicking_points';
   if (text.includes('field goal')) return 'player_field_goals';
+  if (text.includes('longest') && text.includes('reception')) return 'player_longest_reception';
+  if (text.includes('longest') && text.includes('rush')) return 'player_longest_rush';
+  if (text.includes('tackle') && text.includes('assist')) return 'player_tackles_assists';
   if (text.includes('reception') && !text.includes('yard')) return 'player_receptions';
   if (text.includes('receiving')) return 'player_reception_yds';
+  if (text.includes('rush') && text.includes('attempt')) return 'player_rush_attempts';
   if (text.includes('rush')) return 'player_rush_yds';
-  if (text.includes('anytime')) return 'player_anytime_td';
+  if (text.includes('anytime') || /\bto score a (td|touchdown)\b/.test(text)) return 'player_anytime_td';
   if (text.includes('attempt')) return 'player_pass_attempts';
   if (text.includes('completion')) return 'player_pass_completions';
   if (text.includes('touchdown') || /\btds?\b/.test(text)) return 'player_pass_tds';

@@ -161,17 +161,41 @@ export function kickerKind(label) {
   if (lowered.includes('field goals made') || lowered.includes('fg made') || /\bfield goals\b/.test(lowered)) return 'player_field_goals';
   return null;
 }
+export function propKind(label) {
+  const text = String(label || '').replace(/\s+/g, ' ').trim();
+  const lowered = text.toLowerCase().replace(/^alternate\s+/, '');
+  if (!lowered) return null;
+  if (['quarter', 'half', '1st', '2nd', '3rd', '4th', 'first touchdown', 'first td', 'last touchdown', 'last td', 'most ', 'combined', 'team total', 'milestone'].some(word => lowered.includes(word))) return null;
+  if (/\bto score \d/.test(lowered) || /\d\+\s*touchdowns?/.test(lowered)) return null;
+  if (lowered.includes('longest')) {
+    if (lowered.includes('reception')) return 'player_longest_reception';
+    if (lowered.includes('rush')) return 'player_longest_rush';
+    return null;
+  }
+  if (lowered.includes('tackle') && lowered.includes('assist')) return 'player_tackles_assists';
+  const kick = kickerKind(lowered);
+  if (kick) return kick;
+  const yards = lowered.includes('yard') || /\byds?\b/.test(lowered);
+  if (lowered.includes('pass') && yards && !lowered.includes('rush')) return 'player_pass_yds';
+  if (lowered.includes('rush') && yards && !lowered.includes('receiv') && !lowered.includes('pass')) return 'player_rush_yds';
+  if (lowered.includes('receiv') && yards) return 'player_reception_yds';
+  if (lowered.includes('reception')) return 'player_receptions';
+  if (lowered.includes('rush') && lowered.includes('attempt')) return 'player_rush_attempts';
+  if (lowered.includes('attempt')) return 'player_pass_attempts';
+  if (lowered.includes('completion')) return 'player_pass_completions';
+  if (lowered.includes('pass') && (lowered.includes('touchdown') || /\btds?\b/.test(lowered))) return 'player_pass_tds';
+  if (lowered.includes('any time') || lowered.includes('anytime')) return 'player_anytime_td';
+  if (/\bto score a (td|touchdown)\b/.test(lowered)) return 'player_anytime_td';
+  if (/\b(anytime )?touchdown scorer\b/.test(lowered)) return 'player_anytime_td';
+  const kambi = Object.entries(KAMBI).find(([key]) => key.toLowerCase() === lowered)?.[1];
+  if (kambi) return kambi;
+  return BOVADA.find(([prefix]) => text.startsWith(prefix) || lowered.startsWith(prefix.toLowerCase()))?.[1] || null;
+}
 function kambiMarket(label) {
-  const lowered = String(label || '').replace(/\s+/g, ' ').trim().toLowerCase();
-  if (['longest', 'quarter', 'half', 'most '].some(word => lowered.includes(word))) return null;
-  const cleaned = lowered.replace(/^alternate\s+/, '');
-  return Object.entries(KAMBI).find(([key]) => key.toLowerCase() === cleaned)?.[1] || kickerKind(cleaned);
+  return propKind(label);
 }
 function bovadaMarket(label) {
-  const text = String(label);
-  if (['Longest', '&', 'Most '].some(word => text.includes(word))) return null;
-  const cleaned = text.replace(/^alternate\s+/i, '');
-  return BOVADA.find(([prefix]) => cleaned.startsWith(prefix))?.[1] || kickerKind(cleaned);
+  return propKind(label);
 }
 export function parseBovada(payload, now) {
   const rows = [];
@@ -191,6 +215,13 @@ export function parseBovada(payload, now) {
           for (const outcome of market.outcomes || []) {
             if (['S', 'SUSPENDED', 'CLOSED'].includes(String(outcome.status || 'O').toUpperCase())) continue;
             const side = outcome.description || '';
+            if (kind === 'player_anytime_td') {
+              const who = ['Yes', 'No', 'Over', 'Under'].includes(side) ? player : side;
+              if (side === 'No' || side === 'Under' || !onePlayer(who)) continue;
+              const kept = row('bovada', event.id, iso(event.startTime), away, home, kind, 'Yes', who, 0.5, num(outcome.price?.decimal), now);
+              if (kept) rows.push(kept);
+              continue;
+            }
             if (side !== 'Over' && side !== 'Under') continue;
             const kept = row('bovada', event.id, iso(event.startTime), away, home, kind, side, player, num(outcome.price?.handicap), num(outcome.price?.decimal), now);
             if (kept && kept.line != null) rows.push(kept);
@@ -203,21 +234,8 @@ export function parseBovada(payload, now) {
 }
 function fanduelMarket(label) {
   const text = String(label || '');
-  const lowered = text.toLowerCase();
-  if (['longest', 'quarter', 'half', 'most ', 'combined', '1st', '2nd', '3rd', '4th', 'team total'].some(word => lowered.includes(word))) return [null, ''];
   const player = text.includes(' - ') ? text.split(' - ')[0].trim() : '';
-  const yards = lowered.includes('yard') || /\byds?\b/.test(lowered);
-  const kick = kickerKind(lowered);
-  if (kick) return [kick, player];
-  if (lowered.includes('pass') && yards && !lowered.includes('rush')) return ['player_pass_yds', player];
-  if (lowered.includes('rush') && yards && !lowered.includes('receiv') && !lowered.includes('pass')) return ['player_rush_yds', player];
-  if (lowered.includes('receiv') && yards) return ['player_reception_yds', player];
-  if (lowered.includes('reception')) return ['player_receptions', player];
-  if (lowered.includes('pass') && lowered.includes('attempt')) return ['player_pass_attempts', player];
-  if (lowered.includes('completion')) return ['player_pass_completions', player];
-  if (lowered.includes('pass') && (lowered.includes('touchdown') || /\btds?\b/.test(lowered))) return ['player_pass_tds', player];
-  if (lowered.includes('any time') || lowered.includes('anytime')) return ['player_anytime_td', player];
-  return [null, ''];
+  return [propKind(text), player];
 }
 export function parseFanduelPage(payload, now) {
   const attachments = payload?.attachments || {};
@@ -236,8 +254,12 @@ export function parseFanduelPage(payload, now) {
       const side = name === 'Over' || name.endsWith(' Over') ? 'Over' : name === 'Under' || name.endsWith(' Under') ? 'Under' : null;
       let who, line, outcome;
       if (kind === 'player_anytime_td' && !side) {
-        if (!onePlayer(name)) continue;
-        outcome = 'Yes'; who = name; line = 0.5;
+        if (name === 'Yes' || name === 'No') {
+          if (name === 'No' || !onePlayer(player)) continue;
+          outcome = 'Yes'; who = player; line = 0.5;
+        } else if (onePlayer(name)) {
+          outcome = 'Yes'; who = name; line = 0.5;
+        } else continue;
       } else if (side) { outcome = side; who = player; line = num(runner.handicap); }
       else continue;
       const decimal = num(runner.winRunnerOdds?.trueOdds?.decimalOdds?.decimalOdds);

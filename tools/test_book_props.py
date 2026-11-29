@@ -12,6 +12,7 @@ from book_props import (
     parse_bovada,
     parse_fanduel_page,
     parse_kambi_event,
+    prop_kind,
     select_main_lines,
     load_schedule_text,
 )
@@ -75,8 +76,8 @@ class BookPropTests(unittest.TestCase):
                 }]}],
             }],
         }], NOW)
-        self.assertEqual(len(bovada), 2)
-        self.assertEqual(bovada[0]['market'], 'player_receptions')
+        self.assertEqual(len(bovada), 4)
+        self.assertEqual({row['market'] for row in bovada}, {'player_receptions', 'player_longest_reception'})
         self.assertEqual(bovada[0]['player'], 'Nico Collins')
 
         fanduel = parse_fanduel_page({
@@ -276,9 +277,92 @@ class UnmappedLabelTests(unittest.TestCase):
         book_props.UNMAPPED_LABELS.clear()
         book_props.parse_fanduel_page({'attachments': {
             'events': {'1': {'name': 'A @ B'}},
-            'markets': {'m': {'eventId': '1', 'marketName': 'Joe Smith - Longest Reception', 'runners': []}},
+            'markets': {'m': {'eventId': '1', 'marketName': 'Joe Smith - First Touchdown Scorer', 'runners': []}},
         }})
-        self.assertEqual(book_props.UNMAPPED_LABELS, {'fanduel: Longest Reception': 1})
+        self.assertEqual(book_props.UNMAPPED_LABELS, {'fanduel: First Touchdown Scorer': 1})
         document = book_props.coverage_document({'observations': [], 'sources': []})
         self.assertEqual(document['unmappedMarketLabels'][0]['count'], 1)
         book_props.UNMAPPED_LABELS.clear()
+
+class NewlyMappedPropTests(unittest.TestCase):
+    def test_unambiguous_labels_map_and_period_markets_stay_out(self):
+        self.assertEqual(prop_kind('Total Rushing Attempts by the Player - Including Overtime'), 'player_rush_attempts')
+        self.assertEqual(prop_kind('Total Tackles and Assists by the Player - Including Overtime'), 'player_tackles_assists')
+        self.assertEqual(prop_kind('Longest Reception by the Player - Including Overtime'), 'player_longest_reception')
+        self.assertEqual(prop_kind('Longest Rush O/U - Bijan Robinson'), 'player_longest_rush')
+        self.assertEqual(prop_kind('Anytime Touchdown Scorer'), 'player_anytime_td')
+        self.assertEqual(prop_kind('Joe Burrow - To Score a TD'), 'player_anytime_td')
+        self.assertEqual(prop_kind('Rushing Attempts O/U'), 'player_rush_attempts')
+        self.assertIsNone(prop_kind('Player to score a touchdown in the 1st half'))
+        self.assertIsNone(prop_kind('First Touchdown Scorer'))
+        self.assertIsNone(prop_kind('To Score 2+ Touchdowns'))
+        self.assertIsNone(prop_kind('Longest Field Goal'))
+        self.assertIsNone(prop_kind('Passing Rushing Yards'))
+        self.assertEqual(prop_kind('Pass Attempts O/U'), 'player_pass_attempts')
+
+    def test_kambi_overtime_suffix_is_kept_on_unmapped_labels(self):
+        import book_props
+        book_props.UNMAPPED_LABELS.clear()
+        book_props.parse_kambi_event({
+            'events': [{'id': 7, 'start': '2026-11-22T18:00:00Z', 'awayName': 'IND', 'homeName': 'HOU'}],
+            'betOffers': [
+                {'eventId': 7, 'criterion': {'englishLabel': 'Total Interceptions Thrown by the Player - Including Overtime'}, 'outcomes': []},
+                {'eventId': 7, 'criterion': {'englishLabel': 'First Touchdown Scorer'}, 'outcomes': []},
+            ],
+        }, NOW)
+        self.assertEqual(book_props.UNMAPPED_LABELS.get('betrivers: Total Interceptions Thrown by the Player - Including Overtime'), 1)
+        self.assertEqual(book_props.UNMAPPED_LABELS.get('betrivers: First Touchdown Scorer'), 1)
+        self.assertNotIn('betrivers: Including Overtime', book_props.UNMAPPED_LABELS)
+        book_props.UNMAPPED_LABELS.clear()
+
+    def test_bovada_anytime_td_and_kambi_new_markets_are_kept(self):
+        bovada = parse_bovada([{
+            'events': [{
+                'id': '1', 'type': 'GAMEEVENT',
+                'description': 'Tennessee Titans @ Jacksonville Jaguars',
+                'startTime': 1795370400000,
+                'displayGroups': [{'markets': [{
+                    'descriptionKey': 'Anytime Touchdown Scorer',
+                    'status': 'O', 'period': {'description': 'Game'},
+                    'outcomes': [
+                        {'description': 'Tony Pollard', 'status': 'O', 'price': {'decimal': '1.80'}},
+                        {'description': 'Tony Pollard or Trevor Lawrence', 'status': 'O', 'price': {'decimal': '1.40'}},
+                    ],
+                }]}],
+            }],
+        }], NOW)
+        self.assertEqual([(row['market'], row['player'], row['line'], row['outcome']) for row in bovada], [
+            ('player_anytime_td', 'Tony Pollard', 0.5, 'Yes'),
+        ])
+
+        rows = parse_kambi_event({
+            'events': [{'id': 7, 'start': '2026-11-22T18:00:00Z', 'awayName': 'TEN', 'homeName': 'JAX'}],
+            'betOffers': [{
+                'eventId': 7,
+                'criterion': {'englishLabel': 'Total Rushing Attempts by the Player - Including Overtime'},
+                'outcomes': [
+                    {'englishLabel': 'Over', 'participant': 'Tony Pollard', 'odds': 1910, 'line': 14500, 'status': 'OPEN'},
+                    {'englishLabel': 'Under', 'participant': 'Tony Pollard', 'odds': 1910, 'line': 14500, 'status': 'OPEN'},
+                ],
+            }],
+        }, NOW)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]['market'], 'player_rush_attempts')
+        self.assertEqual(rows[0]['line'], 14.5)
+
+        fanduel = parse_fanduel_page({
+            'attachments': {
+                'events': {'9': {'name': 'Tennessee Titans @ Jacksonville Jaguars', 'openDate': '2026-11-22T18:00:00Z'}},
+                'markets': {'1': {
+                    'eventId': '9',
+                    'marketName': 'Tony Pollard - To Score a TD',
+                    'runners': [
+                        {'runnerName': 'Yes', 'winRunnerOdds': {'trueOdds': {'decimalOdds': {'decimalOdds': 1.7}}}},
+                    ],
+                }},
+            },
+        }, NOW)
+        self.assertEqual([(row['market'], row['player'], row['outcome']) for row in fanduel], [
+            ('player_anytime_td', 'Tony Pollard', 'Yes'),
+        ])
+

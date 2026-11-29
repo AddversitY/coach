@@ -55,6 +55,12 @@ DK_MARKETS = {
     'Receiving Yards O/U': 'player_reception_yds',
     'Receptions O/U': 'player_receptions',
     'Rushing Yards O/U': 'player_rush_yds',
+    'Rushing Attempts O/U': 'player_rush_attempts',
+    'Rush Attempts O/U': 'player_rush_attempts',
+    'Longest Reception O/U': 'player_longest_reception',
+    'Longest Rush O/U': 'player_longest_rush',
+    'Tackles + Assists O/U': 'player_tackles_assists',
+    'Tackles and Assists O/U': 'player_tackles_assists',
     'Anytime Touchdown Scorer': 'player_anytime_td',
 }
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
@@ -193,35 +199,63 @@ def kicker_kind(label):
     return None
 
 
-def dk_kind(name):
-    """Map a DraftKings market name, including an alternate ladder, to a Coach market."""
-    text = str(name or '').strip()
-    if text in DK_MARKETS:
-        return DK_MARKETS[text]
-    lowered = text.lower()
+def prop_kind(label):
+    """Map a book market name to a Coach player-prop key, or None if unclear."""
+    text = re.sub(r'\s+', ' ', str(label or '')).strip()
+    lowered = re.sub(r'^alternate\s+', '', text.lower())
+    if not lowered:
+        return None
+    if any(word in lowered for word in (
+        'quarter', 'half', '1st', '2nd', '3rd', '4th',
+        'first touchdown', 'first td', 'last touchdown', 'last td',
+        'most ', 'combined', 'team total', 'milestone',
+    )):
+        return None
+    if re.search(r'\bto score \d', lowered) or re.search(r'\d\+\s*touchdowns?', lowered):
+        return None
+    if 'longest' in lowered:
+        if 'reception' in lowered:
+            return 'player_longest_reception'
+        if 'rush' in lowered:
+            return 'player_longest_rush'
+        return None
+    if 'tackle' in lowered and 'assist' in lowered:
+        return 'player_tackles_assists'
     kick = kicker_kind(lowered)
     if kick:
         return kick
-    if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
-        return None
-    yards = 'yard' in lowered
-    if 'anytime' in lowered and 'touchdown' in lowered:
-        return 'player_anytime_td'
+    yards = 'yard' in lowered or re.search(r'\byds?\b', lowered)
     if 'pass' in lowered and yards and 'rush' not in lowered:
         return 'player_pass_yds'
-    if 'rush' in lowered and yards:
+    if 'rush' in lowered and yards and 'receiv' not in lowered and 'pass' not in lowered:
         return 'player_rush_yds'
     if 'receiv' in lowered and yards:
         return 'player_reception_yds'
     if 'reception' in lowered:
         return 'player_receptions'
+    if 'rush' in lowered and 'attempt' in lowered:
+        return 'player_rush_attempts'
     if 'attempt' in lowered:
         return 'player_pass_attempts'
     if 'completion' in lowered:
         return 'player_pass_completions'
     if 'pass' in lowered and ('touchdown' in lowered or re.search(r'\btds?\b', lowered)):
         return 'player_pass_tds'
+    if 'anytime' in lowered or 'any time' in lowered:
+        return 'player_anytime_td'
+    if re.search(r'\bto score a (td|touchdown)\b', lowered):
+        return 'player_anytime_td'
+    if re.search(r'\b(anytime )?touchdown scorer\b', lowered):
+        return 'player_anytime_td'
     return None
+
+
+def dk_kind(name):
+    """Map a DraftKings market name, including an alternate ladder, to a Coach market."""
+    text = str(name or '').strip()
+    if text in DK_MARKETS:
+        return DK_MARKETS[text]
+    return prop_kind(text)
 
 
 def extra_subcategories(payload):
@@ -391,6 +425,9 @@ BM_HAPPENING = {
     'Reception': 'player_receptions', 'RushingYards': 'player_rush_yds',
     'PassAttempt': 'player_pass_attempts', 'TouchdownPass': 'player_pass_tds',
     'PassCompleted': 'player_pass_completions',
+    'RushingAttempt': 'player_rush_attempts',
+    'LongestReception': 'player_longest_reception',
+    'KickingPoint': 'player_kicking_points',
 }
 
 

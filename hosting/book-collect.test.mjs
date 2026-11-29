@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {attachIdentity, collectSlice, dueCohort, kickerKind, mergeObservations, parseBovada, parseFanduelPage, parseKambiEvent, slotsToCapture} from './book-collect.mjs';
+import {attachIdentity, collectSlice, dueCohort, kickerKind, mergeObservations, parseBovada, parseFanduelPage, parseKambiEvent, propKind, slotsToCapture} from './book-collect.mjs';
 
 const NOW = Date.parse('2026-11-21T22:00:00Z');
 
@@ -31,7 +31,8 @@ test('bovada and fanduel keep posted props and drop combos', () => {
       {description: 'Under', status: 'O', price: {handicap: '22.5', decimal: '1.90'}},
     ]},
   ]}]}]}], NOW);
-  assert.equal(bovada.length, 2);
+  assert.equal(bovada.length, 4);
+  assert.deepEqual([...new Set(bovada.map(row => row.market))].sort(), ['player_longest_reception', 'player_receptions']);
   assert.equal(bovada[0].player, 'Nico Collins');
   const fanduel = parseFanduelPage({attachments: {events: {9: {name: 'Indianapolis Colts @ Houston Texans', openDate: '2026-11-22T18:00:00Z'}}, markets: {
     1: {eventId: '9', marketName: 'Nico Collins - Alt Receiving Yds', runners: [{runnerName: 'Over', handicap: 80.5, winRunnerOdds: {trueOdds: {decimalOdds: {decimalOdds: 2.4}}}}]},
@@ -104,3 +105,47 @@ test('fanduel asks for the kicking tab', async () => {
   assert.equal(urls.some(url => url.includes('tab=kicking-props')), true);
   assert.equal(urls.some(url => url.includes('tab=passing-props')), true);
 });
+
+test('unambiguous labels map to new player-prop keys and period markets stay out', () => {
+  assert.equal(propKind('Total Rushing Attempts by the Player - Including Overtime'), 'player_rush_attempts');
+  assert.equal(propKind('Total Tackles and Assists by the Player - Including Overtime'), 'player_tackles_assists');
+  assert.equal(propKind('Longest Reception by the Player - Including Overtime'), 'player_longest_reception');
+  assert.equal(propKind('Longest Rush O/U - Bijan Robinson'), 'player_longest_rush');
+  assert.equal(propKind('Anytime Touchdown Scorer'), 'player_anytime_td');
+  assert.equal(propKind('Joe Burrow - To Score a TD'), 'player_anytime_td');
+  assert.equal(propKind('Pass Attempts O/U'), 'player_pass_attempts');
+  assert.equal(propKind('Rushing Attempts O/U'), 'player_rush_attempts');
+  assert.equal(propKind('First Touchdown Scorer'), null);
+  assert.equal(propKind('To Score 2+ Touchdowns'), null);
+  assert.equal(propKind('Player to score a touchdown in the 1st half'), null);
+  assert.equal(propKind('Longest Field Goal'), null);
+});
+
+test('bovada anytime TD and kambi rush attempts are kept', () => {
+  const bovada = parseBovada([{events: [{id: '1', type: 'GAMEEVENT', description: 'Tennessee Titans @ Jacksonville Jaguars', startTime: 1795370400000, displayGroups: [{markets: [
+    {descriptionKey: 'Anytime Touchdown Scorer', status: 'O', period: {description: 'Game'}, outcomes: [
+      {description: 'Tony Pollard', status: 'O', price: {decimal: '1.80'}},
+      {description: 'Tony Pollard or Trevor Lawrence', status: 'O', price: {decimal: '1.40'}},
+    ]},
+  ]}]}]}], NOW);
+  assert.deepEqual(bovada.map(row => `${row.market}:${row.player}:${row.line}:${row.outcome}`), ['player_anytime_td:Tony Pollard:0.5:Yes']);
+
+  const kambi = parseKambiEvent({
+    events: [{id: 7, start: '2026-11-22T18:00:00Z', awayName: 'TEN', homeName: 'JAX'}],
+    betOffers: [{eventId: 7, criterion: {englishLabel: 'Total Rushing Attempts by the Player - Including Overtime'}, outcomes: [
+      {englishLabel: 'Over', participant: 'Tony Pollard', odds: 1910, line: 14500, status: 'OPEN'},
+      {englishLabel: 'Under', participant: 'Tony Pollard', odds: 1910, line: 14500, status: 'OPEN'},
+    ]}],
+  }, NOW);
+  assert.equal(kambi.length, 2);
+  assert.equal(kambi[0].market, 'player_rush_attempts');
+  assert.equal(kambi[0].line, 14.5);
+
+  const fanduel = parseFanduelPage({attachments: {events: {9: {name: 'Tennessee Titans @ Jacksonville Jaguars', openDate: '2026-11-22T18:00:00Z'}}, markets: {
+    1: {eventId: '9', marketName: 'Tony Pollard - To Score a TD', runners: [
+      {runnerName: 'Yes', winRunnerOdds: {trueOdds: {decimalOdds: {decimalOdds: 1.7}}}},
+    ]},
+  }}}, NOW);
+  assert.deepEqual(fanduel.map(row => `${row.market}:${row.player}:${row.outcome}`), ['player_anytime_td:Tony Pollard:Yes']);
+});
+

@@ -27,6 +27,10 @@ const marketNames = <String, String>{
   'player_receptions': 'Receptions',
   'player_kicking_points': 'Kicking points',
   'player_field_goals': 'Field goals made',
+  'player_rush_attempts': 'Rushing attempts',
+  'player_longest_reception': 'Longest reception',
+  'player_longest_rush': 'Longest rush',
+  'player_tackles_assists': 'Tackles and assists',
 };
 
 class VigFreePrice {
