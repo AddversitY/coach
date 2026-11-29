@@ -1,7 +1,7 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-11-29T02:56:57.677977Z",
-  "propCloses": 861,
+  "updatedAt": "2026-11-29T11:48:11.226689Z",
+  "propCloses": 987,
   "realCloseGate": 1000,
   "sources": [
     {
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "117 new prices, 114 with a player id",
-      "checkedAt": "2026-11-29T02:56:43.740621Z"
+      "detail": "664 new prices, 624 with a player id",
+      "checkedAt": "2026-11-29T11:47:55.983769Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "199 new prices, 175 with a player id",
-      "checkedAt": "2026-11-29T02:56:43.414357Z"
+      "detail": "1501 new prices, 1542 with a player id",
+      "checkedAt": "2026-11-29T11:47:54.941556Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "100 new prices, 108 with a player id",
-      "checkedAt": "2026-11-29T02:56:44.059929Z"
+      "detail": "666 new prices, 690 with a player id",
+      "checkedAt": "2026-11-29T11:47:57.072364Z"
     },
     {
       "source": "hardrock-public",
@@ -79,8 +79,8 @@
     {
       "source": "the-odds-api-props",
       "status": "ok",
-      "detail": "206 player_reception_yds prices, 1 credits",
-      "checkedAt": "2026-11-27T14:12:56.891511Z"
+      "detail": "126 player_receptions prices, 1 credits",
+      "checkedAt": "2026-11-29T11:48:11.229044Z"
     }
   ],
   "markets": {
@@ -123,7 +123,7 @@
     "player_receptions": {
       "market": "player_receptions",
       "label": "reception props",
-      "savedPrices": 198,
+      "savedPrices": 324,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -231,7 +231,7 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 4654,
+      "savedPrices": 4922,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -243,7 +243,7 @@
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 4660,
+      "savedPrices": 4928,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -255,7 +255,7 @@
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 4656,
+      "savedPrices": 4924,
       "cards": 0,
       "graded": 0,
       "hits": 0,

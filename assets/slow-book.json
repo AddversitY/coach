@@ -1817,6 +1817,282 @@
     "priceAt": "2026-11-29T02:56:29.541343Z",
     "player": ""
    }
+  },
+  {
+   "away": "NYG",
+   "home": "IND",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "ballybet",
+   "reference": "consensus",
+   "old": 5.5,
+   "new": 5.0,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Indianapolis Colts",
+    "line": 5.5,
+    "book": "ballybet",
+    "decimal": 1.78,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "betmgm",
+   "reference": "consensus",
+   "old": -14.0,
+   "new": -13.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Tennessee Titans",
+    "line": 14.0,
+    "book": "betmgm",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NYG",
+   "home": "IND",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "betrivers",
+   "reference": "consensus",
+   "old": 4.0,
+   "new": 5.0,
+   "movedAt": "2026-11-21T21:34:18.081016Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New York Giants",
+    "line": -4.0,
+    "book": "betrivers",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": -13.5,
+   "new": -14.0,
+   "movedAt": "2026-11-23T07:14:40.211741Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Jacksonville Jaguars",
+    "line": -13.5,
+    "book": "draftkings",
+    "decimal": 1.93,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "espnbet",
+   "reference": "consensus",
+   "old": -14.0,
+   "new": -13.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Tennessee Titans",
+    "line": 14.0,
+    "book": "espnbet",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NYG",
+   "home": "IND",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "fanduel",
+   "reference": "consensus",
+   "old": 5.5,
+   "new": 5.0,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Indianapolis Colts",
+    "line": 5.5,
+    "book": "fanduel",
+    "decimal": 1.88,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "fanduel",
+   "reference": "consensus",
+   "old": -14.5,
+   "new": -13.5,
+   "movedAt": "2026-11-28T21:51:06.096900Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Tennessee Titans",
+    "line": 14.5,
+    "book": "fanduel",
+    "decimal": 1.83,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "hardrockbet",
+   "reference": "consensus",
+   "old": -14.0,
+   "new": -13.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Tennessee Titans",
+    "line": 14.0,
+    "book": "hardrockbet",
+    "decimal": 1.91,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NYJ",
+   "home": "MIA",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": 40.5,
+   "new": 40.0,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 40.5,
+    "book": "draftkings",
+    "decimal": 1.85,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "betmgm",
+   "reference": "consensus",
+   "old": 3.0,
+   "new": 3.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New England Patriots",
+    "line": -3.0,
+    "book": "betmgm",
+    "decimal": 1.85,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": 3.0,
+   "new": 3.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New England Patriots",
+    "line": -3.0,
+    "book": "draftkings",
+    "decimal": 1.85,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "fanduel",
+   "reference": "consensus",
+   "old": 3.0,
+   "new": 3.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New England Patriots",
+    "line": -3.0,
+    "book": "fanduel",
+    "decimal": 1.86,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
   }
  ],
  "signal": "slow-book",
@@ -1825,19 +2101,11 @@
  "follow": [
   {
    "book": "ballybet",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
-  },
-  {
-   "book": "ballybet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 12,
+   "moves": 13,
    "medianHours": 16.35,
-   "stillOpen": 4
+   "stillOpen": 5
   },
   {
    "book": "ballybet",
@@ -1852,8 +2120,8 @@
    "market": "totals",
    "reference": "consensus",
    "moves": 18,
-   "medianHours": 15.96,
-   "stillOpen": 7
+   "medianHours": 16.16,
+   "stillOpen": 6
   },
   {
    "book": "ballybet",
@@ -1867,9 +2135,9 @@
    "book": "betmgm",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 4,
+   "moves": 5,
    "medianHours": 23.2,
-   "stillOpen": 2
+   "stillOpen": 3
   },
   {
    "book": "betmgm",
@@ -1900,8 +2168,8 @@
    "market": "totals",
    "reference": "consensus",
    "moves": 19,
-   "medianHours": 15.96,
-   "stillOpen": 8
+   "medianHours": 16.16,
+   "stillOpen": 7
   },
   {
    "book": "betrivers",
@@ -1910,14 +2178,6 @@
    "moves": 4,
    "medianHours": 18.41,
    "stillOpen": 2
-  },
-  {
-   "book": "draftkings",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
   },
   {
    "book": "draftkings",
@@ -1939,25 +2199,17 @@
    "book": "draftkings",
    "market": "totals",
    "reference": "consensus",
-   "moves": 9,
+   "moves": 10,
    "medianHours": 6.62,
-   "stillOpen": 3
-  },
-  {
-   "book": "espnbet",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
+   "stillOpen": 4
   },
   {
    "book": "espnbet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 6,
+   "moves": 7,
    "medianHours": 12.2,
-   "stillOpen": 1
+   "stillOpen": 2
   },
   {
    "book": "espnbet",
@@ -1969,19 +2221,11 @@
   },
   {
    "book": "fanduel",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
-  },
-  {
-   "book": "fanduel",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 19,
+   "moves": 21,
    "medianHours": 28.36,
-   "stillOpen": 7
+   "stillOpen": 9
   },
   {
    "book": "fanduel",
@@ -2041,19 +2285,11 @@
   },
   {
    "book": "hardrockbet",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 3,
-   "medianHours": null,
-   "stillOpen": 3
-  },
-  {
-   "book": "hardrockbet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 11,
+   "moves": 12,
    "medianHours": 26.03,
-   "stillOpen": 4
+   "stillOpen": 5
   },
   {
    "book": "hardrockbet",
@@ -2100,7 +2336,30 @@
     "line": -10.0,
     "book": "ballybet",
     "decimal": 1.94,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NYG",
+   "home": "IND",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "ballybet",
+   "reference": "consensus",
+   "old": 5.5,
+   "new": 5.0,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Indianapolis Colts",
+    "line": 5.5,
+    "book": "ballybet",
+    "decimal": 1.78,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2110,20 +2369,20 @@
    "kickoff": "2026-11-29T18:00:00Z",
    "market": "spreads",
    "player": "",
-   "book": "ballybet",
+   "book": "betmgm",
    "reference": "consensus",
-   "old": -13.5,
-   "new": -14.0,
-   "movedAt": "2026-11-23T07:14:40.211741Z",
+   "old": -14.0,
+   "new": -13.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
    "angle": "slow-book",
    "bet": {
     "market": "spreads",
-    "side": "home",
-    "outcome": "Jacksonville Jaguars",
-    "line": -13.5,
-    "book": "ballybet",
-    "decimal": 1.8,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "side": "away",
+    "outcome": "Tennessee Titans",
+    "line": 14.0,
+    "book": "betmgm",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2146,7 +2405,76 @@
     "line": -10.0,
     "book": "betrivers",
     "decimal": 1.94,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NYG",
+   "home": "IND",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "betrivers",
+   "reference": "consensus",
+   "old": 4.0,
+   "new": 5.0,
+   "movedAt": "2026-11-21T21:34:18.081016Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New York Giants",
+    "line": -4.0,
+    "book": "betrivers",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": -13.5,
+   "new": -14.0,
+   "movedAt": "2026-11-23T07:14:40.211741Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Jacksonville Jaguars",
+    "line": -13.5,
+    "book": "draftkings",
+    "decimal": 1.93,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "espnbet",
+   "reference": "consensus",
+   "old": -14.0,
+   "new": -13.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Tennessee Titans",
+    "line": 14.0,
+    "book": "espnbet",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2168,8 +2496,31 @@
     "outcome": "Atlanta Falcons",
     "line": 7.0,
     "book": "fanduel",
-    "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "decimal": 1.86,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NYG",
+   "home": "IND",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "fanduel",
+   "reference": "consensus",
+   "old": 5.5,
+   "new": 5.0,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Indianapolis Colts",
+    "line": 5.5,
+    "book": "fanduel",
+    "decimal": 1.88,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2182,7 +2533,7 @@
    "book": "fanduel",
    "reference": "consensus",
    "old": -14.5,
-   "new": -14.0,
+   "new": -13.5,
    "movedAt": "2026-11-28T21:51:06.096900Z",
    "angle": "slow-book",
    "bet": {
@@ -2192,7 +2543,7 @@
     "line": 14.5,
     "book": "fanduel",
     "decimal": 1.83,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2214,8 +2565,31 @@
     "outcome": "Atlanta Falcons",
     "line": 7.0,
     "book": "hardrockbet",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TEN",
+   "home": "JAX",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "hardrockbet",
+   "reference": "consensus",
+   "old": -14.0,
+   "new": -13.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Tennessee Titans",
+    "line": 14.0,
+    "book": "hardrockbet",
     "decimal": 1.91,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2237,31 +2611,8 @@
     "outcome": "Over",
     "line": 46.5,
     "book": "ballybet",
-    "decimal": 1.85,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "NYJ",
-   "home": "MIA",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 40.5,
-   "new": 40.0,
-   "movedAt": "2026-11-26T21:51:22.435671Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 40.5,
-    "book": "ballybet",
-    "decimal": 1.88,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2283,8 +2634,8 @@
     "outcome": "Over",
     "line": 47.5,
     "book": "ballybet",
-    "decimal": 1.85,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "decimal": 1.83,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2306,123 +2657,31 @@
     "outcome": "Over",
     "line": 46.5,
     "book": "betrivers",
-    "decimal": 1.85,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "decimal": 1.87,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
   {
    "away": "NYJ",
    "home": "MIA",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "betrivers",
-   "reference": "consensus",
-   "old": 40.5,
-   "new": 40.0,
-   "movedAt": "2026-11-26T21:51:22.435671Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 40.5,
-    "book": "betrivers",
-    "decimal": 1.88,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "TEN",
-   "home": "JAX",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "betrivers",
-   "reference": "pinnacle",
-   "old": 47.5,
-   "new": 48.5,
-   "movedAt": "2026-11-25T09:01:54.075962Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "over",
-    "outcome": "Over",
-    "line": 47.5,
-    "book": "betrivers",
-    "decimal": 1.85,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "TEN",
-   "home": "JAX",
    "kickoff": "2026-11-29T18:00:00Z",
    "market": "totals",
    "player": "",
    "book": "draftkings",
    "reference": "consensus",
-   "old": 48.5,
-   "new": 48.0,
-   "movedAt": "2026-11-26T02:44:06.580629Z",
+   "old": 40.5,
+   "new": 40.0,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
    "angle": "slow-book",
    "bet": {
     "market": "totals",
     "side": "under",
     "outcome": "Under",
-    "line": 48.5,
+    "line": 40.5,
     "book": "draftkings",
-    "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "ATL",
-   "home": "MIN",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 42.5,
-   "new": 41.5,
-   "movedAt": "2026-11-23T19:26:30.417658Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 42.5,
-    "book": "espnbet",
-    "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "TEN",
-   "home": "JAX",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 48.5,
-   "new": 48.0,
-   "movedAt": "2026-11-26T02:44:06.580629Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 48.5,
-    "book": "espnbet",
-    "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "decimal": 1.85,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2445,122 +2704,76 @@
     "line": 40.5,
     "book": "fanduel",
     "decimal": 1.83,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
   {
-   "away": "TEN",
-   "home": "JAX",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "market": "totals",
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "betmgm",
+   "reference": "consensus",
+   "old": 3.0,
+   "new": 3.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New England Patriots",
+    "line": -3.0,
+    "book": "betmgm",
+    "decimal": 1.85,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "market": "spreads",
+   "player": "",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": 3.0,
+   "new": 3.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New England Patriots",
+    "line": -3.0,
+    "book": "draftkings",
+    "decimal": 1.85,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "market": "spreads",
    "player": "",
    "book": "fanduel",
    "reference": "consensus",
-   "old": 48.5,
-   "new": 48.0,
-   "movedAt": "2026-11-26T02:44:06.580629Z",
+   "old": 3.0,
+   "new": 3.5,
+   "movedAt": "2026-11-29T11:47:12.732437Z",
    "angle": "slow-book",
    "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 48.5,
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New England Patriots",
+    "line": -3.0,
     "book": "fanduel",
-    "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "TEN",
-   "home": "JAX",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "hardrockbet",
-   "reference": "consensus",
-   "old": 48.5,
-   "new": 48.0,
-   "movedAt": "2026-11-28T21:51:06.096900Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 48.5,
-    "book": "hardrockbet",
-    "decimal": 1.91,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "SF",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 1.0,
-   "new": 1.5,
-   "movedAt": "2026-11-29T02:56:29.541343Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Seattle Seahawks",
-    "line": -1.0,
-    "book": "ballybet",
-    "decimal": 1.88,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "SF",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "betrivers",
-   "reference": "consensus",
-   "old": 1.0,
-   "new": 1.5,
-   "movedAt": "2026-11-29T02:56:29.541343Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Seattle Seahawks",
-    "line": -1.0,
-    "book": "betrivers",
-    "decimal": 1.88,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "SF",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "hardrockbet",
-   "reference": "consensus",
-   "old": 1.0,
-   "new": 1.5,
-   "movedAt": "2026-11-29T02:56:29.541343Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Seattle Seahawks",
-    "line": -1.0,
-    "book": "hardrockbet",
-    "decimal": 1.91,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "decimal": 1.86,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2583,7 +2796,7 @@
     "line": 42.0,
     "book": "ballybet",
     "decimal": 1.88,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2606,7 +2819,7 @@
     "line": 42.0,
     "book": "betrivers",
     "decimal": 1.88,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2641,8 +2854,8 @@
     "outcome": "Under",
     "line": 44.5,
     "book": "draftkings",
-    "decimal": 1.89,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "decimal": 1.86,
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2665,7 +2878,7 @@
     "line": 46.5,
     "book": "ballybet",
     "decimal": 1.85,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2688,7 +2901,7 @@
     "line": 47.5,
     "book": "ballybet",
     "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2711,7 +2924,7 @@
     "line": 46.5,
     "book": "betrivers",
     "decimal": 1.85,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2734,7 +2947,7 @@
     "line": 47.5,
     "book": "betrivers",
     "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2757,7 +2970,7 @@
     "line": -3.0,
     "book": "draftkings",
     "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2780,7 +2993,7 @@
     "line": 13.5,
     "book": "fanduel",
     "decimal": 1.87,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2803,7 +3016,7 @@
     "line": 50.5,
     "book": "ballybet",
     "decimal": 1.93,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   },
@@ -2826,7 +3039,7 @@
     "line": 50.5,
     "book": "betrivers",
     "decimal": 1.93,
-    "priceAt": "2026-11-29T02:56:29.541343Z",
+    "priceAt": "2026-11-29T11:47:12.732437Z",
     "player": ""
    }
   }
