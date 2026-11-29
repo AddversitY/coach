@@ -188,7 +188,8 @@ def run(dataset,history,schedule,volume_model):
             models[key]={'volumeGroup':volume_group,'stat':stat,'coefficients':[round(float(v),10) for v in coef],'trainingRows':n,'ridge':selected,'residualPairs':[[round(float(v),7) for v in pair] for pair in errors],'status':'shadow_only'}
             validation[key]=report
     if not models:raise ValueError('No eligible production candidates')
-    return {'schemaVersion':1,'version':VERSION,'cutoff':cutoff,'trainedAt':datetime.now(timezone.utc).isoformat(),
+    from production_features import publication_block
+    return {'schemaVersion':1,'version':VERSION,'cutoff':cutoff,'trainedAt':datetime.now(timezone.utc).isoformat(),'gatedFeatures':publication_block(),
             'volumeModelVersion':volume_model['version'],'volumeModelHash':hashlib.sha256(json.dumps(volume_model,sort_keys=True).encode()).hexdigest(),
             'sourceHashes':{'players':hashlib.sha256(json.dumps(dataset,sort_keys=True).encode()).hexdigest(),'history':hashlib.sha256(json.dumps(history,sort_keys=True).encode()).hexdigest()},
             'featureNames':FEATURES,'models':models,'validation':validation,'adopted':False,'hasEdge':False,

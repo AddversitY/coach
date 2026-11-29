@@ -444,11 +444,22 @@ def total_parts(game: V2Game) -> list[float]:
     return [game.weather_total, game.injury_total, game.qb_total]
 
 
-def project_margin(game: V2Game, scales: V2Scales) -> float | None:
+def project_margin(
+    game: V2Game,
+    scales: V2Scales,
+    promoted: dict | None = None,
+    registry: dict | None = None,
+) -> float | None:
+    """The closing number, plus version 2, plus a feature only when it was promoted."""
     if game.market_margin is None:
         return None
     nudges = scale_and_cap(margin_parts(game), scales.margin_vector(), MARGIN_CAP)
-    return float(game.market_margin + sum(nudges))
+    extra = 0.0
+    if promoted:
+        from production_features import margin_points
+
+        extra = margin_points(promoted, registry)
+    return float(game.market_margin + sum(nudges) + extra)
 
 
 def project_total(game: V2Game, scales: V2Scales) -> float | None:
