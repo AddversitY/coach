@@ -144,6 +144,30 @@
     "book": "draftkings",
     "decimal": 1.91
    }
+  },
+  {
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
+   "team": "NE",
+   "starter": "Drake Maye",
+   "status": "Out",
+   "reportedAt": "2026-11-23T20:26Z",
+   "backup": null,
+   "starterRating": 86,
+   "backupRating": null,
+   "away": "BUF",
+   "home": "NE",
+   "kickoff": "2026-12-06T21:25:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 12.5,
+   "priceAt": "2026-11-28T21:51:06.096900Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Buffalo Bills",
+    "line": -12.5,
+    "book": "ballybet",
+    "decimal": 1.91
+   }
   }
  ],
  "starters": [
@@ -288,16 +312,6 @@
    "expectedLineMovePoints": 0.25
   },
   {
-   "team": "NE",
-   "player": "Alijah Vera-Tucker",
-   "group": "OL",
-   "rating": 72,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-11-24T01:00Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
-  },
-  {
    "team": "KC",
    "player": "Jaylon Moore",
    "group": "OL",
@@ -312,7 +326,7 @@
    "player": "Jackson Powers-Johnson",
    "group": "OL",
    "rating": 46,
-   "status": "Out",
+   "status": "Injured Reserve",
    "reportedAt": "2026-11-28T02:28Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
@@ -523,7 +537,7 @@
    "group": "LB",
    "rating": 44,
    "status": "Out",
-   "reportedAt": "2026-11-28T00:11Z",
+   "reportedAt": "2026-11-29T00:27Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -546,6 +560,16 @@
    "reportedAt": "2026-11-26T00:10Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
+  },
+  {
+   "team": "NE",
+   "player": "Alijah Vera-Tucker",
+   "group": "OL",
+   "rating": 72,
+   "status": "Questionable",
+   "reportedAt": "2026-11-28T21:08Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
   },
   {
    "team": "KC",
@@ -643,7 +667,7 @@
    "group": "LB",
    "rating": 98,
    "status": "Questionable",
-   "reportedAt": "2026-11-28T18:06Z",
+   "reportedAt": "2026-11-29T00:30Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -703,7 +727,7 @@
    "group": "S",
    "rating": 80,
    "status": "Out",
-   "reportedAt": "2026-11-28T17:13Z",
+   "reportedAt": "2026-11-28T23:45Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": -0.04
   },
@@ -720,12 +744,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-11-28T19:54:27.657584Z"
+  "checkedAt": "2026-11-29T01:03:31.859483Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
    "team": "SF",
    "starter": "Brock Purdy",
    "status": "Out",
@@ -737,19 +761,19 @@
    "home": "SF",
    "kickoff": "2026-11-29T21:25:00Z",
    "homeSpreadBeforeReport": -2.75,
-   "homeSpreadNow": -2.75,
-   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "homeSpreadNow": 1.0,
+   "priceAt": "2026-11-28T21:51:06.096900Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Seattle Seahawks",
-    "line": 3.0,
-    "book": "betmgm",
-    "decimal": 1.89
+    "line": -1.0,
+    "book": "ballybet",
+    "decimal": 1.91
    }
   },
   {
-   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
    "team": "SF",
    "starter": "Brock Purdy",
    "status": "Out",
@@ -773,7 +797,7 @@
    }
   },
   {
-   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
@@ -785,19 +809,43 @@
    "home": "LAC",
    "kickoff": "2026-11-29T21:05:00Z",
    "homeSpreadBeforeReport": -1.5,
-   "homeSpreadNow": 1.75,
-   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "homeSpreadNow": 3.0,
+   "priceAt": "2026-11-28T21:51:06.096900Z",
    "bet": {
     "market": "spreads",
     "side": "home",
     "outcome": "Los Angeles Chargers",
-    "line": 2.5,
-    "book": "hardrockbet",
+    "line": 3.0,
+    "book": "betmgm",
+    "decimal": 1.89
+   }
+  },
+  {
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
+   "team": "NE",
+   "starter": "Drake Maye",
+   "status": "Out",
+   "reportedAt": "2026-11-23T20:26Z",
+   "backup": null,
+   "starterRating": 86,
+   "backupRating": null,
+   "away": "BUF",
+   "home": "NE",
+   "kickoff": "2026-12-06T21:25:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 12.5,
+   "priceAt": "2026-11-28T21:51:06.096900Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Buffalo Bills",
+    "line": -12.5,
+    "book": "ballybet",
     "decimal": 1.91
    }
   },
   {
-   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
    "team": "LAC",
    "starter": "Justin Herbert",
    "status": "Out",
@@ -809,19 +857,19 @@
    "home": "LAC",
    "kickoff": "2026-11-29T21:05:00Z",
    "homeSpreadBeforeReport": 1.75,
-   "homeSpreadNow": 1.75,
-   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "homeSpreadNow": 3.0,
+   "priceAt": "2026-11-28T21:51:06.096900Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "New England Patriots",
-    "line": -1.5,
-    "book": "fanduel",
-    "decimal": 1.91
+    "line": -2.5,
+    "book": "ballybet",
+    "decimal": 1.83
    }
   },
   {
-   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
    "team": "LAC",
    "starter": "Justin Herbert",
    "status": "Out",
@@ -834,7 +882,7 @@
    "kickoff": "2026-12-06T18:00:00Z",
    "homeSpreadBeforeReport": -5.5,
    "homeSpreadNow": -5.5,
-   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "priceAt": "2026-11-28T21:51:06.096900Z",
    "bet": {
     "market": "spreads",
     "side": "home",
