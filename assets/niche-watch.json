@@ -9986,7 +9986,9 @@
     "priceAt": "2026-11-28T09:30:39Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Ashton Jeanty"
-   }
+   },
+   "clv": -0.0576,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -10008,7 +10010,9 @@
     "priceAt": "2026-11-28T09:30:39Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Ashton Jeanty"
-   }
+   },
+   "clv": -0.0576,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -10030,7 +10034,9 @@
     "priceAt": "2026-11-28T09:30:39Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Ashton Jeanty"
-   }
+   },
+   "clv": -0.0607,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -10052,7 +10058,9 @@
     "priceAt": "2026-11-28T09:30:39Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Ashton Jeanty"
-   }
+   },
+   "clv": 0.0,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -10074,7 +10082,9 @@
     "priceAt": "2026-11-28T09:30:39Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "KC Concepcion"
-   }
+   },
+   "clv": -0.022,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -10096,7 +10106,9 @@
     "priceAt": "2026-11-28T09:30:39Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Tre Tucker"
-   }
+   },
+   "clv": -0.0455,
+   "clvReference": "book consensus"
   },
   {
    "away": "CAR",
@@ -10684,7 +10696,9 @@
     "priceAt": "2026-11-29T01:04:32Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Jalen Nailor"
-   }
+   },
+   "clv": -0.0609,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -10706,7 +10720,9 @@
     "priceAt": "2026-11-29T01:04:32Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Jalen Nailor"
-   }
+   },
+   "clv": -0.0609,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -10728,7 +10744,9 @@
     "priceAt": "2026-11-29T01:04:32Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Jalen Nailor"
-   }
+   },
+   "clv": -0.1274,
+   "clvReference": "book consensus"
   },
   {
    "away": "NO",
@@ -10992,7 +11010,9 @@
     "priceAt": "2026-11-29T23:38:05Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Jack Bech"
-   }
+   },
+   "clv": -0.089,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -11014,7 +11034,9 @@
     "priceAt": "2026-11-29T23:38:05Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Jack Bech"
-   }
+   },
+   "clv": -0.0817,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -11036,7 +11058,9 @@
     "priceAt": "2026-11-29T23:38:05Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Michael Mayer"
-   }
+   },
+   "clv": -0.0455,
+   "clvReference": "book consensus"
   },
   {
    "away": "LV",
@@ -11058,7 +11082,9 @@
     "priceAt": "2026-11-29T23:38:05Z",
     "kickoff": "2026-11-30T01:20:00Z",
     "player": "Michael Mayer"
-   }
+   },
+   "clv": -0.0793,
+   "clvReference": "book consensus"
   },
   {
    "away": "DET",
@@ -11219,301 +11245,389 @@
     "kickoff": "2026-12-06T21:25:00Z",
     "player": ""
    }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split on grass",
+   "side": "over",
+   "player": "Kenny Gainwell",
+   "market": "player_reception_yds",
+   "splitRatio": 1.136,
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 17.5,
+    "book": "betrivers",
+    "decimal": 1.85,
+    "priceAt": "2026-11-30T01:02:46.757Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Kenny Gainwell"
+   }
   }
  ],
- "checkedAt": "2026-11-30T00:14:51.493010Z",
+ "checkedAt": "2026-11-30T08:31:06.606642Z",
  "current": [
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: own split on grass",
    "side": "under",
-   "player": "Ashton Jeanty",
-   "market": "player_reception_yds",
-   "splitRatio": 0.794,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 32.5,
-    "book": "fanduel",
-    "decimal": 1.884956,
-    "priceAt": "2026-11-29T23:44:41.917Z",
-    "kickoff": "2026-11-30T01:21:00Z",
-    "player": "Ashton Jeanty"
-   }
-  },
-  {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
-   "angle": "venue: own split outdoors",
-   "side": "under",
-   "player": "Ashton Jeanty",
-   "market": "player_reception_yds",
-   "splitRatio": 0.89,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 32.5,
-    "book": "fanduel",
-    "decimal": 1.884956,
-    "priceAt": "2026-11-29T23:44:41.917Z",
-    "kickoff": "2026-11-30T01:21:00Z",
-    "player": "Ashton Jeanty"
-   }
-  },
-  {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
-   "angle": "venue: own split outdoors",
-   "side": "under",
-   "player": "Ashton Jeanty",
-   "market": "player_receptions",
-   "splitRatio": 0.858,
-   "bet": {
-    "market": "player_receptions",
-    "side": "under",
-    "outcome": "Under",
-    "line": 3.5,
-    "book": "betmgm",
-    "decimal": 2,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Ashton Jeanty"
-   }
-  },
-  {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
-   "angle": "venue: own split outdoors",
-   "side": "under",
-   "player": "Ashton Jeanty",
+   "player": "Bucky Irving",
    "market": "player_rush_yds",
-   "splitRatio": 0.865,
+   "splitRatio": 0.89,
    "bet": {
     "market": "player_rush_yds",
     "side": "under",
     "outcome": "Under",
-    "line": 43.5,
+    "line": 82.5,
     "book": "draftkings",
-    "decimal": 1.917431,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Ashton Jeanty"
+    "decimal": 1.877193,
+    "priceAt": "2026-11-30T01:03:55Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Bucky Irving"
    }
   },
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Jack Bech",
+   "side": "over",
+   "player": "Cade Otton",
    "market": "player_reception_yds",
-   "splitRatio": 0.742,
+   "splitRatio": 1.144,
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 24.5,
+    "book": "fanduel",
+    "decimal": 1.877193,
+    "priceAt": "2026-11-30T01:08:42.666Z",
+    "kickoff": "2026-12-01T01:16:00Z",
+    "player": "Cade Otton"
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split on grass",
+   "side": "over",
+   "player": "Cade Otton",
+   "market": "player_receptions",
+   "splitRatio": 1.152,
+   "bet": {
+    "market": "player_receptions",
+    "side": "over",
+    "outcome": "Over",
+    "line": 2.5,
+    "book": "betmgm",
+    "decimal": 1.83,
+    "priceAt": "2026-11-30T01:03:55Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Cade Otton"
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split on grass",
+   "side": "over",
+   "player": "Chris Godwin Jr.",
+   "market": "player_reception_yds",
+   "splitRatio": 1.177,
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 22.5,
+    "book": "fanduel",
+    "decimal": 1.877193,
+    "priceAt": "2026-11-30T01:08:42.666Z",
+    "kickoff": "2026-12-01T01:16:00Z",
+    "player": "Chris Godwin Jr."
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split on grass",
+   "side": "over",
+   "player": "Chris Godwin Jr.",
+   "market": "player_receptions",
+   "splitRatio": 1.106,
+   "bet": {
+    "market": "player_receptions",
+    "side": "over",
+    "outcome": "Over",
+    "line": 2.5,
+    "book": "fanduel",
+    "decimal": 1.819672,
+    "priceAt": "2026-11-30T01:08:42.666Z",
+    "kickoff": "2026-12-01T01:16:00Z",
+    "player": "Chris Godwin Jr."
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split outdoors",
+   "side": "under",
+   "player": "Chuba Hubbard",
+   "market": "player_reception_yds",
+   "splitRatio": 0.894,
    "bet": {
     "market": "player_reception_yds",
     "side": "under",
     "outcome": "Under",
-    "line": 29.5,
-    "book": "betmgm",
-    "decimal": 1.72,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Jack Bech"
+    "line": 87.5,
+    "book": "betrivers",
+    "decimal": 1.88,
+    "priceAt": "2026-11-30T01:02:46.757Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Chuba Hubbard"
    }
   },
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: own split on grass",
    "side": "under",
-   "player": "Jack Bech",
+   "player": "Chuba Hubbard",
+   "market": "player_rush_yds",
+   "splitRatio": 0.891,
+   "bet": {
+    "market": "player_rush_yds",
+    "side": "under",
+    "outcome": "Under",
+    "line": 66.5,
+    "book": "fanduel",
+    "decimal": 1.877193,
+    "priceAt": "2026-11-30T01:08:42.666Z",
+    "kickoff": "2026-12-01T01:16:00Z",
+    "player": "Chuba Hubbard"
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split outdoors",
+   "side": "over",
+   "player": "John Metchie III",
+   "market": "player_reception_yds",
+   "splitRatio": 1.104,
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 7.5,
+    "book": "fanduel",
+    "decimal": 1.877193,
+    "priceAt": "2026-11-30T01:08:42.666Z",
+    "kickoff": "2026-12-01T01:16:00Z",
+    "player": "John Metchie III"
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split on grass",
+   "side": "over",
+   "player": "Kenny Gainwell",
+   "market": "player_reception_yds",
+   "splitRatio": 1.136,
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 17.5,
+    "book": "betrivers",
+    "decimal": 1.85,
+    "priceAt": "2026-11-30T01:02:46.757Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Kenny Gainwell"
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split on grass",
+   "side": "under",
+   "player": "Mitchell Evans",
+   "market": "player_reception_yds",
+   "splitRatio": 0.836,
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "under",
+    "outcome": "Under",
+    "line": 11.5,
+    "book": "betmgm",
+    "decimal": 1.83,
+    "priceAt": "2026-11-30T01:03:55Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Mitchell Evans"
+   }
+  },
+  {
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split outdoors",
+   "side": "under",
+   "player": "Ted Hurst III",
    "market": "player_receptions",
-   "splitRatio": 0.819,
+   "splitRatio": 0.871,
    "bet": {
     "market": "player_receptions",
     "side": "under",
     "outcome": "Under",
     "line": 2.5,
-    "book": "betmgm",
-    "decimal": 2.25,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Jack Bech"
+    "book": "draftkings",
+    "decimal": 1.561798,
+    "priceAt": "2026-11-30T01:03:55Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Ted Hurst III"
    }
   },
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: own split on grass",
    "side": "under",
-   "player": "Jalen Nailor",
+   "player": "Tez Johnson",
    "market": "player_reception_yds",
-   "splitRatio": 0.887,
+   "splitRatio": 0.823,
    "bet": {
     "market": "player_reception_yds",
     "side": "under",
     "outcome": "Under",
     "line": 15.5,
-    "book": "fanduel",
-    "decimal": 1.884956,
-    "priceAt": "2026-11-29T23:44:41.917Z",
-    "kickoff": "2026-11-30T01:21:00Z",
-    "player": "Jalen Nailor"
+    "book": "betrivers",
+    "decimal": 1.85,
+    "priceAt": "2026-11-30T01:02:46.757Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Tez Johnson"
    }
   },
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: own split outdoors",
    "side": "under",
-   "player": "Jalen Nailor",
+   "player": "Tez Johnson",
    "market": "player_reception_yds",
-   "splitRatio": 0.758,
+   "splitRatio": 0.898,
    "bet": {
     "market": "player_reception_yds",
     "side": "under",
     "outcome": "Under",
     "line": 15.5,
-    "book": "fanduel",
-    "decimal": 1.884956,
-    "priceAt": "2026-11-29T23:44:41.917Z",
-    "kickoff": "2026-11-30T01:21:00Z",
-    "player": "Jalen Nailor"
+    "book": "betrivers",
+    "decimal": 1.85,
+    "priceAt": "2026-11-30T01:02:46.757Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Tez Johnson"
    }
   },
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
-   "angle": "venue: own split outdoors",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
+   "angle": "venue: own split on grass",
    "side": "under",
-   "player": "Jalen Nailor",
+   "player": "Tez Johnson",
    "market": "player_receptions",
-   "splitRatio": 0.862,
+   "splitRatio": 0.841,
    "bet": {
     "market": "player_receptions",
     "side": "under",
     "outcome": "Under",
     "line": 1.5,
-    "book": "betmgm",
-    "decimal": 1.62,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Jalen Nailor"
-   }
-  },
-  {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "KC Concepcion",
-   "market": "player_rush_yds",
-   "splitRatio": 0.809,
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 3.5,
     "book": "draftkings",
-    "decimal": 1.813008,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "KC Concepcion"
+    "decimal": 1.518135,
+    "priceAt": "2026-11-30T01:03:55Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Tez Johnson"
    }
   },
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: own split outdoors",
    "side": "under",
-   "player": "Michael Mayer",
-   "market": "player_reception_yds",
-   "splitRatio": 0.761,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 27.5,
-    "book": "draftkings",
-    "decimal": 1.909091,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Michael Mayer"
-   }
-  },
-  {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
-   "angle": "venue: own split outdoors",
-   "side": "under",
-   "player": "Michael Mayer",
+   "player": "Tez Johnson",
    "market": "player_receptions",
-   "splitRatio": 0.774,
+   "splitRatio": 0.874,
    "bet": {
     "market": "player_receptions",
     "side": "under",
     "outcome": "Under",
-    "line": 2.5,
+    "line": 1.5,
     "book": "draftkings",
-    "decimal": 2.18,
-    "priceAt": "2026-11-29T23:38:05Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Michael Mayer"
+    "decimal": 1.518135,
+    "priceAt": "2026-11-30T01:03:55Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Tez Johnson"
    }
   },
   {
-   "away": "LV",
-   "home": "CLE",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: own split on grass",
    "side": "under",
-   "player": "Tre Tucker",
+   "player": "Tommy Tremble",
    "market": "player_reception_yds",
-   "splitRatio": 0.896,
+   "splitRatio": 0.852,
    "bet": {
     "market": "player_reception_yds",
     "side": "under",
     "outcome": "Under",
-    "line": 32.5,
-    "book": "betrivers",
-    "decimal": 1.87,
-    "priceAt": "2026-11-29T23:40:42.588Z",
-    "kickoff": "2026-11-30T01:20:00Z",
-    "player": "Tre Tucker"
+    "line": 22.5,
+    "book": "draftkings",
+    "decimal": 1.909091,
+    "priceAt": "2026-11-30T01:03:55Z",
+    "kickoff": "2026-12-01T01:15:00Z",
+    "player": "Tommy Tremble"
    }
   },
   {
    "away": "KC",
    "home": "LA",
    "kickoff": "2026-12-04T01:15:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: dome or closed roof, over",
    "side": "over",
    "player": "",
@@ -11533,7 +11647,7 @@
    "away": "KC",
    "home": "LA",
    "kickoff": "2026-12-04T01:15:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -11553,7 +11667,7 @@
    "away": "KC",
    "home": "LA",
    "kickoff": "2026-12-04T01:15:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "short week: Thursday, under",
    "side": "under",
    "player": "",
@@ -11573,7 +11687,7 @@
    "away": "KC",
    "home": "LA",
    "kickoff": "2026-12-04T01:15:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "short week: Thursday, home side",
    "side": "away",
    "player": "",
@@ -11593,7 +11707,7 @@
    "away": "DET",
    "home": "ATL",
    "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -11613,7 +11727,7 @@
    "away": "GB",
    "home": "NO",
    "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: dome or closed roof, over",
    "side": "over",
    "player": "",
@@ -11633,7 +11747,7 @@
    "away": "GB",
    "home": "NO",
    "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -11653,7 +11767,7 @@
    "away": "SF",
    "home": "NYG",
    "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -11673,7 +11787,7 @@
    "away": "MIA",
    "home": "DEN",
    "kickoff": "2026-12-06T21:05:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: Denver altitude, Denver side",
    "side": "away",
    "player": "",
@@ -11693,7 +11807,7 @@
    "away": "CAR",
    "home": "MIN",
    "kickoff": "2026-12-06T21:25:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: dome or closed roof, over",
    "side": "over",
    "player": "",
@@ -11713,7 +11827,7 @@
    "away": "CAR",
    "home": "MIN",
    "kickoff": "2026-12-06T21:25:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -11733,7 +11847,7 @@
    "away": "BUF",
    "home": "NE",
    "kickoff": "2026-12-06T21:25:00Z",
-   "checkedAt": "2026-11-30T00:14:51.493010Z",
+   "checkedAt": "2026-11-30T08:31:06.606642Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -11752,10 +11866,10 @@
  ],
  "summary": {
   "clv": {
-   "n": 429,
+   "n": 442,
    "mean": -0.0604,
-   "low": -0.064,
-   "high": -0.0569
+   "low": -0.0638,
+   "high": -0.057
   },
   "passes": false,
   "reason": "closing line value is not clearly above zero",
@@ -11852,13 +11966,13 @@
    },
    "venue: own split on grass": {
     "clv": {
-     "n": 67,
-     "mean": -0.0695,
-     "low": -0.0809,
-     "high": -0.0581
+     "n": 73,
+     "mean": -0.0687,
+     "low": -0.0777,
+     "high": -0.0582
     },
     "passes": false,
-    "reason": "only 67 scored bets; 200 are needed"
+    "reason": "only 73 scored bets; 200 are needed"
    },
    "venue: own split on turf": {
     "clv": {
@@ -11872,13 +11986,13 @@
    },
    "venue: own split outdoors": {
     "clv": {
-     "n": 70,
-     "mean": -0.0557,
-     "low": -0.0645,
-     "high": -0.0473
+     "n": 77,
+     "mean": -0.0562,
+     "low": -0.0643,
+     "high": -0.0477
     },
     "passes": false,
-    "reason": "only 70 scored bets; 200 are needed"
+    "reason": "only 77 scored bets; 200 are needed"
    }
   }
  },

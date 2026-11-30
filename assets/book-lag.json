@@ -517,7 +517,9 @@
     "decimal": 1.88,
     "priceAt": "2026-11-25T09:01:54.075962Z",
     "player": ""
-   }
+   },
+   "clv": -0.0476,
+   "clvReference": "book consensus"
   },
   {
    "away": "PHI",
@@ -737,7 +739,9 @@
     "decimal": 1.83,
     "priceAt": "2026-11-26T02:44:06.580629Z",
     "player": ""
-   }
+   },
+   "clv": -0.114,
+   "clvReference": "book consensus"
   },
   {
    "away": "SEA",
@@ -783,7 +787,9 @@
     "decimal": 1.85,
     "priceAt": "2026-11-26T12:11:00.209347Z",
     "player": ""
-   }
+   },
+   "clv": -0.1044,
+   "clvReference": "book consensus"
   },
   {
    "away": "SEA",
@@ -2086,7 +2092,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-11-30T00:14:54.468572Z",
+   "checkedAt": "2026-11-30T08:35:39.738604Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -2109,7 +2115,7 @@
     "betrivers",
     "fanduel"
    ],
-   "checkedAt": "2026-11-30T00:14:54.468572Z",
+   "checkedAt": "2026-11-30T08:35:39.738604Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -2124,13 +2130,13 @@
  ],
  "summary": {
   "clv": {
-   "n": 36,
-   "mean": -0.0331,
-   "low": -0.0439,
-   "high": -0.0225
+   "n": 39,
+   "mean": -0.0373,
+   "low": -0.0487,
+   "high": -0.0263
   },
   "passes": false,
-  "reason": "only 36 scored bets; 200 are needed",
+  "reason": "only 39 scored bets; 200 are needed",
   "byAngle": {
    "slow book (spreads)": {
     "clv": {
@@ -2144,13 +2150,13 @@
    },
    "slow book (totals)": {
     "clv": {
-     "n": 12,
-     "mean": -0.0197,
-     "low": -0.0394,
-     "high": -0.0032
+     "n": 15,
+     "mean": -0.0335,
+     "low": -0.0549,
+     "high": -0.0134
     },
     "passes": false,
-    "reason": "only 12 scored bets; 200 are needed"
+    "reason": "only 15 scored bets; 200 are needed"
    }
   }
  },
