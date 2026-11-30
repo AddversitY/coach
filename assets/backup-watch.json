@@ -2347,7 +2347,7 @@
    "underClv": 0.0191
   }
  ],
- "checkedAt": "2026-11-29T23:11:56.300958Z",
+ "checkedAt": "2026-11-30T04:18:35.811565Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -2417,6 +2417,28 @@
    "projection": {
     "player_reception_yds": 26.5,
     "player_receptions": 2.2
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "CLE",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Denzel Boston",
+     "status": "Out",
+     "reportedAt": "2026-11-29T23:58Z",
+     "rating": 82
+    }
+   ],
+   "backup": "Jerry Jeudy",
+   "backupId": "00-0036407",
+   "backupRating": 68,
+   "backupRecentSnaps": 0.61,
+   "projection": {
+    "player_reception_yds": 37.0,
+    "player_receptions": 2.8
    },
    "prices": [],
    "eventId": null
