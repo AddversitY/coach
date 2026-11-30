@@ -2347,7 +2347,7 @@
    "underClv": 0.0191
   }
  ],
- "checkedAt": "2026-11-30T04:18:35.811565Z",
+ "checkedAt": "2026-11-30T15:49:40.649187Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -2406,7 +2406,7 @@
     {
      "player": "Tee Higgins",
      "status": "Out",
-     "reportedAt": "2026-11-29T16:21Z",
+     "reportedAt": "2026-11-30T14:30Z",
      "rating": 93
     }
    ],
@@ -2417,6 +2417,29 @@
    "projection": {
     "player_reception_yds": 26.5,
     "player_receptions": 2.2
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "CLE",
+   "group": "QB",
+   "out": [
+    {
+     "player": "Deshaun Watson",
+     "status": "Doubtful",
+     "reportedAt": "2026-11-30T12:29Z",
+     "rating": 63
+    }
+   ],
+   "backup": "Shedeur Sanders",
+   "backupId": "00-0040668",
+   "backupRating": null,
+   "backupRecentSnaps": 0.36,
+   "projection": {
+    "player_pass_yds": 276.6,
+    "player_pass_attempts": 39.6,
+    "player_pass_completions": 23.8
    },
    "prices": [],
    "eventId": null
