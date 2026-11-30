@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "425 new prices, 395 with a player id",
-      "checkedAt": "2026-11-29T20:21:54.171421Z"
+      "detail": "150 new prices, 146 with a player id",
+      "checkedAt": "2026-11-30T02:08:47.046132Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "971 new prices, 969 with a player id",
-      "checkedAt": "2026-11-29T20:21:53.570295Z"
+      "detail": "254 new prices, 246 with a player id",
+      "checkedAt": "2026-11-30T02:08:46.742546Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "449 new prices, 472 with a player id",
-      "checkedAt": "2026-11-29T20:21:54.836348Z"
+      "detail": "119 new prices, 113 with a player id",
+      "checkedAt": "2026-11-30T02:08:47.330244Z"
     },
     {
       "source": "hardrock-public",
@@ -72,9 +72,9 @@
     },
     {
       "source": "the-odds-api-dense",
-      "status": "ok",
-      "detail": "546 game prices, 3 credits",
-      "checkedAt": "2026-11-29T20:22:09.440310Z"
+      "status": "unavailable",
+      "detail": "the monthly cap for this capture is spent",
+      "checkedAt": "2026-11-30T02:09:01.748237Z"
     },
     {
       "source": "the-odds-api-props",
@@ -420181,6 +420181,12 @@
       "kickoff": "2026-11-30T01:00:00Z",
       "status": "checked",
       "attemptedAt": "2026-11-29T20:21:22.527528Z"
+    },
+    {
+      "slot": "T-24h",
+      "kickoff": "2026-12-01T01:00:00Z",
+      "status": "checked",
+      "attemptedAt": "2026-11-30T02:08:35.123435Z"
     }
   ],
   "budget": {
