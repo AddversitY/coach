@@ -13832,9 +13832,47 @@
    "push": 0.030873,
    "ev": 0.0001,
    "basis": "market_anchored"
+  },
+  {
+   "at": "2026-11-29T20:21:22.527528Z",
+   "loggedAt": "2026-11-30T12:09:21.913Z",
+   "eventId": "nflverse:2026_13_KC_LA",
+   "away": "KC",
+   "home": "LAR",
+   "kickoff": "2026-12-04T01:15:00Z",
+   "market": "spreads",
+   "player": "",
+   "side": "home",
+   "outcome": "Los Angeles Rams",
+   "line": 2.5,
+   "book": "espnbet",
+   "decimal": 1.87,
+   "chance": 0.538309,
+   "push": 0,
+   "ev": 0.0066,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-11-29T20:21:22.527528Z",
+   "loggedAt": "2026-11-30T12:09:21.913Z",
+   "eventId": "nflverse:2026_13_KC_LA",
+   "away": "KC",
+   "home": "LAR",
+   "kickoff": "2026-12-04T01:15:00Z",
+   "market": "spreads",
+   "player": "",
+   "side": "home",
+   "outcome": "Los Angeles Rams",
+   "line": 2,
+   "book": "hardrockbet",
+   "decimal": 1.91,
+   "chance": 0.507435,
+   "push": 0.030873,
+   "ev": 0.0001,
+   "basis": "market_anchored"
   }
  ],
- "updatedAt": "2026-11-30T02:09:06.802569Z",
+ "updatedAt": "2026-11-30T12:09:22.439865Z",
  "notice": "Coach's top ranked rows for each upcoming game, saved with the price and time shown, then graded by closing line value. A record, not a pick.",
  "summary": {
   "all": {
