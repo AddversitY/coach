@@ -13872,24 +13872,24 @@
    "basis": "market_anchored"
   }
  ],
- "updatedAt": "2026-11-30T12:09:22.439865Z",
+ "updatedAt": "2026-12-01T03:00:24.773217Z",
  "notice": "Coach's top ranked rows for each upcoming game, saved with the price and time shown, then graded by closing line value. A record, not a pick.",
  "summary": {
   "all": {
-   "suggestions": 637,
+   "suggestions": 664,
    "clv": {
-    "n": 637,
-    "mean": -0.0207,
-    "low": -0.0263,
-    "high": -0.0152
+    "n": 664,
+    "mean": -0.021,
+    "low": -0.0266,
+    "high": -0.0157
    },
    "clvPinnacle": {
-    "n": 470,
-    "mean": -0.0175,
-    "low": -0.024,
-    "high": -0.0106
+    "n": 497,
+    "mean": -0.018,
+    "low": -0.0244,
+    "high": -0.0118
    },
-   "beatClose": 0.3171,
+   "beatClose": 0.3178,
    "profitPerUnit": {
     "n": 0,
     "mean": null,
@@ -13900,20 +13900,20 @@
    "reason": "closing line value is not clearly above zero"
   },
   "totals": {
-   "suggestions": 196,
+   "suggestions": 201,
    "clv": {
-    "n": 196,
-    "mean": -0.033,
-    "low": -0.0383,
-    "high": -0.0273
+    "n": 201,
+    "mean": -0.0327,
+    "low": -0.0381,
+    "high": -0.0275
    },
    "clvPinnacle": {
-    "n": 136,
-    "mean": -0.034,
-    "low": -0.0408,
-    "high": -0.0274
+    "n": 141,
+    "mean": -0.0336,
+    "low": -0.0403,
+    "high": -0.0277
    },
-   "beatClose": 0.2347,
+   "beatClose": 0.2388,
    "profitPerUnit": {
     "n": 0,
     "mean": null,
@@ -13921,23 +13921,23 @@
     "high": null
    },
    "passes": false,
-   "reason": "only 196 scored bets; 200 are needed"
+   "reason": "closing line value is not clearly above zero"
   },
   "h2h": {
-   "suggestions": 214,
+   "suggestions": 227,
    "clv": {
-    "n": 214,
-    "mean": -0.004,
+    "n": 227,
+    "mean": -0.0051,
     "low": -0.0184,
-    "high": 0.0101
+    "high": 0.0086
    },
    "clvPinnacle": {
-    "n": 182,
-    "mean": -0.0019,
-    "low": -0.0185,
-    "high": 0.0141
+    "n": 195,
+    "mean": -0.0033,
+    "low": -0.0198,
+    "high": 0.0134
    },
-   "beatClose": 0.4486,
+   "beatClose": 0.4449,
    "profitPerUnit": {
     "n": 0,
     "mean": null,
@@ -13948,20 +13948,20 @@
    "reason": "closing line value is not clearly above zero"
   },
   "spreads": {
-   "suggestions": 206,
+   "suggestions": 215,
    "clv": {
-    "n": 206,
-    "mean": -0.0239,
-    "low": -0.0297,
-    "high": -0.018
+    "n": 215,
+    "mean": -0.0244,
+    "low": -0.03,
+    "high": -0.0188
    },
    "clvPinnacle": {
-    "n": 138,
-    "mean": -0.0193,
-    "low": -0.0263,
-    "high": -0.0114
+    "n": 147,
+    "mean": -0.0203,
+    "low": -0.0274,
+    "high": -0.0123
    },
-   "beatClose": 0.2864,
+   "beatClose": 0.2837,
    "profitPerUnit": {
     "n": 0,
     "mean": null,
@@ -13997,75 +13997,6 @@
   }
  },
  "recentGraded": [
-  {
-   "at": "2026-11-29T02:56:29.541343Z",
-   "loggedAt": "2026-11-29T02:57:05.615Z",
-   "eventId": "nflverse:2026_12_SEA_SF",
-   "away": "SEA",
-   "home": "SF",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "market": "totals",
-   "player": "",
-   "side": "under",
-   "outcome": "Under",
-   "line": 42.5,
-   "book": "fanduel",
-   "decimal": 1.87,
-   "chance": 0.536839,
-   "push": 0,
-   "ev": 0.0039,
-   "basis": "market_anchored",
-   "clvPinnacle": 0.0338,
-   "clvMarket": 0.0213,
-   "result": null,
-   "profit": null
-  },
-  {
-   "at": "2026-11-29T02:56:29.541343Z",
-   "loggedAt": "2026-11-29T02:57:05.615Z",
-   "eventId": "nflverse:2026_12_SEA_SF",
-   "away": "SEA",
-   "home": "SF",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "market": "totals",
-   "player": "",
-   "side": "under",
-   "outcome": "Under",
-   "line": 42,
-   "book": "ballybet",
-   "decimal": 1.88,
-   "chance": 0.506571,
-   "push": 0.030268,
-   "ev": -0.0174,
-   "basis": "market_anchored",
-   "clvPinnacle": 0.0184,
-   "clvMarket": 0.0058,
-   "result": null,
-   "profit": null
-  },
-  {
-   "at": "2026-11-29T02:56:29.541343Z",
-   "loggedAt": "2026-11-29T02:57:05.615Z",
-   "eventId": "nflverse:2026_12_SEA_SF",
-   "away": "SEA",
-   "home": "SF",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "market": "spreads",
-   "player": "",
-   "side": "home",
-   "outcome": "San Francisco 49ers",
-   "line": 1.5,
-   "book": "betmgm",
-   "decimal": 1.91,
-   "chance": 0.511888,
-   "push": 0,
-   "ev": -0.0223,
-   "basis": "market_anchored",
-   "clvPinnacle": -0.0262,
-   "clvMarket": -0.035,
-   "result": null,
-   "profit": null
-  },
   {
    "at": "2026-11-29T02:56:29.541343Z",
    "loggedAt": "2026-11-29T02:57:05.615Z",
@@ -14201,6 +14132,52 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0187,
    "clvMarket": -0.0274,
+   "result": null,
+   "profit": null
+  },
+  {
+   "at": "2026-11-29T02:56:29.541343Z",
+   "loggedAt": "2026-11-29T02:57:05.615Z",
+   "eventId": "nflverse:2026_12_CAR_TB",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "market": "spreads",
+   "player": "",
+   "side": "home",
+   "outcome": "Tampa Bay Buccaneers",
+   "line": -3,
+   "book": "hardrockbet",
+   "decimal": 1.95,
+   "chance": 0.484184,
+   "push": 0.03165,
+   "ev": -0.0242,
+   "basis": "market_anchored",
+   "clvPinnacle": -0.0175,
+   "clvMarket": -0.025,
+   "result": null,
+   "profit": null
+  },
+  {
+   "at": "2026-11-29T02:56:29.541343Z",
+   "loggedAt": "2026-11-29T02:57:05.615Z",
+   "eventId": "nflverse:2026_12_CAR_TB",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "under",
+   "outcome": "Under",
+   "line": 43.5,
+   "book": "betmgm",
+   "decimal": 1.95,
+   "chance": 0.498694,
+   "push": 0,
+   "ev": -0.0275,
+   "basis": "market_anchored",
+   "clvPinnacle": -0.0527,
+   "clvMarket": -0.0275,
    "result": null,
    "profit": null
   },
@@ -14661,6 +14638,29 @@
    "basis": "market_anchored",
    "clvPinnacle": 0.0031,
    "clvMarket": 0.0011,
+   "result": null,
+   "profit": null
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "loggedAt": "2026-11-29T11:48:16.066Z",
+   "eventId": "nflverse:2026_12_CAR_TB",
+   "away": "CAR",
+   "home": "TB",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "market": "h2h",
+   "player": "",
+   "side": "home",
+   "outcome": "Tampa Bay Buccaneers",
+   "line": null,
+   "book": "ballybet",
+   "decimal": 1.62,
+   "chance": 0.581206,
+   "push": 0.028902,
+   "ev": -0.0295,
+   "basis": "market_anchored",
+   "clvPinnacle": -0.0169,
+   "clvMarket": -0.0207,
    "result": null,
    "profit": null
   },

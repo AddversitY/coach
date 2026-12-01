@@ -1197,7 +1197,9 @@
     "decimal": 1.83,
     "priceAt": "2026-11-27T14:12:34.917108Z",
     "player": ""
-   }
+   },
+   "clv": -0.0482,
+   "clvReference": "pinnacle"
   },
   {
    "away": "CAR",
@@ -1220,7 +1222,9 @@
     "decimal": 1.83,
     "priceAt": "2026-11-27T14:12:34.917108Z",
     "player": ""
-   }
+   },
+   "clv": -0.0482,
+   "clvReference": "pinnacle"
   },
   {
    "away": "CIN",
@@ -3039,23 +3043,23 @@
  ],
  "summary": {
   "clv": {
-   "n": 91,
-   "mean": -0.0464,
-   "low": -0.0547,
+   "n": 93,
+   "mean": -0.0465,
+   "low": -0.0545,
    "high": -0.039
   },
   "passes": false,
-  "reason": "only 91 scored bets; 200 are needed",
+  "reason": "only 93 scored bets; 200 are needed",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 91,
-     "mean": -0.0464,
-     "low": -0.0545,
-     "high": -0.0384
+     "n": 93,
+     "mean": -0.0465,
+     "low": -0.0538,
+     "high": -0.0396
     },
     "passes": false,
-    "reason": "only 91 scored bets; 200 are needed"
+    "reason": "only 93 scored bets; 200 are needed"
    }
   }
  },

@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 3,
-      "mean": 0.1041,
-      "low": 0.0564,
-      "high": 0.1519
+      "n": 4,
+      "mean": 0.0626,
+      "low": -0.0048,
+      "high": 0.1338
     },
     "passes": false,
-    "reason": "only 3 scored bets; 200 are needed",
+    "reason": "only 4 scored bets; 200 are needed",
     "byAngle": {
       "prop-consensus": {
         "clv": {
-          "n": 3,
-          "mean": 0.1041,
-          "low": 0.0564,
-          "high": 0.1519
+          "n": 4,
+          "mean": 0.0626,
+          "low": -0.0048,
+          "high": 0.1306
         },
         "passes": false,
-        "reason": "only 3 scored bets; 200 are needed"
+        "reason": "only 4 scored bets; 200 are needed"
       }
     }
   },
@@ -120,8 +120,51 @@
       },
       "clv": 0.0231,
       "clvReference": "book consensus"
+    },
+    {
+      "away": "CAR",
+      "home": "TB",
+      "kickoff": "2026-12-01T01:16:00Z",
+      "player": "Baker Mayfield",
+      "market": "player_pass_tds",
+      "side": "over",
+      "line": 1.5,
+      "book": "fanduel",
+      "angle": "prop-consensus",
+      "signal": "prop-consensus",
+      "checkedAt": "2026-12-01T03:00:22.109772Z",
+      "bet": {
+        "market": "player_pass_tds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "fanduel",
+        "decimal": 2.42,
+        "priceAt": "2026-12-01T00:50:40.064Z",
+        "player": "Baker Mayfield",
+        "fairChance": 0.435,
+        "consensusBooks": 5,
+        "edge": 0.0527
+      },
+      "clv": -0.0619,
+      "clvReference": "book consensus"
     }
   ],
-  "current": [],
-  "checkedAt": "2026-11-30T12:09:19.274378Z"
+  "current": [
+    {
+      "book": "fanduel",
+      "player": "Baker Mayfield",
+      "market": "player_pass_tds",
+      "outcome": "Over",
+      "line": 1.5,
+      "decimal": 2.42,
+      "fairChance": 0.435,
+      "books": 5,
+      "at": "2026-12-01T00:50:40.064Z",
+      "away": "CAR",
+      "home": "TB",
+      "kickoff": "2026-12-01T01:16:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-01T03:00:22.109772Z"
 }
