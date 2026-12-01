@@ -2347,7 +2347,7 @@
    "underClv": 0.0191
   }
  ],
- "checkedAt": "2026-11-30T15:49:40.649187Z",
+ "checkedAt": "2026-12-01T06:14:01.525408Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -2362,7 +2362,7 @@
     {
      "player": "Jahan Dotson",
      "status": "Out",
-     "reportedAt": "2026-11-29T16:34Z",
+     "reportedAt": "2026-11-30T16:09Z",
      "rating": 65
     }
    ],
@@ -2383,8 +2383,8 @@
    "out": [
     {
      "player": "Colston Loveland",
-     "status": "Doubtful",
-     "reportedAt": "2026-11-28T18:18Z",
+     "status": "Out",
+     "reportedAt": "2026-11-30T18:01Z",
      "rating": 96
     }
    ],
@@ -2406,7 +2406,7 @@
     {
      "player": "Tee Higgins",
      "status": "Out",
-     "reportedAt": "2026-11-30T14:30Z",
+     "reportedAt": "2026-11-30T20:13Z",
      "rating": 93
     }
    ],
@@ -2427,8 +2427,8 @@
    "out": [
     {
      "player": "Deshaun Watson",
-     "status": "Doubtful",
-     "reportedAt": "2026-11-30T12:29Z",
+     "status": "Out",
+     "reportedAt": "2026-11-30T23:32Z",
      "rating": 63
     }
    ],
@@ -2451,7 +2451,7 @@
     {
      "player": "Denzel Boston",
      "status": "Out",
-     "reportedAt": "2026-11-29T23:58Z",
+     "reportedAt": "2026-11-30T16:13Z",
      "rating": 82
     }
    ],
@@ -2473,7 +2473,7 @@
     {
      "player": "Bhayshul Tuten",
      "status": "Out",
-     "reportedAt": "2026-11-29T16:34Z",
+     "reportedAt": "2026-11-30T16:22Z",
      "rating": 78
     }
    ],
@@ -2496,7 +2496,7 @@
     {
      "player": "Parker Washington",
      "status": "Out",
-     "reportedAt": "2026-11-29T16:34Z",
+     "reportedAt": "2026-11-30T16:22Z",
      "rating": 90
     }
    ],
@@ -2518,7 +2518,7 @@
     {
      "player": "Justin Herbert",
      "status": "Out",
-     "reportedAt": "2026-11-29T19:37Z",
+     "reportedAt": "2026-11-30T23:41Z",
      "rating": 60
     }
    ],
@@ -2535,13 +2535,35 @@
    "eventId": null
   },
   {
+   "team": "MIA",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Malik Washington",
+     "status": "Out",
+     "reportedAt": "2026-11-30T17:13Z",
+     "rating": 74
+    }
+   ],
+   "backup": "Chris Bell",
+   "backupId": "00-0041525",
+   "backupRating": 59,
+   "backupRecentSnaps": 0.6,
+   "projection": {
+    "player_reception_yds": 28.5,
+    "player_receptions": 2.3
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
    "team": "NE",
    "group": "QB",
    "out": [
     {
      "player": "Drake Maye",
      "status": "Out",
-     "reportedAt": "2026-11-29T19:42Z",
+     "reportedAt": "2026-11-30T16:30Z",
      "rating": 86
     }
    ],
@@ -2586,7 +2608,7 @@
     {
      "player": "Brock Purdy",
      "status": "Out",
-     "reportedAt": "2026-11-29T15:14Z",
+     "reportedAt": "2026-11-30T21:19Z",
      "rating": 98
     }
    ],
@@ -2609,7 +2631,7 @@
     {
      "player": "Jordan Watkins",
      "status": "Out",
-     "reportedAt": "2026-11-29T20:00Z",
+     "reportedAt": "2026-11-30T22:37Z",
      "rating": 67
     }
    ],
@@ -2620,6 +2642,28 @@
    "projection": {
     "player_reception_yds": 34.3,
     "player_receptions": 2.7
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "WAS",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Antonio Williams",
+     "status": "Doubtful",
+     "reportedAt": "2026-11-30T18:12Z",
+     "rating": 81
+    }
+   ],
+   "backup": "Stefon Diggs",
+   "backupId": "00-0031588",
+   "backupRating": 80,
+   "backupRecentSnaps": 0.63,
+   "projection": {
+    "player_reception_yds": 64.7,
+    "player_receptions": 5.7
    },
    "prices": [],
    "eventId": null
