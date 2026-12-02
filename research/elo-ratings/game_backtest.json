@@ -3,7 +3,7 @@
   "2015-2024": {
    "games": 2743,
    "marginRmse": {
-    "ratings": 13.067,
+    "ratings": 13.112,
     "closingLine": 12.769
    },
    "totalRmse": {
@@ -14,80 +14,80 @@
     "ratingsOnTopOfLine": 0.2501,
     "coinFlip": 0.25
    },
-   "coverPickHitRate": 0.516,
+   "coverPickHitRate": 0.513,
    "overBrier": {
     "ratingsOnTopOfLine": 0.2499,
     "coinFlip": 0.25
    },
    "winBrier": {
     "market": 0.2123,
-    "ratingsAlone": 0.2203,
-    "marketPlusRatings": 0.2125
+    "ratingsAlone": 0.2207,
+    "marketPlusRatings": 0.2124
    },
    "winLogLoss": {
     "market": 0.6127,
-    "ratingsAlone": 0.6308,
-    "marketPlusRatings": 0.6132
+    "ratingsAlone": 0.6316,
+    "marketPlusRatings": 0.6131
    }
   },
   "2025": {
    "games": 285,
    "marginRmse": {
-    "ratings": 12.832,
+    "ratings": 12.829,
     "closingLine": 12.245
    },
    "totalRmse": {
-    "ratings": 13.713,
+    "ratings": 13.701,
     "closingLine": 13.237
    },
    "coverBrier": {
-    "ratingsOnTopOfLine": 0.2512,
+    "ratingsOnTopOfLine": 0.251,
     "coinFlip": 0.25
    },
-   "coverPickHitRate": 0.489,
+   "coverPickHitRate": 0.479,
    "overBrier": {
     "ratingsOnTopOfLine": 0.2517,
     "coinFlip": 0.25
    },
    "winBrier": {
     "market": 0.2111,
-    "ratingsAlone": 0.2241,
-    "marketPlusRatings": 0.2116
+    "ratingsAlone": 0.2236,
+    "marketPlusRatings": 0.2115
    },
    "winLogLoss": {
     "market": 0.6072,
-    "ratingsAlone": 0.6374,
-    "marketPlusRatings": 0.6086
+    "ratingsAlone": 0.6367,
+    "marketPlusRatings": 0.6081
    }
   },
   "2026": {
-   "games": 163,
+   "games": 179,
    "marginRmse": {
-    "ratings": 12.15,
-    "closingLine": 11.911
+    "ratings": 12.058,
+    "closingLine": 11.867
    },
    "totalRmse": {
-    "ratings": 14.121,
-    "closingLine": 13.122
+    "ratings": 14.314,
+    "closingLine": 13.18
    },
    "coverBrier": {
-    "ratingsOnTopOfLine": 0.2488,
+    "ratingsOnTopOfLine": 0.2486,
     "coinFlip": 0.25
    },
-   "coverPickHitRate": 0.554,
+   "coverPickHitRate": 0.547,
    "overBrier": {
-    "ratingsOnTopOfLine": 0.2535,
+    "ratingsOnTopOfLine": 0.2544,
     "coinFlip": 0.25
    },
    "winBrier": {
-    "market": 0.209,
-    "ratingsAlone": 0.2068,
-    "marketPlusRatings": 0.2085
+    "market": 0.2096,
+    "ratingsAlone": 0.2051,
+    "marketPlusRatings": 0.2091
    },
    "winLogLoss": {
-    "market": 0.6062,
-    "ratingsAlone": 0.6,
-    "marketPlusRatings": 0.6049
+    "market": 0.6073,
+    "ratingsAlone": 0.5954,
+    "marketPlusRatings": 0.606
    }
   }
  },
@@ -95,7 +95,7 @@
   "2015-2024": {
    "games": 2743,
    "marginRmse": {
-    "ratings": 13.03,
+    "ratings": 13.053,
     "closingLine": 12.769
    },
    "totalRmse": {
@@ -103,10 +103,10 @@
     "closingLine": 13.292
    },
    "coverBrier": {
-    "ratingsOnTopOfLine": 0.2501,
+    "ratingsOnTopOfLine": 0.25,
     "coinFlip": 0.25
    },
-   "coverPickHitRate": 0.516,
+   "coverPickHitRate": 0.523,
    "overBrier": {
     "ratingsOnTopOfLine": 0.2498,
     "coinFlip": 0.25
@@ -114,210 +114,26 @@
    "winBrier": {
     "market": 0.2123,
     "ratingsAlone": 0.2197,
-    "marketPlusRatings": 0.2125
+    "marketPlusRatings": 0.2124
    },
    "winLogLoss": {
     "market": 0.6127,
-    "ratingsAlone": 0.6293,
-    "marketPlusRatings": 0.6132
+    "ratingsAlone": 0.6292,
+    "marketPlusRatings": 0.6131
    }
   },
   "2025": {
    "games": 285,
    "marginRmse": {
-    "ratings": 12.84,
+    "ratings": 12.826,
     "closingLine": 12.245
    },
    "totalRmse": {
-    "ratings": 13.297,
+    "ratings": 13.3,
     "closingLine": 13.237
    },
    "coverBrier": {
-    "ratingsOnTopOfLine": 0.2516,
-    "coinFlip": 0.25
-   },
-   "coverPickHitRate": 0.468,
-   "overBrier": {
-    "ratingsOnTopOfLine": 0.2499,
-    "coinFlip": 0.25
-   },
-   "winBrier": {
-    "market": 0.2111,
-    "ratingsAlone": 0.2238,
-    "marketPlusRatings": 0.2118
-   },
-   "winLogLoss": {
-    "market": 0.6072,
-    "ratingsAlone": 0.6378,
-    "marketPlusRatings": 0.609
-   }
-  },
-  "2026": {
-   "games": 163,
-   "marginRmse": {
-    "ratings": 12.16,
-    "closingLine": 11.911
-   },
-   "totalRmse": {
-    "ratings": 13.637,
-    "closingLine": 13.122
-   },
-   "coverBrier": {
-    "ratingsOnTopOfLine": 0.2489,
-    "coinFlip": 0.25
-   },
-   "coverPickHitRate": 0.561,
-   "overBrier": {
-    "ratingsOnTopOfLine": 0.2523,
-    "coinFlip": 0.25
-   },
-   "winBrier": {
-    "market": 0.209,
-    "ratingsAlone": 0.2081,
-    "marketPlusRatings": 0.2086
-   },
-   "winLogLoss": {
-    "market": 0.6062,
-    "ratingsAlone": 0.602,
-    "marketPlusRatings": 0.605
-   }
-  }
- },
- "teamPlusPlayersPlusLines": {
-  "2015-2024": {
-   "games": 2743,
-   "marginRmse": {
-    "ratings": 13.038,
-    "closingLine": 12.769
-   },
-   "totalRmse": {
-    "ratings": 13.571,
-    "closingLine": 13.292
-   },
-   "coverBrier": {
-    "ratingsOnTopOfLine": 0.2501,
-    "coinFlip": 0.25
-   },
-   "coverPickHitRate": 0.518,
-   "overBrier": {
-    "ratingsOnTopOfLine": 0.2501,
-    "coinFlip": 0.25
-   },
-   "winBrier": {
-    "market": 0.2123,
-    "ratingsAlone": 0.22,
-    "marketPlusRatings": 0.2126
-   },
-   "winLogLoss": {
-    "market": 0.6127,
-    "ratingsAlone": 0.6299,
-    "marketPlusRatings": 0.6134
-   }
-  },
-  "2025": {
-   "games": 285,
-   "marginRmse": {
-    "ratings": 12.827,
-    "closingLine": 12.245
-   },
-   "totalRmse": {
-    "ratings": 13.248,
-    "closingLine": 13.237
-   },
-   "coverBrier": {
-    "ratingsOnTopOfLine": 0.2517,
-    "coinFlip": 0.25
-   },
-   "coverPickHitRate": 0.458,
-   "overBrier": {
-    "ratingsOnTopOfLine": 0.2499,
-    "coinFlip": 0.25
-   },
-   "winBrier": {
-    "market": 0.2111,
-    "ratingsAlone": 0.2232,
-    "marketPlusRatings": 0.2118
-   },
-   "winLogLoss": {
-    "market": 0.6072,
-    "ratingsAlone": 0.636,
-    "marketPlusRatings": 0.6091
-   }
-  },
-  "2026": {
-   "games": 163,
-   "marginRmse": {
-    "ratings": 12.112,
-    "closingLine": 11.911
-   },
-   "totalRmse": {
-    "ratings": 13.58,
-    "closingLine": 13.122
-   },
-   "coverBrier": {
-    "ratingsOnTopOfLine": 0.2486,
-    "coinFlip": 0.25
-   },
-   "coverPickHitRate": 0.561,
-   "overBrier": {
-    "ratingsOnTopOfLine": 0.2517,
-    "coinFlip": 0.25
-   },
-   "winBrier": {
-    "market": 0.209,
-    "ratingsAlone": 0.2062,
-    "marketPlusRatings": 0.2083
-   },
-   "winLogLoss": {
-    "market": 0.6062,
-    "ratingsAlone": 0.5981,
-    "marketPlusRatings": 0.6043
-   }
-  }
- },
- "teamPlusPlayersPlusLinesPlusAngles": {
-  "2015-2024": {
-   "games": 2743,
-   "marginRmse": {
-    "ratings": 13.038,
-    "closingLine": 12.769
-   },
-   "totalRmse": {
-    "ratings": 13.571,
-    "closingLine": 13.292
-   },
-   "coverBrier": {
-    "ratingsOnTopOfLine": 0.2501,
-    "coinFlip": 0.25
-   },
-   "coverPickHitRate": 0.516,
-   "overBrier": {
-    "ratingsOnTopOfLine": 0.2501,
-    "coinFlip": 0.25
-   },
-   "winBrier": {
-    "market": 0.2123,
-    "ratingsAlone": 0.2203,
-    "marketPlusRatings": 0.2127
-   },
-   "winLogLoss": {
-    "market": 0.6127,
-    "ratingsAlone": 0.6308,
-    "marketPlusRatings": 0.6136
-   }
-  },
-  "2025": {
-   "games": 285,
-   "marginRmse": {
-    "ratings": 12.8,
-    "closingLine": 12.245
-   },
-   "totalRmse": {
-    "ratings": 13.248,
-    "closingLine": 13.237
-   },
-   "coverBrier": {
-    "ratingsOnTopOfLine": 0.2516,
+    "ratingsOnTopOfLine": 0.2514,
     "coinFlip": 0.25
    },
    "coverPickHitRate": 0.451,
@@ -327,51 +143,239 @@
    },
    "winBrier": {
     "market": 0.2111,
-    "ratingsAlone": 0.2205,
+    "ratingsAlone": 0.223,
     "marketPlusRatings": 0.2117
    },
    "winLogLoss": {
     "market": 0.6072,
-    "ratingsAlone": 0.6299,
-    "marketPlusRatings": 0.6089
+    "ratingsAlone": 0.6365,
+    "marketPlusRatings": 0.6086
    }
   },
   "2026": {
-   "games": 163,
+   "games": 179,
    "marginRmse": {
-    "ratings": 12.076,
-    "closingLine": 11.911
+    "ratings": 12.041,
+    "closingLine": 11.867
    },
    "totalRmse": {
-    "ratings": 13.58,
-    "closingLine": 13.122
+    "ratings": 13.842,
+    "closingLine": 13.18
    },
    "coverBrier": {
-    "ratingsOnTopOfLine": 0.248,
+    "ratingsOnTopOfLine": 0.2486,
     "coinFlip": 0.25
    },
-   "coverPickHitRate": 0.541,
+   "coverPickHitRate": 0.547,
    "overBrier": {
-    "ratingsOnTopOfLine": 0.2517,
+    "ratingsOnTopOfLine": 0.2538,
     "coinFlip": 0.25
    },
    "winBrier": {
-    "market": 0.209,
-    "ratingsAlone": 0.2044,
-    "marketPlusRatings": 0.2077
+    "market": 0.2096,
+    "ratingsAlone": 0.2064,
+    "marketPlusRatings": 0.2091
    },
    "winLogLoss": {
-    "market": 0.6062,
-    "ratingsAlone": 0.5938,
-    "marketPlusRatings": 0.6028
+    "market": 0.6073,
+    "ratingsAlone": 0.5974,
+    "marketPlusRatings": 0.6059
+   }
+  }
+ },
+ "teamPlusPlayersPlusLines": {
+  "2015-2024": {
+   "games": 2743,
+   "marginRmse": {
+    "ratings": 13.061,
+    "closingLine": 12.769
+   },
+   "totalRmse": {
+    "ratings": 13.569,
+    "closingLine": 13.292
+   },
+   "coverBrier": {
+    "ratingsOnTopOfLine": 0.2501,
+    "coinFlip": 0.25
+   },
+   "coverPickHitRate": 0.519,
+   "overBrier": {
+    "ratingsOnTopOfLine": 0.25,
+    "coinFlip": 0.25
+   },
+   "winBrier": {
+    "market": 0.2123,
+    "ratingsAlone": 0.2199,
+    "marketPlusRatings": 0.2125
+   },
+   "winLogLoss": {
+    "market": 0.6127,
+    "ratingsAlone": 0.6297,
+    "marketPlusRatings": 0.6132
+   }
+  },
+  "2025": {
+   "games": 285,
+   "marginRmse": {
+    "ratings": 12.808,
+    "closingLine": 12.245
+   },
+   "totalRmse": {
+    "ratings": 13.244,
+    "closingLine": 13.237
+   },
+   "coverBrier": {
+    "ratingsOnTopOfLine": 0.2514,
+    "coinFlip": 0.25
+   },
+   "coverPickHitRate": 0.465,
+   "overBrier": {
+    "ratingsOnTopOfLine": 0.2499,
+    "coinFlip": 0.25
+   },
+   "winBrier": {
+    "market": 0.2111,
+    "ratingsAlone": 0.2227,
+    "marketPlusRatings": 0.2117
+   },
+   "winLogLoss": {
+    "market": 0.6072,
+    "ratingsAlone": 0.6351,
+    "marketPlusRatings": 0.6087
+   }
+  },
+  "2026": {
+   "games": 179,
+   "marginRmse": {
+    "ratings": 12.024,
+    "closingLine": 11.867
+   },
+   "totalRmse": {
+    "ratings": 13.78,
+    "closingLine": 13.18
+   },
+   "coverBrier": {
+    "ratingsOnTopOfLine": 0.2484,
+    "coinFlip": 0.25
+   },
+   "coverPickHitRate": 0.552,
+   "overBrier": {
+    "ratingsOnTopOfLine": 0.2532,
+    "coinFlip": 0.25
+   },
+   "winBrier": {
+    "market": 0.2096,
+    "ratingsAlone": 0.2054,
+    "marketPlusRatings": 0.2089
+   },
+   "winLogLoss": {
+    "market": 0.6073,
+    "ratingsAlone": 0.5957,
+    "marketPlusRatings": 0.6054
+   }
+  }
+ },
+ "teamPlusPlayersPlusLinesPlusAngles": {
+  "2015-2024": {
+   "games": 2743,
+   "marginRmse": {
+    "ratings": 13.064,
+    "closingLine": 12.769
+   },
+   "totalRmse": {
+    "ratings": 13.569,
+    "closingLine": 13.292
+   },
+   "coverBrier": {
+    "ratingsOnTopOfLine": 0.2501,
+    "coinFlip": 0.25
+   },
+   "coverPickHitRate": 0.521,
+   "overBrier": {
+    "ratingsOnTopOfLine": 0.25,
+    "coinFlip": 0.25
+   },
+   "winBrier": {
+    "market": 0.2123,
+    "ratingsAlone": 0.2201,
+    "marketPlusRatings": 0.2125
+   },
+   "winLogLoss": {
+    "market": 0.6127,
+    "ratingsAlone": 0.6303,
+    "marketPlusRatings": 0.6133
+   }
+  },
+  "2025": {
+   "games": 285,
+   "marginRmse": {
+    "ratings": 12.722,
+    "closingLine": 12.245
+   },
+   "totalRmse": {
+    "ratings": 13.244,
+    "closingLine": 13.237
+   },
+   "coverBrier": {
+    "ratingsOnTopOfLine": 0.2512,
+    "coinFlip": 0.25
+   },
+   "coverPickHitRate": 0.479,
+   "overBrier": {
+    "ratingsOnTopOfLine": 0.2499,
+    "coinFlip": 0.25
+   },
+   "winBrier": {
+    "market": 0.2111,
+    "ratingsAlone": 0.2203,
+    "marketPlusRatings": 0.2116
+   },
+   "winLogLoss": {
+    "market": 0.6072,
+    "ratingsAlone": 0.6296,
+    "marketPlusRatings": 0.6085
+   }
+  },
+  "2026": {
+   "games": 179,
+   "marginRmse": {
+    "ratings": 12.042,
+    "closingLine": 11.867
+   },
+   "totalRmse": {
+    "ratings": 13.78,
+    "closingLine": 13.18
+   },
+   "coverBrier": {
+    "ratingsOnTopOfLine": 0.2482,
+    "coinFlip": 0.25
+   },
+   "coverPickHitRate": 0.558,
+   "overBrier": {
+    "ratingsOnTopOfLine": 0.2532,
+    "coinFlip": 0.25
+   },
+   "winBrier": {
+    "market": 0.2096,
+    "ratingsAlone": 0.2059,
+    "marketPlusRatings": 0.2086
+   },
+   "winLogLoss": {
+    "market": 0.6073,
+    "ratingsAlone": 0.5968,
+    "marketPlusRatings": 0.6047
    }
   }
  },
  "anglesKept": {
   "spread": [
-   "ch_pair",
-   "ol_cont",
-   "ol_new"
+   "w_short",
+   "w_bye",
+   "w_miles",
+   "w_tz",
+   "w_body",
+   "w_snaps1",
+   "w_snaps3"
   ],
   "total": []
  }

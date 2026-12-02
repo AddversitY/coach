@@ -4,114 +4,114 @@
   "trainedThrough": 2022,
   "outOfSampleR2": {
    "2023": {
-    "allVariables": 0.3905,
-    "simpleRating": 0.2673,
-    "allVariablesPlusCombine": 0.3906
+    "allVariables": 0.3912,
+    "simpleRating": 0.2672,
+    "allVariablesPlusCombine": 0.3913
    },
    "2024": {
-    "allVariables": 0.3804,
-    "simpleRating": 0.2438,
-    "allVariablesPlusCombine": 0.3785
+    "allVariables": 0.3807,
+    "simpleRating": 0.2437,
+    "allVariablesPlusCombine": 0.3788
    },
    "2025": {
-    "allVariables": 0.374,
-    "simpleRating": 0.2526,
-    "allVariablesPlusCombine": 0.3714
+    "allVariables": 0.3743,
+    "simpleRating": 0.2525,
+    "allVariablesPlusCombine": 0.3717
    },
    "2026": {
-    "allVariables": 0.362,
-    "simpleRating": 0.2805,
-    "allVariablesPlusCombine": 0.3609
+    "allVariables": 0.3708,
+    "simpleRating": 0.2807,
+    "allVariablesPlusCombine": 0.3699
    }
   },
-  "playerGames": 9692
+  "playerGames": 9846
  },
  "TE": {
   "target": "rec_yds/team_db",
   "trainedThrough": 2022,
   "outOfSampleR2": {
    "2023": {
-    "allVariables": 0.4138,
-    "simpleRating": 0.3013,
-    "allVariablesPlusCombine": 0.413
+    "allVariables": 0.4158,
+    "simpleRating": 0.3018,
+    "allVariablesPlusCombine": 0.4152
    },
    "2024": {
-    "allVariables": 0.4221,
-    "simpleRating": 0.3182,
-    "allVariablesPlusCombine": 0.4196
+    "allVariables": 0.4225,
+    "simpleRating": 0.3184,
+    "allVariablesPlusCombine": 0.4202
    },
    "2025": {
-    "allVariables": 0.4292,
+    "allVariables": 0.4295,
     "simpleRating": 0.3044,
-    "allVariablesPlusCombine": 0.4296
+    "allVariablesPlusCombine": 0.43
    },
    "2026": {
-    "allVariables": 0.4305,
-    "simpleRating": 0.3463,
-    "allVariablesPlusCombine": 0.4283
+    "allVariables": 0.427,
+    "simpleRating": 0.3368,
+    "allVariablesPlusCombine": 0.4247
    }
   },
-  "playerGames": 6108
+  "playerGames": 6229
  },
  "RB": {
   "target": "scrimmage/team_plays",
   "trainedThrough": 2022,
   "outOfSampleR2": {
    "2023": {
-    "allVariables": 0.4674,
-    "simpleRating": 0.4551,
-    "allVariablesPlusCombine": 0.4646
+    "allVariables": 0.4679,
+    "simpleRating": 0.4552,
+    "allVariablesPlusCombine": 0.4651
    },
    "2024": {
-    "allVariables": 0.4886,
+    "allVariables": 0.4888,
     "simpleRating": 0.4859,
-    "allVariablesPlusCombine": 0.4844
+    "allVariablesPlusCombine": 0.4845
    },
    "2025": {
-    "allVariables": 0.4928,
-    "simpleRating": 0.4808,
-    "allVariablesPlusCombine": 0.4875
+    "allVariables": 0.4937,
+    "simpleRating": 0.4807,
+    "allVariablesPlusCombine": 0.4887
    },
    "2026": {
-    "allVariables": 0.502,
-    "simpleRating": 0.4734,
-    "allVariablesPlusCombine": 0.4983
+    "allVariables": 0.5045,
+    "simpleRating": 0.4795,
+    "allVariablesPlusCombine": 0.5003
    }
   },
-  "playerGames": 5957
+  "playerGames": 6046
  },
  "QB": {
   "target": "pass_epa/dropbacks",
   "trainedThrough": 2022,
   "outOfSampleR2": {
    "2023": {
-    "allVariables": 0.1186,
-    "simpleRating": 0.0968,
-    "allVariablesPlusCombine": 0.1095
+    "allVariables": 0.1248,
+    "simpleRating": 0.1031,
+    "allVariablesPlusCombine": 0.1148
    },
    "2024": {
-    "allVariables": 0.0786,
-    "simpleRating": 0.0714,
-    "allVariablesPlusCombine": 0.0789
+    "allVariables": 0.0765,
+    "simpleRating": 0.0706,
+    "allVariablesPlusCombine": 0.076
    },
    "2025": {
-    "allVariables": 0.1217,
-    "simpleRating": 0.0508,
-    "allVariablesPlusCombine": 0.1219
+    "allVariables": 0.1244,
+    "simpleRating": 0.0534,
+    "allVariablesPlusCombine": 0.1239
    },
    "2026": {
-    "allVariables": 0.1594,
-    "simpleRating": 0.0991,
-    "allVariablesPlusCombine": 0.1536
+    "allVariables": 0.1478,
+    "simpleRating": 0.0855,
+    "allVariablesPlusCombine": 0.1424
    }
   },
-  "playerGames": 2091
+  "playerGames": 2124
  },
  "receivingYardPropsVsBooks": {
   "2026": {
    "props": 282,
    "booksBrier": 0.2499,
-   "skillRatingBrier": 0.2675,
+   "skillRatingBrier": 0.2673,
    "pooled5pctBrier": 0.2496,
    "projectionVsLineCorrelation": 0.841
   }
