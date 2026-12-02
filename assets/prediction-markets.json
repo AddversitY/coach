@@ -1345,11 +1345,71 @@
    "kalshiFair": 0.6716,
    "edge": 0.0545,
    "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "GB",
+   "home": "NO",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "ballybet",
+   "decimal": 1.38,
+   "kalshiFair": 0.745,
+   "edge": 0.0281,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "GB",
+   "home": "NO",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "betrivers",
+   "decimal": 1.38,
+   "kalshiFair": 0.745,
+   "edge": 0.0281,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "LAC",
+   "home": "TB",
+   "market": "h2h",
+   "player": "",
+   "side": "home",
+   "line": null,
+   "book": "fanduel",
+   "decimal": 1.36,
+   "kalshiFair": 0.755,
+   "edge": 0.0268,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-12-02T03:02:34.547814Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "MIA",
+   "home": "DEN",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "kalshi",
+   "decimal": 10.0,
+   "booksFair": 0.1063,
+   "edge": 0.0626,
+   "kind": "Kalshi beats the books"
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-01T06:14:03.496889Z"
+  "checkedAt": "2026-12-02T03:02:34.547814Z"
  },
  "current": [
   {
@@ -1363,23 +1423,8 @@
    "line": null,
    "book": "ballybet",
    "decimal": 2.75,
-   "kalshiFair": 0.405,
-   "edge": 0.1138,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-11-27T14:12:34.917108Z",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "away": "SF",
-   "home": "NYG",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "ballybet",
-   "decimal": 3.7,
-   "kalshiFair": 0.2886,
-   "edge": 0.0677,
+   "kalshiFair": 0.4505,
+   "edge": 0.2389,
    "kind": "book beats Kalshi"
   },
   {
@@ -1393,23 +1438,8 @@
    "line": null,
    "book": "betrivers",
    "decimal": 2.75,
-   "kalshiFair": 0.405,
-   "edge": 0.1138,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-11-27T14:12:34.917108Z",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "away": "SF",
-   "home": "NYG",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "betrivers",
-   "decimal": 3.7,
-   "kalshiFair": 0.2886,
-   "edge": 0.0677,
+   "kalshiFair": 0.4505,
+   "edge": 0.2389,
    "kind": "book beats Kalshi"
   },
   {
@@ -1423,8 +1453,8 @@
    "line": null,
    "book": "draftkings",
    "decimal": 2.86,
-   "kalshiFair": 0.405,
-   "edge": 0.1583,
+   "kalshiFair": 0.4505,
+   "edge": 0.2884,
    "kind": "book beats Kalshi"
   },
   {
@@ -1438,8 +1468,38 @@
    "line": null,
    "book": "fanduel",
    "decimal": 2.84,
-   "kalshiFair": 0.405,
-   "edge": 0.1502,
+   "kalshiFair": 0.4505,
+   "edge": 0.2794,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "JAX",
+   "home": "CHI",
+   "market": "h2h",
+   "player": "",
+   "side": "home",
+   "line": null,
+   "book": "ballybet",
+   "decimal": 1.62,
+   "kalshiFair": 0.635,
+   "edge": 0.0287,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "GB",
+   "home": "NO",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "ballybet",
+   "decimal": 1.38,
+   "kalshiFair": 0.745,
+   "edge": 0.0281,
    "kind": "book beats Kalshi"
   },
   {
@@ -1468,8 +1528,8 @@
    "line": null,
    "book": "ballybet",
    "decimal": 1.42,
-   "kalshiFair": 0.755,
-   "edge": 0.0721,
+   "kalshiFair": 0.7475,
+   "edge": 0.0615,
    "kind": "book beats Kalshi"
   },
   {
@@ -1483,8 +1543,8 @@
    "line": null,
    "book": "ballybet",
    "decimal": 1.43,
-   "kalshiFair": 0.7214,
-   "edge": 0.0316,
+   "kalshiFair": 0.715,
+   "edge": 0.0224,
    "kind": "book beats Kalshi"
   },
   {
@@ -1513,8 +1573,8 @@
    "line": null,
    "book": "ballybet",
    "decimal": 1.56,
-   "kalshiFair": 0.6716,
-   "edge": 0.0478,
+   "kalshiFair": 0.675,
+   "edge": 0.053,
    "kind": "book beats Kalshi"
   },
   {
@@ -1528,8 +1588,38 @@
    "line": null,
    "book": "ballybet",
    "decimal": 1.38,
-   "kalshiFair": 0.7475,
-   "edge": 0.0316,
+   "kalshiFair": 0.755,
+   "edge": 0.0419,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "JAX",
+   "home": "CHI",
+   "market": "h2h",
+   "player": "",
+   "side": "home",
+   "line": null,
+   "book": "betrivers",
+   "decimal": 1.62,
+   "kalshiFair": 0.635,
+   "edge": 0.0287,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "GB",
+   "home": "NO",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "betrivers",
+   "decimal": 1.38,
+   "kalshiFair": 0.745,
+   "edge": 0.0281,
    "kind": "book beats Kalshi"
   },
   {
@@ -1558,8 +1648,8 @@
    "line": null,
    "book": "betrivers",
    "decimal": 1.42,
-   "kalshiFair": 0.755,
-   "edge": 0.0721,
+   "kalshiFair": 0.7475,
+   "edge": 0.0615,
    "kind": "book beats Kalshi"
   },
   {
@@ -1573,8 +1663,8 @@
    "line": null,
    "book": "betrivers",
    "decimal": 1.43,
-   "kalshiFair": 0.7214,
-   "edge": 0.0316,
+   "kalshiFair": 0.715,
+   "edge": 0.0224,
    "kind": "book beats Kalshi"
   },
   {
@@ -1603,8 +1693,8 @@
    "line": null,
    "book": "betrivers",
    "decimal": 1.56,
-   "kalshiFair": 0.6716,
-   "edge": 0.0478,
+   "kalshiFair": 0.675,
+   "edge": 0.053,
    "kind": "book beats Kalshi"
   },
   {
@@ -1618,8 +1708,8 @@
    "line": null,
    "book": "betrivers",
    "decimal": 1.38,
-   "kalshiFair": 0.7475,
-   "edge": 0.0316,
+   "kalshiFair": 0.755,
+   "edge": 0.0419,
    "kind": "book beats Kalshi"
   },
   {
@@ -1633,8 +1723,8 @@
    "line": null,
    "book": "draftkings",
    "decimal": 1.65,
-   "kalshiFair": 0.625,
-   "edge": 0.0312,
+   "kalshiFair": 0.635,
+   "edge": 0.0477,
    "kind": "book beats Kalshi"
   },
   {
@@ -1648,8 +1738,8 @@
    "line": null,
    "book": "draftkings",
    "decimal": 1.43,
-   "kalshiFair": 0.725,
-   "edge": 0.0367,
+   "kalshiFair": 0.745,
+   "edge": 0.0654,
    "kind": "book beats Kalshi"
   },
   {
@@ -1678,8 +1768,8 @@
    "line": null,
    "book": "draftkings",
    "decimal": 1.39,
-   "kalshiFair": 0.755,
-   "edge": 0.0494,
+   "kalshiFair": 0.7475,
+   "edge": 0.0391,
    "kind": "book beats Kalshi"
   },
   {
@@ -1708,8 +1798,8 @@
    "line": null,
    "book": "draftkings",
    "decimal": 1.61,
-   "kalshiFair": 0.6716,
-   "edge": 0.0813,
+   "kalshiFair": 0.675,
+   "edge": 0.0868,
    "kind": "book beats Kalshi"
   },
   {
@@ -1723,8 +1813,23 @@
    "line": null,
    "book": "draftkings",
    "decimal": 1.39,
-   "kalshiFair": 0.7475,
-   "edge": 0.0391,
+   "kalshiFair": 0.755,
+   "edge": 0.0494,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "JAX",
+   "home": "CHI",
+   "market": "h2h",
+   "player": "",
+   "side": "home",
+   "line": null,
+   "book": "fanduel",
+   "decimal": 1.63,
+   "kalshiFair": 0.635,
+   "edge": 0.0351,
    "kind": "book beats Kalshi"
   },
   {
@@ -1738,8 +1843,8 @@
    "line": null,
    "book": "fanduel",
    "decimal": 1.43,
-   "kalshiFair": 0.725,
-   "edge": 0.0367,
+   "kalshiFair": 0.745,
+   "edge": 0.0654,
    "kind": "book beats Kalshi"
   },
   {
@@ -1768,8 +1873,8 @@
    "line": null,
    "book": "fanduel",
    "decimal": 1.41,
-   "kalshiFair": 0.755,
-   "edge": 0.0645,
+   "kalshiFair": 0.7475,
+   "edge": 0.054,
    "kind": "book beats Kalshi"
   },
   {
@@ -1783,8 +1888,8 @@
    "line": null,
    "book": "fanduel",
    "decimal": 1.43,
-   "kalshiFair": 0.7214,
-   "edge": 0.0316,
+   "kalshiFair": 0.715,
+   "edge": 0.0224,
    "kind": "book beats Kalshi"
   },
   {
@@ -1813,8 +1918,23 @@
    "line": null,
    "book": "fanduel",
    "decimal": 1.57,
-   "kalshiFair": 0.6716,
-   "edge": 0.0545,
+   "kalshiFair": 0.675,
+   "edge": 0.0598,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-11-29T11:47:12.732437Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "LAC",
+   "home": "TB",
+   "market": "h2h",
+   "player": "",
+   "side": "home",
+   "line": null,
+   "book": "fanduel",
+   "decimal": 1.36,
+   "kalshiFair": 0.755,
+   "edge": 0.0268,
    "kind": "book beats Kalshi"
   },
   {
@@ -1828,8 +1948,8 @@
    "line": null,
    "book": "ballybet",
    "decimal": 1.89,
-   "kalshiFair": 0.545,
-   "edge": 0.0301,
+   "kalshiFair": 0.555,
+   "edge": 0.049,
    "kind": "book beats Kalshi"
   },
   {
@@ -1843,12 +1963,27 @@
    "line": null,
    "book": "betrivers",
    "decimal": 1.89,
-   "kalshiFair": 0.545,
-   "edge": 0.0301,
+   "kalshiFair": 0.555,
+   "edge": 0.049,
    "kind": "book beats Kalshi"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-11-29T20:21:22.527528Z",
+   "kickoff": "2026-12-04T01:15:00Z",
+   "away": "KC",
+   "home": "LAR",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "draftkings",
+   "decimal": 1.84,
+   "kalshiFair": 0.555,
+   "edge": 0.0212,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-07T01:20:00Z",
    "away": "HOU",
    "home": "PIT",
@@ -1857,13 +1992,28 @@
    "side": "away",
    "line": null,
    "book": "kalshi",
-   "decimal": 1.6129,
+   "decimal": 1.7241,
    "booksFair": 0.6584,
-   "edge": 0.0619,
+   "edge": 0.1351,
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "MIA",
+   "home": "DEN",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "kalshi",
+   "decimal": 10.0,
+   "booksFair": 0.1063,
+   "edge": 0.0626,
+   "kind": "Kalshi beats the books"
+  },
+  {
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T18:00:00Z",
    "away": "JAX",
    "home": "CHI",
@@ -1872,13 +2022,13 @@
    "side": "away",
    "line": null,
    "book": "kalshi",
-   "decimal": 2.5,
+   "decimal": 2.5641,
    "booksFair": 0.4101,
-   "edge": 0.0253,
+   "edge": 0.0516,
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T18:00:00Z",
    "away": "GB",
    "home": "NO",
@@ -1887,13 +2037,13 @@
    "side": "home",
    "line": null,
    "book": "kalshi",
-   "decimal": 3.3333,
+   "decimal": 3.5714,
    "booksFair": 0.3184,
-   "edge": 0.0613,
+   "edge": 0.1371,
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T18:00:00Z",
    "away": "WAS",
    "home": "TEN",
@@ -1908,7 +2058,7 @@
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T18:00:00Z",
    "away": "CIN",
    "home": "CLE",
@@ -1917,13 +2067,13 @@
    "side": "home",
    "line": null,
    "book": "kalshi",
-   "decimal": 3.7037,
+   "decimal": 3.5714,
    "booksFair": 0.3242,
-   "edge": 0.2008,
+   "edge": 0.1579,
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T21:25:00Z",
    "away": "CAR",
    "home": "MIN",
@@ -1938,7 +2088,7 @@
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T18:00:00Z",
    "away": "DET",
    "home": "ATL",
@@ -1953,7 +2103,7 @@
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T21:05:00Z",
    "away": "PHI",
    "home": "ARI",
@@ -1962,13 +2112,13 @@
    "side": "home",
    "line": null,
    "book": "kalshi",
-   "decimal": 2.7778,
+   "decimal": 2.8571,
    "booksFair": 0.3879,
-   "edge": 0.0774,
+   "edge": 0.1082,
    "kind": "Kalshi beats the books"
   },
   {
-   "at": "2026-12-01T06:14:03.496889Z",
+   "at": "2026-12-02T03:02:34.547814Z",
    "kickoff": "2026-12-06T18:00:00Z",
    "away": "LAC",
    "home": "TB",
@@ -1977,9 +2127,9 @@
    "side": "away",
    "line": null,
    "book": "kalshi",
-   "decimal": 3.5714,
+   "decimal": 3.7037,
    "booksFair": 0.3046,
-   "edge": 0.088,
+   "edge": 0.1283,
    "kind": "Kalshi beats the books"
   }
  ],
