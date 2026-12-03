@@ -1,6 +1,6 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-11-29T20:22:09.719857Z",
+  "updatedAt": "2026-12-03T18:43:26.363313Z",
   "propCloses": 1017,
   "realCloseGate": 1000,
   "sources": [
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "150 new prices, 146 with a player id",
-      "checkedAt": "2026-11-30T02:08:47.046132Z"
+      "detail": "158 new prices, 152 with a player id",
+      "checkedAt": "2026-12-03T18:43:12.077161Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "254 new prices, 246 with a player id",
-      "checkedAt": "2026-11-30T02:08:46.742546Z"
+      "detail": "298 new prices, 302 with a player id",
+      "checkedAt": "2026-12-03T18:43:11.687832Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "119 new prices, 113 with a player id",
-      "checkedAt": "2026-11-30T02:08:47.330244Z"
+      "detail": "133 new prices, 135 with a player id",
+      "checkedAt": "2026-12-03T18:43:12.432619Z"
     },
     {
       "source": "hardrock-public",
@@ -72,9 +72,9 @@
     },
     {
       "source": "the-odds-api-dense",
-      "status": "unavailable",
-      "detail": "the monthly cap for this capture is spent",
-      "checkedAt": "2026-11-30T02:09:01.748237Z"
+      "status": "ok",
+      "detail": "1032 game prices, 3 credits",
+      "checkedAt": "2026-12-03T18:43:26.366475Z"
     },
     {
       "source": "the-odds-api-props",
@@ -231,7 +231,7 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 5092,
+      "savedPrices": 5436,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -243,7 +243,7 @@
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 5116,
+      "savedPrices": 5460,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -255,7 +255,7 @@
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 5112,
+      "savedPrices": 5456,
       "cards": 0,
       "graded": 0,
       "hits": 0,
