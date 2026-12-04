@@ -2347,7 +2347,7 @@
    "underClv": 0.0191
   }
  ],
- "checkedAt": "2026-12-04T13:46:39.347077Z",
+ "checkedAt": "2026-12-04T21:42:24.875930Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -2355,6 +2355,28 @@
  },
  "notice": "Backups stepping in for a starter ruled out: Coach projection, the first price seen after the news, and closing line value after kickoff. Research, not a pick.",
  "current": [
+  {
+   "team": "ATL",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Jahan Dotson",
+     "status": "Out",
+     "reportedAt": "2026-12-04T20:44Z",
+     "rating": 66
+    }
+   ],
+   "backup": "Olamide Zaccheaus",
+   "backupId": "00-0035208",
+   "backupRating": 42,
+   "backupRecentSnaps": 0.47,
+   "projection": {
+    "player_reception_yds": 26.9,
+    "player_receptions": 2.5
+   },
+   "prices": [],
+   "eventId": null
+  },
   {
    "team": "CHI",
    "group": "TE",
@@ -2396,6 +2418,51 @@
     "player_pass_yds": 276.6,
     "player_pass_attempts": 39.6,
     "player_pass_completions": 23.8
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "JAX",
+   "group": "RB",
+   "out": [
+    {
+     "player": "Bhayshul Tuten",
+     "status": "Out",
+     "reportedAt": "2026-12-04T21:23Z",
+     "rating": 77
+    }
+   ],
+   "backup": "Chris Rodriguez Jr.",
+   "backupId": "00-0038611",
+   "backupRating": 59,
+   "backupRecentSnaps": 0.27,
+   "projection": {
+    "player_rush_yds": 68.2,
+    "player_reception_yds": 12.7,
+    "player_receptions": 1.6
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "JAX",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Parker Washington",
+     "status": "Out",
+     "reportedAt": "2026-12-04T21:15Z",
+     "rating": 91
+    }
+   ],
+   "backup": "Jakobi Meyers",
+   "backupId": "00-0034960",
+   "backupRating": 85,
+   "backupRecentSnaps": 0.68,
+   "projection": {
+    "player_reception_yds": 58.6,
+    "player_receptions": 4.9
    },
    "prices": [],
    "eventId": null
@@ -2468,13 +2535,36 @@
    "eventId": null
   },
   {
+   "team": "NYG",
+   "group": "RB",
+   "out": [
+    {
+     "player": "Cam Skattebo",
+     "status": "Out",
+     "reportedAt": "2026-12-04T21:21Z",
+     "rating": 81
+    }
+   ],
+   "backup": "Devin Singletary",
+   "backupId": "00-0035250",
+   "backupRating": 50,
+   "backupRecentSnaps": 0.43,
+   "projection": {
+    "player_rush_yds": 54.7,
+    "player_reception_yds": 16.6,
+    "player_receptions": 2.4
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
    "team": "PHI",
    "group": "TE",
    "out": [
     {
      "player": "Dallas Goedert",
-     "status": "Doubtful",
-     "reportedAt": "2026-12-03T20:00Z",
+     "status": "Out",
+     "reportedAt": "2026-12-04T21:33Z",
      "rating": 91
     }
    ],
