@@ -1762,7 +1762,9 @@
     "decimal": 1.89,
     "priceAt": "2026-11-28T21:51:06.096900Z",
     "player": ""
-   }
+   },
+   "clv": -0.0277,
+   "clvReference": "pinnacle"
   },
   {
    "away": "WAS",
@@ -2623,7 +2625,9 @@
     "decimal": 1.89,
     "priceAt": "2026-12-03T18:43:00.422457Z",
     "player": ""
-   }
+   },
+   "clv": -0.0702,
+   "clvReference": "pinnacle"
   },
   {
    "away": "KC",
@@ -2646,7 +2650,9 @@
     "decimal": 1.89,
     "priceAt": "2026-12-03T18:43:00.422457Z",
     "player": ""
-   }
+   },
+   "clv": -0.0702,
+   "clvReference": "pinnacle"
   },
   {
    "away": "KC",
@@ -2669,7 +2675,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-03T18:43:00.422457Z",
     "player": ""
-   }
+   },
+   "clv": -0.08,
+   "clvReference": "pinnacle"
   },
   {
    "away": "KC",
@@ -2692,7 +2700,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-03T18:43:00.422457Z",
     "player": ""
-   }
+   },
+   "clv": -0.08,
+   "clvReference": "pinnacle"
   },
   {
    "away": "WAS",
@@ -3011,121 +3021,6 @@
  ],
  "current": [
   {
-   "away": "KC",
-   "home": "LA",
-   "kickoff": "2026-12-04T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": 1.0,
-   "new": 1.5,
-   "movedAt": "2026-11-29T20:21:22.527528Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Kansas City Chiefs",
-    "line": -1.0,
-    "book": "betmgm",
-    "decimal": 1.91,
-    "priceAt": "2026-12-03T18:43:00.422457Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "KC",
-   "home": "LA",
-   "kickoff": "2026-12-04T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "betmgm",
-   "reference": "pinnacle",
-   "old": 43.5,
-   "new": 43.0,
-   "movedAt": "2026-12-03T18:43:00.422457Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 43.5,
-    "book": "betmgm",
-    "decimal": 1.89,
-    "priceAt": "2026-12-03T18:43:00.422457Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "KC",
-   "home": "LA",
-   "kickoff": "2026-12-04T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "draftkings",
-   "reference": "pinnacle",
-   "old": 43.5,
-   "new": 43.0,
-   "movedAt": "2026-12-03T18:43:00.422457Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 43.5,
-    "book": "draftkings",
-    "decimal": 1.89,
-    "priceAt": "2026-12-03T18:43:00.422457Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "KC",
-   "home": "LA",
-   "kickoff": "2026-12-04T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "espnbet",
-   "reference": "pinnacle",
-   "old": 43.5,
-   "new": 43.0,
-   "movedAt": "2026-12-03T18:43:00.422457Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 43.5,
-    "book": "espnbet",
-    "decimal": 1.87,
-    "priceAt": "2026-12-03T18:43:00.422457Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "KC",
-   "home": "LA",
-   "kickoff": "2026-12-04T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "fanduel",
-   "reference": "pinnacle",
-   "old": 43.5,
-   "new": 43.0,
-   "movedAt": "2026-12-03T18:43:00.422457Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 43.5,
-    "book": "fanduel",
-    "decimal": 1.87,
-    "priceAt": "2026-12-03T18:43:00.422457Z",
-    "player": ""
-   }
-  },
-  {
    "away": "WAS",
    "home": "TEN",
    "kickoff": "2026-12-06T18:00:00Z",
@@ -3197,23 +3092,23 @@
  ],
  "summary": {
   "clv": {
-   "n": 93,
-   "mean": -0.0465,
-   "low": -0.0545,
-   "high": -0.039
+   "n": 98,
+   "mean": -0.0474,
+   "low": -0.055,
+   "high": -0.0406
   },
   "passes": false,
-  "reason": "only 93 scored bets; 200 are needed",
+  "reason": "only 98 scored bets; 200 are needed",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 93,
-     "mean": -0.0465,
-     "low": -0.0538,
-     "high": -0.0396
+     "n": 98,
+     "mean": -0.0474,
+     "low": -0.0557,
+     "high": -0.0409
     },
     "passes": false,
-    "reason": "only 93 scored bets; 200 are needed"
+    "reason": "only 98 scored bets; 200 are needed"
    }
   }
  },
