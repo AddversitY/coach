@@ -2347,7 +2347,7 @@
    "underClv": 0.0191
   }
  ],
- "checkedAt": "2026-12-03T02:02:45.106432Z",
+ "checkedAt": "2026-12-04T03:06:12.597290Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -2446,13 +2446,35 @@
    "eventId": null
   },
   {
+   "team": "NE",
+   "group": "WR",
+   "out": [
+    {
+     "player": "A.J. Brown",
+     "status": "Injured Reserve",
+     "reportedAt": "2026-12-03T15:32Z",
+     "rating": 92
+    }
+   ],
+   "backup": "Mack Hollins",
+   "backupId": "00-0033555",
+   "backupRating": 69,
+   "backupRecentSnaps": 0.67,
+   "projection": {
+    "player_reception_yds": 57.7,
+    "player_receptions": 4.6
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
    "team": "PHI",
    "group": "TE",
    "out": [
     {
      "player": "Dallas Goedert",
      "status": "Doubtful",
-     "reportedAt": "2026-12-02T18:26Z",
+     "reportedAt": "2026-12-03T20:00Z",
      "rating": 91
     }
    ],
