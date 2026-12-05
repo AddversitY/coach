@@ -1,0 +1,124 @@
+{
+ "game": "2026 week 12, Thanksgiving night, KC at BUF (Highmark Stadium)",
+ "kickoff": "2026-11-26 8:20 PM ET (2026-11-27 01:20 UTC)",
+ "final": "BUF 13, KC 10",
+ "finalTotal": 23,
+ "closingTotal": 46.5,
+ "finalMinusClose": -23.5,
+ "closingSpread": "BUF -3 (nflverse spread_line +3.0 for the home team); BUF won by 3, which is a push on the spread",
+ "firstSavedTotal": {
+  "value": 50.5,
+  "when": "2026-11-19 (repo price-history, same 50.5 at FanDuel, DraftKings, BetRivers and Bally Bet)"
+ },
+ "totalAtLastWeatherCheck": {
+  "value": 50.0,
+  "when": "2026-11-25 00:44 UTC (assets/weather-watch.json)"
+ },
+ "bookMove": "50.5 to 46.5, down 4.0 points; 3.5 of those came after the 2026-11-25 00:44 UTC check",
+ "nflverseWeatherFields": "unavailable (temp and wind are blank for this game in nflverse so far)",
+ "weatherLoggedByCoach": {
+  "checkedAt": "2026-11-25 00:44 UTC",
+  "windMph": 15.8,
+  "gustMph": 40.5,
+  "rainMm": 4.3,
+  "tempF": 35.5,
+  "source": "assets/weather-watch.json forecast context"
+ },
+ "dayBeforeForecast": {
+  "windMph": 17.2,
+  "rainMm3h": 7.6,
+  "tempF": 35.4,
+  "gust": "unavailable",
+  "source": "Open-Meteo previous-runs, ECMWF, previous-day run"
+ },
+ "hindsightWeather": {
+  "windMph": 18.8,
+  "gustMph": 44.7,
+  "tempF": 35.9,
+  "rainMm3h": 9.1,
+  "snowCm3h": 0.0,
+  "hourly": {
+   "wind_speed_10m": [
+    17.8,
+    18.9,
+    19.6,
+    18.4
+   ],
+   "wind_gusts_10m": [
+    39.1,
+    44.7,
+    36.0,
+    35.6
+   ],
+   "temperature_2m": [
+    35.3,
+    36.1,
+    36.4,
+    37.2
+   ],
+   "precipitation": [
+    5.5,
+    6.4,
+    2.1,
+    0.6
+   ],
+   "snowfall": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "fitsPattern": "Yes. Wind of 15 mph or more with 3 mm or more of rain in the first three hours: 19 earlier outdoor games, 14 under, 5 over, average final minus close -7.1 points (lowest -27.5). The Bills-Chiefs game finished 23.5 under, past all but one of them. One game is one game: it is the pattern, not evidence for a rule.",
+ "previousBillsChiefs": {
+  "game": "2025 week 9, KC at BUF, 2025-11-02 4:25 PM ET",
+  "final": "BUF 28, KC 21",
+  "finalTotal": 49,
+  "closingTotal": 53.5,
+  "nflverseWeather": {
+   "tempF": 54,
+   "windMph": 6
+  },
+  "hindsightWeather": {
+   "windMph": 3.8,
+   "gustMph": 10.1,
+   "tempF": 51.4,
+   "rainMm3h": 0.0,
+   "snowCm3h": 0.0,
+   "hourly": {
+    "wind_speed_10m": [
+     1.8,
+     4.0,
+     5.5,
+     4.2
+    ],
+    "wind_gusts_10m": [
+     5.8,
+     5.1,
+     10.1,
+     9.8
+    ],
+    "temperature_2m": [
+     53.9,
+     51.2,
+     49.2,
+     46.6
+    ],
+    "precipitation": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "snowfall": [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "fitsPattern": "No wind or rain to speak of; it still finished 4.5 under."
+ }
+}
