@@ -1,0 +1,5269 @@
+{
+ "schema": "coach-weather-research-v1",
+ "adopted": false,
+ "notice": "Research only. A comparison, not a pick. Nothing here is promoted.",
+ "method": {
+  "games": "nflverse schedules games.csv (CC BY 4.0): outdoor games only (roof = outdoors, fixed-roof, retractable-roof and overseas stadiums left out), 2010-2026 regular season and playoffs, closing spread and total. 2010-2014 is training history only; results are reported 2015-2026.",
+  "weather": "Open-Meteo archive (ERA5 hindsight, free, non-commercial): wind and temperature averaged over the three hours from kickoff, rain and snow summed over the three hours after. nflverse game-day wind is a cross-check.",
+  "bet": "Under the closing total at -110. Pushes are dropped. Win rate has a Wilson 95% range; ROI is only a way to read the win rate at -110, not an edge claim.",
+  "walkForward": "Week by week. Each week picks its threshold from earlier weeks only (needs 60 earlier games above the threshold, and an earlier under rate above the 52.4% -110 break-even, or no bet). 2015-2024, 2025 and 2026 are reported separately.",
+  "weatherUsedIsHindsight": "The first sections use the weather that actually happened. That is an upper bound; a bettor only has a forecast. The dayBeforeForecast section uses the day-before ECMWF forecast, which the free archive only has from 2024."
+ },
+ "dataCoverage": {
+  "2010": {
+   "outdoorGames": 191,
+   "nflverseWind": 191,
+   "openMeteo": 191,
+   "archivedForecast": 0
+  },
+  "2011": {
+   "outdoorGames": 190,
+   "nflverseWind": 190,
+   "openMeteo": 190,
+   "archivedForecast": 0
+  },
+  "2012": {
+   "outdoorGames": 190,
+   "nflverseWind": 190,
+   "openMeteo": 190,
+   "archivedForecast": 0
+  },
+  "2013": {
+   "outdoorGames": 192,
+   "nflverseWind": 192,
+   "openMeteo": 192,
+   "archivedForecast": 0
+  },
+  "2014": {
+   "outdoorGames": 197,
+   "nflverseWind": 197,
+   "openMeteo": 197,
+   "archivedForecast": 0
+  },
+  "2015": {
+   "outdoorGames": 198,
+   "nflverseWind": 198,
+   "openMeteo": 198,
+   "archivedForecast": 0
+  },
+  "2016": {
+   "outdoorGames": 194,
+   "nflverseWind": 194,
+   "openMeteo": 194,
+   "archivedForecast": 0
+  },
+  "2017": {
+   "outdoorGames": 195,
+   "nflverseWind": 195,
+   "openMeteo": 195,
+   "archivedForecast": 0
+  },
+  "2018": {
+   "outdoorGames": 195,
+   "nflverseWind": 194,
+   "openMeteo": 195,
+   "archivedForecast": 0
+  },
+  "2019": {
+   "outdoorGames": 196,
+   "nflverseWind": 191,
+   "openMeteo": 196,
+   "archivedForecast": 0
+  },
+  "2020": {
+   "outdoorGames": 176,
+   "nflverseWind": 176,
+   "openMeteo": 176,
+   "archivedForecast": 0
+  },
+  "2021": {
+   "outdoorGames": 189,
+   "nflverseWind": 189,
+   "openMeteo": 189,
+   "archivedForecast": 0
+  },
+  "2022": {
+   "outdoorGames": 183,
+   "nflverseWind": 107,
+   "openMeteo": 183,
+   "archivedForecast": 183
+  },
+  "2023": {
+   "outdoorGames": 183,
+   "nflverseWind": 158,
+   "openMeteo": 183,
+   "archivedForecast": 183
+  },
+  "2024": {
+   "outdoorGames": 182,
+   "nflverseWind": 179,
+   "openMeteo": 182,
+   "archivedForecast": 182
+  },
+  "2025": {
+   "outdoorGames": 193,
+   "nflverseWind": 189,
+   "openMeteo": 193,
+   "archivedForecast": 193
+  },
+  "2026": {
+   "outdoorGames": 111,
+   "nflverseWind": 42,
+   "openMeteo": 111,
+   "archivedForecast": 111
+  }
+ },
+ "windAgreement": {
+  "n": 2972,
+  "corrWind": 0.68,
+  "meanNflverseWind": 8.33,
+  "meanOpenMeteoWind": 7.84,
+  "corrTemp": 0.978
+ },
+ "fixedThresholds_underTotal": {
+  "nflverse wind >= 10 mph": {
+   "2015-2024": {
+    "n": 612,
+    "wins": 360,
+    "pushes": 6,
+    "rate": 0.5882,
+    "low": 0.5488,
+    "high": 0.6266,
+    "roi": 0.123,
+    "roiLow": 0.0477,
+    "roiHigh": 0.1962,
+    "resid": {
+     "n": 618,
+     "mean": -1.665,
+     "low": -2.594,
+     "high": -0.731
+    }
+   },
+   "2025": {
+    "n": 53,
+    "wins": 29,
+    "pushes": 0,
+    "rate": 0.5472,
+    "low": 0.4145,
+    "high": 0.6734,
+    "roi": 0.0446,
+    "roiLow": -0.2086,
+    "roiHigh": 0.2856,
+    "resid": {
+     "n": 53,
+     "mean": -1.708,
+     "low": -5.481,
+     "high": 2.142
+    }
+   },
+   "2026": {
+    "n": 12,
+    "wins": 6,
+    "pushes": 0,
+    "rate": 0.5,
+    "low": 0.2538,
+    "high": 0.7462,
+    "roi": -0.0455,
+    "roiLow": -0.5155,
+    "roiHigh": 0.4246,
+    "resid": {
+     "n": 12,
+     "mean": 2.917,
+     "low": -4.0,
+     "high": 10.083
+    }
+   },
+   "all 2015-2026": {
+    "n": 677,
+    "wins": 395,
+    "pushes": 6,
+    "rate": 0.5835,
+    "low": 0.546,
+    "high": 0.62,
+    "roi": 0.1139,
+    "roiLow": 0.0423,
+    "roiHigh": 0.1837,
+    "resid": {
+     "n": 683,
+     "mean": -1.588,
+     "low": -2.497,
+     "high": -0.668
+    }
+   }
+  },
+  "nflverse wind >= 15 mph": {
+   "2015-2024": {
+    "n": 203,
+    "wins": 116,
+    "pushes": 3,
+    "rate": 0.5714,
+    "low": 0.5026,
+    "high": 0.6376,
+    "roi": 0.0909,
+    "roiLow": -0.0404,
+    "roiHigh": 0.2172,
+    "resid": {
+     "n": 206,
+     "mean": -2.143,
+     "low": -3.833,
+     "high": -0.422
+    }
+   },
+   "2025": {
+    "n": 21,
+    "wins": 11,
+    "pushes": 0,
+    "rate": 0.5238,
+    "low": 0.3237,
+    "high": 0.7166,
+    "roi": 0.0,
+    "roiLow": -0.382,
+    "roiHigh": 0.368,
+    "resid": {
+     "n": 21,
+     "mean": -0.262,
+     "low": -6.262,
+     "high": 6.214
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 224,
+    "wins": 127,
+    "pushes": 3,
+    "rate": 0.567,
+    "low": 0.5015,
+    "high": 0.6302,
+    "roi": 0.0824,
+    "roiLow": -0.0426,
+    "roiHigh": 0.2031,
+    "resid": {
+     "n": 227,
+     "mean": -1.969,
+     "low": -3.63,
+     "high": -0.253
+    }
+   }
+  },
+  "nflverse wind >= 20 mph": {
+   "2015-2024": {
+    "n": 42,
+    "wins": 20,
+    "pushes": 1,
+    "rate": 0.4762,
+    "low": 0.3336,
+    "high": 0.6228,
+    "roi": -0.0909,
+    "roiLow": -0.3631,
+    "roiHigh": 0.1889,
+    "resid": {
+     "n": 43,
+     "mean": 0.523,
+     "low": -3.535,
+     "high": 4.489
+    }
+   },
+   "2025": {
+    "n": 6,
+    "wins": 4,
+    "pushes": 0,
+    "rate": 0.6667,
+    "low": 0.3,
+    "high": 0.9032,
+    "roi": 0.2727,
+    "roiLow": -0.4273,
+    "roiHigh": 0.7243,
+    "resid": {
+     "n": 6,
+     "mean": 1.333,
+     "low": -7.333,
+     "high": 13.5
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 48,
+    "wins": 24,
+    "pushes": 1,
+    "rate": 0.5,
+    "low": 0.3639,
+    "high": 0.6361,
+    "roi": -0.0455,
+    "roiLow": -0.3053,
+    "roiHigh": 0.2144,
+    "resid": {
+     "n": 49,
+     "mean": 0.622,
+     "low": -3.133,
+     "high": 4.378
+    }
+   }
+  },
+  "Open-Meteo wind >= 10 mph": {
+   "2015-2024": {
+    "n": 546,
+    "wins": 322,
+    "pushes": 4,
+    "rate": 0.5897,
+    "low": 0.548,
+    "high": 0.6302,
+    "roi": 0.1259,
+    "roiLow": 0.0462,
+    "roiHigh": 0.2032,
+    "resid": {
+     "n": 550,
+     "mean": -2.124,
+     "low": -3.136,
+     "high": -1.072
+    }
+   },
+   "2025": {
+    "n": 41,
+    "wins": 24,
+    "pushes": 0,
+    "rate": 0.5854,
+    "low": 0.4337,
+    "high": 0.7224,
+    "roi": 0.1175,
+    "roiLow": -0.1721,
+    "roiHigh": 0.3792,
+    "resid": {
+     "n": 41,
+     "mean": -0.89,
+     "low": -5.207,
+     "high": 3.793
+    }
+   },
+   "2026": {
+    "n": 24,
+    "wins": 15,
+    "pushes": 0,
+    "rate": 0.625,
+    "low": 0.4271,
+    "high": 0.7884,
+    "roi": 0.1932,
+    "roiLow": -0.1846,
+    "roiHigh": 0.5051,
+    "resid": {
+     "n": 24,
+     "mean": -3.958,
+     "low": -9.25,
+     "high": 1.417
+    }
+   },
+   "all 2015-2026": {
+    "n": 611,
+    "wins": 361,
+    "pushes": 4,
+    "rate": 0.5908,
+    "low": 0.5514,
+    "high": 0.6291,
+    "roi": 0.128,
+    "roiLow": 0.0527,
+    "roiHigh": 0.2011,
+    "resid": {
+     "n": 615,
+     "mean": -2.113,
+     "low": -3.125,
+     "high": -1.123
+    }
+   }
+  },
+  "Open-Meteo wind >= 15 mph": {
+   "2015-2024": {
+    "n": 137,
+    "wins": 80,
+    "pushes": 2,
+    "rate": 0.5839,
+    "low": 0.5002,
+    "high": 0.6631,
+    "roi": 0.1148,
+    "roiLow": -0.045,
+    "roiHigh": 0.2659,
+    "resid": {
+     "n": 139,
+     "mean": -3.032,
+     "low": -4.964,
+     "high": -1.108
+    }
+   },
+   "2025": {
+    "n": 11,
+    "wins": 2,
+    "pushes": 0,
+    "rate": 0.1818,
+    "low": 0.0514,
+    "high": 0.477,
+    "roi": -0.6529,
+    "roiLow": -0.9019,
+    "roiHigh": -0.0894,
+    "resid": {
+     "n": 11,
+     "mean": 9.773,
+     "low": 1.591,
+     "high": 18.136
+    }
+   },
+   "2026": {
+    "n": 1,
+    "wins": 1,
+    "pushes": 0,
+    "rate": 1.0,
+    "low": 0.2065,
+    "high": 1.0,
+    "roi": 0.9091,
+    "roiLow": -0.6057,
+    "roiHigh": 0.9091,
+    "resid": {
+     "n": 1,
+     "mean": -23.5,
+     "low": -23.5,
+     "high": -23.5
+    }
+   },
+   "all 2015-2026": {
+    "n": 149,
+    "wins": 83,
+    "pushes": 2,
+    "rate": 0.557,
+    "low": 0.4768,
+    "high": 0.6344,
+    "roi": 0.0635,
+    "roiLow": -0.0897,
+    "roiHigh": 0.2111,
+    "resid": {
+     "n": 151,
+     "mean": -2.235,
+     "low": -4.235,
+     "high": -0.364
+    }
+   }
+  },
+  "Open-Meteo wind >= 20 mph": {
+   "2015-2024": {
+    "n": 22,
+    "wins": 14,
+    "pushes": 0,
+    "rate": 0.6364,
+    "low": 0.4295,
+    "high": 0.8027,
+    "roi": 0.2149,
+    "roiLow": -0.18,
+    "roiHigh": 0.5324,
+    "resid": {
+     "n": 22,
+     "mean": -6.432,
+     "low": -11.001,
+     "high": -1.681
+    }
+   },
+   "2025": {
+    "n": 3,
+    "wins": 1,
+    "pushes": 0,
+    "rate": 0.3333,
+    "low": 0.0615,
+    "high": 0.7923,
+    "roi": -0.3636,
+    "roiLow": -0.8826,
+    "roiHigh": 0.5127,
+    "resid": {
+     "n": 3,
+     "mean": 10.833,
+     "low": -1.5,
+     "high": 32.5
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 25,
+    "wins": 15,
+    "pushes": 0,
+    "rate": 0.6,
+    "low": 0.4074,
+    "high": 0.766,
+    "roi": 0.1455,
+    "roiLow": -0.2223,
+    "roiHigh": 0.4623,
+    "resid": {
+     "n": 25,
+     "mean": -4.36,
+     "low": -9.341,
+     "high": 0.82
+    }
+   }
+  },
+  "Open-Meteo gust >= 30 mph": {
+   "2015-2024": {
+    "n": 166,
+    "wins": 100,
+    "pushes": 1,
+    "rate": 0.6024,
+    "low": 0.5265,
+    "high": 0.6737,
+    "roi": 0.1501,
+    "roiLow": 0.005,
+    "roiHigh": 0.2862,
+    "resid": {
+     "n": 167,
+     "mean": -2.763,
+     "low": -4.509,
+     "high": -1.024
+    }
+   },
+   "2025": {
+    "n": 20,
+    "wins": 12,
+    "pushes": 0,
+    "rate": 0.6,
+    "low": 0.3866,
+    "high": 0.7812,
+    "roi": 0.1455,
+    "roiLow": -0.262,
+    "roiHigh": 0.4914,
+    "resid": {
+     "n": 20,
+     "mean": 0.75,
+     "low": -5.951,
+     "high": 7.9
+    }
+   },
+   "2026": {
+    "n": 4,
+    "wins": 2,
+    "pushes": 0,
+    "rate": 0.5,
+    "low": 0.15,
+    "high": 0.85,
+    "roi": -0.0455,
+    "roiLow": -0.7136,
+    "roiHigh": 0.6227,
+    "resid": {
+     "n": 4,
+     "mean": -4.5,
+     "low": -16.75,
+     "high": 5.0
+    }
+   },
+   "all 2015-2026": {
+    "n": 190,
+    "wins": 114,
+    "pushes": 1,
+    "rate": 0.6,
+    "low": 0.529,
+    "high": 0.667,
+    "roi": 0.1455,
+    "roiLow": 0.01,
+    "roiHigh": 0.2734,
+    "resid": {
+     "n": 191,
+     "mean": -2.432,
+     "low": -4.17,
+     "high": -0.717
+    }
+   }
+  },
+  "Open-Meteo gust >= 40 mph": {
+   "2015-2024": {
+    "n": 31,
+    "wins": 19,
+    "pushes": 1,
+    "rate": 0.6129,
+    "low": 0.4382,
+    "high": 0.7627,
+    "roi": 0.1701,
+    "roiLow": -0.1634,
+    "roiHigh": 0.456,
+    "resid": {
+     "n": 32,
+     "mean": -4.797,
+     "low": -8.798,
+     "high": -0.922
+    }
+   },
+   "2025": {
+    "n": 4,
+    "wins": 1,
+    "pushes": 0,
+    "rate": 0.25,
+    "low": 0.0456,
+    "high": 0.6994,
+    "roi": -0.5227,
+    "roiLow": -0.913,
+    "roiHigh": 0.3351,
+    "resid": {
+     "n": 4,
+     "mean": 20.0,
+     "low": 5.5,
+     "high": 31.0
+    }
+   },
+   "2026": {
+    "n": 1,
+    "wins": 1,
+    "pushes": 0,
+    "rate": 1.0,
+    "low": 0.2065,
+    "high": 1.0,
+    "roi": 0.9091,
+    "roiLow": -0.6057,
+    "roiHigh": 0.9091,
+    "resid": {
+     "n": 1,
+     "mean": -23.5,
+     "low": -23.5,
+     "high": -23.5
+    }
+   },
+   "all 2015-2026": {
+    "n": 36,
+    "wins": 21,
+    "pushes": 1,
+    "rate": 0.5833,
+    "low": 0.422,
+    "high": 0.7286,
+    "roi": 0.1136,
+    "roiLow": -0.1944,
+    "roiHigh": 0.391,
+    "resid": {
+     "n": 37,
+     "mean": -2.622,
+     "low": -7.203,
+     "high": 2.014
+    }
+   }
+  },
+  "cold: temp <= 32 F": {
+   "2015-2024": {
+    "n": 133,
+    "wins": 75,
+    "pushes": 2,
+    "rate": 0.5639,
+    "low": 0.479,
+    "high": 0.6452,
+    "roi": 0.0766,
+    "roiLow": -0.0855,
+    "roiHigh": 0.2318,
+    "resid": {
+     "n": 135,
+     "mean": -0.881,
+     "low": -3.256,
+     "high": 1.47
+    }
+   },
+   "2025": {
+    "n": 23,
+    "wins": 10,
+    "pushes": 0,
+    "rate": 0.4348,
+    "low": 0.2563,
+    "high": 0.6319,
+    "roi": -0.17,
+    "roiLow": -0.5106,
+    "roiHigh": 0.2063,
+    "resid": {
+     "n": 23,
+     "mean": -2.717,
+     "low": -8.196,
+     "high": 2.5
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 156,
+    "wins": 85,
+    "pushes": 2,
+    "rate": 0.5449,
+    "low": 0.4666,
+    "high": 0.621,
+    "roi": 0.0402,
+    "roiLow": -0.1092,
+    "roiHigh": 0.1855,
+    "resid": {
+     "n": 158,
+     "mean": -1.149,
+     "low": -3.291,
+     "high": 1.032
+    }
+   }
+  },
+  "cold: temp <= 25 F": {
+   "2015-2024": {
+    "n": 61,
+    "wins": 35,
+    "pushes": 1,
+    "rate": 0.5738,
+    "low": 0.449,
+    "high": 0.6898,
+    "roi": 0.0954,
+    "roiLow": -0.1429,
+    "roiHigh": 0.317,
+    "resid": {
+     "n": 62,
+     "mean": -1.831,
+     "low": -5.403,
+     "high": 1.677
+    }
+   },
+   "2025": {
+    "n": 7,
+    "wins": 5,
+    "pushes": 0,
+    "rate": 0.7143,
+    "low": 0.3589,
+    "high": 0.9178,
+    "roi": 0.3636,
+    "roiLow": -0.3148,
+    "roiHigh": 0.7521,
+    "resid": {
+     "n": 7,
+     "mean": -11.214,
+     "low": -19.786,
+     "high": -3.071
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 68,
+    "wins": 40,
+    "pushes": 1,
+    "rate": 0.5882,
+    "low": 0.4696,
+    "high": 0.6974,
+    "roi": 0.123,
+    "roiLow": -0.1035,
+    "roiHigh": 0.3314,
+    "resid": {
+     "n": 69,
+     "mean": -2.783,
+     "low": -6.203,
+     "high": 0.609
+    }
+   }
+  },
+  "hot/mild: temp >= 70 F": {
+   "2015-2024": {
+    "n": 536,
+    "wins": 266,
+    "pushes": 2,
+    "rate": 0.4963,
+    "low": 0.4541,
+    "high": 0.5385,
+    "roi": -0.0526,
+    "roiLow": -0.133,
+    "roiHigh": 0.028,
+    "resid": {
+     "n": 538,
+     "mean": -0.029,
+     "low": -1.183,
+     "high": 1.069
+    }
+   },
+   "2025": {
+    "n": 54,
+    "wins": 23,
+    "pushes": 0,
+    "rate": 0.4259,
+    "low": 0.3033,
+    "high": 0.5584,
+    "roi": -0.1869,
+    "roiLow": -0.4209,
+    "roiHigh": 0.066,
+    "resid": {
+     "n": 54,
+     "mean": 2.889,
+     "low": -0.444,
+     "high": 6.074
+    }
+   },
+   "2026": {
+    "n": 35,
+    "wins": 18,
+    "pushes": 0,
+    "rate": 0.5143,
+    "low": 0.3557,
+    "high": 0.6701,
+    "roi": -0.0182,
+    "roiLow": -0.321,
+    "roiHigh": 0.2792,
+    "resid": {
+     "n": 35,
+     "mean": -0.014,
+     "low": -4.472,
+     "high": 4.644
+    }
+   },
+   "all 2015-2026": {
+    "n": 625,
+    "wins": 307,
+    "pushes": 2,
+    "rate": 0.4912,
+    "low": 0.4522,
+    "high": 0.5303,
+    "roi": -0.0623,
+    "roiLow": -0.1367,
+    "roiHigh": 0.0124,
+    "resid": {
+     "n": 627,
+     "mean": 0.223,
+     "low": -0.828,
+     "high": 1.21
+    }
+   }
+  },
+  "rain: >= 1 mm in 3h (temp > 34 F)": {
+   "2015-2024": {
+    "n": 183,
+    "wins": 115,
+    "pushes": 2,
+    "rate": 0.6284,
+    "low": 0.5564,
+    "high": 0.6951,
+    "roi": 0.1997,
+    "roiLow": 0.0623,
+    "roiHigh": 0.327,
+    "resid": {
+     "n": 185,
+     "mean": -3.138,
+     "low": -4.97,
+     "high": -1.319
+    }
+   },
+   "2025": {
+    "n": 13,
+    "wins": 7,
+    "pushes": 0,
+    "rate": 0.5385,
+    "low": 0.2914,
+    "high": 0.7679,
+    "roi": 0.028,
+    "roiLow": -0.4436,
+    "roiHigh": 0.4661,
+    "resid": {
+     "n": 13,
+     "mean": 0.269,
+     "low": -6.654,
+     "high": 8.038
+    }
+   },
+   "2026": {
+    "n": 17,
+    "wins": 9,
+    "pushes": 0,
+    "rate": 0.5294,
+    "low": 0.3096,
+    "high": 0.7384,
+    "roi": 0.0107,
+    "roiLow": -0.4089,
+    "roiHigh": 0.4096,
+    "resid": {
+     "n": 17,
+     "mean": -3.676,
+     "low": -11.501,
+     "high": 3.971
+    }
+   },
+   "all 2015-2026": {
+    "n": 213,
+    "wins": 131,
+    "pushes": 2,
+    "rate": 0.615,
+    "low": 0.5482,
+    "high": 0.6778,
+    "roi": 0.1741,
+    "roiLow": 0.0465,
+    "roiHigh": 0.294,
+    "resid": {
+     "n": 215,
+     "mean": -2.974,
+     "low": -4.756,
+     "high": -1.184
+    }
+   }
+  },
+  "rain: >= 3 mm in 3h (temp > 34 F)": {
+   "2015-2024": {
+    "n": 75,
+    "wins": 50,
+    "pushes": 1,
+    "rate": 0.6667,
+    "low": 0.5542,
+    "high": 0.7629,
+    "roi": 0.2727,
+    "roiLow": 0.058,
+    "roiHigh": 0.4565,
+    "resid": {
+     "n": 76,
+     "mean": -4.421,
+     "low": -7.033,
+     "high": -1.697
+    }
+   },
+   "2025": {
+    "n": 5,
+    "wins": 2,
+    "pushes": 0,
+    "rate": 0.4,
+    "low": 0.1176,
+    "high": 0.7693,
+    "roi": -0.2364,
+    "roiLow": -0.7755,
+    "roiHigh": 0.4686,
+    "resid": {
+     "n": 5,
+     "mean": -2.9,
+     "low": -12.1,
+     "high": 5.7
+    }
+   },
+   "2026": {
+    "n": 8,
+    "wins": 7,
+    "pushes": 0,
+    "rate": 0.875,
+    "low": 0.5291,
+    "high": 0.9776,
+    "roi": 0.6705,
+    "roiLow": 0.0101,
+    "roiHigh": 0.8663,
+    "resid": {
+     "n": 8,
+     "mean": -17.5,
+     "low": -24.375,
+     "high": -10.372
+    }
+   },
+   "all 2015-2026": {
+    "n": 88,
+    "wins": 59,
+    "pushes": 1,
+    "rate": 0.6705,
+    "low": 0.5669,
+    "high": 0.7597,
+    "roi": 0.28,
+    "roiLow": 0.0823,
+    "roiHigh": 0.4504,
+    "resid": {
+     "n": 89,
+     "mean": -5.511,
+     "low": -8.067,
+     "high": -2.921
+    }
+   }
+  },
+  "snow: any snowfall (>= 0.1 cm in 3h)": {
+   "2015-2024": {
+    "n": 45,
+    "wins": 30,
+    "pushes": 1,
+    "rate": 0.6667,
+    "low": 0.5207,
+    "high": 0.7864,
+    "roi": 0.2727,
+    "roiLow": -0.0059,
+    "roiHigh": 0.5013,
+    "resid": {
+     "n": 46,
+     "mean": -4.022,
+     "low": -7.924,
+     "high": -0.098
+    }
+   },
+   "2025": {
+    "n": 7,
+    "wins": 3,
+    "pushes": 0,
+    "rate": 0.4286,
+    "low": 0.1582,
+    "high": 0.7495,
+    "roi": -0.1818,
+    "roiLow": -0.6979,
+    "roiHigh": 0.431,
+    "resid": {
+     "n": 7,
+     "mean": 3.5,
+     "low": -9.643,
+     "high": 16.214
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 52,
+    "wins": 33,
+    "pushes": 1,
+    "rate": 0.6346,
+    "low": 0.4987,
+    "high": 0.752,
+    "roi": 0.2115,
+    "roiLow": -0.0479,
+    "roiHigh": 0.4356,
+    "resid": {
+     "n": 53,
+     "mean": -3.028,
+     "low": -6.783,
+     "high": 0.887
+    }
+   }
+  },
+  "calm and mild (wind < 8, 45-80 F, dry)": {
+   "2015-2024": {
+    "n": 518,
+    "wins": 240,
+    "pushes": 8,
+    "rate": 0.4633,
+    "low": 0.4208,
+    "high": 0.5064,
+    "roi": -0.1155,
+    "roiLow": -0.1966,
+    "roiHigh": -0.0333,
+    "resid": {
+     "n": 526,
+     "mean": 1.375,
+     "low": 0.221,
+     "high": 2.483
+    }
+   },
+   "2025": {
+    "n": 69,
+    "wins": 29,
+    "pushes": 0,
+    "rate": 0.4203,
+    "low": 0.3111,
+    "high": 0.5379,
+    "roi": -0.1976,
+    "roiLow": -0.4062,
+    "roiHigh": 0.027,
+    "resid": {
+     "n": 69,
+     "mean": 2.645,
+     "low": -0.659,
+     "high": 6.051
+    }
+   },
+   "2026": {
+    "n": 41,
+    "wins": 18,
+    "pushes": 0,
+    "rate": 0.439,
+    "low": 0.2989,
+    "high": 0.5896,
+    "roi": -0.1619,
+    "roiLow": -0.4294,
+    "roiHigh": 0.1256,
+    "resid": {
+     "n": 41,
+     "mean": 2.134,
+     "low": -1.5,
+     "high": 5.671
+    }
+   },
+   "all 2015-2026": {
+    "n": 628,
+    "wins": 287,
+    "pushes": 8,
+    "rate": 0.457,
+    "low": 0.4184,
+    "high": 0.4961,
+    "roi": -0.1275,
+    "roiLow": -0.2012,
+    "roiHigh": -0.0529,
+    "resid": {
+     "n": 636,
+     "mean": 1.562,
+     "low": 0.541,
+     "high": 2.579
+    }
+   }
+  },
+  "bad weather (wind>=15 or snow or rain>=3mm)": {
+   "2015-2024": {
+    "n": 230,
+    "wins": 139,
+    "pushes": 4,
+    "rate": 0.6043,
+    "low": 0.5399,
+    "high": 0.6653,
+    "roi": 0.1538,
+    "roiLow": 0.0308,
+    "roiHigh": 0.2702,
+    "resid": {
+     "n": 234,
+     "mean": -3.363,
+     "low": -4.893,
+     "high": -1.846
+    }
+   },
+   "2025": {
+    "n": 22,
+    "wins": 7,
+    "pushes": 0,
+    "rate": 0.3182,
+    "low": 0.1636,
+    "high": 0.5268,
+    "roi": -0.3926,
+    "roiLow": -0.6877,
+    "roiHigh": 0.0057,
+    "resid": {
+     "n": 22,
+     "mean": 5.227,
+     "low": -1.273,
+     "high": 11.727
+    }
+   },
+   "2026": {
+    "n": 8,
+    "wins": 7,
+    "pushes": 0,
+    "rate": 0.875,
+    "low": 0.5291,
+    "high": 0.9776,
+    "roi": 0.6705,
+    "roiLow": 0.0101,
+    "roiHigh": 0.8663,
+    "resid": {
+     "n": 8,
+     "mean": -17.5,
+     "low": -24.375,
+     "high": -10.372
+    }
+   },
+   "all 2015-2026": {
+    "n": 260,
+    "wins": 153,
+    "pushes": 4,
+    "rate": 0.5885,
+    "low": 0.5278,
+    "high": 0.6466,
+    "roi": 0.1234,
+    "roiLow": 0.0076,
+    "roiHigh": 0.2344,
+    "resid": {
+     "n": 264,
+     "mean": -3.076,
+     "low": -4.564,
+     "high": -1.555
+    }
+   }
+  },
+  "ALL outdoor games (baseline)": {
+   "2015-2024": {
+    "n": 1869,
+    "wins": 976,
+    "pushes": 22,
+    "rate": 0.5222,
+    "low": 0.4995,
+    "high": 0.5448,
+    "roi": -0.0031,
+    "roiLow": -0.0463,
+    "roiHigh": 0.04,
+    "resid": {
+     "n": 1891,
+     "mean": -0.093,
+     "low": -0.668,
+     "high": 0.476
+    }
+   },
+   "2025": {
+    "n": 193,
+    "wins": 91,
+    "pushes": 0,
+    "rate": 0.4715,
+    "low": 0.4023,
+    "high": 0.5418,
+    "roi": -0.0999,
+    "roiLow": -0.2319,
+    "roiHigh": 0.0343,
+    "resid": {
+     "n": 193,
+     "mean": 0.878,
+     "low": -1.086,
+     "high": 2.785
+    }
+   },
+   "2026": {
+    "n": 111,
+    "wins": 55,
+    "pushes": 0,
+    "rate": 0.4955,
+    "low": 0.4042,
+    "high": 0.5871,
+    "roi": -0.0541,
+    "roiLow": -0.2283,
+    "roiHigh": 0.1208,
+    "resid": {
+     "n": 111,
+     "mean": 0.419,
+     "low": -2.032,
+     "high": 2.906
+    }
+   },
+   "all 2015-2026": {
+    "n": 2173,
+    "wins": 1122,
+    "pushes": 22,
+    "rate": 0.5163,
+    "low": 0.4953,
+    "high": 0.5373,
+    "roi": -0.0143,
+    "roiLow": -0.0544,
+    "roiHigh": 0.0258,
+    "resid": {
+     "n": 2195,
+     "mean": 0.018,
+     "low": -0.528,
+     "high": 0.565
+    }
+   }
+  }
+ },
+ "fixedThresholds_underdogCoversSpread": {
+  "nflverse wind >= 10 mph": {
+   "2015-2024": {
+    "n": 604,
+    "wins": 310,
+    "pushes": 14,
+    "rate": 0.5132,
+    "low": 0.4734,
+    "high": 0.5529,
+    "roi": -0.0202,
+    "roiLow": -0.0962,
+    "roiHigh": 0.0555,
+    "favMargin": {
+     "n": 618,
+     "mean": -0.336,
+     "low": -1.297,
+     "high": 0.6
+    }
+   },
+   "2025": {
+    "n": 53,
+    "wins": 31,
+    "pushes": 0,
+    "rate": 0.5849,
+    "low": 0.4509,
+    "high": 0.7074,
+    "roi": 0.1166,
+    "roiLow": -0.1391,
+    "roiHigh": 0.3505,
+    "favMargin": {
+     "n": 53,
+     "mean": -0.509,
+     "low": -3.444,
+     "high": 2.255
+    }
+   },
+   "2026": {
+    "n": 12,
+    "wins": 7,
+    "pushes": 0,
+    "rate": 0.5833,
+    "low": 0.3195,
+    "high": 0.8067,
+    "roi": 0.1136,
+    "roiLow": -0.39,
+    "roiHigh": 0.5401,
+    "favMargin": {
+     "n": 12,
+     "mean": -2.292,
+     "low": -6.792,
+     "high": 2.708
+    }
+   },
+   "all 2015-2026": {
+    "n": 669,
+    "wins": 348,
+    "pushes": 14,
+    "rate": 0.5202,
+    "low": 0.4823,
+    "high": 0.5578,
+    "roi": -0.0069,
+    "roiLow": -0.0792,
+    "roiHigh": 0.0649,
+    "favMargin": {
+     "n": 683,
+     "mean": -0.384,
+     "low": -1.293,
+     "high": 0.542
+    }
+   }
+  },
+  "nflverse wind >= 15 mph": {
+   "2015-2024": {
+    "n": 202,
+    "wins": 97,
+    "pushes": 4,
+    "rate": 0.4802,
+    "low": 0.4123,
+    "high": 0.5488,
+    "roi": -0.0833,
+    "roiLow": -0.2129,
+    "roiHigh": 0.0477,
+    "favMargin": {
+     "n": 206,
+     "mean": -0.41,
+     "low": -2.194,
+     "high": 1.408
+    }
+   },
+   "2025": {
+    "n": 21,
+    "wins": 10,
+    "pushes": 0,
+    "rate": 0.4762,
+    "low": 0.2834,
+    "high": 0.6763,
+    "roi": -0.0909,
+    "roiLow": -0.4589,
+    "roiHigh": 0.2911,
+    "favMargin": {
+     "n": 21,
+     "mean": 1.905,
+     "low": -2.952,
+     "high": 6.929
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 223,
+    "wins": 107,
+    "pushes": 4,
+    "rate": 0.4798,
+    "low": 0.4151,
+    "high": 0.5452,
+    "roi": -0.084,
+    "roiLow": -0.2074,
+    "roiHigh": 0.0408,
+    "favMargin": {
+     "n": 227,
+     "mean": -0.196,
+     "low": -1.791,
+     "high": 1.432
+    }
+   }
+  },
+  "nflverse wind >= 20 mph": {
+   "2015-2024": {
+    "n": 43,
+    "wins": 23,
+    "pushes": 0,
+    "rate": 0.5349,
+    "low": 0.3892,
+    "high": 0.6749,
+    "roi": 0.0211,
+    "roiLow": -0.2571,
+    "roiHigh": 0.2884,
+    "favMargin": {
+     "n": 43,
+     "mean": -0.291,
+     "low": -3.989,
+     "high": 3.419
+    }
+   },
+   "2025": {
+    "n": 6,
+    "wins": 2,
+    "pushes": 0,
+    "rate": 0.3333,
+    "low": 0.0968,
+    "high": 0.7,
+    "roi": -0.3636,
+    "roiLow": -0.8153,
+    "roiHigh": 0.3364,
+    "favMargin": {
+     "n": 6,
+     "mean": 4.5,
+     "low": -2.754,
+     "high": 11.75
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 49,
+    "wins": 25,
+    "pushes": 0,
+    "rate": 0.5102,
+    "low": 0.3747,
+    "high": 0.6443,
+    "roi": -0.026,
+    "roiLow": -0.2847,
+    "roiHigh": 0.2299,
+    "favMargin": {
+     "n": 49,
+     "mean": 0.296,
+     "low": -3.133,
+     "high": 3.714
+    }
+   }
+  },
+  "Open-Meteo wind >= 10 mph": {
+   "2015-2024": {
+    "n": 532,
+    "wins": 253,
+    "pushes": 18,
+    "rate": 0.4756,
+    "low": 0.4335,
+    "high": 0.518,
+    "roi": -0.0921,
+    "roiLow": -0.1725,
+    "roiHigh": -0.011,
+    "favMargin": {
+     "n": 550,
+     "mean": 0.227,
+     "low": -0.827,
+     "high": 1.27
+    }
+   },
+   "2025": {
+    "n": 41,
+    "wins": 21,
+    "pushes": 0,
+    "rate": 0.5122,
+    "low": 0.3648,
+    "high": 0.6575,
+    "roi": -0.0222,
+    "roiLow": -0.3035,
+    "roiHigh": 0.2551,
+    "favMargin": {
+     "n": 41,
+     "mean": 0.585,
+     "low": -2.939,
+     "high": 4.098
+    }
+   },
+   "2026": {
+    "n": 23,
+    "wins": 13,
+    "pushes": 1,
+    "rate": 0.5652,
+    "low": 0.3681,
+    "high": 0.7437,
+    "roi": 0.0791,
+    "roiLow": -0.2972,
+    "roiHigh": 0.4197,
+    "favMargin": {
+     "n": 24,
+     "mean": -1.396,
+     "low": -6.438,
+     "high": 3.438
+    }
+   },
+   "all 2015-2026": {
+    "n": 596,
+    "wins": 287,
+    "pushes": 19,
+    "rate": 0.4815,
+    "low": 0.4417,
+    "high": 0.5216,
+    "roi": -0.0807,
+    "roiLow": -0.1568,
+    "roiHigh": -0.0041,
+    "favMargin": {
+     "n": 615,
+     "mean": 0.188,
+     "low": -0.815,
+     "high": 1.148
+    }
+   }
+  },
+  "Open-Meteo wind >= 15 mph": {
+   "2015-2024": {
+    "n": 135,
+    "wins": 67,
+    "pushes": 4,
+    "rate": 0.4963,
+    "low": 0.4132,
+    "high": 0.5796,
+    "roi": -0.0525,
+    "roiLow": -0.2111,
+    "roiHigh": 0.1064,
+    "favMargin": {
+     "n": 139,
+     "mean": 0.493,
+     "low": -1.64,
+     "high": 2.665
+    }
+   },
+   "2025": {
+    "n": 11,
+    "wins": 6,
+    "pushes": 0,
+    "rate": 0.5455,
+    "low": 0.2801,
+    "high": 0.7873,
+    "roi": 0.0413,
+    "roiLow": -0.4653,
+    "roiHigh": 0.503,
+    "favMargin": {
+     "n": 11,
+     "mean": 3.0,
+     "low": -2.5,
+     "high": 8.727
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 1,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 1,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "all 2015-2026": {
+    "n": 146,
+    "wins": 73,
+    "pushes": 5,
+    "rate": 0.5,
+    "low": 0.4199,
+    "high": 0.5801,
+    "roi": -0.0455,
+    "roiLow": -0.1983,
+    "roiHigh": 0.1074,
+    "favMargin": {
+     "n": 151,
+     "mean": 0.672,
+     "low": -1.391,
+     "high": 2.775
+    }
+   }
+  },
+  "Open-Meteo wind >= 20 mph": {
+   "2015-2024": {
+    "n": 22,
+    "wins": 13,
+    "pushes": 0,
+    "rate": 0.5909,
+    "low": 0.3873,
+    "high": 0.7674,
+    "roi": 0.1281,
+    "roiLow": -0.2605,
+    "roiHigh": 0.4651,
+    "favMargin": {
+     "n": 22,
+     "mean": 0.205,
+     "low": -5.455,
+     "high": 6.41
+    }
+   },
+   "2025": {
+    "n": 3,
+    "wins": 2,
+    "pushes": 0,
+    "rate": 0.6667,
+    "low": 0.2077,
+    "high": 0.9385,
+    "roi": 0.2727,
+    "roiLow": -0.6036,
+    "roiHigh": 0.7917,
+    "favMargin": {
+     "n": 3,
+     "mean": 3.833,
+     "low": -0.5,
+     "high": 12.5
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 25,
+    "wins": 15,
+    "pushes": 0,
+    "rate": 0.6,
+    "low": 0.4074,
+    "high": 0.766,
+    "roi": 0.1455,
+    "roiLow": -0.2223,
+    "roiHigh": 0.4623,
+    "favMargin": {
+     "n": 25,
+     "mean": 0.64,
+     "low": -4.44,
+     "high": 6.28
+    }
+   }
+  },
+  "Open-Meteo gust >= 30 mph": {
+   "2015-2024": {
+    "n": 165,
+    "wins": 77,
+    "pushes": 2,
+    "rate": 0.4667,
+    "low": 0.3922,
+    "high": 0.5427,
+    "roi": -0.1091,
+    "roiLow": -0.2513,
+    "roiHigh": 0.036,
+    "favMargin": {
+     "n": 167,
+     "mean": 0.575,
+     "low": -1.389,
+     "high": 2.479
+    }
+   },
+   "2025": {
+    "n": 20,
+    "wins": 8,
+    "pushes": 0,
+    "rate": 0.4,
+    "low": 0.2188,
+    "high": 0.6134,
+    "roi": -0.2364,
+    "roiLow": -0.5823,
+    "roiHigh": 0.1711,
+    "favMargin": {
+     "n": 20,
+     "mean": 3.7,
+     "low": -0.3,
+     "high": 7.525
+    }
+   },
+   "2026": {
+    "n": 3,
+    "wins": 1,
+    "pushes": 1,
+    "rate": 0.3333,
+    "low": 0.0615,
+    "high": 0.7923,
+    "roi": -0.3636,
+    "roiLow": -0.8826,
+    "roiHigh": 0.5127,
+    "favMargin": {
+     "n": 4,
+     "mean": 0.75,
+     "low": -18.75,
+     "high": 18.75
+    }
+   },
+   "all 2015-2026": {
+    "n": 188,
+    "wins": 86,
+    "pushes": 3,
+    "rate": 0.4574,
+    "low": 0.3878,
+    "high": 0.5288,
+    "roi": -0.1267,
+    "roiLow": -0.2597,
+    "roiHigh": 0.0095,
+    "favMargin": {
+     "n": 191,
+     "mean": 0.906,
+     "low": -0.853,
+     "high": 2.717
+    }
+   }
+  },
+  "Open-Meteo gust >= 40 mph": {
+   "2015-2024": {
+    "n": 32,
+    "wins": 20,
+    "pushes": 0,
+    "rate": 0.625,
+    "low": 0.4525,
+    "high": 0.7707,
+    "roi": 0.1932,
+    "roiLow": -0.1361,
+    "roiHigh": 0.4713,
+    "favMargin": {
+     "n": 32,
+     "mean": -1.594,
+     "low": -6.078,
+     "high": 3.156
+    }
+   },
+   "2025": {
+    "n": 4,
+    "wins": 1,
+    "pushes": 0,
+    "rate": 0.25,
+    "low": 0.0456,
+    "high": 0.6994,
+    "roi": -0.5227,
+    "roiLow": -0.913,
+    "roiHigh": 0.3351,
+    "favMargin": {
+     "n": 4,
+     "mean": 7.125,
+     "low": 1.25,
+     "high": 13.875
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 1,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 1,
+     "mean": 0.0,
+     "low": 0.0,
+     "high": 0.0
+    }
+   },
+   "all 2015-2026": {
+    "n": 36,
+    "wins": 21,
+    "pushes": 1,
+    "rate": 0.5833,
+    "low": 0.422,
+    "high": 0.7286,
+    "roi": 0.1136,
+    "roiLow": -0.1944,
+    "roiHigh": 0.391,
+    "favMargin": {
+     "n": 37,
+     "mean": -0.608,
+     "low": -4.649,
+     "high": 3.46
+    }
+   }
+  },
+  "cold: temp <= 32 F": {
+   "2015-2024": {
+    "n": 132,
+    "wins": 62,
+    "pushes": 3,
+    "rate": 0.4697,
+    "low": 0.3866,
+    "high": 0.5545,
+    "roi": -0.1033,
+    "roiLow": -0.2619,
+    "roiHigh": 0.0586,
+    "favMargin": {
+     "n": 135,
+     "mean": 0.3,
+     "low": -1.541,
+     "high": 2.011
+    }
+   },
+   "2025": {
+    "n": 23,
+    "wins": 12,
+    "pushes": 0,
+    "rate": 0.5217,
+    "low": 0.3296,
+    "high": 0.7076,
+    "roi": -0.004,
+    "roiLow": -0.3707,
+    "roiHigh": 0.3509,
+    "favMargin": {
+     "n": 23,
+     "mean": 3.283,
+     "low": -1.478,
+     "high": 7.957
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 155,
+    "wins": 74,
+    "pushes": 3,
+    "rate": 0.4774,
+    "low": 0.4003,
+    "high": 0.5556,
+    "roi": -0.0886,
+    "roiLow": -0.2358,
+    "roiHigh": 0.0608,
+    "favMargin": {
+     "n": 158,
+     "mean": 0.734,
+     "low": -0.994,
+     "high": 2.459
+    }
+   }
+  },
+  "cold: temp <= 25 F": {
+   "2015-2024": {
+    "n": 61,
+    "wins": 30,
+    "pushes": 1,
+    "rate": 0.4918,
+    "low": 0.3706,
+    "high": 0.614,
+    "roi": -0.0611,
+    "roiLow": -0.2925,
+    "roiHigh": 0.1721,
+    "favMargin": {
+     "n": 62,
+     "mean": 0.766,
+     "low": -1.919,
+     "high": 3.468
+    }
+   },
+   "2025": {
+    "n": 7,
+    "wins": 3,
+    "pushes": 0,
+    "rate": 0.4286,
+    "low": 0.1582,
+    "high": 0.7495,
+    "roi": -0.1818,
+    "roiLow": -0.6979,
+    "roiHigh": 0.431,
+    "favMargin": {
+     "n": 7,
+     "mean": 6.143,
+     "low": -1.143,
+     "high": 14.786
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 68,
+    "wins": 33,
+    "pushes": 1,
+    "rate": 0.4853,
+    "low": 0.3705,
+    "high": 0.6017,
+    "roi": -0.0735,
+    "roiLow": -0.2927,
+    "roiHigh": 0.1486,
+    "favMargin": {
+     "n": 69,
+     "mean": 1.312,
+     "low": -1.196,
+     "high": 3.841
+    }
+   }
+  },
+  "hot/mild: temp >= 70 F": {
+   "2015-2024": {
+    "n": 517,
+    "wins": 279,
+    "pushes": 20,
+    "rate": 0.5397,
+    "low": 0.4966,
+    "high": 0.5822,
+    "roi": 0.0302,
+    "roiLow": -0.052,
+    "roiHigh": 0.1114,
+    "favMargin": {
+     "n": 538,
+     "mean": -1.238,
+     "low": -2.346,
+     "high": -0.186
+    }
+   },
+   "2025": {
+    "n": 54,
+    "wins": 28,
+    "pushes": 0,
+    "rate": 0.5185,
+    "low": 0.3885,
+    "high": 0.6461,
+    "roi": -0.0101,
+    "roiLow": -0.2583,
+    "roiHigh": 0.2334,
+    "favMargin": {
+     "n": 54,
+     "mean": -0.324,
+     "low": -4.102,
+     "high": 3.194
+    }
+   },
+   "2026": {
+    "n": 32,
+    "wins": 14,
+    "pushes": 3,
+    "rate": 0.4375,
+    "low": 0.2817,
+    "high": 0.6067,
+    "roi": -0.1648,
+    "roiLow": -0.4623,
+    "roiHigh": 0.1583,
+    "favMargin": {
+     "n": 35,
+     "mean": 0.943,
+     "low": -2.786,
+     "high": 4.786
+    }
+   },
+   "all 2015-2026": {
+    "n": 603,
+    "wins": 321,
+    "pushes": 23,
+    "rate": 0.5323,
+    "low": 0.4924,
+    "high": 0.5718,
+    "roi": 0.0163,
+    "roiLow": -0.0599,
+    "roiHigh": 0.0917,
+    "favMargin": {
+     "n": 627,
+     "mean": -1.037,
+     "low": -2.018,
+     "high": -0.049
+    }
+   }
+  },
+  "rain: >= 1 mm in 3h (temp > 34 F)": {
+   "2015-2024": {
+    "n": 181,
+    "wins": 93,
+    "pushes": 3,
+    "rate": 0.5138,
+    "low": 0.4415,
+    "high": 0.5856,
+    "roi": -0.0191,
+    "roiLow": -0.1572,
+    "roiHigh": 0.1179,
+    "favMargin": {
+     "n": 185,
+     "mean": -0.235,
+     "low": -2.127,
+     "high": 1.619
+    }
+   },
+   "2025": {
+    "n": 13,
+    "wins": 10,
+    "pushes": 0,
+    "rate": 0.7692,
+    "low": 0.4974,
+    "high": 0.9182,
+    "roi": 0.4685,
+    "roiLow": -0.0504,
+    "roiHigh": 0.7529,
+    "favMargin": {
+     "n": 13,
+     "mean": -5.462,
+     "low": -12.077,
+     "high": 1.615
+    }
+   },
+   "2026": {
+    "n": 16,
+    "wins": 8,
+    "pushes": 1,
+    "rate": 0.5,
+    "low": 0.28,
+    "high": 0.72,
+    "roi": -0.0455,
+    "roiLow": -0.4655,
+    "roiHigh": 0.3746,
+    "favMargin": {
+     "n": 17,
+     "mean": 1.529,
+     "low": -3.912,
+     "high": 7.442
+    }
+   },
+   "all 2015-2026": {
+    "n": 210,
+    "wins": 111,
+    "pushes": 4,
+    "rate": 0.5286,
+    "low": 0.4611,
+    "high": 0.595,
+    "roi": 0.0091,
+    "roiLow": -0.1196,
+    "roiHigh": 0.1358,
+    "favMargin": {
+     "n": 215,
+     "mean": -0.412,
+     "low": -2.16,
+     "high": 1.342
+    }
+   }
+  },
+  "rain: >= 3 mm in 3h (temp > 34 F)": {
+   "2015-2024": {
+    "n": 74,
+    "wins": 34,
+    "pushes": 1,
+    "rate": 0.4595,
+    "low": 0.3507,
+    "high": 0.5722,
+    "roi": -0.1229,
+    "roiLow": -0.3304,
+    "roiHigh": 0.0924,
+    "favMargin": {
+     "n": 76,
+     "mean": 0.257,
+     "low": -2.888,
+     "high": 3.414
+    }
+   },
+   "2025": {
+    "n": 5,
+    "wins": 3,
+    "pushes": 0,
+    "rate": 0.6,
+    "low": 0.2307,
+    "high": 0.8824,
+    "roi": 0.1455,
+    "roiLow": -0.5595,
+    "roiHigh": 0.6845,
+    "favMargin": {
+     "n": 5,
+     "mean": -0.2,
+     "low": -13.2,
+     "high": 13.5
+    }
+   },
+   "2026": {
+    "n": 7,
+    "wins": 3,
+    "pushes": 1,
+    "rate": 0.4286,
+    "low": 0.1582,
+    "high": 0.7495,
+    "roi": -0.1818,
+    "roiLow": -0.6979,
+    "roiHigh": 0.431,
+    "favMargin": {
+     "n": 8,
+     "mean": -1.688,
+     "low": -7.25,
+     "high": 4.188
+    }
+   },
+   "all 2015-2026": {
+    "n": 86,
+    "wins": 40,
+    "pushes": 2,
+    "rate": 0.4651,
+    "low": 0.3635,
+    "high": 0.5698,
+    "roi": -0.1121,
+    "roiLow": -0.3061,
+    "roiHigh": 0.0877,
+    "favMargin": {
+     "n": 89,
+     "mean": 0.056,
+     "low": -2.714,
+     "high": 2.961
+    }
+   }
+  },
+  "snow: any snowfall (>= 0.1 cm in 3h)": {
+   "2015-2024": {
+    "n": 43,
+    "wins": 17,
+    "pushes": 2,
+    "rate": 0.3953,
+    "low": 0.2637,
+    "high": 0.5442,
+    "roi": -0.2452,
+    "roiLow": -0.4967,
+    "roiHigh": 0.039,
+    "favMargin": {
+     "n": 46,
+     "mean": 1.717,
+     "low": -1.261,
+     "high": 4.761
+    }
+   },
+   "2025": {
+    "n": 7,
+    "wins": 5,
+    "pushes": 0,
+    "rate": 0.7143,
+    "low": 0.3589,
+    "high": 0.9178,
+    "roi": 0.3636,
+    "roiLow": -0.3148,
+    "roiHigh": 0.7521,
+    "favMargin": {
+     "n": 7,
+     "mean": 0.214,
+     "low": -2.786,
+     "high": 3.571
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "favMargin": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 50,
+    "wins": 22,
+    "pushes": 2,
+    "rate": 0.44,
+    "low": 0.3116,
+    "high": 0.5769,
+    "roi": -0.16,
+    "roiLow": -0.4051,
+    "roiHigh": 0.1014,
+    "favMargin": {
+     "n": 53,
+     "mean": 1.519,
+     "low": -1.246,
+     "high": 4.151
+    }
+   }
+  },
+  "calm and mild (wind < 8, 45-80 F, dry)": {
+   "2015-2024": {
+    "n": 504,
+    "wins": 267,
+    "pushes": 22,
+    "rate": 0.5298,
+    "low": 0.4861,
+    "high": 0.5729,
+    "roi": 0.0114,
+    "roiLow": -0.0719,
+    "roiHigh": 0.0938,
+    "favMargin": {
+     "n": 526,
+     "mean": -0.501,
+     "low": -1.594,
+     "high": 0.618
+    }
+   },
+   "2025": {
+    "n": 68,
+    "wins": 30,
+    "pushes": 1,
+    "rate": 0.4412,
+    "low": 0.3295,
+    "high": 0.5592,
+    "roi": -0.1578,
+    "roiLow": -0.371,
+    "roiHigh": 0.0675,
+    "favMargin": {
+     "n": 69,
+     "mean": 2.428,
+     "low": -0.283,
+     "high": 5.03
+    }
+   },
+   "2026": {
+    "n": 39,
+    "wins": 18,
+    "pushes": 2,
+    "rate": 0.4615,
+    "low": 0.3157,
+    "high": 0.6143,
+    "roi": -0.1189,
+    "roiLow": -0.3974,
+    "roiHigh": 0.1728,
+    "favMargin": {
+     "n": 41,
+     "mean": -0.049,
+     "low": -3.525,
+     "high": 3.183
+    }
+   },
+   "all 2015-2026": {
+    "n": 611,
+    "wins": 315,
+    "pushes": 25,
+    "rate": 0.5155,
+    "low": 0.4759,
+    "high": 0.555,
+    "roi": -0.0158,
+    "roiLow": -0.0914,
+    "roiHigh": 0.0595,
+    "favMargin": {
+     "n": 636,
+     "mean": -0.154,
+     "low": -1.138,
+     "high": 0.835
+    }
+   }
+  },
+  "bad weather (wind>=15 or snow or rain>=3mm)": {
+   "2015-2024": {
+    "n": 226,
+    "wins": 109,
+    "pushes": 7,
+    "rate": 0.4823,
+    "low": 0.418,
+    "high": 0.5472,
+    "roi": -0.0792,
+    "roiLow": -0.202,
+    "roiHigh": 0.0447,
+    "favMargin": {
+     "n": 234,
+     "mean": 0.444,
+     "low": -1.274,
+     "high": 2.126
+    }
+   },
+   "2025": {
+    "n": 22,
+    "wins": 14,
+    "pushes": 0,
+    "rate": 0.6364,
+    "low": 0.4295,
+    "high": 0.8027,
+    "roi": 0.2149,
+    "roiLow": -0.18,
+    "roiHigh": 0.5324,
+    "favMargin": {
+     "n": 22,
+     "mean": 0.5,
+     "low": -3.295,
+     "high": 4.296
+    }
+   },
+   "2026": {
+    "n": 7,
+    "wins": 3,
+    "pushes": 1,
+    "rate": 0.4286,
+    "low": 0.1582,
+    "high": 0.7495,
+    "roi": -0.1818,
+    "roiLow": -0.6979,
+    "roiHigh": 0.431,
+    "favMargin": {
+     "n": 8,
+     "mean": -1.688,
+     "low": -7.25,
+     "high": 4.188
+    }
+   },
+   "all 2015-2026": {
+    "n": 255,
+    "wins": 126,
+    "pushes": 8,
+    "rate": 0.4941,
+    "low": 0.4333,
+    "high": 0.5551,
+    "roi": -0.0567,
+    "roiLow": -0.1728,
+    "roiHigh": 0.0598,
+    "favMargin": {
+     "n": 264,
+     "mean": 0.384,
+     "low": -1.21,
+     "high": 1.979
+    }
+   }
+  },
+  "ALL outdoor games (baseline)": {
+   "2015-2024": {
+    "n": 1828,
+    "wins": 938,
+    "pushes": 60,
+    "rate": 0.5131,
+    "low": 0.4902,
+    "high": 0.536,
+    "roi": -0.0204,
+    "roiLow": -0.0641,
+    "roiHigh": 0.0233,
+    "favMargin": {
+     "n": 1891,
+     "mean": -0.148,
+     "low": -0.696,
+     "high": 0.441
+    }
+   },
+   "2025": {
+    "n": 192,
+    "wins": 99,
+    "pushes": 1,
+    "rate": 0.5156,
+    "low": 0.4453,
+    "high": 0.5853,
+    "roi": -0.0156,
+    "roiLow": -0.1498,
+    "roiHigh": 0.1174,
+    "favMargin": {
+     "n": 193,
+     "mean": 0.756,
+     "low": -0.873,
+     "high": 2.425
+    }
+   },
+   "2026": {
+    "n": 106,
+    "wins": 51,
+    "pushes": 5,
+    "rate": 0.4811,
+    "low": 0.3883,
+    "high": 0.5752,
+    "roi": -0.0815,
+    "roiLow": -0.2586,
+    "roiHigh": 0.0982,
+    "favMargin": {
+     "n": 111,
+     "mean": -0.135,
+     "low": -2.289,
+     "high": 1.991
+    }
+   },
+   "all 2015-2026": {
+    "n": 2126,
+    "wins": 1088,
+    "pushes": 66,
+    "rate": 0.5118,
+    "low": 0.4905,
+    "high": 0.533,
+    "roi": -0.023,
+    "roiLow": -0.0636,
+    "roiHigh": 0.0175,
+    "favMargin": {
+     "n": 2195,
+     "mean": -0.068,
+     "low": -0.625,
+     "high": 0.468
+    }
+   }
+  }
+ },
+ "walkForward_underTotal": {
+  "wind (nflverse mph)": {
+   "2015-2024": {
+    "n": 155,
+    "wins": 88,
+    "pushes": 3,
+    "rate": 0.5677,
+    "low": 0.489,
+    "high": 0.6432,
+    "roi": 0.0839,
+    "roiLow": -0.0664,
+    "roiHigh": 0.2279,
+    "resid": {
+     "n": 158,
+     "mean": -1.316,
+     "low": -3.133,
+     "high": 0.538
+    }
+   },
+   "2025": {
+    "n": 18,
+    "wins": 10,
+    "pushes": 0,
+    "rate": 0.5556,
+    "low": 0.3372,
+    "high": 0.7544,
+    "roi": 0.0606,
+    "roiLow": -0.3563,
+    "roiHigh": 0.4402,
+    "resid": {
+     "n": 18,
+     "mean": -0.611,
+     "low": -6.0,
+     "high": 5.167
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 173,
+    "wins": 98,
+    "pushes": 3,
+    "rate": 0.5665,
+    "low": 0.492,
+    "high": 0.6381,
+    "roi": 0.0815,
+    "roiLow": -0.0608,
+    "roiHigh": 0.2182,
+    "resid": {
+     "n": 176,
+     "mean": -1.244,
+     "low": -2.989,
+     "high": 0.554
+    }
+   },
+   "lastThreshold": {
+    "season": 2026,
+    "week": 4,
+    "threshold": 18,
+    "trainRate": 0.5714,
+    "trainN": 140
+   },
+   "weeksWithABet": 215
+  },
+  "wind (Open-Meteo mph)": {
+   "2015-2024": {
+    "n": 623,
+    "wins": 348,
+    "pushes": 3,
+    "rate": 0.5586,
+    "low": 0.5194,
+    "high": 0.5971,
+    "roi": 0.0664,
+    "roiLow": -0.0085,
+    "roiHigh": 0.1399,
+    "resid": {
+     "n": 626,
+     "mean": -1.271,
+     "low": -2.26,
+     "high": -0.234
+    }
+   },
+   "2025": {
+    "n": 41,
+    "wins": 24,
+    "pushes": 0,
+    "rate": 0.5854,
+    "low": 0.4337,
+    "high": 0.7224,
+    "roi": 0.1175,
+    "roiLow": -0.1721,
+    "roiHigh": 0.3792,
+    "resid": {
+     "n": 41,
+     "mean": -0.89,
+     "low": -5.207,
+     "high": 3.793
+    }
+   },
+   "2026": {
+    "n": 24,
+    "wins": 15,
+    "pushes": 0,
+    "rate": 0.625,
+    "low": 0.4271,
+    "high": 0.7884,
+    "roi": 0.1932,
+    "roiLow": -0.1846,
+    "roiHigh": 0.5051,
+    "resid": {
+     "n": 24,
+     "mean": -3.958,
+     "low": -9.25,
+     "high": 1.417
+    }
+   },
+   "all 2015-2026": {
+    "n": 688,
+    "wins": 387,
+    "pushes": 3,
+    "rate": 0.5625,
+    "low": 0.5252,
+    "high": 0.5991,
+    "roi": 0.0739,
+    "roiLow": 0.0026,
+    "roiHigh": 0.1438,
+    "resid": {
+     "n": 691,
+     "mean": -1.342,
+     "low": -2.287,
+     "high": -0.344
+    }
+   },
+   "lastThreshold": {
+    "season": 2026,
+    "week": 12,
+    "threshold": 10,
+    "trainRate": 0.5716,
+    "trainN": 824
+   },
+   "weeksWithABet": 241
+  },
+  "gust (Open-Meteo mph)": {
+   "2015-2024": {
+    "n": 430,
+    "wins": 233,
+    "pushes": 3,
+    "rate": 0.5419,
+    "low": 0.4946,
+    "high": 0.5884,
+    "roi": 0.0345,
+    "roiLow": -0.0558,
+    "roiHigh": 0.1233,
+    "resid": {
+     "n": 433,
+     "mean": -1.334,
+     "low": -2.489,
+     "high": -0.133
+    }
+   },
+   "2025": {
+    "n": 33,
+    "wins": 23,
+    "pushes": 0,
+    "rate": 0.697,
+    "low": 0.5266,
+    "high": 0.8262,
+    "roi": 0.3306,
+    "roiLow": 0.0054,
+    "roiHigh": 0.5774,
+    "resid": {
+     "n": 33,
+     "mean": -2.985,
+     "low": -7.924,
+     "high": 2.561
+    }
+   },
+   "2026": {
+    "n": 23,
+    "wins": 14,
+    "pushes": 0,
+    "rate": 0.6087,
+    "low": 0.4079,
+    "high": 0.7784,
+    "roi": 0.1621,
+    "roiLow": -0.2214,
+    "roiHigh": 0.4861,
+    "resid": {
+     "n": 23,
+     "mean": -4.413,
+     "low": -10.717,
+     "high": 2.196
+    }
+   },
+   "all 2015-2026": {
+    "n": 486,
+    "wins": 270,
+    "pushes": 3,
+    "rate": 0.5556,
+    "low": 0.5111,
+    "high": 0.5991,
+    "roi": 0.0606,
+    "roiLow": -0.0242,
+    "roiHigh": 0.1438,
+    "resid": {
+     "n": 489,
+     "mean": -1.59,
+     "low": -2.803,
+     "high": -0.43
+    }
+   },
+   "lastThreshold": {
+    "season": 2026,
+    "week": 12,
+    "threshold": 25,
+    "trainRate": 0.5743,
+    "trainN": 606
+   },
+   "weeksWithABet": 241
+  },
+  "cold (temp F)": null,
+  "rain (mm in 3h)": {
+   "2015-2024": {
+    "n": 85,
+    "wins": 56,
+    "pushes": 0,
+    "rate": 0.6588,
+    "low": 0.5531,
+    "high": 0.7508,
+    "roi": 0.2578,
+    "roiLow": 0.056,
+    "roiHigh": 0.4333,
+    "resid": {
+     "n": 85,
+     "mean": -4.441,
+     "low": -6.741,
+     "high": -2.041
+    }
+   },
+   "2025": {
+    "n": 5,
+    "wins": 2,
+    "pushes": 0,
+    "rate": 0.4,
+    "low": 0.1176,
+    "high": 0.7693,
+    "roi": -0.2364,
+    "roiLow": -0.7755,
+    "roiHigh": 0.4686,
+    "resid": {
+     "n": 5,
+     "mean": -2.9,
+     "low": -12.1,
+     "high": 5.7
+    }
+   },
+   "2026": {
+    "n": 8,
+    "wins": 7,
+    "pushes": 0,
+    "rate": 0.875,
+    "low": 0.5291,
+    "high": 0.9776,
+    "roi": 0.6705,
+    "roiLow": 0.0101,
+    "roiHigh": 0.8663,
+    "resid": {
+     "n": 8,
+     "mean": -17.5,
+     "low": -24.375,
+     "high": -10.372
+    }
+   },
+   "all 2015-2026": {
+    "n": 98,
+    "wins": 65,
+    "pushes": 0,
+    "rate": 0.6633,
+    "low": 0.5651,
+    "high": 0.7491,
+    "roi": 0.2662,
+    "roiLow": 0.0789,
+    "roiHigh": 0.4301,
+    "resid": {
+     "n": 98,
+     "mean": -5.429,
+     "low": -7.719,
+     "high": -3.112
+    }
+   },
+   "lastThreshold": {
+    "season": 2026,
+    "week": 12,
+    "threshold": 3,
+    "trainRate": 0.6186,
+    "trainN": 118
+   },
+   "weeksWithABet": 216
+  },
+  "snow (cm in 3h)": {
+   "2015-2024": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "2025": {
+    "n": 7,
+    "wins": 3,
+    "pushes": 0,
+    "rate": 0.4286,
+    "low": 0.1582,
+    "high": 0.7495,
+    "roi": -0.1818,
+    "roiLow": -0.6979,
+    "roiHigh": 0.431,
+    "resid": {
+     "n": 7,
+     "mean": 3.5,
+     "low": -9.643,
+     "high": 16.214
+    }
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "all 2015-2026": {
+    "n": 7,
+    "wins": 3,
+    "pushes": 0,
+    "rate": 0.4286,
+    "low": 0.1582,
+    "high": 0.7495,
+    "roi": -0.1818,
+    "roiLow": -0.6979,
+    "roiHigh": 0.431,
+    "resid": {
+     "n": 7,
+     "mean": 3.5,
+     "low": -9.643,
+     "high": 16.214
+    }
+   },
+   "lastThreshold": {
+    "season": 2026,
+    "week": 12,
+    "threshold": 0.1,
+    "trainRate": 0.5441,
+    "trainN": 68
+   },
+   "weeksWithABet": 35
+  }
+ },
+ "walkForward_underdogCoversSpread": {
+  "wind (nflverse mph)": {
+   "2015-2024": {
+    "n": 15,
+    "wins": 5,
+    "pushes": 0,
+    "rate": 0.3333,
+    "low": 0.1518,
+    "high": 0.5829,
+    "roi": -0.3636,
+    "roiLow": -0.7103,
+    "roiHigh": 0.1127
+   },
+   "2025": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null
+   },
+   "all 2015-2026": {
+    "n": 15,
+    "wins": 5,
+    "pushes": 0,
+    "rate": 0.3333,
+    "low": 0.1518,
+    "high": 0.5829,
+    "roi": -0.3636,
+    "roiLow": -0.7103,
+    "roiHigh": 0.1127
+   },
+   "lastThreshold": {
+    "season": 2022,
+    "week": 18,
+    "threshold": 8,
+    "trainRate": 0.5241,
+    "trainN": 1185
+   },
+   "weeksWithABet": 29
+  },
+  "wind (Open-Meteo mph)": {
+   "2015-2024": {
+    "n": 107,
+    "wins": 56,
+    "pushes": 2,
+    "rate": 0.5234,
+    "low": 0.4296,
+    "high": 0.6155,
+    "roi": -0.0008,
+    "roiLow": -0.1799,
+    "roiHigh": 0.1751
+   },
+   "2025": {
+    "n": 4,
+    "wins": 2,
+    "pushes": 0,
+    "rate": 0.5,
+    "low": 0.15,
+    "high": 0.85,
+    "roi": -0.0455,
+    "roiLow": -0.7136,
+    "roiHigh": 0.6227
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 1,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null
+   },
+   "all 2015-2026": {
+    "n": 111,
+    "wins": 58,
+    "pushes": 3,
+    "rate": 0.5225,
+    "low": 0.4304,
+    "high": 0.6131,
+    "roi": -0.0025,
+    "roiLow": -0.1783,
+    "roiHigh": 0.1705
+   },
+   "lastThreshold": {
+    "season": 2026,
+    "week": 12,
+    "threshold": 18,
+    "trainRate": 0.5541,
+    "trainN": 74
+   },
+   "weeksWithABet": 213
+  },
+  "gust (Open-Meteo mph)": {
+   "2015-2024": {
+    "n": 89,
+    "wins": 44,
+    "pushes": 1,
+    "rate": 0.4944,
+    "low": 0.3929,
+    "high": 0.5963,
+    "roi": -0.0562,
+    "roiLow": -0.2499,
+    "roiHigh": 0.1384
+   },
+   "2025": {
+    "n": 10,
+    "wins": 4,
+    "pushes": 0,
+    "rate": 0.4,
+    "low": 0.1682,
+    "high": 0.6873,
+    "roi": -0.2364,
+    "roiLow": -0.6789,
+    "roiHigh": 0.3122
+   },
+   "2026": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null
+   },
+   "all 2015-2026": {
+    "n": 99,
+    "wins": 48,
+    "pushes": 1,
+    "rate": 0.4848,
+    "low": 0.3888,
+    "high": 0.582,
+    "roi": -0.0744,
+    "roiLow": -0.2577,
+    "roiHigh": 0.1111
+   },
+   "lastThreshold": {
+    "season": 2025,
+    "week": 17,
+    "threshold": 35,
+    "trainRate": 0.5259,
+    "trainN": 116
+   },
+   "weeksWithABet": 198
+  },
+  "cold (temp F)": null,
+  "rain (mm in 3h)": null,
+  "snow (cm in 3h)": null
+ },
+ "walkForward_regression": {
+  "2015-2024": {
+   "n": 1891,
+   "corrPredVsActualResid": 0.08,
+   "under when predicted residual <= -1.0": {
+    "n": 247,
+    "wins": 146,
+    "pushes": 1,
+    "rate": 0.5911,
+    "low": 0.5288,
+    "high": 0.6506,
+    "roi": 0.1285,
+    "roiLow": 0.0096,
+    "roiHigh": 0.242
+   },
+   "over when predicted residual >= +1.0": {
+    "n": 175,
+    "wins": 81,
+    "pushes": 1,
+    "rate": 0.4629,
+    "low": 0.3906,
+    "high": 0.5367,
+    "roi": -0.1164,
+    "roiLow": -0.2544,
+    "roiHigh": 0.0247
+   },
+   "meanPredictedResid(all)": 0.162
+  },
+  "2025": {
+   "n": 193,
+   "corrPredVsActualResid": -0.005,
+   "under when predicted residual <= -1.0": {
+    "n": 22,
+    "wins": 10,
+    "pushes": 0,
+    "rate": 0.4545,
+    "low": 0.2692,
+    "high": 0.6534,
+    "roi": -0.1322,
+    "roiLow": -0.4861,
+    "roiHigh": 0.2474
+   },
+   "over when predicted residual >= +1.0": {
+    "n": 16,
+    "wins": 9,
+    "pushes": 0,
+    "rate": 0.5625,
+    "low": 0.3318,
+    "high": 0.769,
+    "roi": 0.0739,
+    "roiLow": -0.3666,
+    "roiHigh": 0.4681
+   },
+   "meanPredictedResid(all)": 0.327
+  },
+  "2026": {
+   "n": 111,
+   "corrPredVsActualResid": 0.304,
+   "under when predicted residual <= -1.0": {
+    "n": 14,
+    "wins": 9,
+    "pushes": 0,
+    "rate": 0.6429,
+    "low": 0.3876,
+    "high": 0.8366,
+    "roi": 0.2273,
+    "roiLow": -0.26,
+    "roiHigh": 0.5971
+   },
+   "over when predicted residual >= +1.0": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null
+   },
+   "meanPredictedResid(all)": 0.076
+  },
+  "all 2015-2026": {
+   "n": 2195,
+   "corrPredVsActualResid": 0.087,
+   "under when predicted residual <= -1.0": {
+    "n": 283,
+    "wins": 165,
+    "pushes": 1,
+    "rate": 0.583,
+    "low": 0.5249,
+    "high": 0.639,
+    "roi": 0.1131,
+    "roiLow": 0.002,
+    "roiHigh": 0.2199
+   },
+   "over when predicted residual >= +1.0": {
+    "n": 191,
+    "wins": 90,
+    "pushes": 1,
+    "rate": 0.4712,
+    "low": 0.4017,
+    "high": 0.5419,
+    "roi": -0.1004,
+    "roiLow": -0.2332,
+    "roiHigh": 0.0345
+   },
+   "meanPredictedResid(all)": 0.172
+  }
+ },
+ "regressionCoefficients_pointsOffTheClosingTotal": {
+  "intercept": {
+   "coef": 0.975,
+   "low": 0.394,
+   "high": 1.554
+  },
+  "points per mph of wind above 8": {
+   "coef": -0.322,
+   "low": -0.495,
+   "high": -0.159
+  },
+  "points per degree F below 40": {
+   "coef": -0.004,
+   "low": -0.11,
+   "high": 0.108
+  },
+  "points per mm rain (cap 6)": {
+   "coef": -0.941,
+   "low": -1.395,
+   "high": -0.498
+  },
+  "points per cm snow (cap 3)": {
+   "coef": 2.127,
+   "low": -0.64,
+   "high": 5.577
+  }
+ },
+ "doBooksMoveTheTotal": {
+  "note": "Sportsbook Reviews Online consensus opening vs closing totals, outdoor games 2010-2021 (free archive stops in 2021; opening totals for 2022 onward are unavailable). Weather is the hindsight weather.",
+  "byBucket": {
+   "calm and mild": {
+    "n": 578,
+    "closeMinusOpen": {
+     "n": 578,
+     "mean": 0.003,
+     "low": -0.201,
+     "high": 0.238
+    },
+    "finalMinusOpen": {
+     "n": 578,
+     "mean": 1.553,
+     "low": 0.51,
+     "high": 2.631
+    },
+    "finalMinusClose": {
+     "n": 578,
+     "mean": 1.549,
+     "low": 0.529,
+     "high": 2.613
+    }
+   },
+   "Open-Meteo wind 10-14": {
+    "n": 404,
+    "closeMinusOpen": {
+     "n": 404,
+     "mean": -0.512,
+     "low": -0.7,
+     "high": -0.323
+    },
+    "finalMinusOpen": {
+     "n": 404,
+     "mean": -1.985,
+     "low": -3.321,
+     "high": -0.652
+    },
+    "finalMinusClose": {
+     "n": 404,
+     "mean": -1.473,
+     "low": -2.787,
+     "high": -0.151
+    }
+   },
+   "Open-Meteo wind >= 15": {
+    "n": 128,
+    "closeMinusOpen": {
+     "n": 128,
+     "mean": -1.34,
+     "low": -1.922,
+     "high": -0.715
+    },
+    "finalMinusOpen": {
+     "n": 128,
+     "mean": -2.5,
+     "low": -4.828,
+     "high": -0.203
+    },
+    "finalMinusClose": {
+     "n": 128,
+     "mean": -1.16,
+     "low": -3.461,
+     "high": 1.09
+    }
+   },
+   "Open-Meteo wind >= 20": {
+    "n": 25,
+    "closeMinusOpen": {
+     "n": 25,
+     "mean": -3.5,
+     "low": -4.76,
+     "high": -2.24
+    },
+    "finalMinusOpen": {
+     "n": 25,
+     "mean": -7.3,
+     "low": -12.88,
+     "high": -1.639
+    },
+    "finalMinusClose": {
+     "n": 25,
+     "mean": -3.8,
+     "low": -8.921,
+     "high": 1.421
+    }
+   },
+   "snow": {
+    "n": 42,
+    "closeMinusOpen": {
+     "n": 42,
+     "mean": -1.167,
+     "low": -2.322,
+     "high": 0.357
+    },
+    "finalMinusOpen": {
+     "n": 42,
+     "mean": 0.714,
+     "low": -4.286,
+     "high": 5.727
+    },
+    "finalMinusClose": {
+     "n": 42,
+     "mean": 1.881,
+     "low": -3.119,
+     "high": 7.048
+    }
+   },
+   "rain >= 3mm": {
+    "n": 68,
+    "closeMinusOpen": {
+     "n": 68,
+     "mean": -1.235,
+     "low": -1.706,
+     "high": -0.787
+    },
+    "finalMinusOpen": {
+     "n": 68,
+     "mean": -4.125,
+     "low": -7.008,
+     "high": -1.022
+    },
+    "finalMinusClose": {
+     "n": 68,
+     "mean": -2.89,
+     "low": -5.787,
+     "high": 0.221
+    }
+   },
+   "cold <= 25 F": {
+    "n": 52,
+    "closeMinusOpen": {
+     "n": 52,
+     "mean": -0.635,
+     "low": -1.24,
+     "high": -0.048
+    },
+    "finalMinusOpen": {
+     "n": 52,
+     "mean": 0.019,
+     "low": -4.519,
+     "high": 4.299
+    },
+    "finalMinusClose": {
+     "n": 52,
+     "mean": 0.654,
+     "low": -3.827,
+     "high": 4.971
+    }
+   },
+   "all outdoor games": {
+    "n": 1932,
+    "closeMinusOpen": {
+     "n": 1932,
+     "mean": -0.312,
+     "low": -0.413,
+     "high": -0.209
+    },
+    "finalMinusOpen": {
+     "n": 1932,
+     "mean": -0.276,
+     "low": -0.887,
+     "high": 0.322
+    },
+    "finalMinusClose": {
+     "n": 1932,
+     "mean": 0.036,
+     "low": -0.567,
+     "high": 0.63
+    }
+   }
+  },
+  "regression": {
+   "books moved total (close - open)": {
+    "intercept": {
+     "coef": -0.032,
+     "low": -0.16,
+     "high": 0.106
+    },
+    "points per mph of wind above 8": {
+     "coef": -0.12,
+     "low": -0.167,
+     "high": -0.07
+    },
+    "points per degree F below 40": {
+     "coef": -0.019,
+     "low": -0.045,
+     "high": 0.009
+    },
+    "points per mm rain (cap 6)": {
+     "coef": -0.213,
+     "low": -0.312,
+     "high": -0.111
+    },
+    "points per cm snow (cap 3)": {
+     "coef": 0.691,
+     "low": -0.962,
+     "high": 3.357
+    }
+   },
+   "final - open (weather effect vs opener)": {
+    "intercept": {
+     "coef": 0.586,
+     "low": -0.125,
+     "high": 1.34
+    },
+    "points per mph of wind above 8": {
+     "coef": -0.391,
+     "low": -0.6,
+     "high": -0.17
+    },
+    "points per degree F below 40": {
+     "coef": 0.023,
+     "low": -0.163,
+     "high": 0.213
+    },
+    "points per mm rain (cap 6)": {
+     "coef": -0.914,
+     "low": -1.469,
+     "high": -0.36
+    },
+    "points per cm snow (cap 3)": {
+     "coef": 2.833,
+     "low": -1.449,
+     "high": 7.282
+    }
+   },
+   "final - close (weather effect still left at close)": {
+    "intercept": {
+     "coef": 0.618,
+     "low": -0.098,
+     "high": 1.342
+    },
+    "points per mph of wind above 8": {
+     "coef": -0.271,
+     "low": -0.475,
+     "high": -0.054
+    },
+    "points per degree F below 40": {
+     "coef": 0.042,
+     "low": -0.146,
+     "high": 0.235
+    },
+    "points per mm rain (cap 6)": {
+     "coef": -0.7,
+     "low": -1.248,
+     "high": -0.119
+    },
+    "points per cm snow (cap 3)": {
+     "coef": 2.143,
+     "low": -1.946,
+     "high": 7.128
+    }
+   }
+  }
+ },
+ "archivedForecastContinuous_2022on": {
+  "n": 852,
+  "corrForecastVsActualWind": 0.838,
+  "forecastWind>=15 under": {
+   "n": 25,
+   "wins": 12,
+   "pushes": 1,
+   "rate": 0.48,
+   "low": 0.3003,
+   "high": 0.665,
+   "roi": -0.0836,
+   "roiLow": -0.4267,
+   "roiHigh": 0.2696,
+   "resid": {
+    "n": 26,
+    "mean": -0.635,
+    "low": -5.673,
+    "high": 4.386
+   }
+  },
+  "forecastWind>=10 under": {
+   "n": 177,
+   "wins": 109,
+   "pushes": 3,
+   "rate": 0.6158,
+   "low": 0.5424,
+   "high": 0.6843,
+   "roi": 0.1757,
+   "roiLow": 0.0355,
+   "roiHigh": 0.3064,
+   "resid": {
+    "n": 180,
+    "mean": -2.186,
+    "low": -3.933,
+    "high": -0.383
+   }
+  },
+  "actualWind>=15 under (same games)": {
+   "n": 49,
+   "wins": 27,
+   "pushes": 1,
+   "rate": 0.551,
+   "low": 0.4131,
+   "high": 0.6815,
+   "roi": 0.0519,
+   "roiLow": -0.2113,
+   "roiHigh": 0.301,
+   "resid": {
+    "n": 50,
+    "mean": -0.73,
+    "low": -4.08,
+    "high": 2.58
+   }
+  }
+ },
+ "dayBeforeForecast_2024on": {
+  "comparison": {
+   "n": 486,
+   "corrDayBeforeVsActualWind": 0.919,
+   "meanDayBeforeWind": 7.16,
+   "meanActualWind": 7.24,
+   "corrTemp": 0.994,
+   "corrPrecip": 0.685
+  },
+  "fixedRules": {
+   "day-before forecast wind >= 8 mph": {
+    "2024": {
+     "under": {
+      "n": 74,
+      "wins": 33,
+      "pushes": 1,
+      "rate": 0.4459,
+      "low": 0.3382,
+      "high": 0.5591,
+      "roi": -0.1486,
+      "roiLow": -0.3544,
+      "roiHigh": 0.0673,
+      "resid": {
+       "n": 75,
+       "mean": 2.473,
+       "low": -0.073,
+       "high": 5.313
+      }
+     },
+     "over": {
+      "n": 74,
+      "wins": 41,
+      "pushes": 1,
+      "rate": 0.5541,
+      "low": 0.4409,
+      "high": 0.6618,
+      "roi": 0.0577,
+      "roiLow": -0.1582,
+      "roiHigh": 0.2635
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 70,
+      "wins": 42,
+      "pushes": 0,
+      "rate": 0.6,
+      "low": 0.4829,
+      "high": 0.7067,
+      "roi": 0.1455,
+      "roiLow": -0.078,
+      "roiHigh": 0.3491,
+      "resid": {
+       "n": 70,
+       "mean": -1.729,
+       "low": -4.971,
+       "high": 1.7
+      }
+     },
+     "over": {
+      "n": 70,
+      "wins": 28,
+      "pushes": 0,
+      "rate": 0.4,
+      "low": 0.2933,
+      "high": 0.5171,
+      "roi": -0.2364,
+      "roiLow": -0.44,
+      "roiHigh": -0.0129
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 39,
+      "wins": 24,
+      "pushes": 0,
+      "rate": 0.6154,
+      "low": 0.459,
+      "high": 0.7511,
+      "roi": 0.1748,
+      "roiLow": -0.1238,
+      "roiHigh": 0.4339,
+      "resid": {
+       "n": 39,
+       "mean": -3.269,
+       "low": -7.603,
+       "high": 0.937
+      }
+     },
+     "over": {
+      "n": 39,
+      "wins": 15,
+      "pushes": 0,
+      "rate": 0.3846,
+      "low": 0.2489,
+      "high": 0.541,
+      "roi": -0.2657,
+      "roiLow": -0.5248,
+      "roiHigh": 0.0328
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 109,
+      "wins": 66,
+      "pushes": 0,
+      "rate": 0.6055,
+      "low": 0.5117,
+      "high": 0.6922,
+      "roi": 0.156,
+      "roiLow": -0.0232,
+      "roiHigh": 0.3214,
+      "resid": {
+       "n": 109,
+       "mean": -2.28,
+       "low": -4.931,
+       "high": 0.454
+      }
+     },
+     "over": {
+      "n": 109,
+      "wins": 43,
+      "pushes": 0,
+      "rate": 0.3945,
+      "low": 0.3078,
+      "high": 0.4883,
+      "roi": -0.2469,
+      "roiLow": -0.4123,
+      "roiHigh": -0.0677
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 183,
+      "wins": 99,
+      "pushes": 1,
+      "rate": 0.541,
+      "low": 0.4687,
+      "high": 0.6116,
+      "roi": 0.0328,
+      "roiLow": -0.1052,
+      "roiHigh": 0.1676,
+      "resid": {
+       "n": 184,
+       "mean": -0.342,
+       "low": -2.326,
+       "high": 1.598
+      }
+     },
+     "over": {
+      "n": 183,
+      "wins": 84,
+      "pushes": 1,
+      "rate": 0.459,
+      "low": 0.3884,
+      "high": 0.5313,
+      "roi": -0.1237,
+      "roiLow": -0.2585,
+      "roiHigh": 0.0143
+     }
+    }
+   },
+   "day-before forecast wind >= 10 mph": {
+    "2024": {
+     "under": {
+      "n": 48,
+      "wins": 25,
+      "pushes": 0,
+      "rate": 0.5208,
+      "low": 0.3833,
+      "high": 0.6553,
+      "roi": -0.0057,
+      "roiLow": -0.2683,
+      "roiHigh": 0.251,
+      "resid": {
+       "n": 48,
+       "mean": 0.396,
+       "low": -2.802,
+       "high": 3.708
+      }
+     },
+     "over": {
+      "n": 48,
+      "wins": 23,
+      "pushes": 0,
+      "rate": 0.4792,
+      "low": 0.3447,
+      "high": 0.6167,
+      "roi": -0.0852,
+      "roiLow": -0.3419,
+      "roiHigh": 0.1774
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 42,
+      "wins": 26,
+      "pushes": 0,
+      "rate": 0.619,
+      "low": 0.4681,
+      "high": 0.75,
+      "roi": 0.1818,
+      "roiLow": -0.1063,
+      "roiHigh": 0.4318,
+      "resid": {
+       "n": 42,
+       "mean": -1.405,
+       "low": -5.476,
+       "high": 3.071
+      }
+     },
+     "over": {
+      "n": 42,
+      "wins": 16,
+      "pushes": 0,
+      "rate": 0.381,
+      "low": 0.25,
+      "high": 0.5319,
+      "roi": -0.2727,
+      "roiLow": -0.5227,
+      "roiHigh": 0.0154
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 21,
+      "wins": 11,
+      "pushes": 0,
+      "rate": 0.5238,
+      "low": 0.3237,
+      "high": 0.7166,
+      "roi": 0.0,
+      "roiLow": -0.382,
+      "roiHigh": 0.368,
+      "resid": {
+       "n": 21,
+       "mean": -1.214,
+       "low": -7.167,
+       "high": 4.357
+      }
+     },
+     "over": {
+      "n": 21,
+      "wins": 10,
+      "pushes": 0,
+      "rate": 0.4762,
+      "low": 0.2834,
+      "high": 0.6763,
+      "roi": -0.0909,
+      "roiLow": -0.4589,
+      "roiHigh": 0.2911
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 63,
+      "wins": 37,
+      "pushes": 0,
+      "rate": 0.5873,
+      "low": 0.4642,
+      "high": 0.7004,
+      "roi": 0.1212,
+      "roiLow": -0.1139,
+      "roiHigh": 0.3372,
+      "resid": {
+       "n": 63,
+       "mean": -1.341,
+       "low": -4.659,
+       "high": 2.056
+      }
+     },
+     "over": {
+      "n": 63,
+      "wins": 26,
+      "pushes": 0,
+      "rate": 0.4127,
+      "low": 0.2996,
+      "high": 0.5358,
+      "roi": -0.2121,
+      "roiLow": -0.4281,
+      "roiHigh": 0.023
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 111,
+      "wins": 62,
+      "pushes": 0,
+      "rate": 0.5586,
+      "low": 0.4658,
+      "high": 0.6474,
+      "roi": 0.0663,
+      "roiLow": -0.1108,
+      "roiHigh": 0.236,
+      "resid": {
+       "n": 111,
+       "mean": -0.59,
+       "low": -3.032,
+       "high": 1.829
+      }
+     },
+     "over": {
+      "n": 111,
+      "wins": 49,
+      "pushes": 0,
+      "rate": 0.4414,
+      "low": 0.3526,
+      "high": 0.5342,
+      "roi": -0.1572,
+      "roiLow": -0.3269,
+      "roiHigh": 0.0199
+     }
+    }
+   },
+   "day-before forecast wind >= 12 mph": {
+    "2024": {
+     "under": {
+      "n": 21,
+      "wins": 11,
+      "pushes": 0,
+      "rate": 0.5238,
+      "low": 0.3237,
+      "high": 0.7166,
+      "roi": 0.0,
+      "roiLow": -0.382,
+      "roiHigh": 0.368,
+      "resid": {
+       "n": 21,
+       "mean": -0.976,
+       "low": -4.214,
+       "high": 2.476
+      }
+     },
+     "over": {
+      "n": 21,
+      "wins": 10,
+      "pushes": 0,
+      "rate": 0.4762,
+      "low": 0.2834,
+      "high": 0.6763,
+      "roi": -0.0909,
+      "roiLow": -0.4589,
+      "roiHigh": 0.2911
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 26,
+      "wins": 16,
+      "pushes": 0,
+      "rate": 0.6154,
+      "low": 0.4253,
+      "high": 0.7757,
+      "roi": 0.1748,
+      "roiLow": -0.188,
+      "roiHigh": 0.4809,
+      "resid": {
+       "n": 26,
+       "mean": 1.0,
+       "low": -4.501,
+       "high": 6.885
+      }
+     },
+     "over": {
+      "n": 26,
+      "wins": 10,
+      "pushes": 0,
+      "rate": 0.3846,
+      "low": 0.2243,
+      "high": 0.5747,
+      "roi": -0.2657,
+      "roiLow": -0.5718,
+      "roiHigh": 0.0971
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 6,
+      "wins": 3,
+      "pushes": 0,
+      "rate": 0.5,
+      "low": 0.1876,
+      "high": 0.8124,
+      "roi": -0.0455,
+      "roiLow": -0.6418,
+      "roiHigh": 0.5509,
+      "resid": {
+       "n": 6,
+       "mean": -2.5,
+       "low": -14.333,
+       "high": 10.171
+      }
+     },
+     "over": {
+      "n": 6,
+      "wins": 3,
+      "pushes": 0,
+      "rate": 0.5,
+      "low": 0.1876,
+      "high": 0.8124,
+      "roi": -0.0455,
+      "roiLow": -0.6418,
+      "roiHigh": 0.5509
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 32,
+      "wins": 19,
+      "pushes": 0,
+      "rate": 0.5938,
+      "low": 0.4226,
+      "high": 0.7448,
+      "roi": 0.1335,
+      "roiLow": -0.1932,
+      "roiHigh": 0.4219,
+      "resid": {
+       "n": 32,
+       "mean": 0.344,
+       "low": -4.75,
+       "high": 5.5
+      }
+     },
+     "over": {
+      "n": 32,
+      "wins": 13,
+      "pushes": 0,
+      "rate": 0.4062,
+      "low": 0.2552,
+      "high": 0.5774,
+      "roi": -0.2244,
+      "roiLow": -0.5128,
+      "roiHigh": 0.1023
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 53,
+      "wins": 30,
+      "pushes": 0,
+      "rate": 0.566,
+      "low": 0.4327,
+      "high": 0.6905,
+      "roi": 0.0806,
+      "roiLow": -0.174,
+      "roiHigh": 0.3182,
+      "resid": {
+       "n": 53,
+       "mean": -0.179,
+       "low": -3.406,
+       "high": 3.406
+      }
+     },
+     "over": {
+      "n": 53,
+      "wins": 23,
+      "pushes": 0,
+      "rate": 0.434,
+      "low": 0.3095,
+      "high": 0.5673,
+      "roi": -0.1715,
+      "roiLow": -0.4091,
+      "roiHigh": 0.0831
+     }
+    }
+   },
+   "day-before forecast wind >= 15 mph": {
+    "2024": {
+     "under": {
+      "n": 10,
+      "wins": 3,
+      "pushes": 0,
+      "rate": 0.3,
+      "low": 0.1078,
+      "high": 0.6032,
+      "roi": -0.4273,
+      "roiLow": -0.7942,
+      "roiHigh": 0.1516,
+      "resid": {
+       "n": 10,
+       "mean": 0.75,
+       "low": -5.4,
+       "high": 6.65
+      }
+     },
+     "over": {
+      "n": 10,
+      "wins": 7,
+      "pushes": 0,
+      "rate": 0.7,
+      "low": 0.3968,
+      "high": 0.8922,
+      "roi": 0.3364,
+      "roiLow": -0.2425,
+      "roiHigh": 0.7033
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 11,
+      "wins": 3,
+      "pushes": 0,
+      "rate": 0.2727,
+      "low": 0.0975,
+      "high": 0.5657,
+      "roi": -0.4793,
+      "roiLow": -0.8139,
+      "roiHigh": 0.0799,
+      "resid": {
+       "n": 11,
+       "mean": 7.045,
+       "low": -1.591,
+       "high": 15.773
+      }
+     },
+     "over": {
+      "n": 11,
+      "wins": 8,
+      "pushes": 0,
+      "rate": 0.7273,
+      "low": 0.4343,
+      "high": 0.9025,
+      "roi": 0.3884,
+      "roiLow": -0.1708,
+      "roiHigh": 0.723
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 1,
+      "wins": 1,
+      "pushes": 0,
+      "rate": 1.0,
+      "low": 0.2065,
+      "high": 1.0,
+      "roi": 0.9091,
+      "roiLow": -0.6057,
+      "roiHigh": 0.9091,
+      "resid": {
+       "n": 1,
+       "mean": -23.5,
+       "low": -23.5,
+       "high": -23.5
+      }
+     },
+     "over": {
+      "n": 1,
+      "wins": 0,
+      "pushes": 0,
+      "rate": 0.0,
+      "low": 0.0,
+      "high": 0.7935,
+      "roi": -1.0,
+      "roiLow": -1.0,
+      "roiHigh": 0.5148
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 12,
+      "wins": 4,
+      "pushes": 0,
+      "rate": 0.3333,
+      "low": 0.1381,
+      "high": 0.6094,
+      "roi": -0.3636,
+      "roiLow": -0.7363,
+      "roiHigh": 0.1634,
+      "resid": {
+       "n": 12,
+       "mean": 4.5,
+       "low": -4.833,
+       "high": 14.167
+      }
+     },
+     "over": {
+      "n": 12,
+      "wins": 8,
+      "pushes": 0,
+      "rate": 0.6667,
+      "low": 0.3906,
+      "high": 0.8619,
+      "roi": 0.2727,
+      "roiLow": -0.2543,
+      "roiHigh": 0.6454
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 22,
+      "wins": 7,
+      "pushes": 0,
+      "rate": 0.3182,
+      "low": 0.1636,
+      "high": 0.5268,
+      "roi": -0.3926,
+      "roiLow": -0.6877,
+      "roiHigh": 0.0057,
+      "resid": {
+       "n": 22,
+       "mean": 2.795,
+       "low": -3.001,
+       "high": 8.682
+      }
+     },
+     "over": {
+      "n": 22,
+      "wins": 15,
+      "pushes": 0,
+      "rate": 0.6818,
+      "low": 0.4732,
+      "high": 0.8364,
+      "roi": 0.3017,
+      "roiLow": -0.0967,
+      "roiHigh": 0.5968
+     }
+    }
+   },
+   "day-before forecast gust >= 25 mph": {
+    "2024": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    }
+   },
+   "day-before forecast gust >= 30 mph": {
+    "2024": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    }
+   },
+   "day-before forecast rain >= 1 mm in 3h": {
+    "2024": {
+     "under": {
+      "n": 14,
+      "wins": 5,
+      "pushes": 1,
+      "rate": 0.3571,
+      "low": 0.1634,
+      "high": 0.6124,
+      "roi": -0.3182,
+      "roiLow": -0.688,
+      "roiHigh": 0.1691,
+      "resid": {
+       "n": 15,
+       "mean": 2.133,
+       "low": -5.034,
+       "high": 8.935
+      }
+     },
+     "over": {
+      "n": 14,
+      "wins": 9,
+      "pushes": 1,
+      "rate": 0.6429,
+      "low": 0.3876,
+      "high": 0.8366,
+      "roi": 0.2273,
+      "roiLow": -0.26,
+      "roiHigh": 0.5971
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 14,
+      "wins": 5,
+      "pushes": 0,
+      "rate": 0.3571,
+      "low": 0.1634,
+      "high": 0.6124,
+      "roi": -0.3182,
+      "roiLow": -0.688,
+      "roiHigh": 0.1691,
+      "resid": {
+       "n": 14,
+       "mean": 2.357,
+       "low": -4.929,
+       "high": 9.643
+      }
+     },
+     "over": {
+      "n": 14,
+      "wins": 9,
+      "pushes": 0,
+      "rate": 0.6429,
+      "low": 0.3876,
+      "high": 0.8366,
+      "roi": 0.2273,
+      "roiLow": -0.26,
+      "roiHigh": 0.5971
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 12,
+      "wins": 8,
+      "pushes": 0,
+      "rate": 0.6667,
+      "low": 0.3906,
+      "high": 0.8619,
+      "roi": 0.2727,
+      "roiLow": -0.2543,
+      "roiHigh": 0.6454,
+      "resid": {
+       "n": 12,
+       "mean": -10.167,
+       "low": -18.583,
+       "high": -1.5
+      }
+     },
+     "over": {
+      "n": 12,
+      "wins": 4,
+      "pushes": 0,
+      "rate": 0.3333,
+      "low": 0.1381,
+      "high": 0.6094,
+      "roi": -0.3636,
+      "roiLow": -0.7363,
+      "roiHigh": 0.1634
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 26,
+      "wins": 13,
+      "pushes": 0,
+      "rate": 0.5,
+      "low": 0.3206,
+      "high": 0.6794,
+      "roi": -0.0455,
+      "roiLow": -0.3879,
+      "roiHigh": 0.297,
+      "resid": {
+       "n": 26,
+       "mean": -3.423,
+       "low": -9.154,
+       "high": 2.615
+      }
+     },
+     "over": {
+      "n": 26,
+      "wins": 13,
+      "pushes": 0,
+      "rate": 0.5,
+      "low": 0.3206,
+      "high": 0.6794,
+      "roi": -0.0455,
+      "roiLow": -0.3879,
+      "roiHigh": 0.297
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 40,
+      "wins": 18,
+      "pushes": 1,
+      "rate": 0.45,
+      "low": 0.3071,
+      "high": 0.6017,
+      "roi": -0.1409,
+      "roiLow": -0.4138,
+      "roiHigh": 0.1487,
+      "resid": {
+       "n": 41,
+       "mean": -1.39,
+       "low": -6.232,
+       "high": 3.366
+      }
+     },
+     "over": {
+      "n": 40,
+      "wins": 22,
+      "pushes": 1,
+      "rate": 0.55,
+      "low": 0.3983,
+      "high": 0.6929,
+      "roi": 0.05,
+      "roiLow": -0.2396,
+      "roiHigh": 0.3229
+     }
+    }
+   },
+   "day-before forecast rain >= 3 mm in 3h": {
+    "2024": {
+     "under": {
+      "n": 7,
+      "wins": 2,
+      "pushes": 0,
+      "rate": 0.2857,
+      "low": 0.0822,
+      "high": 0.6411,
+      "roi": -0.4545,
+      "roiLow": -0.843,
+      "roiHigh": 0.2239,
+      "resid": {
+       "n": 7,
+       "mean": 5.714,
+       "low": -1.929,
+       "high": 13.502
+      }
+     },
+     "over": {
+      "n": 7,
+      "wins": 5,
+      "pushes": 0,
+      "rate": 0.7143,
+      "low": 0.3589,
+      "high": 0.9178,
+      "roi": 0.3636,
+      "roiLow": -0.3148,
+      "roiHigh": 0.7521
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 6,
+      "wins": 3,
+      "pushes": 0,
+      "rate": 0.5,
+      "low": 0.1876,
+      "high": 0.8124,
+      "roi": -0.0455,
+      "roiLow": -0.6418,
+      "roiHigh": 0.5509,
+      "resid": {
+       "n": 6,
+       "mean": -5.167,
+       "low": -13.504,
+       "high": 3.333
+      }
+     },
+     "over": {
+      "n": 6,
+      "wins": 3,
+      "pushes": 0,
+      "rate": 0.5,
+      "low": 0.1876,
+      "high": 0.8124,
+      "roi": -0.0455,
+      "roiLow": -0.6418,
+      "roiHigh": 0.5509
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 7,
+      "wins": 6,
+      "pushes": 0,
+      "rate": 0.8571,
+      "low": 0.4869,
+      "high": 0.9743,
+      "roi": 0.6364,
+      "roiLow": -0.0705,
+      "roiHigh": 0.8601,
+      "resid": {
+       "n": 7,
+       "mean": -18.357,
+       "low": -26.214,
+       "high": -9.786
+      }
+     },
+     "over": {
+      "n": 7,
+      "wins": 1,
+      "pushes": 0,
+      "rate": 0.1429,
+      "low": 0.0257,
+      "high": 0.5131,
+      "roi": -0.7273,
+      "roiLow": -0.951,
+      "roiHigh": -0.0204
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 13,
+      "wins": 9,
+      "pushes": 0,
+      "rate": 0.6923,
+      "low": 0.4237,
+      "high": 0.8732,
+      "roi": 0.3217,
+      "roiLow": -0.1911,
+      "roiHigh": 0.667,
+      "resid": {
+       "n": 13,
+       "mean": -12.269,
+       "low": -19.115,
+       "high": -4.962
+      }
+     },
+     "over": {
+      "n": 13,
+      "wins": 4,
+      "pushes": 0,
+      "rate": 0.3077,
+      "low": 0.1268,
+      "high": 0.5763,
+      "roi": -0.4126,
+      "roiLow": -0.7579,
+      "roiHigh": 0.1002
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 20,
+      "wins": 11,
+      "pushes": 0,
+      "rate": 0.55,
+      "low": 0.3421,
+      "high": 0.7418,
+      "roi": 0.05,
+      "roiLow": -0.3469,
+      "roiHigh": 0.4162,
+      "resid": {
+       "n": 20,
+       "mean": -5.975,
+       "low": -12.625,
+       "high": 0.625
+      }
+     },
+     "over": {
+      "n": 20,
+      "wins": 9,
+      "pushes": 0,
+      "rate": 0.45,
+      "low": 0.2582,
+      "high": 0.6579,
+      "roi": -0.1409,
+      "roiLow": -0.5071,
+      "roiHigh": 0.256
+     }
+    }
+   },
+   "day-before forecast cold <= 32 F": {
+    "2024": {
+     "under": {
+      "n": 19,
+      "wins": 9,
+      "pushes": 1,
+      "rate": 0.4737,
+      "low": 0.2733,
+      "high": 0.6829,
+      "roi": -0.0957,
+      "roiLow": -0.4783,
+      "roiHigh": 0.3038,
+      "resid": {
+       "n": 20,
+       "mean": 1.45,
+       "low": -3.475,
+       "high": 6.675
+      }
+     },
+     "over": {
+      "n": 19,
+      "wins": 10,
+      "pushes": 1,
+      "rate": 0.5263,
+      "low": 0.3171,
+      "high": 0.7267,
+      "roi": 0.0048,
+      "roiLow": -0.3947,
+      "roiHigh": 0.3873
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 27,
+      "wins": 12,
+      "pushes": 0,
+      "rate": 0.4444,
+      "low": 0.2759,
+      "high": 0.6269,
+      "roi": -0.1515,
+      "roiLow": -0.4734,
+      "roiHigh": 0.1968,
+      "resid": {
+       "n": 27,
+       "mean": -1.907,
+       "low": -7.427,
+       "high": 3.537
+      }
+     },
+     "over": {
+      "n": 27,
+      "wins": 15,
+      "pushes": 0,
+      "rate": 0.5556,
+      "low": 0.3731,
+      "high": 0.7241,
+      "roi": 0.0606,
+      "roiLow": -0.2877,
+      "roiHigh": 0.3825
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null,
+      "resid": {
+       "n": 0,
+       "mean": null,
+       "low": null,
+       "high": null
+      }
+     },
+     "over": {
+      "n": 0,
+      "wins": 0,
+      "pushes": 0,
+      "rate": null,
+      "low": null,
+      "high": null,
+      "roi": null,
+      "roiLow": null,
+      "roiHigh": null
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 27,
+      "wins": 12,
+      "pushes": 0,
+      "rate": 0.4444,
+      "low": 0.2759,
+      "high": 0.6269,
+      "roi": -0.1515,
+      "roiLow": -0.4734,
+      "roiHigh": 0.1968,
+      "resid": {
+       "n": 27,
+       "mean": -1.907,
+       "low": -7.427,
+       "high": 3.537
+      }
+     },
+     "over": {
+      "n": 27,
+      "wins": 15,
+      "pushes": 0,
+      "rate": 0.5556,
+      "low": 0.3731,
+      "high": 0.7241,
+      "roi": 0.0606,
+      "roiLow": -0.2877,
+      "roiHigh": 0.3825
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 46,
+      "wins": 21,
+      "pushes": 1,
+      "rate": 0.4565,
+      "low": 0.3215,
+      "high": 0.5982,
+      "roi": -0.1285,
+      "roiLow": -0.3861,
+      "roiHigh": 0.142,
+      "resid": {
+       "n": 47,
+       "mean": -0.479,
+       "low": -4.202,
+       "high": 3.309
+      }
+     },
+     "over": {
+      "n": 46,
+      "wins": 25,
+      "pushes": 1,
+      "rate": 0.5435,
+      "low": 0.4018,
+      "high": 0.6785,
+      "roi": 0.0375,
+      "roiLow": -0.2329,
+      "roiHigh": 0.2952
+     }
+    }
+   },
+   "day-before forecast calm (wind < 6, dry)": {
+    "2024": {
+     "under": {
+      "n": 62,
+      "wins": 29,
+      "pushes": 0,
+      "rate": 0.4677,
+      "low": 0.3491,
+      "high": 0.5902,
+      "roi": -0.107,
+      "roiLow": -0.3336,
+      "roiHigh": 0.1267,
+      "resid": {
+       "n": 62,
+       "mean": 0.798,
+       "low": -1.799,
+       "high": 3.516
+      }
+     },
+     "over": {
+      "n": 62,
+      "wins": 33,
+      "pushes": 0,
+      "rate": 0.5323,
+      "low": 0.4098,
+      "high": 0.6509,
+      "roi": 0.0161,
+      "roiLow": -0.2176,
+      "roiHigh": 0.2427
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 72,
+      "wins": 30,
+      "pushes": 0,
+      "rate": 0.4167,
+      "low": 0.3099,
+      "high": 0.5319,
+      "roi": -0.2045,
+      "roiLow": -0.4085,
+      "roiHigh": 0.0155,
+      "resid": {
+       "n": 72,
+       "mean": 1.972,
+       "low": -1.0,
+       "high": 5.042
+      }
+     },
+     "over": {
+      "n": 72,
+      "wins": 42,
+      "pushes": 0,
+      "rate": 0.5833,
+      "low": 0.4681,
+      "high": 0.6901,
+      "roi": 0.1136,
+      "roiLow": -0.1064,
+      "roiHigh": 0.3176
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 42,
+      "wins": 18,
+      "pushes": 0,
+      "rate": 0.4286,
+      "low": 0.2912,
+      "high": 0.5779,
+      "roi": -0.1818,
+      "roiLow": -0.4441,
+      "roiHigh": 0.1033,
+      "resid": {
+       "n": 42,
+       "mean": 2.333,
+       "low": -1.357,
+       "high": 6.071
+      }
+     },
+     "over": {
+      "n": 42,
+      "wins": 24,
+      "pushes": 0,
+      "rate": 0.5714,
+      "low": 0.4221,
+      "high": 0.7088,
+      "roi": 0.0909,
+      "roiLow": -0.1942,
+      "roiHigh": 0.3532
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 114,
+      "wins": 48,
+      "pushes": 0,
+      "rate": 0.4211,
+      "low": 0.3344,
+      "high": 0.5128,
+      "roi": -0.1962,
+      "roiLow": -0.3615,
+      "roiHigh": -0.021,
+      "resid": {
+       "n": 114,
+       "mean": 2.105,
+       "low": -0.167,
+       "high": 4.535
+      }
+     },
+     "over": {
+      "n": 114,
+      "wins": 66,
+      "pushes": 0,
+      "rate": 0.5789,
+      "low": 0.4872,
+      "high": 0.6656,
+      "roi": 0.1053,
+      "roiLow": -0.0699,
+      "roiHigh": 0.2706
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 176,
+      "wins": 77,
+      "pushes": 0,
+      "rate": 0.4375,
+      "low": 0.3663,
+      "high": 0.5114,
+      "roi": -0.1648,
+      "roiLow": -0.3007,
+      "roiHigh": -0.0238,
+      "resid": {
+       "n": 176,
+       "mean": 1.645,
+       "low": -0.114,
+       "high": 3.432
+      }
+     },
+     "over": {
+      "n": 176,
+      "wins": 99,
+      "pushes": 0,
+      "rate": 0.5625,
+      "low": 0.4886,
+      "high": 0.6337,
+      "roi": 0.0739,
+      "roiLow": -0.0671,
+      "roiHigh": 0.2098
+     }
+    }
+   },
+   "ALL outdoor games with a day-before forecast": {
+    "2024": {
+     "under": {
+      "n": 180,
+      "wins": 81,
+      "pushes": 2,
+      "rate": 0.45,
+      "low": 0.3791,
+      "high": 0.523,
+      "roi": -0.1409,
+      "roiLow": -0.2762,
+      "roiHigh": -0.0016,
+      "resid": {
+       "n": 182,
+       "mean": 1.371,
+       "low": -0.335,
+       "high": 3.182
+      }
+     },
+     "over": {
+      "n": 180,
+      "wins": 99,
+      "pushes": 2,
+      "rate": 0.55,
+      "low": 0.477,
+      "high": 0.6209,
+      "roi": 0.05,
+      "roiLow": -0.0893,
+      "roiHigh": 0.1853
+     }
+    },
+    "2025": {
+     "under": {
+      "n": 193,
+      "wins": 91,
+      "pushes": 0,
+      "rate": 0.4715,
+      "low": 0.4023,
+      "high": 0.5418,
+      "roi": -0.0999,
+      "roiLow": -0.2319,
+      "roiHigh": 0.0343,
+      "resid": {
+       "n": 193,
+       "mean": 0.878,
+       "low": -1.086,
+       "high": 2.785
+      }
+     },
+     "over": {
+      "n": 193,
+      "wins": 102,
+      "pushes": 0,
+      "rate": 0.5285,
+      "low": 0.4582,
+      "high": 0.5977,
+      "roi": 0.0089,
+      "roiLow": -0.1253,
+      "roiHigh": 0.141
+     }
+    },
+    "2026": {
+     "under": {
+      "n": 111,
+      "wins": 55,
+      "pushes": 0,
+      "rate": 0.4955,
+      "low": 0.4042,
+      "high": 0.5871,
+      "roi": -0.0541,
+      "roiLow": -0.2283,
+      "roiHigh": 0.1208,
+      "resid": {
+       "n": 111,
+       "mean": 0.419,
+       "low": -2.032,
+       "high": 2.906
+      }
+     },
+     "over": {
+      "n": 111,
+      "wins": 56,
+      "pushes": 0,
+      "rate": 0.5045,
+      "low": 0.4129,
+      "high": 0.5958,
+      "roi": -0.0369,
+      "roiLow": -0.2117,
+      "roiHigh": 0.1374
+     }
+    },
+    "2025+2026": {
+     "under": {
+      "n": 304,
+      "wins": 146,
+      "pushes": 0,
+      "rate": 0.4803,
+      "low": 0.4247,
+      "high": 0.5363,
+      "roi": -0.0831,
+      "roiLow": -0.1892,
+      "roiHigh": 0.0239,
+      "resid": {
+       "n": 304,
+       "mean": 0.711,
+       "low": -0.806,
+       "high": 2.191
+      }
+     },
+     "over": {
+      "n": 304,
+      "wins": 158,
+      "pushes": 0,
+      "rate": 0.5197,
+      "low": 0.4637,
+      "high": 0.5753,
+      "roi": -0.0078,
+      "roiLow": -0.1148,
+      "roiHigh": 0.0983
+     }
+    },
+    "2024-2026": {
+     "under": {
+      "n": 484,
+      "wins": 227,
+      "pushes": 2,
+      "rate": 0.469,
+      "low": 0.425,
+      "high": 0.5135,
+      "roi": -0.1046,
+      "roiLow": -0.1887,
+      "roiHigh": -0.0196,
+      "resid": {
+       "n": 486,
+       "mean": 0.958,
+       "low": -0.168,
+       "high": 2.135
+      }
+     },
+     "over": {
+      "n": 484,
+      "wins": 257,
+      "pushes": 2,
+      "rate": 0.531,
+      "low": 0.4865,
+      "high": 0.575,
+      "roi": 0.0137,
+      "roiLow": -0.0713,
+      "roiHigh": 0.0978
+     }
+    }
+   }
+  },
+  "walkForwardWindFromForecast": {
+   "2025": {
+    "n": 34,
+    "wins": 19,
+    "pushes": 0,
+    "rate": 0.5588,
+    "low": 0.3945,
+    "high": 0.7112,
+    "roi": 0.0668,
+    "roiLow": -0.2468,
+    "roiHigh": 0.3577,
+    "resid": {
+     "n": 34,
+     "mean": 0.941,
+     "low": -3.735,
+     "high": 5.736
+    }
+   },
+   "2026": {
+    "n": 11,
+    "wins": 5,
+    "pushes": 0,
+    "rate": 0.4545,
+    "low": 0.2127,
+    "high": 0.7199,
+    "roi": -0.1322,
+    "roiLow": -0.5939,
+    "roiHigh": 0.3744,
+    "resid": {
+     "n": 11,
+     "mean": 0.409,
+     "low": -7.682,
+     "high": 8.139
+    }
+   },
+   "2024 (after first 40 bets of history)": {
+    "n": 0,
+    "wins": 0,
+    "pushes": 0,
+    "rate": null,
+    "low": null,
+    "high": null,
+    "roi": null,
+    "roiLow": null,
+    "roiHigh": null,
+    "resid": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    }
+   },
+   "2024-2026": {
+    "n": 45,
+    "wins": 24,
+    "pushes": 0,
+    "rate": 0.5333,
+    "low": 0.3908,
+    "high": 0.6707,
+    "roi": 0.0182,
+    "roiLow": -0.254,
+    "roiHigh": 0.2803,
+    "resid": {
+     "n": 45,
+     "mean": 0.811,
+     "low": -3.167,
+     "high": 4.789
+    }
+   }
+  }
+ }
+}

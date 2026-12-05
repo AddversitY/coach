@@ -1,0 +1,1410 @@
+{
+ "schema": "coach-popularity-research-v1",
+ "adopted": false,
+ "notice": "Research only. A comparison, not a pick. Nothing here is promoted.",
+ "games": {
+  "definition": "REG season 2015-2026, nflverse closing spread/total, pushes excluded, flat -110. Prime time = kickoff 7pm ET or later. POPULAR = 8 teams with the most prime-time games in the prior 3 seasons (point-in-time). FIXED = DAL GB PIT KC SF PHI (named before testing). \"rate\" is the share of games the named side wins; fade = 1 - rate.",
+  "results": {
+   "all games: home team covers": {
+    "2015-2024": {
+     "n": 2551,
+     "wins": 1242,
+     "pushes": 72,
+     "rate": 0.4869,
+     "low": 0.4675,
+     "high": 0.5063,
+     "roi": -0.0705,
+     "roiLow": -0.1075,
+     "roiHigh": -0.0335
+    },
+    "2025": {
+     "n": 271,
+     "wins": 135,
+     "pushes": 1,
+     "rate": 0.4982,
+     "low": 0.4391,
+     "high": 0.5573,
+     "roi": -0.049,
+     "roiLow": -0.1618,
+     "roiHigh": 0.0639
+    },
+    "2026": {
+     "n": 173,
+     "wins": 76,
+     "pushes": 7,
+     "rate": 0.4393,
+     "low": 0.3675,
+     "high": 0.5138,
+     "roi": -0.1613,
+     "roiLow": -0.2985,
+     "roiHigh": -0.0191
+    },
+    "all": {
+     "n": 2995,
+     "wins": 1453,
+     "pushes": 80,
+     "rate": 0.4851,
+     "low": 0.4673,
+     "high": 0.503,
+     "roi": -0.0738,
+     "roiLow": -0.1079,
+     "roiHigh": -0.0396
+    }
+   },
+   "all games (non pick-em): favorite covers": {
+    "2015-2024": {
+     "n": 2547,
+     "wins": 1238,
+     "pushes": 72,
+     "rate": 0.4861,
+     "low": 0.4667,
+     "high": 0.5055,
+     "roi": -0.0721,
+     "roiLow": -0.1091,
+     "roiHigh": -0.035
+    },
+    "2025": {
+     "n": 271,
+     "wins": 131,
+     "pushes": 1,
+     "rate": 0.4834,
+     "low": 0.4245,
+     "high": 0.5427,
+     "roi": -0.0772,
+     "roiLow": -0.1895,
+     "roiHigh": 0.0361
+    },
+    "2026": {
+     "n": 173,
+     "wins": 90,
+     "pushes": 7,
+     "rate": 0.5202,
+     "low": 0.4462,
+     "high": 0.5934,
+     "roi": -0.0068,
+     "roiLow": -0.1482,
+     "roiHigh": 0.1329
+    },
+    "all": {
+     "n": 2991,
+     "wins": 1459,
+     "pushes": 80,
+     "rate": 0.4878,
+     "low": 0.4699,
+     "high": 0.5057,
+     "roi": -0.0688,
+     "roiLow": -0.1029,
+     "roiHigh": -0.0345
+    }
+   },
+   "prime-time games: favorite covers": {
+    "2015-2024": {
+     "n": 519,
+     "wins": 253,
+     "pushes": 19,
+     "rate": 0.4875,
+     "low": 0.4447,
+     "high": 0.5304,
+     "roi": -0.0694,
+     "roiLow": -0.151,
+     "roiHigh": 0.0126
+    },
+    "2025": {
+     "n": 60,
+     "wins": 29,
+     "pushes": 0,
+     "rate": 0.4833,
+     "low": 0.3617,
+     "high": 0.6069,
+     "roi": -0.0773,
+     "roiLow": -0.3094,
+     "roiHigh": 0.1587
+    },
+    "2026": {
+     "n": 37,
+     "wins": 15,
+     "pushes": 2,
+     "rate": 0.4054,
+     "low": 0.2635,
+     "high": 0.5651,
+     "roi": -0.226,
+     "roiLow": -0.497,
+     "roiHigh": 0.0789
+    },
+    "all": {
+     "n": 616,
+     "wins": 297,
+     "pushes": 21,
+     "rate": 0.4821,
+     "low": 0.4429,
+     "high": 0.5216,
+     "roi": -0.0795,
+     "roiLow": -0.1544,
+     "roiHigh": -0.0042
+    }
+   },
+   "afternoon games: favorite covers": {
+    "2015-2024": {
+     "n": 2028,
+     "wins": 985,
+     "pushes": 53,
+     "rate": 0.4857,
+     "low": 0.464,
+     "high": 0.5075,
+     "roi": -0.0728,
+     "roiLow": -0.1142,
+     "roiHigh": -0.0312
+    },
+    "2025": {
+     "n": 211,
+     "wins": 102,
+     "pushes": 1,
+     "rate": 0.4834,
+     "low": 0.4169,
+     "high": 0.5505,
+     "roi": -0.0771,
+     "roiLow": -0.2041,
+     "roiHigh": 0.051
+    },
+    "2026": {
+     "n": 136,
+     "wins": 75,
+     "pushes": 5,
+     "rate": 0.5515,
+     "low": 0.4676,
+     "high": 0.6325,
+     "roi": 0.0528,
+     "roiLow": -0.1073,
+     "roiHigh": 0.2075
+    },
+    "all": {
+     "n": 2375,
+     "wins": 1162,
+     "pushes": 59,
+     "rate": 0.4893,
+     "low": 0.4692,
+     "high": 0.5094,
+     "roi": -0.066,
+     "roiLow": -0.1043,
+     "roiHigh": -0.0276
+    }
+   },
+   "home favorites cover": {
+    "2015-2024": {
+     "n": 1576,
+     "wins": 753,
+     "pushes": 48,
+     "rate": 0.4778,
+     "low": 0.4532,
+     "high": 0.5025,
+     "roi": -0.0879,
+     "roiLow": -0.1348,
+     "roiHigh": -0.0407
+    },
+    "2025": {
+     "n": 157,
+     "wins": 76,
+     "pushes": 1,
+     "rate": 0.4841,
+     "low": 0.4072,
+     "high": 0.5617,
+     "roi": -0.0759,
+     "roiLow": -0.2226,
+     "roiHigh": 0.0723
+    },
+    "2026": {
+     "n": 105,
+     "wins": 49,
+     "pushes": 4,
+     "rate": 0.4667,
+     "low": 0.3741,
+     "high": 0.5616,
+     "roi": -0.1091,
+     "roiLow": -0.2858,
+     "roiHigh": 0.0721
+    },
+    "all": {
+     "n": 1838,
+     "wins": 878,
+     "pushes": 53,
+     "rate": 0.4777,
+     "low": 0.4549,
+     "high": 0.5006,
+     "roi": -0.088,
+     "roiLow": -0.1315,
+     "roiHigh": -0.0444
+    }
+   },
+   "road favorites cover": {
+    "2015-2024": {
+     "n": 971,
+     "wins": 485,
+     "pushes": 24,
+     "rate": 0.4995,
+     "low": 0.4681,
+     "high": 0.5309,
+     "roi": -0.0464,
+     "roiLow": -0.1064,
+     "roiHigh": 0.0135
+    },
+    "2025": {
+     "n": 114,
+     "wins": 55,
+     "pushes": 0,
+     "rate": 0.4825,
+     "low": 0.3928,
+     "high": 0.5733,
+     "roi": -0.0789,
+     "roiLow": -0.2501,
+     "roiHigh": 0.0944
+    },
+    "2026": {
+     "n": 68,
+     "wins": 41,
+     "pushes": 3,
+     "rate": 0.6029,
+     "low": 0.4842,
+     "high": 0.7107,
+     "roi": 0.1511,
+     "roiLow": -0.0757,
+     "roiHigh": 0.3568
+    },
+    "all": {
+     "n": 1153,
+     "wins": 581,
+     "pushes": 27,
+     "rate": 0.5039,
+     "low": 0.4751,
+     "high": 0.5327,
+     "roi": -0.038,
+     "roiLow": -0.093,
+     "roiHigh": 0.017
+    }
+   },
+   "prime-time home favorites cover": {
+    "2015-2024": {
+     "n": 329,
+     "wins": 159,
+     "pushes": 12,
+     "rate": 0.4833,
+     "low": 0.4298,
+     "high": 0.5372,
+     "roi": -0.0774,
+     "roiLow": -0.1795,
+     "roiHigh": 0.0255
+    },
+    "2025": {
+     "n": 37,
+     "wins": 19,
+     "pushes": 0,
+     "rate": 0.5135,
+     "low": 0.3589,
+     "high": 0.6655,
+     "roi": -0.0197,
+     "roiLow": -0.3147,
+     "roiHigh": 0.2706
+    },
+    "2026": {
+     "n": 27,
+     "wins": 12,
+     "pushes": 2,
+     "rate": 0.4444,
+     "low": 0.2759,
+     "high": 0.6269,
+     "roi": -0.1515,
+     "roiLow": -0.4734,
+     "roiHigh": 0.1968
+    },
+    "all": {
+     "n": 393,
+     "wins": 190,
+     "pushes": 14,
+     "rate": 0.4835,
+     "low": 0.4345,
+     "high": 0.5328,
+     "roi": -0.077,
+     "roiLow": -0.1706,
+     "roiHigh": 0.0171
+    }
+   },
+   "POPULAR team (top-8 prime-time prior 3 yrs) covers, when opponent is not popular": {
+    "2015-2024": {
+     "n": 989,
+     "wins": 524,
+     "pushes": 21,
+     "rate": 0.5298,
+     "low": 0.4987,
+     "high": 0.5608,
+     "roi": 0.0115,
+     "roiLow": -0.048,
+     "roiHigh": 0.0705
+    },
+    "2025": {
+     "n": 105,
+     "wins": 51,
+     "pushes": 1,
+     "rate": 0.4857,
+     "low": 0.3923,
+     "high": 0.5801,
+     "roi": -0.0727,
+     "roiLow": -0.251,
+     "roiHigh": 0.1075
+    },
+    "2026": {
+     "n": 68,
+     "wins": 34,
+     "pushes": 3,
+     "rate": 0.5,
+     "low": 0.3844,
+     "high": 0.6156,
+     "roi": -0.0455,
+     "roiLow": -0.2662,
+     "roiHigh": 0.1753
+    },
+    "all": {
+     "n": 1162,
+     "wins": 609,
+     "pushes": 25,
+     "rate": 0.5241,
+     "low": 0.4953,
+     "high": 0.5527,
+     "roi": 0.0005,
+     "roiLow": -0.0543,
+     "roiHigh": 0.0551
+    }
+   },
+   "POPULAR team covers, prime-time only": {
+    "2015-2024": {
+     "n": 241,
+     "wins": 132,
+     "pushes": 12,
+     "rate": 0.5477,
+     "low": 0.4846,
+     "high": 0.6093,
+     "roi": 0.0456,
+     "roiLow": -0.0748,
+     "roiHigh": 0.1632
+    },
+    "2025": {
+     "n": 31,
+     "wins": 17,
+     "pushes": 0,
+     "rate": 0.5484,
+     "low": 0.3777,
+     "high": 0.7084,
+     "roi": 0.0469,
+     "roiLow": -0.2789,
+     "roiHigh": 0.3524
+    },
+    "2026": {
+     "n": 18,
+     "wins": 9,
+     "pushes": 0,
+     "rate": 0.5,
+     "low": 0.2903,
+     "high": 0.7097,
+     "roi": -0.0455,
+     "roiLow": -0.4458,
+     "roiHigh": 0.3549
+    },
+    "all": {
+     "n": 290,
+     "wins": 158,
+     "pushes": 12,
+     "rate": 0.5448,
+     "low": 0.4873,
+     "high": 0.6012,
+     "roi": 0.0401,
+     "roiLow": -0.0697,
+     "roiHigh": 0.1477
+    }
+   },
+   "POPULAR team covers, as favorite": {
+    "2015-2024": {
+     "n": 639,
+     "wins": 326,
+     "pushes": 14,
+     "rate": 0.5102,
+     "low": 0.4715,
+     "high": 0.5488,
+     "roi": -0.026,
+     "roiLow": -0.0999,
+     "roiHigh": 0.0476
+    },
+    "2025": {
+     "n": 85,
+     "wins": 40,
+     "pushes": 0,
+     "rate": 0.4706,
+     "low": 0.3681,
+     "high": 0.5757,
+     "roi": -0.1016,
+     "roiLow": -0.2973,
+     "roiHigh": 0.099
+    },
+    "2026": {
+     "n": 46,
+     "wins": 23,
+     "pushes": 2,
+     "rate": 0.5,
+     "low": 0.3612,
+     "high": 0.6388,
+     "roi": -0.0455,
+     "roiLow": -0.3105,
+     "roiHigh": 0.2196
+    },
+    "all": {
+     "n": 770,
+     "wins": 389,
+     "pushes": 16,
+     "rate": 0.5052,
+     "low": 0.4699,
+     "high": 0.5404,
+     "roi": -0.0355,
+     "roiLow": -0.1028,
+     "roiHigh": 0.0317
+    }
+   },
+   "POPULAR team covers, at home as favorite": {
+    "2015-2024": {
+     "n": 367,
+     "wins": 194,
+     "pushes": 10,
+     "rate": 0.5286,
+     "low": 0.4775,
+     "high": 0.5791,
+     "roi": 0.0092,
+     "roiLow": -0.0884,
+     "roiHigh": 0.1056
+    },
+    "2025": {
+     "n": 45,
+     "wins": 24,
+     "pushes": 0,
+     "rate": 0.5333,
+     "low": 0.3908,
+     "high": 0.6707,
+     "roi": 0.0182,
+     "roiLow": -0.254,
+     "roiHigh": 0.2803
+    },
+    "2026": {
+     "n": 29,
+     "wins": 14,
+     "pushes": 1,
+     "rate": 0.4828,
+     "low": 0.3139,
+     "high": 0.6557,
+     "roi": -0.0784,
+     "roiLow": -0.4008,
+     "roiHigh": 0.2518
+    },
+    "all": {
+     "n": 441,
+     "wins": 232,
+     "pushes": 11,
+     "rate": 0.5261,
+     "low": 0.4794,
+     "high": 0.5723,
+     "roi": 0.0043,
+     "roiLow": -0.0847,
+     "roiHigh": 0.0925
+    }
+   },
+   "FIXED list DAL GB PIT KC SF PHI covers, when opponent not on list": {
+    "2015-2024": {
+     "n": 812,
+     "wins": 423,
+     "pushes": 20,
+     "rate": 0.5209,
+     "low": 0.4866,
+     "high": 0.5551,
+     "roi": -0.0055,
+     "roiLow": -0.0711,
+     "roiHigh": 0.0598
+    },
+    "2025": {
+     "n": 87,
+     "wins": 42,
+     "pushes": 1,
+     "rate": 0.4828,
+     "low": 0.3807,
+     "high": 0.5863,
+     "roi": -0.0784,
+     "roiLow": -0.2732,
+     "roiHigh": 0.1192
+    },
+    "2026": {
+     "n": 55,
+     "wins": 29,
+     "pushes": 3,
+     "rate": 0.5273,
+     "low": 0.3979,
+     "high": 0.6531,
+     "roi": 0.0066,
+     "roiLow": -0.2403,
+     "roiHigh": 0.2468
+    },
+    "all": {
+     "n": 954,
+     "wins": 494,
+     "pushes": 24,
+     "rate": 0.5178,
+     "low": 0.4861,
+     "high": 0.5494,
+     "roi": -0.0114,
+     "roiLow": -0.072,
+     "roiHigh": 0.0488
+    }
+   },
+   "FIXED list covers, prime-time only": {
+    "2015-2024": {
+     "n": 223,
+     "wins": 124,
+     "pushes": 10,
+     "rate": 0.5561,
+     "low": 0.4904,
+     "high": 0.6198,
+     "roi": 0.0616,
+     "roiLow": -0.0637,
+     "roiHigh": 0.1832
+    },
+    "2025": {
+     "n": 27,
+     "wins": 14,
+     "pushes": 0,
+     "rate": 0.5185,
+     "low": 0.3399,
+     "high": 0.6926,
+     "roi": -0.0101,
+     "roiLow": -0.3512,
+     "roiHigh": 0.3222
+    },
+    "2026": {
+     "n": 16,
+     "wins": 5,
+     "pushes": 1,
+     "rate": 0.3125,
+     "low": 0.1416,
+     "high": 0.556,
+     "roi": -0.4034,
+     "roiLow": -0.7296,
+     "roiHigh": 0.0614
+    },
+    "all": {
+     "n": 266,
+     "wins": 143,
+     "pushes": 11,
+     "rate": 0.5376,
+     "low": 0.4776,
+     "high": 0.5966,
+     "roi": 0.0263,
+     "roiLow": -0.0883,
+     "roiHigh": 0.1389
+    }
+   },
+   "TOTAL all games: over": {
+    "2015-2024": {
+     "n": 2597,
+     "wins": 1260,
+     "pushes": 26,
+     "rate": 0.4852,
+     "low": 0.466,
+     "high": 0.5044,
+     "roi": -0.0738,
+     "roiLow": -0.1104,
+     "roiHigh": -0.037
+    },
+    "2025": {
+     "n": 272,
+     "wins": 142,
+     "pushes": 0,
+     "rate": 0.5221,
+     "low": 0.4628,
+     "high": 0.5807,
+     "roi": -0.0033,
+     "roiLow": -0.1165,
+     "roiHigh": 0.1086
+    },
+    "2026": {
+     "n": 180,
+     "wins": 95,
+     "pushes": 0,
+     "rate": 0.5278,
+     "low": 0.455,
+     "high": 0.5994,
+     "roi": 0.0076,
+     "roiLow": -0.1313,
+     "roiHigh": 0.1442
+    },
+    "all": {
+     "n": 3049,
+     "wins": 1497,
+     "pushes": 26,
+     "rate": 0.491,
+     "low": 0.4733,
+     "high": 0.5087,
+     "roi": -0.0627,
+     "roiLow": -0.0965,
+     "roiHigh": -0.0288
+    }
+   },
+   "TOTAL prime-time games: over": {
+    "2015-2024": {
+     "n": 531,
+     "wins": 238,
+     "pushes": 7,
+     "rate": 0.4482,
+     "low": 0.4064,
+     "high": 0.4907,
+     "roi": -0.1443,
+     "roiLow": -0.2241,
+     "roiHigh": -0.0631
+    },
+    "2025": {
+     "n": 60,
+     "wins": 29,
+     "pushes": 0,
+     "rate": 0.4833,
+     "low": 0.3617,
+     "high": 0.6069,
+     "roi": -0.0773,
+     "roiLow": -0.3094,
+     "roiHigh": 0.1587
+    },
+    "2026": {
+     "n": 39,
+     "wins": 20,
+     "pushes": 0,
+     "rate": 0.5128,
+     "low": 0.362,
+     "high": 0.6614,
+     "roi": -0.021,
+     "roiLow": -0.3089,
+     "roiHigh": 0.2626
+    },
+    "all": {
+     "n": 630,
+     "wins": 287,
+     "pushes": 7,
+     "rate": 0.4556,
+     "low": 0.4171,
+     "high": 0.4946,
+     "roi": -0.1303,
+     "roiLow": -0.2038,
+     "roiHigh": -0.0558
+    }
+   },
+   "TOTAL games with a popular team: over": {
+    "2015-2024": {
+     "n": 1151,
+     "wins": 552,
+     "pushes": 10,
+     "rate": 0.4796,
+     "low": 0.4508,
+     "high": 0.5085,
+     "roi": -0.0844,
+     "roiLow": -0.1393,
+     "roiHigh": -0.0293
+    },
+    "2025": {
+     "n": 121,
+     "wins": 64,
+     "pushes": 0,
+     "rate": 0.5289,
+     "low": 0.4405,
+     "high": 0.6156,
+     "roi": 0.0098,
+     "roiLow": -0.1591,
+     "roiHigh": 0.1752
+    },
+    "2026": {
+     "n": 81,
+     "wins": 44,
+     "pushes": 0,
+     "rate": 0.5432,
+     "low": 0.4352,
+     "high": 0.6473,
+     "roi": 0.037,
+     "roiLow": -0.1691,
+     "roiHigh": 0.2357
+    },
+    "all": {
+     "n": 1353,
+     "wins": 660,
+     "pushes": 10,
+     "rate": 0.4878,
+     "low": 0.4612,
+     "high": 0.5144,
+     "roi": -0.0687,
+     "roiLow": -0.1194,
+     "roiHigh": -0.0179
+    }
+   },
+   "TOTAL popular team in prime-time: over": {
+    "2015-2024": {
+     "n": 306,
+     "wins": 139,
+     "pushes": 4,
+     "rate": 0.4542,
+     "low": 0.3994,
+     "high": 0.5103,
+     "roi": -0.1328,
+     "roiLow": -0.2376,
+     "roiHigh": -0.0259
+    },
+    "2025": {
+     "n": 38,
+     "wins": 18,
+     "pushes": 0,
+     "rate": 0.4737,
+     "low": 0.3248,
+     "high": 0.6274,
+     "roi": -0.0957,
+     "roiLow": -0.38,
+     "roiHigh": 0.1978
+    },
+    "2026": {
+     "n": 22,
+     "wins": 11,
+     "pushes": 0,
+     "rate": 0.5,
+     "low": 0.3072,
+     "high": 0.6928,
+     "roi": -0.0455,
+     "roiLow": -0.4135,
+     "roiHigh": 0.3226
+    },
+    "all": {
+     "n": 366,
+     "wins": 168,
+     "pushes": 4,
+     "rate": 0.459,
+     "low": 0.4087,
+     "high": 0.5102,
+     "roi": -0.1237,
+     "roiLow": -0.2198,
+     "roiHigh": -0.0259
+    }
+   }
+  },
+  "meta": {
+   "popularByYear": {
+    "2015": [
+     "DEN",
+     "SF",
+     "CHI",
+     "DAL",
+     "PIT",
+     "NO",
+     "NYG",
+     "NE"
+    ],
+    "2016": [
+     "DEN",
+     "DAL",
+     "NE",
+     "NYG",
+     "IND",
+     "PHI",
+     "PIT",
+     "GB"
+    ],
+    "2017": [
+     "GB",
+     "DAL",
+     "DEN",
+     "NYG",
+     "NE",
+     "PHI",
+     "IND",
+     "PIT"
+    ],
+    "2018": [
+     "GB",
+     "DAL",
+     "DEN",
+     "NE",
+     "NYG",
+     "PHI",
+     "SEA",
+     "KC"
+    ],
+    "2019": [
+     "DAL",
+     "GB",
+     "KC",
+     "DEN",
+     "PHI",
+     "NE",
+     "MIN",
+     "NYG"
+    ],
+    "2020": [
+     "KC",
+     "GB",
+     "DAL",
+     "NE",
+     "PHI",
+     "PIT",
+     "MIN",
+     "SEA"
+    ],
+    "2021": [
+     "GB",
+     "KC",
+     "LA",
+     "NE",
+     "PHI",
+     "DAL",
+     "SEA",
+     "CHI"
+    ],
+    "2022": [
+     "GB",
+     "LA",
+     "KC",
+     "DAL",
+     "NE",
+     "SEA",
+     "PIT",
+     "SF"
+    ],
+    "2023": [
+     "GB",
+     "KC",
+     "DAL",
+     "LA",
+     "NE",
+     "PHI",
+     "TB",
+     "BAL"
+    ],
+    "2024": [
+     "DAL",
+     "BUF",
+     "GB",
+     "KC",
+     "LAC",
+     "PHI",
+     "PIT",
+     "SF"
+    ],
+    "2025": [
+     "BUF",
+     "DAL",
+     "LAC",
+     "GB",
+     "SF",
+     "KC",
+     "PHI",
+     "PIT"
+    ],
+    "2026": [
+     "DAL",
+     "BUF",
+     "KC",
+     "SF",
+     "BAL",
+     "DET",
+     "GB",
+     "LAC"
+    ]
+   },
+   "primeTimeCounts2026Basis": {
+    "ARI": 4,
+    "ATL": 10,
+    "BAL": 16,
+    "BUF": 17,
+    "CAR": 3,
+    "CHI": 11,
+    "CIN": 13,
+    "CLE": 4,
+    "DAL": 18,
+    "DEN": 12,
+    "DET": 16,
+    "GB": 16,
+    "HOU": 9,
+    "IND": 3,
+    "JAX": 5,
+    "KC": 17,
+    "LA": 12,
+    "LAC": 16,
+    "LV": 9,
+    "MIA": 12,
+    "MIN": 13,
+    "NE": 8,
+    "NO": 6,
+    "NYG": 11,
+    "NYJ": 12,
+    "PHI": 15,
+    "PIT": 14,
+    "SEA": 13,
+    "SF": 17,
+    "TB": 10,
+    "TEN": 3,
+    "WAS": 9
+   }
+  },
+  "bySeason": {
+   "2015": {
+    "popularTeamCovers": {
+     "n": 98,
+     "rate": 0.4796,
+     "low": 0.3833,
+     "high": 0.5774
+    },
+    "homeFavoritesCover": {
+     "n": 164,
+     "rate": 0.439,
+     "low": 0.3653,
+     "high": 0.5155
+    },
+    "primeTimeUnders": {
+     "n": 51,
+     "rate": 0.5882,
+     "low": 0.4517,
+     "high": 0.7125
+    }
+   },
+   "2016": {
+    "popularTeamCovers": {
+     "n": 93,
+     "rate": 0.6237,
+     "low": 0.5221,
+     "high": 0.7154
+    },
+    "homeFavoritesCover": {
+     "n": 170,
+     "rate": 0.5,
+     "low": 0.4257,
+     "high": 0.5743
+    },
+    "primeTimeUnders": {
+     "n": 52,
+     "rate": 0.5,
+     "low": 0.3689,
+     "high": 0.6311
+    }
+   },
+   "2017": {
+    "popularTeamCovers": {
+     "n": 96,
+     "rate": 0.4896,
+     "low": 0.3919,
+     "high": 0.588
+    },
+    "homeFavoritesCover": {
+     "n": 149,
+     "rate": 0.5503,
+     "low": 0.4702,
+     "high": 0.6279
+    },
+    "primeTimeUnders": {
+     "n": 52,
+     "rate": 0.4615,
+     "low": 0.3334,
+     "high": 0.595
+    }
+   },
+   "2018": {
+    "popularTeamCovers": {
+     "n": 97,
+     "rate": 0.5258,
+     "low": 0.4273,
+     "high": 0.6223
+    },
+    "homeFavoritesCover": {
+     "n": 160,
+     "rate": 0.4562,
+     "low": 0.381,
+     "high": 0.5336
+    },
+    "primeTimeUnders": {
+     "n": 53,
+     "rate": 0.5094,
+     "low": 0.3788,
+     "high": 0.6388
+    }
+   },
+   "2019": {
+    "popularTeamCovers": {
+     "n": 78,
+     "rate": 0.5769,
+     "low": 0.4662,
+     "high": 0.6804
+    },
+    "homeFavoritesCover": {
+     "n": 147,
+     "rate": 0.4082,
+     "low": 0.332,
+     "high": 0.489
+    },
+    "primeTimeUnders": {
+     "n": 49,
+     "rate": 0.6327,
+     "low": 0.4927,
+     "high": 0.7534
+    }
+   },
+   "2020": {
+    "popularTeamCovers": {
+     "n": 102,
+     "rate": 0.451,
+     "low": 0.3579,
+     "high": 0.5476
+    },
+    "homeFavoritesCover": {
+     "n": 149,
+     "rate": 0.4497,
+     "low": 0.3721,
+     "high": 0.5298
+    },
+    "primeTimeUnders": {
+     "n": 50,
+     "rate": 0.54,
+     "low": 0.404,
+     "high": 0.6703
+    }
+   },
+   "2021": {
+    "popularTeamCovers": {
+     "n": 106,
+     "rate": 0.5755,
+     "low": 0.4804,
+     "high": 0.6653
+    },
+    "homeFavoritesCover": {
+     "n": 158,
+     "rate": 0.4557,
+     "low": 0.38,
+     "high": 0.5335
+    },
+    "primeTimeUnders": {
+     "n": 55,
+     "rate": 0.5455,
+     "low": 0.4152,
+     "high": 0.6697
+    }
+   },
+   "2022": {
+    "popularTeamCovers": {
+     "n": 105,
+     "rate": 0.4857,
+     "low": 0.3923,
+     "high": 0.5801
+    },
+    "homeFavoritesCover": {
+     "n": 162,
+     "rate": 0.4568,
+     "low": 0.382,
+     "high": 0.5336
+    },
+    "primeTimeUnders": {
+     "n": 54,
+     "rate": 0.6481,
+     "low": 0.5148,
+     "high": 0.7618
+    }
+   },
+   "2023": {
+    "popularTeamCovers": {
+     "n": 107,
+     "rate": 0.5607,
+     "low": 0.4662,
+     "high": 0.6511
+    },
+    "homeFavoritesCover": {
+     "n": 159,
+     "rate": 0.522,
+     "low": 0.4448,
+     "high": 0.5982
+    },
+    "primeTimeUnders": {
+     "n": 58,
+     "rate": 0.6034,
+     "low": 0.4749,
+     "high": 0.7191
+    }
+   },
+   "2024": {
+    "popularTeamCovers": {
+     "n": 107,
+     "rate": 0.5421,
+     "low": 0.4478,
+     "high": 0.6334
+    },
+    "homeFavoritesCover": {
+     "n": 158,
+     "rate": 0.538,
+     "low": 0.4603,
+     "high": 0.6139
+    },
+    "primeTimeUnders": {
+     "n": 57,
+     "rate": 0.4912,
+     "low": 0.3662,
+     "high": 0.6174
+    }
+   },
+   "2025": {
+    "popularTeamCovers": {
+     "n": 105,
+     "rate": 0.4857,
+     "low": 0.3923,
+     "high": 0.5801
+    },
+    "homeFavoritesCover": {
+     "n": 157,
+     "rate": 0.4841,
+     "low": 0.4072,
+     "high": 0.5617
+    },
+    "primeTimeUnders": {
+     "n": 60,
+     "rate": 0.5167,
+     "low": 0.3931,
+     "high": 0.6383
+    }
+   },
+   "2026": {
+    "popularTeamCovers": {
+     "n": 68,
+     "rate": 0.5,
+     "low": 0.3844,
+     "high": 0.6156
+    },
+    "homeFavoritesCover": {
+     "n": 105,
+     "rate": 0.4667,
+     "low": 0.3741,
+     "high": 0.5616
+    },
+    "primeTimeUnders": {
+     "n": 39,
+     "rate": 0.4872,
+     "low": 0.3386,
+     "high": 0.638
+    }
+   }
+  }
+ },
+ "starPlayerProps": {
+  "source": "assets/prop-closes.json (PropLine graded player props sample, CC BY 4.0), NFL 2026 weeks 2-3; star = 2025 regular-season PPR top 12 QB/TE, top 24 RB/WR (nflverse player stats, point-in-time). Over/under judged against the closing line; price assumed -110 since two-sided raw prices are not in the sample.",
+  "results": {
+   "all props": {
+    "over": {
+     "n": 1004,
+     "wins": 473,
+     "pushes": 0,
+     "rate": 0.4711,
+     "low": 0.4404,
+     "high": 0.502,
+     "roi": -0.1006,
+     "roiLow": -0.1592,
+     "roiHigh": -0.0416,
+     "meanFairOver": 0.4966
+    },
+    "under": {
+     "n": 1004,
+     "wins": 531,
+     "pushes": 0,
+     "rate": 0.5289,
+     "low": 0.498,
+     "high": 0.5596,
+     "roi": 0.0097,
+     "roiLow": -0.0494,
+     "roiHigh": 0.0683
+    }
+   },
+   "star players": {
+    "over": {
+     "n": 290,
+     "wins": 143,
+     "pushes": 0,
+     "rate": 0.4931,
+     "low": 0.436,
+     "high": 0.5504,
+     "roi": -0.0586,
+     "roiLow": -0.1676,
+     "roiHigh": 0.0507,
+     "meanFairOver": 0.5011
+    },
+    "under": {
+     "n": 290,
+     "wins": 147,
+     "pushes": 0,
+     "rate": 0.5069,
+     "low": 0.4496,
+     "high": 0.564,
+     "roi": -0.0323,
+     "roiLow": -0.1416,
+     "roiHigh": 0.0767
+    }
+   },
+   "non-star": {
+    "over": {
+     "n": 714,
+     "wins": 330,
+     "pushes": 0,
+     "rate": 0.4622,
+     "low": 0.4259,
+     "high": 0.4989,
+     "roi": -0.1176,
+     "roiLow": -0.1869,
+     "roiHigh": -0.0476,
+     "meanFairOver": 0.4948
+    },
+    "under": {
+     "n": 714,
+     "wins": 384,
+     "pushes": 0,
+     "rate": 0.5378,
+     "low": 0.5011,
+     "high": 0.5741,
+     "roi": 0.0267,
+     "roiLow": -0.0433,
+     "roiHigh": 0.096
+    }
+   },
+   "star on popular team": {
+    "over": {
+     "n": 71,
+     "wins": 40,
+     "pushes": 0,
+     "rate": 0.5634,
+     "low": 0.4477,
+     "high": 0.6725,
+     "roi": 0.0755,
+     "roiLow": -0.1453,
+     "roiHigh": 0.2839,
+     "meanFairOver": 0.5001
+    },
+    "under": {
+     "n": 71,
+     "wins": 31,
+     "pushes": 0,
+     "rate": 0.4366,
+     "low": 0.3275,
+     "high": 0.5523,
+     "roi": -0.1665,
+     "roiLow": -0.3749,
+     "roiHigh": 0.0544
+    }
+   },
+   "any player on popular team": {
+    "over": {
+     "n": 198,
+     "wins": 98,
+     "pushes": 0,
+     "rate": 0.4949,
+     "low": 0.4261,
+     "high": 0.564,
+     "roi": -0.0551,
+     "roiLow": -0.1866,
+     "roiHigh": 0.0768,
+     "meanFairOver": 0.4939
+    },
+    "under": {
+     "n": 198,
+     "wins": 100,
+     "pushes": 0,
+     "rate": 0.5051,
+     "low": 0.436,
+     "high": 0.5739,
+     "roi": -0.0358,
+     "roiLow": -0.1677,
+     "roiHigh": 0.0957
+    }
+   },
+   "star players, passing_yards": {
+    "over": {
+     "n": 21,
+     "wins": 10,
+     "pushes": 0,
+     "rate": 0.4762,
+     "low": 0.2834,
+     "high": 0.6763,
+     "roi": -0.0909,
+     "roiLow": -0.4589,
+     "roiHigh": 0.2911,
+     "meanFairOver": 0.5006
+    }
+   },
+   "star players, receiving_yards": {
+    "over": {
+     "n": 103,
+     "wins": 52,
+     "pushes": 0,
+     "rate": 0.5049,
+     "low": 0.4099,
+     "high": 0.5995,
+     "roi": -0.0362,
+     "roiLow": -0.2175,
+     "roiHigh": 0.1445,
+     "meanFairOver": 0.5032
+    }
+   },
+   "star players, receptions": {
+    "over": {
+     "n": 105,
+     "wins": 53,
+     "pushes": 0,
+     "rate": 0.5048,
+     "low": 0.4107,
+     "high": 0.5985,
+     "roi": -0.0364,
+     "roiLow": -0.216,
+     "roiHigh": 0.1426,
+     "meanFairOver": 0.5012
+    }
+   },
+   "star players, rushing_yards": {
+    "over": {
+     "n": 61,
+     "wins": 28,
+     "pushes": 0,
+     "rate": 0.459,
+     "low": 0.3401,
+     "high": 0.5828,
+     "roi": -0.1237,
+     "roiLow": -0.3507,
+     "roiHigh": 0.1125,
+     "meanFairOver": 0.4976
+    }
+   }
+  },
+  "earlierPrivateRun": {
+   "note": "From the Nov 22 2026 public-bias run on the private EndzoneAPI history plus the PropLine sample. Raw odds stay outside git; the numbers are copied from that run, not recomputed here.",
+   "star over rate vs mean no-vig over": {
+    "2024": {
+     "n": 110,
+     "overRate": 0.636,
+     "meanNoVigOver": 0.501,
+     "diffRange95": [
+      0.045,
+      0.225
+     ]
+    },
+    "2025": {
+     "n": 424,
+     "overRate": 0.479,
+     "meanNoVigOver": 0.499,
+     "diffRange95": [
+      -0.067,
+      0.028
+     ]
+    },
+    "2026": {
+     "n": 309,
+     "overRate": 0.489,
+     "meanNoVigOver": 0.501,
+     "diffRange95": [
+      -0.068,
+      0.044
+     ]
+    }
+   }
+  }
+ }
+}
