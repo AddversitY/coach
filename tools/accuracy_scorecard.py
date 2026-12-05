@@ -4,6 +4,15 @@ After a game finishes, each saved line is scored twice: Coach's chance and
 the sportsbook's no-vig closing chance, on that same line. The scores are
 Brier and log loss. A lower number is closer to what happened.
 
+Where the book's close comes from, best first. Every line says which one it
+used in `closeSource`:
+
+1. ``nflverse``: the official nflverse closing line and prices
+   (assets/closing-lines.json, refreshed by tools/closing_lines.py).
+2. ``saved-pre-kickoff-snapshot``: Coach's own saved book prices, only when
+   the last one was saved no more than MAX_SAVED_CLOSE_MINUTES before kickoff.
+   An older price is not a close and is not used.
+
 A week with no saved close stays unavailable. A chance that was not saved,
 and cannot be computed from the served model and the saved close, is left
 out. Nothing here is a bet, a unit, a bankroll, or an edge.
@@ -24,7 +33,7 @@ import io
 import json
 import math
 import urllib.request
-from datetime import date, datetime, timezone
+from datetime import date, datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -34,6 +43,11 @@ SCHEDULE_URL = (
     'https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv'
 )
 ALIASES = {'LA': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LAR', 'JAC': 'JAX', 'WSH': 'WAS'}
+# A saved snapshot is only a stand-in for the close when it was taken this
+# close to kickoff. The T-3h capture slot is the earliest one that qualifies.
+MAX_SAVED_CLOSE_MINUTES = 180
+CLOSE_NFLVERSE = 'nflverse'
+CLOSE_SAVED = 'saved-pre-kickoff-snapshot'
 FAMILIES = ('spreads', 'totals', 'h2h', 'props')
 FAMILY_LABELS = {
     'spreads': 'spreads',
@@ -442,13 +456,24 @@ def schedule_from_csv(text):
             home=row.get('home_team'),
             home_score=row.get('home_score'),
             away_score=row.get('away_score'),
+            clock=row.get('gametime'),
         )
         if played:
             games.append(played)
     return games
 
 
-def _schedule_game(*, season, week, day, away, home, home_score, away_score):
+def _kickoff_utc(played_on, clock):
+    """nflverse gameday and gametime are Eastern. Unknown stays None."""
+    try:
+        hour, minute = str(clock).strip().split(':')[:2]
+        local = datetime.combine(played_on, time(int(hour), int(minute)), tzinfo=EASTERN)
+    except (TypeError, ValueError):
+        return None
+    return local.astimezone(timezone.utc)
+
+
+def _schedule_game(*, season, week, day, away, home, home_score, away_score, clock=None):
     try:
         season = int(season)
         week = int(week)
@@ -467,6 +492,7 @@ def _schedule_game(*, season, week, day, away, home, home_score, away_score):
         'home': home_code,
         'home_score': _score(home_score),
         'away_score': _score(away_score),
+        'kickoff': _kickoff_utc(played_on, clock),
     }
 
 
@@ -499,6 +525,8 @@ def merge_schedule(primary, fallback):
                 merged[key] = dict(game)
             elif current['date'] != game['date'] and game['home_score'] is not None:
                 merged[key] = dict(game)
+            if merged[key].get('kickoff') is None:
+                merged[key]['kickoff'] = current.get('kickoff') or game.get('kickoff')
     return list(merged.values())
 
 
@@ -551,7 +579,33 @@ def _model_bits(model):
     return parsed
 
 
-def _group_games(closes):
+def _schedule_index(schedule):
+    index = {}
+    for game in schedule or []:
+        index.setdefault((game['away'], game['home']), []).append(game)
+    return index
+
+
+def _place_by_schedule(index, away, home, kickoff):
+    """A saved price with no week label belongs to the scheduled game it kicks off in."""
+    candidates = index.get((away, home))
+    day = eastern_day(kickoff)
+    if not candidates or day is None:
+        return None
+    best = min(candidates, key=lambda game: abs((game['date'] - day).days))
+    if abs((best['date'] - day).days) > 1:
+        return None
+    return best['season'], best['week']
+
+
+def _group_games(closes, schedule=None):
+    """Group saved prices by game. A price with no week label is placed by team and date.
+
+    The Odds API rows carry a hash event id, not nflverse:season_week_away_home,
+    so most saved prices have no season or week. Without the schedule match
+    they were dropped, and a finished week looked as if no price was saved.
+    """
+    index = _schedule_index(schedule)
     labeled = {}
     for row in closes:
         away = alias(row.get('away'))
@@ -571,6 +625,8 @@ def _group_games(closes):
         placed = labeled.get((away, home, kick))
         if placed is None and row.get('season') and row.get('week'):
             placed = (int(row['season']), int(row['week']))
+        if placed is None:
+            placed = _place_by_schedule(index, away, home, kick)
         if placed is None:
             continue
         season, week = placed
@@ -653,44 +709,194 @@ def _margin_residual(bits, schedule, away, home, kickoff_day):
     return sum(parts), sum(total_parts)
 
 
-def game_lines(closes, schedule, model, now):
+def american_to_decimal(odds):
+    value = _num(odds)
+    if value is None or abs(value) < 100:
+        return None
+    return 1.0 + value / 100.0 if value > 0 else 1.0 + 100.0 / abs(value)
+
+
+def official_markets(document, season):
+    """No-vig closes from nflverse rows. A market with a missing price is left out.
+
+    nflverse spread_line is the home margin the close expected, so the home
+    line (the number added to the home margin) is its negative.
+    """
+    found = {}
+    if season is None:
+        return found
+    for row in (document or {}).get('games') or []:
+        try:
+            if int(row['season']) != int(season):
+                continue
+            week = int(row['week'])
+        except (KeyError, TypeError, ValueError):
+            continue
+        away = alias(row.get('away'))
+        home = alias(row.get('home'))
+        if away not in NAMES or home not in NAMES:
+            continue
+        markets = {}
+        spread = _num(row.get('spreadLine'))
+        chance = no_vig(
+            american_to_decimal(row.get('homeSpreadOdds')),
+            american_to_decimal(row.get('awaySpreadOdds')),
+        )
+        if spread is not None and chance is not None:
+            markets['spreads'] = {'line': 0.0 - spread, 'chance': chance, 'source': CLOSE_NFLVERSE}
+        total = _num(row.get('totalLine'))
+        chance = no_vig(
+            american_to_decimal(row.get('overOdds')),
+            american_to_decimal(row.get('underOdds')),
+        )
+        if total is not None and chance is not None:
+            markets['totals'] = {'line': total, 'chance': chance, 'source': CLOSE_NFLVERSE}
+        chance = no_vig(
+            american_to_decimal(row.get('homeMoneyline')),
+            american_to_decimal(row.get('awayMoneyline')),
+        )
+        if chance is not None:
+            markets['h2h'] = {'line': None, 'chance': chance, 'source': CLOSE_NFLVERSE}
+        found[(int(season), week, away, home)] = {
+            'home_score': _score(row.get('homeScore')),
+            'away_score': _score(row.get('awayScore')),
+            'markets': markets,
+        }
+    return found
+
+
+def fallback_markets(document, season):
+    """Saved-snapshot closes that tools/closing_lines.py stored in the file."""
+    found = {}
+    if season is None:
+        return found
+    for row in (document or {}).get('fallbackCloses') or []:
+        try:
+            if int(row['season']) != int(season):
+                continue
+            key = (int(season), int(row['week']), alias(row['away']), alias(row['home']))
+            market = row['market']
+        except (KeyError, TypeError, ValueError):
+            continue
+        chance = _num(row.get('chance'))
+        if market not in ('spreads', 'totals', 'h2h') or chance is None or not 0 < chance < 1:
+            continue
+        found.setdefault(key, {})[market] = {
+            'line': _num(row.get('line')),
+            'chance': chance,
+            'source': row.get('closeBook') or 'books',
+            'minutes': _num(row.get('minutesBeforeKickoff')),
+        }
+    return found
+
+
+def _saved_agreed(game, kickoff, market, *, fresh_only):
+    """The saved books' consensus close for one market, with how old it was.
+
+    [fresh_only] keeps prices saved before kickoff and no more than
+    MAX_SAVED_CLOSE_MINUTES earlier. A game that has not been played yet is
+    read without that limit, only to know a close is coming.
+    """
+    rows = [row for row in game['rows'] if row.get('market') == market]
+    if fresh_only:
+        if kickoff is None:
+            return None
+        fresh = []
+        for row in rows:
+            at = _parse_time(row.get('at'))
+            if at is None or at >= kickoff:
+                continue
+            if (kickoff - at).total_seconds() / 60.0 > MAX_SAVED_CLOSE_MINUTES:
+                continue
+            fresh.append(row)
+        rows = fresh
+    home = game['home']
+    away = game['away']
+    if market == 'totals':
+        left, right, lined = 'Over', 'Under', True
+    elif market == 'spreads':
+        left, right, lined = NAMES[home], NAMES[away], True
+    else:
+        left, right, lined = NAMES[home], NAMES[away], False
+    agreed = _consensus(_book_pairs(rows, left, right, lined=lined))
+    if agreed is None:
+        return None
+    latest = max((_parse_time(row.get('at')) for row in rows if _parse_time(row.get('at'))), default=None)
+    if kickoff is not None and latest is not None:
+        agreed['minutes'] = round((kickoff - latest).total_seconds() / 60.0, 1)
+    else:
+        agreed['minutes'] = None
+    return agreed
+
+
+def _saved_games(closes, schedule):
+    """Saved-price groups with the game's own home and away codes and real kickoff."""
+    results = _result_index(schedule)
+    games = {}
+    for key, bucket in _group_games(closes, schedule).items():
+        season, week, away, home = key
+        scheduled = results.get(key) or {}
+        kickoff = scheduled.get('kickoff') or _parse_time(bucket['kickoff'])
+        games[key] = {
+            'rows': bucket['rows'],
+            'home': home,
+            'away': away,
+            'kickoff': kickoff,
+        }
+    return games
+
+
+def game_lines(closes, schedule, model, now, official=None, season=None):
     bits = _model_bits(model)
     results = _result_index(schedule)
+    saved_games = _saved_games(closes, schedule)
+    official_games = official_markets(official, season)
+    fallback_games = fallback_markets(official, season)
     lines = []
     waiting_keys = set()
-    for (season, week, away, home), game in sorted(_group_games(closes).items()):
-        kickoff = _parse_time(game['kickoff'])
-        if kickoff is None:
-            continue
-        final = results.get((season, week, away, home))
-        finished = (
-            final is not None
-            and final['home_score'] is not None
-            and final['away_score'] is not None
-            and kickoff <= now
-        )
+    keys = set(saved_games) | set(official_games) | set(fallback_games)
+    for key in sorted(keys):
+        season_id, week, away, home = key
+        saved = saved_games.get(key)
+        verified = official_games.get(key)
+        stored = fallback_games.get(key)
+        final = results.get(key) or {}
+        home_score = final.get('home_score')
+        away_score = final.get('away_score')
+        if home_score is None or away_score is None:
+            home_score = (verified or {}).get('home_score')
+            away_score = (verified or {}).get('away_score')
+        kickoff = final.get('kickoff') or (saved or {}).get('kickoff')
+        if kickoff is None and final.get('date') is not None:
+            kickoff = datetime.combine(final['date'], time(0, 0), tzinfo=timezone.utc)
+        played = home_score is not None and away_score is not None
+        finished = played and (kickoff is None or kickoff <= now)
         if bits is None:
-            if not finished:
-                waiting_keys.add((season, week))
+            if not finished and saved:
+                waiting_keys.add((season_id, week))
             continue
-        residual, total_residual = _margin_residual(
-            bits, schedule, away, home, eastern_day(kickoff),
-        )
         specs = (
             ('spreads', NAMES[home], NAMES[away], True),
             ('totals', 'Over', 'Under', True),
             ('h2h', NAMES[home], NAMES[away], False),
         )
-        for market, left, right, lined in specs:
-            rows = [row for row in game['rows'] if row.get('market') == market]
-            agreed = _consensus(_book_pairs(rows, left, right, lined=lined))
+        day = final.get('date') or (eastern_day(kickoff) if kickoff else None)
+        residual, total_residual = _margin_residual(bits, schedule, away, home, day)
+        for market, _left, _right, _lined in specs:
+            if not finished:
+                if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):
+                    waiting_keys.add((season_id, week, market))
+                continue
+            agreed = ((verified or {}).get('markets') or {}).get(market)
+            close_source = CLOSE_NFLVERSE
+            if agreed is None:
+                agreed = (stored or {}).get(market)
+                close_source = CLOSE_SAVED
+            if agreed is None and saved:
+                agreed = _saved_agreed(saved, kickoff, market, fresh_only=True)
+                close_source = CLOSE_SAVED
             if agreed is None:
                 continue
-            if not finished:
-                waiting_keys.add((season, week, market))
-                continue
-            home_score = final['home_score']
-            away_score = final['away_score']
             if market == 'spreads':
                 margin = home_score - away_score
                 cover = margin + agreed['line']
@@ -723,9 +929,9 @@ def game_lines(closes, schedule, model, now):
             if coach is None:
                 continue
             line_label = 'ml' if agreed['line'] is None else f'{agreed["line"]:.1f}'
-            lines.append({
-                'id': f'game:{season}:{week}:{away}:{home}:{market}:{line_label}',
-                'season': season,
+            row = {
+                'id': f'game:{season_id}:{week}:{away}:{home}:{market}:{line_label}',
+                'season': season_id,
                 'week': week,
                 'family': market,
                 'market': market,
@@ -734,8 +940,54 @@ def game_lines(closes, schedule, model, now):
                 'result': result,
                 'frozen': True,
                 'source': 'served-v2',
-            })
+                'closeSource': close_source,
+            }
+            if close_source == CLOSE_SAVED:
+                row['closeBook'] = agreed.get('source')
+                row['closeMinutesBeforeKickoff'] = agreed.get('minutes')
+            lines.append(row)
     return lines, waiting_keys
+
+
+def fallback_closes(closes, schedule, season, official=None, now=None):
+    """Saved-snapshot closes for finished games that nflverse has no close for.
+
+    One row per game and market. Used by tools/closing_lines.py to keep the
+    fallback in the file, clearly labeled, after the saved prices age out.
+    """
+    results = _result_index(schedule)
+    official_games = official_markets(official, season)
+    rows = []
+    for key, saved in sorted(_saved_games(closes, schedule).items()):
+        season_id, week, away, home = key
+        if season_id != season:
+            continue
+        final = results.get(key) or {}
+        if final.get('home_score') is None or final.get('away_score') is None:
+            continue
+        kickoff = saved['kickoff']
+        if kickoff is None or kickoff > (now or datetime.now(timezone.utc)):
+            continue
+        have = ((official_games.get(key) or {}).get('markets')) or {}
+        for market in ('spreads', 'totals', 'h2h'):
+            if market in have:
+                continue
+            agreed = _saved_agreed(saved, kickoff, market, fresh_only=True)
+            if agreed is None:
+                continue
+            rows.append({
+                'season': season_id,
+                'week': week,
+                'away': away,
+                'home': home,
+                'market': market,
+                'line': agreed['line'],
+                'chance': _round(agreed['chance']),
+                'closeSource': CLOSE_SAVED,
+                'closeBook': agreed['source'],
+                'minutesBeforeKickoff': agreed.get('minutes'),
+            })
+    return rows
 
 
 def prop_lines(props, chances):
@@ -806,9 +1058,9 @@ def prop_lines(props, chances):
     return [chosen[key][1] for key in order]
 
 
-def _saved_weeks(closes, props):
+def _saved_weeks(closes, props, schedule=None):
     weeks = set()
-    for season, week, _away, _home in _group_games(closes):
+    for season, week, _away, _home in _group_games(closes, schedule):
         weeks.add((season, week))
     for row in props or []:
         try:
@@ -828,10 +1080,18 @@ def _logic_id(row):
     return text
 
 
+def _unsourced_game_row(row):
+    return str(row.get('id') or '').startswith('game:') and not row.get('closeSource')
+
+
 def _freeze(previous, fresh):
     """A stored chance stays. A corrected result may replace a missing one."""
     stored = {}
     for row in (previous or {}).get('lines') or []:
+        if _unsourced_game_row(row):
+            # Written before closeSource existed. Those closes were whatever
+            # was saved last, sometimes days before kickoff. Grade them again.
+            continue
         if row.get('coach') is not None and row.get('book') is not None and _logic_id(row):
             stored[_logic_id(row)] = row
     kept = []
@@ -855,13 +1115,18 @@ def _freeze(previous, fresh):
     return kept
 
 
-def build_scorecard(*, closes, schedule, model, props, chances, previous, now, season):
+def build_scorecard(
+    *, closes, schedule, model, props, chances, previous, now, season, official=None,
+):
+    if season is None:
+        dated = [game['season'] for game in schedule]
+        season = max(dated) if dated else None
     fresh = []
-    game_rows, waiting = game_lines(closes, schedule, model, now)
+    game_rows, waiting = game_lines(closes, schedule, model, now, official=official, season=season)
     fresh.extend(game_rows)
     fresh.extend(prop_lines(props, chances))
     lines = _freeze(previous, fresh)
-    saved = _saved_weeks(closes, props)
+    saved = _saved_weeks(closes, props, schedule)
     open_families = {}
     for key in waiting:
         if len(key) == 2:
@@ -877,12 +1142,6 @@ def build_scorecard(*, closes, schedule, model, props, chances, previous, now, s
             open_families.setdefault((int(row['season']), int(row['week'])), set()).add('props')
         except (KeyError, TypeError, ValueError):
             continue
-    for (season_id, week_id, _away, _home), game in _group_games(closes).items():
-        families = open_families.setdefault((season_id, week_id), set())
-        for row in game['rows']:
-            family = _family(row.get('market'))
-            if family:
-                families.add(family)
     seasons = {row[0] for row in saved}
     seasons.update(row['season'] for row in lines)
     if season is None:
@@ -926,6 +1185,7 @@ def build_scorecard(*, closes, schedule, model, props, chances, previous, now, s
         )
         built['reason'] = reason
         built['sentence'] = sentence(built, season=season, week=week)
+        built['closeSources'] = _close_sources(week_lines)
         week_rows.append(built)
     season_open = set()
     for (season_id, _week), families in open_families.items():
@@ -938,6 +1198,7 @@ def build_scorecard(*, closes, schedule, model, props, chances, previous, now, s
         week=None,
         open_families=season_open,
     )
+    season_row['closeSources'] = _close_sources(season_lines)
     if season_row['status'] != 'scored':
         if any(row['status'] == 'pending' for row in week_rows):
             season_row['reason'] = 'no-result'
@@ -964,10 +1225,28 @@ def build_scorecard(*, closes, schedule, model, props, chances, previous, now, s
             'closing chance on the same line. Lower is better. A week with no '
             'saved close is unavailable. This is not a pick.'
         ),
+        'closeSourceNote': (
+            'Each game line says where its close came from: nflverse (the '
+            'official closing line and prices) or a saved pre-kickoff snapshot '
+            'of the books, used only when that snapshot was taken within '
+            f'{MAX_SAVED_CLOSE_MINUTES} minutes of kickoff. Game chances are '
+            "Coach's Line version 2 worked out from the close after the game; "
+            'its calibration was fit through Nov 30, so earlier weeks are '
+            'partly in-sample.'
+        ),
         'lines': lines,
         'weeks': week_rows,
         'seasonToDate': season_row,
     }
+
+
+def _close_sources(lines):
+    counts = {}
+    for row in lines:
+        source = row.get('closeSource')
+        if source and row.get('result') in (0, 1, 'push'):
+            counts[source] = counts.get(source, 0) + 1
+    return counts
 
 
 def _week_row(lines, *, status, season, week, open_families=()):
@@ -1011,6 +1290,7 @@ def build_from_files(
     now=None,
     schedule=None,
     fetch=True,
+    closing_path=None,
 ):
     now = now or datetime.now(timezone.utc)
     history = load_json(history_path) or {}
@@ -1028,6 +1308,7 @@ def build_from_files(
     chances_file = load_json(chances_path) or {}
     chances = chances_file.get('rows') if isinstance(chances_file, dict) else []
     previous = load_json(output_path) if output_path else None
+    official = load_json(closing_path) if closing_path else None
     season = None
     dated = [game['season'] for game in games]
     if dated:
@@ -1041,6 +1322,7 @@ def build_from_files(
         previous=previous,
         now=now,
         season=season,
+        official=official,
     )
     if output_path:
         Path(output_path).write_text(json.dumps(card, indent=2) + '\n')
@@ -1054,6 +1336,7 @@ def main():
     parser.add_argument('--model', default='assets/nfl-model.json')
     parser.add_argument('--props', default='assets/prop-closes.json')
     parser.add_argument('--prop-chances', default='assets/prop-served-chances.json')
+    parser.add_argument('--closing-lines', default='assets/closing-lines.json')
     parser.add_argument('--output', default='assets/accuracy-scorecard.json')
     parser.add_argument('--no-fetch', action='store_true')
     args = parser.parse_args()
@@ -1065,6 +1348,7 @@ def main():
         chances_path=args.prop_chances,
         output_path=args.output,
         fetch=not args.no_fetch,
+        closing_path=args.closing_lines,
     )
     season = card['seasonToDate']
     print(

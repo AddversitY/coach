@@ -5,8 +5,10 @@ from price_history import (
     REAL_CLOSE_GATE,
     add_observations,
     build_grade,
+    card_results,
     decimal_from_american,
     empty_history,
+    ingest_cards,
     ingest_snapshot,
     median_or_close,
     parse_betmgm,
@@ -116,6 +118,123 @@ class PriceHistoryTests(unittest.TestCase):
         self.assertAlmostEqual(market['clvSum'], (1 / 1.91) - (1 / 1.80), places=6)
         empty = build_grade(empty_history())
         self.assertEqual(empty['markets']['player_reception_yds']['graded'], 0)
+
+    def log_row(self, **changes):
+        row = {
+            'at': '2026-11-22T12:00:00Z',
+            'eventId': 'nflverse:2026_11_IND_HOU',
+            'away': 'IND', 'home': 'HOU',
+            'kickoff': '2026-11-22T18:00:00Z',
+            'market': 'spreads', 'player': '', 'side': 'home',
+            'outcome': 'Houston Texans', 'line': -3.5, 'book': 'draftkings',
+            'decimal': 1.91, 'chance': 0.52,
+        }
+        row.update(changes)
+        return row
+
+    def test_suggestion_rows_become_cards_once(self):
+        history = empty_history()
+        rows = [self.log_row(), self.log_row(), self.log_row(chance=None), self.log_row(side='push')]
+        self.assertEqual(ingest_cards(history, rows), 1)
+        self.assertEqual(ingest_cards(history, rows), 0)
+        card = history['cards'][0]
+        self.assertEqual((card['away'], card['home']), ('IND', 'HOU'))
+        self.assertEqual(card['kickoff'], '2026-11-22T18:00:00Z')
+
+    def test_an_old_card_is_dropped_with_the_retention_window(self):
+        history = empty_history()
+        self.assertEqual(ingest_cards(history, [self.log_row(at='2026-01-02T12:00:00Z')]), 0)
+        self.assertEqual(history['cards'], [])
+
+    def test_card_finds_its_close_under_another_event_id(self):
+        # The Odds API saves a hash id. The card carries the nflverse id.
+        history = empty_history()
+        later = self.row('2026-11-22T17:40:00Z', 1.80, line=-3.5)
+        later.update({'eventId': 'f8a92363', 'away': 'IND', 'home': 'HOU'})
+        add_observations(history, [later])
+        ingest_cards(history, [self.log_row()])
+        market = build_grade(history)['markets']['spreads']
+        self.assertEqual(market['cards'], 1)
+        self.assertEqual(market['laterCount'], 1)
+        self.assertEqual(market['clvCount'], 1)
+        self.assertAlmostEqual(market['clvSum'], 1 / 1.91 - 1 / 1.80, places=6)
+        # No result was supplied, so nothing is graded. CLV does not wait for it.
+        self.assertEqual(market['graded'], 0)
+
+    def test_a_close_at_another_line_is_not_scored(self):
+        history = empty_history()
+        later = self.row('2026-11-22T17:40:00Z', 1.80, line=-4.5)
+        later.update({'eventId': 'f8a92363', 'away': 'IND', 'home': 'HOU'})
+        add_observations(history, [later])
+        ingest_cards(history, [self.log_row()])
+        market = build_grade(history)['markets']['spreads']
+        self.assertEqual(market['clvCount'], 0)
+        self.assertEqual(market['clvLineMoved'], 1)
+        self.assertEqual(market['laterClvCount'], 0)
+
+    def test_an_old_last_price_is_a_later_price_not_a_close(self):
+        history = empty_history()
+        later = self.row('2026-11-22T12:30:00Z', 1.80, line=-3.5)
+        later.update({'eventId': 'f8a92363', 'away': 'IND', 'home': 'HOU'})
+        add_observations(history, [later])
+        ingest_cards(history, [self.log_row()])
+        market = build_grade(history)['markets']['spreads']
+        self.assertEqual(market['clvCount'], 0)
+        self.assertEqual(market['staleClose'], 1)
+        self.assertEqual(market['laterClvCount'], 1)
+        self.assertAlmostEqual(market['laterClvSum'], 1 / 1.91 - 1 / 1.80, places=6)
+
+    def test_a_card_with_no_later_price_is_not_its_own_close(self):
+        history = empty_history()
+        add_observations(history, [self.row('2026-11-22T12:00:00Z', 1.91, line=-3.5)])
+        ingest_cards(history, [self.log_row()])
+        market = build_grade(history)['markets']['spreads']
+        self.assertEqual((market['laterCount'], market['clvCount'], market['staleClose']), (0, 0, 0))
+
+    def test_game_cards_are_settled_from_the_final_score(self):
+        history = empty_history()
+        ingest_cards(history, [
+            self.log_row(),                                                    # home -3.5, wins by 7
+            self.log_row(line=-7.0, book='fanduel'),                           # exactly a push
+            self.log_row(side='away', outcome='Indianapolis Colts', line=7.0, book='betmgm'),
+            self.log_row(market='totals', side='over', outcome='Over', line=43.5, book='a'),
+            self.log_row(market='totals', side='under', outcome='Under', line=44.0, book='b'),
+            self.log_row(market='h2h', side='away', outcome='Indianapolis Colts', line=None, book='c'),
+            self.log_row(eventId='nflverse:2026_11_AAA_BBB', away='AAA', home='BBB', book='d'),
+        ])
+        games = [[{'season': 2026, 'week': 11, 'away': 'IND', 'home': 'HOU', 'homeScore': 27, 'awayScore': 20}]]
+        results = card_results(history, games)
+        self.assertEqual(len(results), 6)
+        spread = [value for (event, market, _p, side, line), value in results.items() if market == 'spreads']
+        self.assertEqual(sorted(spread), ['hit', 'push', 'push'])  # the away +7 also pushes
+        totals = {side: value for (_e, market, _p, side, _l), value in results.items() if market == 'totals'}
+        self.assertEqual(totals, {'over': 'hit', 'under': 'miss'})
+        h2h = [value for (_e, market, *_rest), value in results.items() if market == 'h2h']
+        self.assertEqual(h2h, ['miss'])
+        grade = build_grade(history, results)
+        self.assertEqual(grade['markets']['spreads']['graded'], 3)
+        self.assertEqual(grade['markets']['spreads']['hits'], 1)
+        self.assertEqual(grade['markets']['spreads']['pushes'], 2)
+        self.assertEqual(grade['markets']['totals']['graded'], 2)
+        self.assertAlmostEqual(grade['markets']['totals']['chanceSum'], 1.04)
+
+    def test_a_prop_card_is_settled_only_from_one_matching_box_score(self):
+        history = empty_history()
+        ingest_cards(history, [
+            self.log_row(market='player_reception_yds', player='Nico Collins', side='over', outcome='Over', line=74.5),
+            self.log_row(market='player_reception_yds', player='Nico Collins', side='under', outcome='Under', line=74.5, book='b'),
+            self.log_row(market='player_receptions', player='Unknown Player', side='over', outcome='Over', line=4.5, book='c'),
+        ])
+        stats = {
+            'statKeys': ['receptions', 'receiving_yards'],
+            'rows': [
+                {'name': 'Nico Collins', 'team': 'HOU', 'season': 2026, 'week': 11, 'seasonType': 'REG', 'stats': [6, 81]},
+                {'name': 'Nico Collins', 'team': 'DEN', 'season': 2026, 'week': 11, 'seasonType': 'REG', 'stats': [1, 9]},
+            ],
+        }
+        results = card_results(history, [], stats)
+        self.assertEqual(sorted(results.values()), ['hit', 'miss'])
+        self.assertEqual(card_results(history, [], None), {})
 
     def test_scraper_records_unavailable_and_drops_secrets(self):
         secret = 'super-secret-value'
