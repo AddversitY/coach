@@ -244,6 +244,54 @@
     "book": "draftkings",
     "decimal": 1.94
    }
+  },
+  {
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
+   "team": "CLE",
+   "starter": "Deshaun Watson",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-05T15:08Z",
+   "backup": null,
+   "starterRating": 68,
+   "backupRating": null,
+   "away": "ATL",
+   "home": "CLE",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "homeSpreadBeforeReport": -1.5,
+   "homeSpreadNow": -1.5,
+   "priceAt": "2026-12-05T18:55:15.130738Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Atlanta Falcons",
+    "line": 1.5,
+    "book": "ballybet",
+    "decimal": 1.91
+   }
+  },
+  {
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
+   "team": "NO",
+   "starter": "Tyler Shough",
+   "status": "Out",
+   "reportedAt": "2026-12-02T21:37Z",
+   "backup": null,
+   "starterRating": 62,
+   "backupRating": null,
+   "away": "NO",
+   "home": "CAR",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": -6.5,
+   "priceAt": "2026-12-05T18:55:15.130738Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Carolina Panthers",
+    "line": -6.5,
+    "book": "ballybet",
+    "decimal": 1.92
+   }
   }
  ],
  "starters": [
@@ -593,7 +641,7 @@
    "group": "WR",
    "rating": 92,
    "status": "Questionable",
-   "reportedAt": "2026-12-04T17:55Z",
+   "reportedAt": "2026-12-05T17:48Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -978,16 +1026,6 @@
    "expectedLineMovePoints": 0.03
   },
   {
-   "team": "CLE",
-   "player": "Harold Fannin Jr.",
-   "group": "TE",
-   "rating": 96,
-   "status": "Questionable",
-   "reportedAt": "2026-12-04T18:36Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
-  },
-  {
    "team": "PIT",
    "player": "Pat Freiermuth",
    "group": "TE",
@@ -1010,12 +1048,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-05T11:56:31.640944Z"
+  "checkedAt": "2026-12-05T20:09:14.081723Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-05T11:56:31.640944Z",
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
@@ -1027,19 +1065,19 @@
    "home": "NE",
    "kickoff": "2026-12-06T21:25:00Z",
    "homeSpreadBeforeReport": 12.5,
-   "homeSpreadNow": 9.5,
-   "priceAt": "2026-12-03T18:43:00.422457Z",
+   "homeSpreadNow": 9.0,
+   "priceAt": "2026-12-05T18:55:15.130738Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Buffalo Bills",
     "line": -8.5,
     "book": "betmgm",
-    "decimal": 1.91
+    "decimal": 1.93
    }
   },
   {
-   "loggedAt": "2026-12-05T11:56:31.640944Z",
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
@@ -1052,42 +1090,66 @@
    "kickoff": "2026-12-11T01:15:00Z",
    "homeSpreadBeforeReport": null,
    "homeSpreadNow": 6.5,
-   "priceAt": "2026-12-03T18:43:00.422457Z",
+   "priceAt": "2026-12-05T18:55:15.130738Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Minnesota Vikings",
-    "line": -6.5,
+    "line": -6.0,
     "book": "draftkings",
-    "decimal": 1.94
+    "decimal": 1.91
    }
   },
   {
-   "loggedAt": "2026-12-05T11:56:31.640944Z",
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
    "team": "CLE",
    "starter": "Deshaun Watson",
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-01T20:57Z",
+   "reportedAt": "2026-12-05T15:08Z",
    "backup": null,
    "starterRating": 68,
    "backupRating": null,
    "away": "CIN",
    "home": "CLE",
    "kickoff": "2026-12-06T18:00:00Z",
-   "homeSpreadBeforeReport": 5.5,
+   "homeSpreadBeforeReport": 7.0,
    "homeSpreadNow": 7.0,
-   "priceAt": "2026-12-03T18:43:00.422457Z",
+   "priceAt": "2026-12-05T18:55:15.130738Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Cincinnati Bengals",
     "line": -7.0,
-    "book": "ballybet",
-    "decimal": 1.93
+    "book": "draftkings",
+    "decimal": 1.91
    }
   },
   {
-   "loggedAt": "2026-12-05T11:56:31.640944Z",
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
+   "team": "CLE",
+   "starter": "Deshaun Watson",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-05T15:08Z",
+   "backup": null,
+   "starterRating": 68,
+   "backupRating": null,
+   "away": "ATL",
+   "home": "CLE",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "homeSpreadBeforeReport": -1.5,
+   "homeSpreadNow": -1.5,
+   "priceAt": "2026-12-05T18:55:15.130738Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Atlanta Falcons",
+    "line": 1.5,
+    "book": "ballybet",
+    "decimal": 1.91
+   }
+  },
+  {
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
    "team": "NO",
    "starter": "Tyler Shough",
    "status": "Out",
@@ -1100,7 +1162,7 @@
    "kickoff": "2026-12-06T18:00:00Z",
    "homeSpreadBeforeReport": 5.5,
    "homeSpreadNow": 6.0,
-   "priceAt": "2026-12-03T18:43:00.422457Z",
+   "priceAt": "2026-12-05T18:55:15.130738Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -1108,6 +1170,30 @@
     "line": -5.5,
     "book": "draftkings",
     "decimal": 1.82
+   }
+  },
+  {
+   "loggedAt": "2026-12-05T20:09:14.081723Z",
+   "team": "NO",
+   "starter": "Tyler Shough",
+   "status": "Out",
+   "reportedAt": "2026-12-02T21:37Z",
+   "backup": null,
+   "starterRating": 62,
+   "backupRating": null,
+   "away": "NO",
+   "home": "CAR",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": -6.5,
+   "priceAt": "2026-12-05T18:55:15.130738Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Carolina Panthers",
+    "line": -6.5,
+    "book": "ballybet",
+    "decimal": 1.92
    }
   }
  ],
