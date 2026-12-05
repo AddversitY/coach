@@ -1,0 +1,44 @@
+{
+ "events": {},
+ "alerts": [],
+ "closes": {},
+ "scorecardRows": [],
+ "schema": "coach-prop-pricing-v1",
+ "signal": "prop-pricing",
+ "checkedAt": "2026-12-05T20:00:00Z",
+ "notice": "A comparison of saved prop prices with the no-vig consensus of at least 2 books, taken one hour before kickoff. A book on another line is moved onto the line with a fitted curve, or left out. Not a pick. Listed when a price pays more than a fair payout at that chance.",
+ "rule": {
+  "minBooks": 2,
+  "leadMinutes": 60,
+  "freshHours": 3,
+  "closeHours": 3,
+  "fairRange": [
+   0.1,
+   0.9
+  ],
+  "logged": "every saved price that pays more than a fair payout at the consensus chance",
+  "otherLines": "moved onto the line with the prop_crossline curves, or left out",
+  "grade": "closing consensus of at least 2 books at the logged line, from prices saved within 3 hours of kickoff",
+  "gate": "200 scored comparisons with the low end of the 90% range above zero"
+ },
+ "adopted": false,
+ "passes": false,
+ "summary": {
+  "clv": {
+   "n": 0,
+   "mean": null,
+   "low": null,
+   "high": null
+  },
+  "beatClose": 0,
+  "passes": false,
+  "reason": "only 0 scored bets; 200 are needed"
+ },
+ "byMarket": {},
+ "current": [],
+ "scorecard": {
+  "note": "Coach is the no-vig consensus of at least 2 books one hour before kickoff. Book is the closing consensus at the same line. A missing result or close is not scored.",
+  "closes": [],
+  "chances": []
+ }
+}

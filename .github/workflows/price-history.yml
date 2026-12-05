@@ -86,11 +86,16 @@ jobs:
           if [ -s "$RUNNER_TEMP/book-prices.json" ]; then
             python tools/prop_consensus.py --book-prices "$RUNNER_TEMP/book-prices.json" --history assets/price-history.json --log assets/prop-consensus.json || echo "Prop consensus skipped."
             python tools/prop_crossline.py --book-prices "$RUNNER_TEMP/book-prices.json" --history assets/price-history.json --log assets/prop-crossline.json || echo "Prop cross-line skipped."
+            python tools/prop_pricing.py --book-prices "$RUNNER_TEMP/book-prices.json" --log assets/prop-pricing.json || echo "Prop pricing skipped."
             python tools/slow_book.py --history assets/price-history.json --book-prices "$RUNNER_TEMP/book-prices.json" --output assets/slow-book.json || echo "Slow book skipped."
           else
             echo "Book prices unavailable; prop consensus not updated."
+            python tools/prop_pricing.py --log assets/prop-pricing.json || echo "Prop pricing skipped."
             python tools/slow_book.py --history assets/price-history.json --output assets/slow-book.json || echo "Slow book skipped."
           fi
+      - name: Record the prop-pricing closing-line gate in the feature registry
+        run: |
+          python -m pip install --quiet numpy && python tools/feature_gate.py --signals || echo "Signal registry skipped."
       - name: Log Coach's current suggestions and grade earlier ones by closing line value
         run: |
           if curl -fsSL --max-time 60 -o "$RUNNER_TEMP/coach-index.json" https://addversity.github.io/coach/data/coach-index.json; then
@@ -115,7 +120,7 @@ jobs:
         run: |
           git config user.name "odds-edge-evidence"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/price-history.json assets/closing-lines.json assets/self-grade.json assets/line-moves.json assets/book-price-coverage.json assets/accuracy-scorecard.json assets/line-shop.json assets/suggestion-log.json assets/prop-consensus.json assets/prop-crossline.json assets/slow-book.json
+          git add assets/price-history.json assets/closing-lines.json assets/self-grade.json assets/line-moves.json assets/book-price-coverage.json assets/accuracy-scorecard.json assets/line-shop.json assets/suggestion-log.json assets/prop-consensus.json assets/prop-crossline.json assets/prop-pricing.json research/feature-registry.json assets/slow-book.json
           if git diff --cached --quiet; then
             echo "Price history unchanged."
           else
