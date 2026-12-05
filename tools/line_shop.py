@@ -384,6 +384,194 @@ def history_clv(history, min_edge=MIN_EDGE):
     return scored
 
 
+
+# ------------------------------------------------- logged-out book prices
+
+# A soft-book price from a logged-out page is compared with the Pinnacle
+# snapshot of the same game taken closest in time, when one is this close.
+# Chosen before testing: the home collector and the Worker cron read books at
+# the same six pre-kickoff windows, a few minutes apart.
+PAIR_MINUTES = 20
+LOGGED_OUT_CAP = 5000
+_EVENT_ID = None
+
+
+def _event_codes(event_id):
+    """(away, home) from an nflverse event id, in price-history codes."""
+    global _EVENT_ID
+    if _EVENT_ID is None:
+        import re
+        _EVENT_ID = re.compile(r'^nflverse:\d{4}_\d{1,2}_([A-Z]{2,3})_([A-Z]{2,3})$')
+    found = _EVENT_ID.match(str(event_id or ''))
+    if not found:
+        return None, None
+    alias = {'LA': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LAR', 'JAC': 'JAX'}
+    return alias.get(found.group(1), found.group(1)), alias.get(found.group(2), found.group(2))
+
+
+def _person(name):
+    try:
+        import book_props
+        return book_props.normalize_person(name)
+    except ImportError:  # pragma: no cover
+        return str(name or '').strip().lower()
+
+
+def load_extra_rows(paths):
+    """Observations from the private book store or the Worker's /v1/book-prices file.
+
+    A missing or unreadable file adds nothing.
+    """
+    rows = []
+    for path in paths or []:
+        try:
+            payload = json.loads(Path(path).read_text())
+        except (OSError, ValueError):
+            continue
+        listed = payload.get('observations') if isinstance(payload, dict) else None
+        for row in listed or []:
+            if isinstance(row, dict) and row.get('decimal') and row.get('at') and row.get('book'):
+                rows.append(row)
+    return rows
+
+
+def normalize_rows(rows, reference=()):
+    """Copies with team codes, one kickoff per game and a normalized player name.
+
+    The kickoff is taken from ``reference`` rows (price history) for the same
+    teams within three hours, so a book that lists 1:06 pm still lines up with
+    a 1:05 pm kickoff. Rows without both teams or a kickoff are dropped.
+    """
+    canonical = {}
+    for row in reference:
+        kickoff = _parse(row.get('kickoff'))
+        if row.get('away') and row.get('home') and kickoff:
+            canonical.setdefault((row['away'], row['home']), set()).add(kickoff)
+    out = []
+    for row in rows:
+        away, home = row.get('away'), row.get('home')
+        if not away or not home:
+            away, home = _event_codes(row.get('eventId'))
+        kickoff = _parse(row.get('kickoff'))
+        if not away or not home or kickoff is None:
+            continue
+        options = canonical.setdefault((away, home), set())
+        near = [k for k in options if abs((k - kickoff).total_seconds()) <= 3 * 3600]
+        if near:
+            kickoff = min(near, key=lambda k: abs((k - kickoff).total_seconds()))
+        else:
+            options.add(kickoff)
+        try:
+            decimal = float(row['decimal'])
+        except (TypeError, ValueError):
+            continue
+        item = dict(row)
+        item.update({
+            'away': away, 'home': home, 'decimal': decimal,
+            'kickoff': kickoff.isoformat().replace('+00:00', 'Z'),
+            'player': _person(row.get('player')) if str(row.get('market') or '').startswith('player_') else '',
+        })
+        out.append(item)
+    return out
+
+
+def _flag_key(flag):
+    return (
+        flag.get('away'), flag.get('home'), str(flag.get('kickoff') or '')[:16], flag.get('market'),
+        flag.get('player') or '', flag.get('side'), flag.get('line'), flag.get('book'), str(flag.get('at') or '')[:13],
+    )
+
+
+def paired_flags(soft_rows, sharp_rows, now, minutes=PAIR_MINUTES, min_edge=MIN_EDGE):
+    """Flags for soft prices against the nearest Pinnacle snapshot of the same game.
+
+    Only prices saved before kickoff count. The Pinnacle rows are copied with
+    the soft snapshot's time so the existing same-snapshot rule applies.
+    """
+    sharp_by_game = {}
+    for row in sharp_rows:
+        if row.get('book') == SHARP_BOOK:
+            sharp_by_game.setdefault(_game(row), {}).setdefault(row.get('at'), []).append(row)
+    soft_groups = {}
+    for row in soft_rows:
+        if row.get('book') == SHARP_BOOK:
+            continue
+        at, kickoff = _parse(row.get('at')), _parse(row.get('kickoff'))
+        if at is None or kickoff is None or at >= kickoff:
+            continue
+        soft_groups.setdefault((_game(row), row.get('book'), row.get('at')), []).append(row)
+    flags = []
+    for (game, _book, at), group in soft_groups.items():
+        snapshots = sharp_by_game.get(game) or {}
+        moment = _parse(at)
+        best, gap = None, None
+        for sharp_at in snapshots:
+            parsed = _parse(sharp_at)
+            if parsed is None:
+                continue
+            distance = abs((parsed - moment).total_seconds())
+            if distance <= minutes * 60 and (gap is None or distance < gap):
+                best, gap = sharp_at, distance
+        if best is None:
+            continue
+        sharp = [{**row, 'at': at} for row in snapshots[best]]
+        for flag in _flag_rows(group + sharp, min_edge=min_edge):
+            flag['pairedWith'] = best
+            flags.append(flag)
+    return flags
+
+
+def logged_out_log(previous, history, extra_rows, now=None, min_edge=MIN_EDGE):
+    """Keep flags from logged-out book prices and score them once Pinnacle's close is saved.
+
+    previous is the earlier log (a list of flags). A flag keeps its score once
+    set. A flag whose game has no saved Pinnacle close stays unscored.
+    """
+    now = now or datetime.now(timezone.utc)
+    reference = [row for row in (history.get('observations') or []) if row.get('decimal')]
+    history_rows = normalize_rows(reference, reference)
+    extra = normalize_rows(extra_rows, reference)
+    sharp = [row for row in history_rows + extra if row.get('book') == SHARP_BOOK]
+    known = {_flag_key(flag): flag for flag in previous or [] if isinstance(flag, dict)}
+    # The same bet already scored from an Odds API snapshot in that hour is not counted twice.
+    taken = {_flag_key({**flag, 'player': _person(flag.get('player')) if flag.get('player') else ''})
+             for flag in history_clv(history, min_edge=min_edge)}
+    for flag in paired_flags(extra, sharp, now, min_edge=min_edge):
+        key = _flag_key(flag)
+        if key in known or key in taken:
+            continue
+        known[key] = {**flag, 'source': 'logged-out'}
+    closes, last_at = _closing_fair(history_rows + extra)
+    for flag in known.values():
+        if flag.get('clv') is not None:
+            continue
+        kickoff = _parse(flag.get('kickoff'))
+        if kickoff is None or kickoff > now:
+            continue
+        game = (flag.get('away') or '', flag.get('home') or '', str(flag.get('kickoff') or '')[:16])
+        close_at = last_at.get((game, flag['market'], flag.get('player') or ''))
+        if close_at is None or close_at <= flag['at']:
+            continue
+        flag['clv'] = clv_of(flag, closes)
+    flags = sorted(known.values(), key=lambda flag: str(flag.get('at') or ''))[-LOGGED_OUT_CAP:]
+    return flags
+
+
+def summarize_flags(flags):
+    scored = [flag for flag in flags if flag.get('clv') is not None]
+    by_market = {}
+    for flag in scored:
+        group = 'props' if str(flag.get('market') or '').startswith('player_') else 'game lines'
+        by_market.setdefault(group, []).append(flag['clv'])
+    return {
+        'clv': summarize([flag['clv'] for flag in scored]),
+        'beatClose': _mean([1.0 if flag['clv'] > 0 else 0.0 for flag in scored]),
+        'logged': len(flags),
+        'waiting': sum(1 for flag in flags if flag.get('clv') is None),
+        'byGroup': {group: summarize(values, rounds=500) for group, values in sorted(by_market.items())},
+    }
+
+
 # ------------------------------------------------------------ PropLine
 
 def load_propline(path=None, fetch=None):
@@ -531,12 +719,17 @@ def _mean(values):
 
 # ---------------------------------------------------------------- report
 
-def build_report(history, propline_results=None, now=None):
+def build_report(history, propline_results=None, now=None, extra_rows=None, previous=None):
     now = now or datetime.now(timezone.utc)
     flags = flags_from_history(history, now=now)
     scored = history_clv(history)
     live_clv = summarize([row['clv'] for row in scored])
-    live_ok, live_reason = gate(live_clv)
+    earlier = ((previous or {}).get('loggedOut') or {}).get('flags') or []
+    logged = logged_out_log(earlier, history, extra_rows or [], now=now)
+    logged_scored = [flag['clv'] for flag in logged if flag.get('clv') is not None]
+    combined_clv = summarize([row['clv'] for row in scored] + logged_scored)
+    # The gate counts every scored bet: Odds API snapshots and logged-out pages.
+    live_ok, live_reason = gate(combined_clv)
     propline_ok = bool(propline_results) and all(
         result['open']['passes'] for result in propline_results.values()
         if result['reference'] == SHARP_BOOK
@@ -564,6 +757,15 @@ def build_report(history, propline_results=None, now=None):
             'beatClose': _mean([1.0 if row['clv'] > 0 else 0.0 for row in scored]),
             'recent': scored[-25:],
         },
+        'combined': {
+            'clv': combined_clv,
+            'note': 'Odds API snapshots plus logged-out book pages paired with the nearest Pinnacle snapshot.',
+        },
+        'loggedOut': {
+            'pairMinutes': PAIR_MINUTES,
+            **summarize_flags(logged),
+            'flags': logged,
+        },
         'propline': propline_results or {},
         'flags': flags[:100],
     }
@@ -576,8 +778,16 @@ def main(argv=None):
     parser.add_argument('--output', default='assets/line-shop.json')
     parser.add_argument('--propline', help='Path to the PropLine NFL csv.gz (downloaded if missing).')
     parser.add_argument('--propline-results', default='research/line-shop/propline_backtest.json')
+    parser.add_argument('--extra', action='append', default=[],
+                        help='Logged-out price file (private book store or /v1/book-prices). Repeatable.')
     args = parser.parse_args(argv)
     history = json.loads(Path(args.history).read_text())
+    previous = None
+    if Path(args.output).exists():
+        try:
+            previous = json.loads(Path(args.output).read_text())
+        except ValueError:
+            previous = None
     propline_results = None
     results_path = Path(args.propline_results)
     if args.propline:
@@ -594,11 +804,14 @@ def main(argv=None):
         }, indent=2) + '\n')
     elif results_path.exists():
         propline_results = json.loads(results_path.read_text()).get('results')
-    report = build_report(history, propline_results)
+    report = build_report(history, propline_results, extra_rows=load_extra_rows(args.extra), previous=previous)
     Path(args.output).write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({
         'flags': len(report['flags']),
         'liveScored': report['live']['clv']['n'],
+        'loggedOutLogged': report['loggedOut']['logged'],
+        'loggedOutScored': report['loggedOut']['clv']['n'],
+        'combinedScored': report['combined']['clv']['n'],
         'adopted': report['adopted'],
     }))
     return 0

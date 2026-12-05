@@ -65,17 +65,25 @@ jobs:
             --prop-chances assets/prop-served-chances.json \
             --closing-lines assets/closing-lines.json \
             --output assets/accuracy-scorecard.json
+      - name: Read the logged-out prop store (home collector and Worker cron)
+        run: |
+          curl -fsSL --max-time 60 -o "$RUNNER_TEMP/book-prices.json" https://coach-research.dds-dge.workers.dev/v1/book-prices \
+            || rm -f "$RUNNER_TEMP/book-prices.json"
       - name: Flag soft prices against Pinnacle and score earlier flags by closing line value
         run: |
+          # Logged-out book prices (private store and the Worker's prop store)
+          # are paired with the nearest Pinnacle snapshot. A missing file adds nothing.
           python tools/line_shop.py \
             --history assets/price-history.json \
-            --output assets/line-shop.json
+            --output assets/line-shop.json \
+            --extra backend/data/book-props.json \
+            --extra "$RUNNER_TEMP/book-prices.json"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - name: Log prop prices that beat the no-vig consensus and grade earlier flags
         run: |
-          if curl -fsSL --max-time 60 -o "$RUNNER_TEMP/book-prices.json" https://coach-research.dds-dge.workers.dev/v1/book-prices; then
+          if [ -s "$RUNNER_TEMP/book-prices.json" ]; then
             python tools/prop_consensus.py --book-prices "$RUNNER_TEMP/book-prices.json" --history assets/price-history.json --log assets/prop-consensus.json || echo "Prop consensus skipped."
             python tools/prop_crossline.py --book-prices "$RUNNER_TEMP/book-prices.json" --history assets/price-history.json --log assets/prop-crossline.json || echo "Prop cross-line skipped."
             python tools/slow_book.py --history assets/price-history.json --book-prices "$RUNNER_TEMP/book-prices.json" --output assets/slow-book.json || echo "Slow book skipped."

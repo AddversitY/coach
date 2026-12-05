@@ -93,7 +93,6 @@ PROBES = (
     ('espnbet-public', 'https://sportsbook-espnbet.us-default.thescore.bet/graphql'),
     ('fanatics-public', 'https://sportsbook.fanatics.com/'),
     ('hardrock-public', 'https://app.hardrock.bet/sportsbook'),
-    ('pinnacle-public', 'https://www.pinnacle.com/config/app.json'),
 )
 
 
@@ -673,7 +672,9 @@ def collect_betrivers(fetch, pause, windows, now, hours):
         )
         if result.status != 200:
             continue
-        rows.extend(parse_kambi_event(_json(result.body), now))
+        event_payload = _json(result.body)
+        rows.extend(parse_kambi_event(event_payload, now))
+        rows.extend(parse_kambi_games(event_payload, now))
     if not rows:
         return 'unavailable', [], 'the public response had no prop prices'
     return 'ok', rows, f'{len(rows)} prices across {len(games)} games'
@@ -686,7 +687,8 @@ def collect_bovada(fetch, windows, now, hours):
     )
     if result.status != 200:
         return 'unavailable', [], f'HTTP {result.status or "none"}'
-    rows = parse_bovada(_json(result.body), now)
+    payload = _json(result.body)
+    rows = parse_bovada(payload, now) + parse_bovada_games(payload, now)
     kept = []
     games = set()
     for row in rows:
@@ -731,7 +733,9 @@ def collect_fanduel(fetch, pause, windows, now, hours):
     games = _pick_games(events, windows, now, hours)
     if not games:
         return 'unavailable', [], 'no game in the capture window'
-    rows = []
+    wanted = {str(game['id']) for game in games}
+    # Game lines come from the list page already read: no extra request.
+    rows = [row for row in parse_fanduel_games(_json(listed.body), now) if row['eventId'] in wanted]
     calls = 0
     for game in games:
         for tab in FANDUEL_TABS:
@@ -760,38 +764,333 @@ def collect_probes(history, fetch, pause, now):
             pause(price_history.PAUSE_SECONDS)
         first = False
         try:
-            if source == 'pinnacle-public':
-                status, detail = _probe_pinnacle(fetch)
-            else:
-                result = fetch(url, price_history._headers())
-                status = 'unavailable'
-                detail = f'HTTP {result.status or "none"}'
-                if result.status == 200:
-                    detail = 'the public page had no prop prices'
+            result = fetch(url, price_history._headers())
+            status = 'unavailable'
+            detail = f'HTTP {result.status or "none"}'
+            if result.status == 200:
+                detail = 'the public page had no prop prices'
         except Exception:
             status, detail = 'unavailable', 'the public page could not be read'
         price_history.record_source(history, source, status, detail)
 
 
-def _probe_pinnacle(fetch):
-    config = fetch('https://www.pinnacle.com/config/app.json', price_history._headers())
+# ------------------------------------------------------------ game lines
+
+GAME_LINE_MARKETS = ('h2h', 'spreads', 'totals')
+
+
+def _game_row(book, source, event_id, kickoff, away, home, market, side, line, decimal, now):
+    """One side of a moneyline, spread or total, in the Odds API shape.
+
+    side is 'home', 'away', 'Over' or 'Under'. Team outcomes use the full team
+    name, as The Odds API does, so line_shop reads them the same way.
+    """
+    away_code, home_code = team_abbr(away), team_abbr(home)
+    if not away_code or not home_code or market not in GAME_LINE_MARKETS:
+        return None
+    if market in ('h2h', 'spreads'):
+        if side not in ('home', 'away'):
+            return None
+        code = home_code if side == 'home' else away_code
+        outcome = price_history.ABBR.get(code) or code
+    else:
+        if side not in ('Over', 'Under'):
+            return None
+        outcome = side
+    if market == 'h2h':
+        line = None
+    elif line is None:
+        return None
+    return _row(book, source, event_id, kickoff, away_code, home_code, market, outcome, '', line, decimal, now)
+
+
+def select_game_pairs(rows):
+    """Two-sided game prices only. A spread pairs the home line with the opposite away line."""
+    groups = {}
+    for row in rows:
+        market = row.get('market')
+        if market not in GAME_LINE_MARKETS:
+            continue
+        line = row.get('line')
+        if market == 'spreads':
+            home_side = row['outcome'] == price_history.ABBR.get(row.get('home'))
+            key_line = line if home_side else (-line if line is not None else None)
+            side = 'home' if home_side else 'away'
+        elif market == 'totals':
+            key_line, side = line, row['outcome']
+        else:
+            key_line = None
+            side = 'home' if row['outcome'] == price_history.ABBR.get(row.get('home')) else 'away'
+        key = (row['book'], row['eventId'], market, key_line)
+        groups.setdefault(key, {})[side] = row
+    kept = []
+    for sides in groups.values():
+        if len(sides) == 2:
+            kept.extend(sides.values())
+    return kept
+
+
+def parse_bovada_games(payload, now=None):
+    """Full-game moneyline, spread and total prices, main and alternate, from the Bovada list."""
+    now = _now(now)
+    rows = []
+    blocks = payload if isinstance(payload, list) else [payload or {}]
+    for block in blocks:
+        for event in (block or {}).get('events') or []:
+            if not isinstance(event, dict) or event.get('type') not in (None, 'GAMEEVENT'):
+                continue
+            if event.get('live') is True:
+                continue
+            away, home = _split_matchup(event.get('description'))
+            kickoff = _iso(event.get('startTime'))
+            for group in event.get('displayGroups') or []:
+                if (group.get('description') or '') not in ('Game Lines', 'Alternate Lines'):
+                    continue
+                for market in group.get('markets') or []:
+                    period = (market.get('period') or {}).get('description') or 'Game'
+                    if period not in ('Game', 'G') or str(market.get('status') or 'O').upper() in ('S', 'SUSPENDED', 'CLOSED'):
+                        continue
+                    label = str(market.get('description') or '').lower()
+                    if label.startswith('moneyline'):
+                        kind = 'h2h'
+                    elif 'spread' in label and 'team' not in label:
+                        kind = 'spreads'
+                    elif label.startswith('total') and 'team' not in label and ' - ' not in label:
+                        kind = 'totals'
+                    else:
+                        continue
+                    for outcome in market.get('outcomes') or []:
+                        if str(outcome.get('status') or 'O').upper() in ('S', 'SUSPENDED', 'CLOSED'):
+                            continue
+                        side = {'H': 'home', 'A': 'away', 'O': 'Over', 'U': 'Under'}.get(str(outcome.get('type') or ''))
+                        price = outcome.get('price') or {}
+                        row = _game_row(
+                            'bovada', 'bovada-public', str(event.get('id')), kickoff, away, home, kind, side,
+                            price_history._number(price.get('handicap')),
+                            price_history._number(price.get('decimal')), now,
+                        )
+                        if row:
+                            rows.append(row)
+    return select_game_pairs(rows)
+
+
+def parse_kambi_games(payload, now=None):
+    """Full-game moneyline, spread and total prices from one BetRivers (Kambi) event page."""
+    now = _now(now)
+    rows = []
+    events = {
+        event.get('id'): event
+        for event in (payload or {}).get('events') or []
+        if isinstance(event, dict)
+    }
+    for offer in (payload or {}).get('betOffers') or []:
+        if not isinstance(offer, dict):
+            continue
+        label = (offer.get('criterion') or {}).get('englishLabel') or ''
+        kind = {
+            'Moneyline - Including Overtime': 'h2h',
+            'Point Spread - Including Overtime': 'spreads',
+            'Total Points - Including Overtime': 'totals',
+        }.get(label)
+        event = events.get(offer.get('eventId')) or {}
+        if kind is None or not event or event.get('state') not in (None, 'NOT_STARTED'):
+            continue
+        for outcome in offer.get('outcomes') or []:
+            if str(outcome.get('status') or 'OPEN').upper() in ('SUSPENDED', 'CLOSED', 'REMOVED'):
+                continue
+            kind_of = str(outcome.get('type') or '')
+            if kind in ('h2h', 'spreads'):
+                # OT_ONE is the home team on Kambi's US feed; check by name too.
+                who = team_abbr(outcome.get('participant') or '')
+                if who and who == team_abbr(event.get('homeName')):
+                    side = 'home'
+                elif who and who == team_abbr(event.get('awayName')):
+                    side = 'away'
+                else:
+                    continue
+            else:
+                side = {'OT_OVER': 'Over', 'OT_UNDER': 'Under'}.get(kind_of)
+            decimal = _kambi_number(outcome.get('odds'))
+            line = _kambi_number(outcome.get('line')) if outcome.get('line') is not None else None
+            row = _game_row(
+                'betrivers', 'betrivers-public', str(event.get('id')), event.get('start'),
+                event.get('awayName'), event.get('homeName'), kind, side, line, decimal, now,
+            )
+            if row:
+                rows.append(row)
+    return select_game_pairs(rows)
+
+
+def parse_fanduel_games(payload, now=None):
+    """Full-game moneyline, spread and total prices from the FanDuel NFL list page."""
+    now = _now(now)
+    attachments = (payload or {}).get('attachments') or {}
+    events = attachments.get('events') or {}
+    rows = []
+    for market in (attachments.get('markets') or {}).values():
+        if not isinstance(market, dict):
+            continue
+        kind = {
+            'MONEY_LINE': 'h2h',
+            'MATCH_HANDICAP_(2-WAY)': 'spreads',
+            'TOTAL_POINTS_(OVER/UNDER)': 'totals',
+        }.get(str(market.get('marketType') or ''))
+        event = events.get(str(market.get('eventId'))) or {}
+        if kind is None or not event or event.get('inPlay') is True:
+            continue
+        if str(market.get('marketStatus') or 'OPEN').upper() not in ('OPEN',):
+            continue
+        away, home = _split_matchup(event.get('name'))
+        for runner in market.get('runners') or []:
+            if str(runner.get('runnerStatus') or 'ACTIVE').upper() in ('SUSPENDED', 'CLOSED', 'REMOVED'):
+                continue
+            side = {'HOME': 'home', 'AWAY': 'away', 'OVER': 'Over', 'UNDER': 'Under'}.get(
+                str((runner.get('result') or {}).get('type') or '').upper())
+            odds = ((runner.get('winRunnerOdds') or {}).get('trueOdds') or {}).get('decimalOdds') or {}
+            decimal = price_history._number(odds.get('decimalOdds'))
+            if decimal is None or decimal <= 1:
+                american = ((runner.get('winRunnerOdds') or {}).get('americanDisplayOdds') or {}).get('americanOdds')
+                decimal = price_history.decimal_from_american(american)
+            row = _game_row(
+                'fanduel', 'fanduel-public', str(market.get('eventId')), event.get('openDate'),
+                away, home, kind, side, price_history._number(runner.get('handicap')), decimal, now,
+            )
+            if row:
+                rows.append(row)
+    return select_game_pairs(rows)
+
+
+# ------------------------------------------------------------ Pinnacle
+
+# Pinnacle's own site reads this logged-out guest API. The key is published in
+# the site's public config and is re-read on every run; it is not an account
+# key and is never written. Passing brandId=0 makes the API answer 403 or an
+# empty 204, which is why the earlier probe failed since mid-November.
+PINNACLE_CONFIG = 'https://www.pinnacle.com/config/app.json'
+PINNACLE_GUEST = 'https://guest.api.arcadia.pinnacle.com'
+PINNACLE_NFL_LEAGUE = 889
+PINNACLE_PROP_UNITS = {
+    'Passing Yards': 'player_pass_yds',
+    'Rushing Yards': 'player_rush_yds',
+    'Receiving Yards': 'player_reception_yds',
+    'Receptions': 'player_receptions',
+    'Rush Attempts': 'player_rush_attempts',
+    'Pass Attempts': 'player_pass_attempts',
+    'Pass Completions': 'player_pass_completions',
+    'Touchdown Passes': 'player_pass_tds',
+    'Field Goals': 'player_field_goals',
+}
+
+
+def _american_to_decimal(value):
+    number = price_history._number(value)
+    if number is None or -100 < number < 100:
+        return None
+    return round(1 + number / 100, 6) if number > 0 else round(1 + 100 / -number, 6)
+
+
+def pinnacle_access(fetch):
+    """(guest root, version, key) from Pinnacle's public config, or None."""
+    config = fetch(PINNACLE_CONFIG, price_history._headers())
     if config.status != 200:
-        return 'unavailable', f'HTTP {config.status or "none"}'
-    payload = _json(config.body) or {}
-    haywire = ((payload.get('api') or {}).get('haywire') or {})
+        return None, f'HTTP {config.status or "none"}'
+    haywire = (((_json(config.body) or {}).get('api') or {}).get('haywire') or {})
     key = haywire.get('apiKey')
-    guest = (((haywire.get('routes') or {}).get('nolicense') or {}).get('guestRoot'))
-    version = haywire.get('apiVersion') or '0.1'
-    if not key or not guest:
-        return 'unavailable', 'the public page had no logged-out feed'
-    # The key is sent and then dropped. It is not returned and not written.
-    result = fetch(
-        f'{str(guest).rstrip("/")}/{version}/sports/15/leagues?brandId=0',
-        price_history._headers({'X-API-Key': key}),
-    )
-    if result.status != 200:
-        return 'unavailable', f'HTTP {result.status or "none"}'
-    return 'unavailable', 'the public response had no prop prices'
+    routes = haywire.get('routes') or {}
+    guest = ((routes.get('nolicense') or {}).get('guestRoot')) or PINNACLE_GUEST
+    if not key:
+        return None, 'the public page had no logged-out feed'
+    return (str(guest).rstrip('/'), haywire.get('apiVersion') or '0.1', key), ''
+
+
+def parse_pinnacle(matchups, markets, now=None):
+    """Full-game lines and player props from Pinnacle's guest matchups and straight markets.
+
+    Prices are American. Every posted full-game line is kept (main and
+    alternate), and each player prop's posted line. A one-sided price is dropped.
+    """
+    now = _now(now)
+    games = {}
+    props = {}
+    for row in matchups or []:
+        if not isinstance(row, dict) or row.get('isLive'):
+            continue
+        if row.get('type') == 'matchup' and not row.get('parentId') and str(row.get('units') or 'Regular') == 'Regular':
+            sides = {p.get('alignment'): p.get('name') for p in row.get('participants') or []}
+            if sides.get('home') and sides.get('away'):
+                games[row.get('id')] = {'away': sides['away'], 'home': sides['home'], 'kickoff': row.get('startTime')}
+    for row in matchups or []:
+        if not isinstance(row, dict) or row.get('type') != 'special':
+            continue
+        special = row.get('special') or {}
+        if special.get('category') != 'Player Props':
+            continue
+        kind = PINNACLE_PROP_UNITS.get(str(row.get('units') or ''))
+        description = str(special.get('description') or '')
+        found = re.match(r'^(.*?)\s+Total\s+', description)
+        parent = games.get(row.get('parentId')) or games.get((row.get('parent') or {}).get('id'))
+        if not kind or not found or not parent:
+            if parent and not kind:
+                _note_unmapped('pinnacle', row.get('units'))
+            continue
+        names = {p.get('id'): p.get('name') for p in row.get('participants') or []}
+        props[row.get('id')] = {'kind': kind, 'player': found.group(1).strip(), 'names': names, **parent}
+    rows = []
+    for market in markets or []:
+        if not isinstance(market, dict) or market.get('period') != 0:
+            continue
+        if str(market.get('status') or 'open') != 'open':
+            continue
+        matchup = market.get('matchupId')
+        kind = str(market.get('type') or '')
+        if matchup in games and kind in ('moneyline', 'spread', 'total'):
+            game = games[matchup]
+            coach = {'moneyline': 'h2h', 'spread': 'spreads', 'total': 'totals'}[kind]
+            for price in market.get('prices') or []:
+                side = {'home': 'home', 'away': 'away', 'over': 'Over', 'under': 'Under'}.get(str(price.get('designation') or ''))
+                row = _game_row(
+                    'pinnacle', 'pinnacle-public', str(matchup), game['kickoff'], game['away'], game['home'],
+                    coach, side, price_history._number(price.get('points')),
+                    _american_to_decimal(price.get('price')), now,
+                )
+                if row:
+                    rows.append(row)
+        elif matchup in props and kind == 'total':
+            prop = props[matchup]
+            for price in market.get('prices') or []:
+                side = prop['names'].get(price.get('participantId'))
+                if side not in ('Over', 'Under'):
+                    continue
+                row = _row(
+                    'pinnacle', 'pinnacle-public', str(matchup), prop['kickoff'], team_abbr(prop['away']),
+                    team_abbr(prop['home']), prop['kind'], side, prop['player'],
+                    price_history._number(price.get('points')), _american_to_decimal(price.get('price')), now,
+                )
+                if row and row['line'] is not None and row['away'] and row['home']:
+                    rows.append(row)
+    return select_game_pairs(rows) + select_main_lines([row for row in rows if row['market'].startswith('player_')])
+
+
+def collect_pinnacle(fetch, windows, now, hours):
+    """Logged-out Pinnacle NFL game lines and player props. Two requests after the config."""
+    access, detail = pinnacle_access(fetch)
+    if access is None:
+        return 'unavailable', [], detail
+    guest, version, key = access
+    headers = price_history._headers({'X-API-Key': key, 'Referer': 'https://www.pinnacle.com/'})
+    # The key stays in these requests. It is not returned and not written.
+    matchups = fetch(f'{guest}/{version}/leagues/{PINNACLE_NFL_LEAGUE}/matchups', headers)
+    markets = fetch(f'{guest}/{version}/leagues/{PINNACLE_NFL_LEAGUE}/markets/straight', headers)
+    if matchups.status != 200 or markets.status != 200:
+        return 'unavailable', [], f'HTTP {matchups.status if matchups.status != 200 else markets.status or "none"}'
+    rows = [
+        row for row in parse_pinnacle(_json(matchups.body), _json(markets.body), now)
+        if event_wanted(row.get('kickoff'), windows, now, hours)
+    ]
+    if not rows:
+        return 'unavailable', [], 'the public response had no prices in the capture window'
+    games = len({(row['away'], row['home']) for row in rows})
+    return 'ok', rows, f'{len(rows)} prices across {games} games'
 
 
 def collect_books(fetch, pause, windows, now, hours=26):
@@ -799,6 +1098,7 @@ def collect_books(fetch, pause, windows, now, hours=26):
         ('bovada-public', lambda: collect_bovada(fetch, windows, now, hours)),
         ('betrivers-public', lambda: collect_betrivers(fetch, pause, windows, now, hours)),
         ('fanduel-public', lambda: collect_fanduel(fetch, pause, windows, now, hours)),
+        ('pinnacle-public', lambda: collect_pinnacle(fetch, windows, now, hours)),
     )
     found = []
     for index, (source, reader) in enumerate(jobs):
