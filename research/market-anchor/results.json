@@ -1,0 +1,2044 @@
+{
+ "schema": "coach-market-anchor-v1",
+ "generatedAt": "2026-12-05T23:16:09+00:00",
+ "framing": "A comparison, not a pick.",
+ "rule": "Better only when Brier and log loss are strictly lower than the anchor in both 2025 and 2026 (>=80 rows each), week-based walk-forward, earlier weeks only, ridge 1 on standardized inputs, >=120 earlier rows.",
+ "anchorCounts": {
+  "2025": {
+   "pinnacle": 0,
+   "consensusClose": 272
+  },
+  "2026": {
+   "pinnacle": 18,
+   "consensusClose": 162
+  }
+ },
+ "markets": {
+  "win": {
+   "anchorOnly": {
+    "columns": [],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21214,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.60938,
+      "logLossAnchor": 0.60938,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 179,
+      "brier": 0.21036,
+      "brierAnchor": 0.21036,
+      "logLoss": 0.60918,
+      "logLossAnchor": 0.60918,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "servedCoachLine": {
+    "columns": [
+     "served chance, no refit"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21202,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.60946,
+      "logLossAnchor": 0.60938,
+      "brierGain": 0.00012,
+      "brierGain90": [
+       -0.00134,
+       0.00165
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 179,
+      "brier": 0.21023,
+      "brierAnchor": 0.21036,
+      "logLoss": 0.60935,
+      "logLossAnchor": 0.60918,
+      "brierGain": 0.00013,
+      "brierGain90": [
+       -0.00148,
+       0.00175
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusCoachV2": {
+    "columns": [
+     "coach_v2_margin_gap"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21237,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.60981,
+      "logLossAnchor": 0.60938,
+      "brierGain": -0.00023,
+      "brierGain90": [
+       -0.00055,
+       9e-05
+      ],
+      "meanWeightPerUnit": [
+       -0.00144
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 179,
+      "brier": 0.21031,
+      "brierAnchor": 0.21036,
+      "logLoss": 0.60915,
+      "logLossAnchor": 0.60918,
+      "brierGain": 5e-05,
+      "brierGain90": [
+       -0.00048,
+       0.00057
+      ],
+      "meanWeightPerUnit": [
+       0.04381
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusCoachV1Ratings": {
+    "columns": [
+     "coach_v1_margin_gap"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21449,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.61369,
+      "logLossAnchor": 0.60938,
+      "brierGain": -0.00235,
+      "brierGain90": [
+       -0.00547,
+       0.00064
+      ],
+      "meanWeightPerUnit": [
+       -0.04551
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 179,
+      "brier": 0.20939,
+      "brierAnchor": 0.21036,
+      "logLoss": 0.60776,
+      "logLossAnchor": 0.60918,
+      "brierGain": 0.00097,
+      "brierGain90": [
+       -0.0019,
+       0.00376
+      ],
+      "meanWeightPerUnit": [
+       -0.03079
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlus_travel_zones": {
+    "columns": [
+     "travel_zones"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21208,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.60923,
+      "logLossAnchor": 0.60938,
+      "brierGain": 6e-05,
+      "brierGain90": [
+       -0.0004,
+       0.0005
+      ],
+      "meanWeightPerUnit": [
+       -0.01717
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "scored",
+      "n": 178,
+      "brier": 0.21049,
+      "brierAnchor": 0.21083,
+      "logLoss": 0.60966,
+      "logLossAnchor": 0.61013,
+      "brierGain": 0.00034,
+      "brierGain90": [
+       -0.00137,
+       0.00228
+      ],
+      "meanWeightPerUnit": [
+       -0.03604
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": true
+   },
+   "anchorPlus_rest_days_diff": {
+    "columns": [
+     "rest_days_diff"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21277,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.61076,
+      "logLossAnchor": 0.60938,
+      "brierGain": -0.00064,
+      "brierGain90": [
+       -0.00169,
+       0.00037
+      ],
+      "meanWeightPerUnit": [
+       0.13396
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 179,
+      "brier": 0.20949,
+      "brierAnchor": 0.21036,
+      "logLoss": 0.60702,
+      "logLossAnchor": 0.60918,
+      "brierGain": 0.00087,
+      "brierGain90": [
+       -0.00068,
+       0.00238
+      ],
+      "meanWeightPerUnit": [
+       0.12388
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlus_injury": {
+    "columns": [
+     "injury"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21182,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.60846,
+      "logLossAnchor": 0.60938,
+      "brierGain": 0.00032,
+      "brierGain90": [
+       -0.00166,
+       0.0023
+      ],
+      "meanWeightPerUnit": [
+       -0.08685
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "scored",
+      "n": 179,
+      "brier": 0.2092,
+      "brierAnchor": 0.21036,
+      "logLoss": 0.60612,
+      "logLossAnchor": 0.60918,
+      "brierGain": 0.00116,
+      "brierGain90": [
+       -0.00131,
+       0.00361
+      ],
+      "meanWeightPerUnit": [
+       -0.09674
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": true
+   },
+   "anchorPlus_qb_out": {
+    "columns": [
+     "qb_out"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21477,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.61524,
+      "logLossAnchor": 0.60938,
+      "brierGain": -0.00263,
+      "brierGain90": [
+       -0.00476,
+       -0.00068
+      ],
+      "meanWeightPerUnit": [
+       -0.38195
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 179,
+      "brier": 0.21104,
+      "brierAnchor": 0.21036,
+      "logLoss": 0.61092,
+      "logLossAnchor": 0.60918,
+      "brierGain": -0.00068,
+      "brierGain90": [
+       -0.00158,
+       6e-05
+      ],
+      "meanWeightPerUnit": [
+       -0.10597
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusAllAddOns": {
+    "columns": [
+     "travel_zones",
+     "rest_days_diff",
+     "injury"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.2124,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.60972,
+      "logLossAnchor": 0.60938,
+      "brierGain": -0.00026,
+      "brierGain90": [
+       -0.00257,
+       0.00208
+      ],
+      "meanWeightPerUnit": [
+       -0.01832,
+       0.13337,
+       -0.08444
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 178,
+      "brier": 0.20851,
+      "brierAnchor": 0.21083,
+      "logLoss": 0.6045,
+      "logLossAnchor": 0.61013,
+      "brierGain": 0.00232,
+      "brierGain90": [
+       -0.00076,
+       0.00548
+      ],
+      "meanWeightPerUnit": [
+       -0.03651,
+       0.13011,
+       -0.09353
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusCoachV2PlusAddOns": {
+    "columns": [
+     "coach_v2_margin_gap",
+     "travel_zones",
+     "rest_days_diff",
+     "injury"
+    ],
+    "anchor": "anchor_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.21259,
+      "brierAnchor": 0.21214,
+      "logLoss": 0.61022,
+      "logLossAnchor": 0.60938,
+      "brierGain": -0.00045,
+      "brierGain90": [
+       -0.00299,
+       0.00216
+      ],
+      "meanWeightPerUnit": [
+       0.0555,
+       -0.02811,
+       0.16168,
+       -0.07746
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 178,
+      "brier": 0.20821,
+      "brierAnchor": 0.21083,
+      "logLoss": 0.60415,
+      "logLossAnchor": 0.61013,
+      "brierGain": 0.00262,
+      "brierGain90": [
+       -0.00124,
+       0.00674
+      ],
+      "meanWeightPerUnit": [
+       0.12623,
+       -0.05569,
+       0.18569,
+       -0.07336
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   }
+  },
+  "cover": {
+   "anchorOnly": {
+    "columns": [],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.24959,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69232,
+      "logLossAnchor": 0.69232,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 173,
+      "brier": 0.25048,
+      "brierAnchor": 0.25048,
+      "logLoss": 0.69411,
+      "logLossAnchor": 0.69411,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "servedCoachLine": {
+    "columns": [
+     "served chance, no refit"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.24995,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69305,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00037,
+      "brierGain90": [
+       -0.00195,
+       0.00118
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 173,
+      "brier": 0.24969,
+      "brierAnchor": 0.25048,
+      "logLoss": 0.69252,
+      "logLossAnchor": 0.69411,
+      "brierGain": 0.00079,
+      "brierGain90": [
+       -0.00114,
+       0.0027
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusCoachV2": {
+    "columns": [
+     "coach_v2_margin_gap"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.25039,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69394,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00081,
+      "brierGain90": [
+       -0.00254,
+       0.00079
+      ],
+      "meanWeightPerUnit": [
+       -0.11193
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 173,
+      "brier": 0.25029,
+      "brierAnchor": 0.25048,
+      "logLoss": 0.69374,
+      "logLossAnchor": 0.69411,
+      "brierGain": 0.00019,
+      "brierGain90": [
+       -0.00075,
+       0.00109
+      ],
+      "meanWeightPerUnit": [
+       -0.06022
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusCoachV1Ratings": {
+    "columns": [
+     "coach_v1_margin_gap"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.25026,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69366,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00067,
+      "brierGain90": [
+       -0.0017,
+       0.00034
+      ],
+      "meanWeightPerUnit": [
+       0.00916
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 173,
+      "brier": 0.25103,
+      "brierAnchor": 0.25048,
+      "logLoss": 0.69521,
+      "logLossAnchor": 0.69411,
+      "brierGain": -0.00055,
+      "brierGain90": [
+       -0.00149,
+       0.00039
+      ],
+      "meanWeightPerUnit": [
+       0.00714
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlus_travel_zones": {
+    "columns": [
+     "travel_zones"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.24925,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69164,
+      "logLossAnchor": 0.69232,
+      "brierGain": 0.00034,
+      "brierGain90": [
+       -0.00068,
+       0.0014
+      ],
+      "meanWeightPerUnit": [
+       -0.03263
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "scored",
+      "n": 172,
+      "brier": 0.24937,
+      "brierAnchor": 0.2504,
+      "logLoss": 0.69183,
+      "logLossAnchor": 0.69395,
+      "brierGain": 0.00103,
+      "brierGain90": [
+       -0.00177,
+       0.00382
+      ],
+      "meanWeightPerUnit": [
+       -0.04935
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": true
+   },
+   "anchorPlus_rest_days_diff": {
+    "columns": [
+     "rest_days_diff"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.24991,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69297,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00032,
+      "brierGain90": [
+       -0.00071,
+       7e-05
+      ],
+      "meanWeightPerUnit": [
+       -0.03806
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 173,
+      "brier": 0.25063,
+      "brierAnchor": 0.25048,
+      "logLoss": 0.69441,
+      "logLossAnchor": 0.69411,
+      "brierGain": -0.00015,
+      "brierGain90": [
+       -0.00102,
+       0.00068
+      ],
+      "meanWeightPerUnit": [
+       0.03763
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlus_injury": {
+    "columns": [
+     "injury"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.24983,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.6928,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00024,
+      "brierGain90": [
+       -0.0011,
+       0.00064
+      ],
+      "meanWeightPerUnit": [
+       -0.02942
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 173,
+      "brier": 0.2507,
+      "brierAnchor": 0.25048,
+      "logLoss": 0.69456,
+      "logLossAnchor": 0.69411,
+      "brierGain": -0.00022,
+      "brierGain90": [
+       -0.0016,
+       0.0011
+      ],
+      "meanWeightPerUnit": [
+       -0.03794
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlus_qb_out": {
+    "columns": [
+     "qb_out"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.25012,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69338,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00053,
+      "brierGain90": [
+       -0.00143,
+       0.00031
+      ],
+      "meanWeightPerUnit": [
+       -0.11734
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 173,
+      "brier": 0.25066,
+      "brierAnchor": 0.25048,
+      "logLoss": 0.69447,
+      "logLossAnchor": 0.69411,
+      "brierGain": -0.00018,
+      "brierGain90": [
+       -0.00043,
+       5e-05
+      ],
+      "meanWeightPerUnit": [
+       0.01193
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusAllAddOns": {
+    "columns": [
+     "travel_zones",
+     "rest_days_diff",
+     "injury"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.24981,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69276,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00022,
+      "brierGain90": [
+       -0.00153,
+       0.00117
+      ],
+      "meanWeightPerUnit": [
+       -0.03103,
+       -0.02684,
+       -0.0288
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 172,
+      "brier": 0.24964,
+      "brierAnchor": 0.2504,
+      "logLoss": 0.69237,
+      "logLossAnchor": 0.69395,
+      "brierGain": 0.00076,
+      "brierGain90": [
+       -0.00227,
+       0.0039
+      ],
+      "meanWeightPerUnit": [
+       -0.04933,
+       0.05203,
+       -0.03519
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusCoachV2PlusAddOns": {
+    "columns": [
+     "coach_v2_margin_gap",
+     "travel_zones",
+     "rest_days_diff",
+     "injury"
+    ],
+    "anchor": "anchor_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 271,
+      "brier": 0.25091,
+      "brierAnchor": 0.24959,
+      "logLoss": 0.69498,
+      "logLossAnchor": 0.69232,
+      "brierGain": -0.00132,
+      "brierGain90": [
+       -0.00309,
+       0.00046
+      ],
+      "meanWeightPerUnit": [
+       -0.10846,
+       -0.01155,
+       -0.08293,
+       -0.04291
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 172,
+      "brier": 0.25003,
+      "brierAnchor": 0.2504,
+      "logLoss": 0.69317,
+      "logLossAnchor": 0.69395,
+      "brierGain": 0.00037,
+      "brierGain90": [
+       -0.00287,
+       0.00368
+      ],
+      "meanWeightPerUnit": [
+       0.03086,
+       -0.05419,
+       0.0659,
+       -0.03003
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   }
+  },
+  "total": {
+   "anchorOnly": {
+    "columns": [],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.25041,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.69396,
+      "logLossAnchor": 0.69396,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.25013,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.69341,
+      "logLossAnchor": 0.69341,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "servedCoachLine": {
+    "columns": [
+     "served chance, no refit"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.24834,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.68996,
+      "logLossAnchor": 0.69396,
+      "brierGain": 0.00206,
+      "brierGain90": [
+       -0.0021,
+       0.00594
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.24954,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.69215,
+      "logLossAnchor": 0.69341,
+      "brierGain": 0.00059,
+      "brierGain90": [
+       -0.00356,
+       0.00493
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": true
+   },
+   "anchorPlusCoachV2": {
+    "columns": [
+     "coach_v2_total_gap"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.24818,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.68997,
+      "logLossAnchor": 0.69396,
+      "brierGain": 0.00223,
+      "brierGain90": [
+       -0.00435,
+       0.00828
+      ],
+      "meanWeightPerUnit": [
+       0.19159
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.25001,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.69301,
+      "logLossAnchor": 0.69341,
+      "brierGain": 0.00013,
+      "brierGain90": [
+       -0.0056,
+       0.00599
+      ],
+      "meanWeightPerUnit": [
+       0.16861
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": true
+   },
+   "anchorPlusCoachV1Ratings": {
+    "columns": [
+     "coach_v1_total_gap"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.25055,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.69425,
+      "logLossAnchor": 0.69396,
+      "brierGain": -0.00015,
+      "brierGain90": [
+       -0.00046,
+       0.00019
+      ],
+      "meanWeightPerUnit": [
+       -0.00073
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.24911,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.69136,
+      "logLossAnchor": 0.69341,
+      "brierGain": 0.00103,
+      "brierGain90": [
+       -0.00088,
+       0.00289
+      ],
+      "meanWeightPerUnit": [
+       -0.01545
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlus_weather_wind": {
+    "columns": [
+     "weather_wind"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.25122,
+      "brierAnchor": 0.25012,
+      "logLoss": 0.69564,
+      "logLossAnchor": 0.69339,
+      "brierGain": -0.00111,
+      "brierGain90": [
+       -0.0044,
+       0.00191
+      ],
+      "meanWeightPerUnit": [
+       -0.00746
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 122,
+      "brier": 0.24611,
+      "brierAnchor": 0.25017,
+      "logLoss": 0.68531,
+      "logLossAnchor": 0.69348,
+      "brierGain": 0.00406,
+      "brierGain90": [
+       -6e-05,
+       0.00822
+      ],
+      "meanWeightPerUnit": [
+       -0.02901
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlus_weather_precip": {
+    "columns": [
+     "weather_precip"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.25323,
+      "brierAnchor": 0.25012,
+      "logLoss": 0.70109,
+      "logLossAnchor": 0.69339,
+      "brierGain": -0.00311,
+      "brierGain90": [
+       -0.00876,
+       0.00108
+      ],
+      "meanWeightPerUnit": [
+       0.08051
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 122,
+      "brier": 0.24966,
+      "brierAnchor": 0.25017,
+      "logLoss": 0.69248,
+      "logLossAnchor": 0.69348,
+      "brierGain": 0.00051,
+      "brierGain90": [
+       -0.00279,
+       0.00341
+      ],
+      "meanWeightPerUnit": [
+       -0.04233
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "servedCoachLineForecastWeather": {
+    "columns": [
+     "served chance, no refit"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.2466,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.68644,
+      "logLossAnchor": 0.69396,
+      "brierGain": 0.00381,
+      "brierGain90": [
+       -0.00095,
+       0.00817
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.24807,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.68927,
+      "logLossAnchor": 0.69341,
+      "brierGain": 0.00206,
+      "brierGain90": [
+       -0.00284,
+       0.00699
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": true
+   },
+   "anchorPlusCoachV2ForecastWeather": {
+    "columns": [
+     "coach_v2f_total_gap"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.24576,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.68521,
+      "logLossAnchor": 0.69396,
+      "brierGain": 0.00465,
+      "brierGain90": [
+       -0.00298,
+       0.01165
+      ],
+      "meanWeightPerUnit": [
+       0.20578
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.24789,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.68894,
+      "logLossAnchor": 0.69341,
+      "brierGain": 0.00224,
+      "brierGain90": [
+       -0.00495,
+       0.00947
+      ],
+      "meanWeightPerUnit": [
+       0.19081
+      ],
+      "beatsAnchor": true
+     }
+    },
+    "winsBothSeasons": true
+   },
+   "anchorPlusAllAddOns": {
+    "columns": [
+     "wind_or_0",
+     "rain_or_0"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.25737,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.71025,
+      "logLossAnchor": 0.69396,
+      "brierGain": -0.00696,
+      "brierGain90": [
+       -0.0132,
+       -0.00082
+      ],
+      "meanWeightPerUnit": [
+       0.0288,
+       0.09899
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.25319,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.69955,
+      "logLossAnchor": 0.69341,
+      "brierGain": -0.00305,
+      "brierGain90": [
+       -0.00597,
+       -0.0
+      ],
+      "meanWeightPerUnit": [
+       0.01779,
+       -0.02775
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "anchorPlusCoachV2PlusAddOns": {
+    "columns": [
+     "coach_v2_total_gap",
+     "wind_or_0",
+     "rain_or_0"
+    ],
+    "anchor": "anchor_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 272,
+      "brier": 0.25597,
+      "brierAnchor": 0.25041,
+      "logLoss": 0.71004,
+      "logLossAnchor": 0.69396,
+      "brierGain": -0.00557,
+      "brierGain90": [
+       -0.01525,
+       0.0037
+      ],
+      "meanWeightPerUnit": [
+       0.22888,
+       0.04061,
+       0.19413
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "scored",
+      "n": 180,
+      "brier": 0.25613,
+      "brierAnchor": 0.25013,
+      "logLoss": 0.70595,
+      "logLossAnchor": 0.69341,
+      "brierGain": -0.006,
+      "brierGain90": [
+       -0.01361,
+       0.00147
+      ],
+      "meanWeightPerUnit": [
+       0.19273,
+       0.02945,
+       0.0067
+      ],
+      "beatsAnchor": false
+     }
+    },
+    "winsBothSeasons": false
+   }
+  }
+ },
+ "contextSeasons2023_2024": {
+  "win.anchorPlus_travel_zones": {
+   "2023": {
+    "n": 272,
+    "brier": 0.2194,
+    "brierAnchor": 0.21871,
+    "logLoss": 0.62887,
+    "logLossAnchor": 0.62735,
+    "brierGain": -0.00069,
+    "beatsAnchor": false
+   },
+   "2024": {
+    "n": 272,
+    "brier": 0.20056,
+    "brierAnchor": 0.20016,
+    "logLoss": 0.58832,
+    "logLossAnchor": 0.58749,
+    "brierGain": -0.0004,
+    "beatsAnchor": false
+   }
+  },
+  "win.anchorPlus_injury": {
+   "2023": {
+    "n": 272,
+    "brier": 0.21935,
+    "brierAnchor": 0.21871,
+    "logLoss": 0.62865,
+    "logLossAnchor": 0.62735,
+    "brierGain": -0.00064,
+    "beatsAnchor": false
+   },
+   "2024": {
+    "n": 272,
+    "brier": 0.19992,
+    "brierAnchor": 0.20016,
+    "logLoss": 0.58664,
+    "logLossAnchor": 0.58749,
+    "brierGain": 0.00024,
+    "beatsAnchor": true
+   }
+  },
+  "cover.anchorPlus_travel_zones": {
+   "2023": {
+    "n": 258,
+    "brier": 0.2499,
+    "brierAnchor": 0.25,
+    "logLoss": 0.69295,
+    "logLossAnchor": 0.69315,
+    "brierGain": 0.0001,
+    "beatsAnchor": true
+   },
+   "2024": {
+    "n": 268,
+    "brier": 0.25197,
+    "brierAnchor": 0.25107,
+    "logLoss": 0.69709,
+    "logLossAnchor": 0.69529,
+    "brierGain": -0.0009,
+    "beatsAnchor": false
+   }
+  },
+  "total.anchorPlusCoachV2": {
+   "2023": {
+    "n": 270,
+    "brier": 0.24295,
+    "brierAnchor": 0.25007,
+    "logLoss": 0.67849,
+    "logLossAnchor": 0.69329,
+    "brierGain": 0.00712,
+    "beatsAnchor": true
+   },
+   "2024": {
+    "n": 269,
+    "brier": 0.25291,
+    "brierAnchor": 0.24978,
+    "logLoss": 0.69993,
+    "logLossAnchor": 0.69271,
+    "brierGain": -0.00313,
+    "beatsAnchor": false
+   }
+  },
+  "total.anchorPlusCoachV2ForecastWeather": {
+   "2023": {
+    "n": 270,
+    "brier": 0.24295,
+    "brierAnchor": 0.25007,
+    "logLoss": 0.67849,
+    "logLossAnchor": 0.69329,
+    "brierGain": 0.00712,
+    "beatsAnchor": true
+   },
+   "2024": {
+    "n": 269,
+    "brier": 0.25323,
+    "brierAnchor": 0.24978,
+    "logLoss": 0.70002,
+    "logLossAnchor": 0.69271,
+    "brierGain": -0.00345,
+    "beatsAnchor": false
+   }
+  }
+ },
+ "pinnacleVsConsensus": {
+  "win": {
+   "n": 18,
+   "pinnacleBrier": 0.2313,
+   "consensusCloseBrier": 0.23549,
+   "note": "2026 weeks 12-13 only; too few games to decide anything."
+  },
+  "cover": {
+   "n": 17,
+   "pinnacleBrier": 0.25422,
+   "consensusCloseBrier": 0.24752,
+   "note": "2026 weeks 12-13 only; too few games to decide anything."
+  },
+  "total": {
+   "n": 18,
+   "pinnacleBrier": 0.24778,
+   "consensusCloseBrier": 0.24746,
+   "note": "2026 weeks 12-13 only; too few games to decide anything."
+  }
+ },
+ "timing": {
+  "source": "ESPN public odds API, logged out, no key. Open and close from the one pre-game provider ESPN lists.",
+  "gamesWithOpen": {
+   "2024": {
+    "weeklyOpenEspnBet": 245,
+    "draftKingsLookAhead": 0
+   },
+   "2025": {
+    "weeklyOpenEspnBet": 177,
+    "draftKingsLookAhead": 92
+   },
+   "2026": {
+    "weeklyOpenEspnBet": 0,
+    "draftKingsLookAhead": 180
+   }
+  },
+  "openerNote": "Only ESPN BET openers (2024 to 2025 week 12) are treated as weekly opens. ESPN's 2026 provider is DraftKings, whose 'open' moved 2 to 4.4 points a game on average, which fits a look-ahead line posted before the previous week was played. ESPN gives no time for the open, so 2026 open-time tests are unavailable. DraftKings rows are shown separately as unverified and do not count.",
+  "cover": {
+   "openAnchorOnly": {
+    "columns": [],
+    "anchor": "open_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 176,
+      "brier": 0.25185,
+      "brierAnchor": 0.25185,
+      "logLoss": 0.69685,
+      "logLossAnchor": 0.69685,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "openPlusCoachV1": {
+    "columns": [
+     "v1_gap_open"
+    ],
+    "anchor": "open_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 176,
+      "brier": 0.25332,
+      "brierAnchor": 0.25185,
+      "logLoss": 0.6998,
+      "logLossAnchor": 0.69685,
+      "brierGain": -0.00147,
+      "brierGain90": [
+       -0.00295,
+       -7e-05
+      ],
+      "meanWeightPerUnit": [
+       -0.00911
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "closeAnchorOnly": {
+    "columns": [],
+    "anchor": "close_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 177,
+      "brier": 0.24938,
+      "brierAnchor": 0.24938,
+      "logLoss": 0.6919,
+      "logLossAnchor": 0.6919,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "closePlusCoachV1": {
+    "columns": [
+     "v1_gap_close"
+    ],
+    "anchor": "close_cover_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 177,
+      "brier": 0.2509,
+      "brierAnchor": 0.24938,
+      "logLoss": 0.69495,
+      "logLossAnchor": 0.6919,
+      "brierGain": -0.00152,
+      "brierGain90": [
+       -0.00294,
+       -0.0001
+      ],
+      "meanWeightPerUnit": [
+       0.00223
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   }
+  },
+  "win": {
+   "openAnchorOnly": {
+    "columns": [],
+    "anchor": "open_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 176,
+      "brier": 0.20623,
+      "brierAnchor": 0.20623,
+      "logLoss": 0.59916,
+      "logLossAnchor": 0.59916,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "openPlusCoachV1": {
+    "columns": [
+     "v1_gap_open"
+    ],
+    "anchor": "open_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 176,
+      "brier": 0.20725,
+      "brierAnchor": 0.20623,
+      "logLoss": 0.60047,
+      "logLossAnchor": 0.59916,
+      "brierGain": -0.00103,
+      "brierGain90": [
+       -0.00389,
+       0.00171
+      ],
+      "meanWeightPerUnit": [
+       -0.03206
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "closeAnchorOnly": {
+    "columns": [],
+    "anchor": "close_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 176,
+      "brier": 0.20745,
+      "brierAnchor": 0.20745,
+      "logLoss": 0.60223,
+      "logLossAnchor": 0.60223,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "closePlusCoachV1": {
+    "columns": [
+     "v1_gap_close"
+    ],
+    "anchor": "close_win_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 176,
+      "brier": 0.20886,
+      "brierAnchor": 0.20745,
+      "logLoss": 0.6045,
+      "logLossAnchor": 0.60223,
+      "brierGain": -0.00141,
+      "brierGain90": [
+       -0.00452,
+       0.00158
+      ],
+      "meanWeightPerUnit": [
+       -0.03715
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   }
+  },
+  "total": {
+   "openAnchorOnly": {
+    "columns": [],
+    "anchor": "open_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 177,
+      "brier": 0.24981,
+      "brierAnchor": 0.24981,
+      "logLoss": 0.69276,
+      "logLossAnchor": 0.69276,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "openPlusCoachV1": {
+    "columns": [
+     "v1_tgap_open"
+    ],
+    "anchor": "open_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 177,
+      "brier": 0.25057,
+      "brierAnchor": 0.24981,
+      "logLoss": 0.69429,
+      "logLossAnchor": 0.69276,
+      "brierGain": -0.00077,
+      "brierGain90": [
+       -0.00143,
+       -0.00013
+      ],
+      "meanWeightPerUnit": [
+       -0.00016
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "closeAnchorOnly": {
+    "columns": [],
+    "anchor": "close_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 177,
+      "brier": 0.2492,
+      "brierAnchor": 0.2492,
+      "logLoss": 0.69154,
+      "logLossAnchor": 0.69154,
+      "brierGain": 0.0,
+      "brierGain90": [
+       0.0,
+       0.0
+      ],
+      "beatsAnchor": false
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   },
+   "closePlusCoachV1": {
+    "columns": [
+     "v1_tgap_close"
+    ],
+    "anchor": "close_total_p",
+    "seasons": {
+     "2025": {
+      "status": "scored",
+      "n": 177,
+      "brier": 0.24916,
+      "brierAnchor": 0.2492,
+      "logLoss": 0.69147,
+      "logLossAnchor": 0.69154,
+      "brierGain": 4e-05,
+      "brierGain90": [
+       -0.00277,
+       0.00278
+      ],
+      "meanWeightPerUnit": [
+       0.02984
+      ],
+      "beatsAnchor": true
+     },
+     "2026": {
+      "status": "unavailable",
+      "n": 0
+     }
+    },
+    "winsBothSeasons": false
+   }
+  },
+  "movement": {
+   "spreadCloseMinusOpenOnV1Gap": {
+    "2025": {
+     "n": 177,
+     "slope": 0.1457,
+     "correlation": 0.2943
+    },
+    "2026": {
+     "n": 0,
+     "slope": "unavailable"
+    }
+   },
+   "totalCloseMinusOpenOnV1Gap": {
+    "2025": {
+     "n": 177,
+     "slope": 0.0869,
+     "correlation": 0.1296
+    },
+    "2026": {
+     "n": 0,
+     "slope": "unavailable"
+    }
+   }
+  },
+  "clvBetAtOpen": {
+   "v1gap>=1.5": {
+    "cover": {
+     "2025": {
+      "n": 123,
+      "mean": -0.0059,
+      "low90": -0.0199,
+      "high90": 0.0082,
+      "meanPointsTowardCoach": 0.724,
+      "shareMovedTowardCoach": 0.447,
+      "shareMovedAway": 0.22
+     },
+     "2026": {
+      "n": 0,
+      "mean": "unavailable"
+     }
+    },
+    "win": {
+     "2025": {
+      "n": 123,
+      "mean": 0.0031,
+      "low90": -0.0181,
+      "high90": 0.0243
+     },
+     "2026": {
+      "n": 0,
+      "mean": "unavailable"
+     }
+    },
+    "total": {
+     "2025": {
+      "n": 104,
+      "mean": -0.0421,
+      "low90": -0.0592,
+      "high90": -0.0251,
+      "meanPointsTowardCoach": 0.058,
+      "shareMovedTowardCoach": 0.337,
+      "shareMovedAway": 0.375
+     },
+     "2026": {
+      "n": 0,
+      "mean": "unavailable"
+     }
+    }
+   },
+   "v1gap>=3.0": {
+    "cover": {
+     "2025": {
+      "n": 70,
+      "mean": -0.0012,
+      "low90": -0.019,
+      "high90": 0.0167,
+      "meanPointsTowardCoach": 0.879,
+      "shareMovedTowardCoach": 0.471,
+      "shareMovedAway": 0.186
+     },
+     "2026": {
+      "n": 0,
+      "mean": "unavailable"
+     }
+    },
+    "win": {
+     "2025": {
+      "n": 70,
+      "mean": 0.0132,
+      "low90": -0.0152,
+      "high90": 0.0415
+     },
+     "2026": {
+      "n": 0,
+      "mean": "unavailable"
+     }
+    },
+    "total": {
+     "2025": {
+      "n": 55,
+      "mean": -0.0321,
+      "low90": -0.0562,
+      "high90": -0.008,
+      "meanPointsTowardCoach": 0.291,
+      "shareMovedTowardCoach": 0.327,
+      "shareMovedAway": 0.345
+     },
+     "2026": {
+      "n": 0,
+      "mean": "unavailable"
+     }
+    }
+   }
+  },
+  "unverifiedDraftKingsOpen": {
+   "note": "Not counted: the posting time of this open is unknown and may come before games the ratings line already used.",
+   "movement": {
+    "spreadCloseMinusOpenOnV1Gap": {
+     "2025": {
+      "n": 92,
+      "slope": 0.0026,
+      "correlation": 0.0034
+     },
+     "2026": {
+      "n": 180,
+      "slope": 0.4909,
+      "correlation": 0.6334
+     }
+    },
+    "totalCloseMinusOpenOnV1Gap": {
+     "2025": {
+      "n": 93,
+      "slope": -0.0325,
+      "correlation": -0.0455
+     },
+     "2026": {
+      "n": 180,
+      "slope": 0.3504,
+      "correlation": 0.3017
+     }
+    }
+   },
+   "clvBetAtOpen_v1gap>=1.5": {
+    "cover": {
+     "2025": {
+      "n": 70,
+      "mean": -0.0323,
+      "low90": -0.0648,
+      "high90": 0.0003,
+      "meanPointsTowardCoach": 0.314,
+      "shareMovedTowardCoach": 0.429,
+      "shareMovedAway": 0.343
+     },
+     "2026": {
+      "n": 129,
+      "mean": 0.0753,
+      "low90": 0.0464,
+      "high90": 0.1042,
+      "meanPointsTowardCoach": 2.109,
+      "shareMovedTowardCoach": 0.62,
+      "shareMovedAway": 0.225
+     }
+    },
+    "win": {
+     "2025": {
+      "n": 65,
+      "mean": -0.0458,
+      "low90": -0.0951,
+      "high90": 0.0035
+     },
+     "2026": {
+      "n": 129,
+      "mean": 0.1181,
+      "low90": 0.0767,
+      "high90": 0.1595
+     }
+    },
+    "total": {
+     "2025": {
+      "n": 61,
+      "mean": -0.065,
+      "low90": -0.0916,
+      "high90": -0.0385,
+      "meanPointsTowardCoach": -0.311,
+      "shareMovedTowardCoach": 0.311,
+      "shareMovedAway": 0.475
+     },
+     "2026": {
+      "n": 112,
+      "mean": 0.019,
+      "low90": -0.013,
+      "high90": 0.051,
+      "meanPointsTowardCoach": 1.161,
+      "shareMovedTowardCoach": 0.562,
+      "shareMovedAway": 0.312
+     }
+    }
+   }
+  },
+  "v2NudgeCaveat": "Coach's Line v2 is built on the closing number and uses final injury reports, so it is not tested against the open. Only the ratings line (v1) is a fair open-time test.",
+  "midweekSnapshots": {
+   "games": 29,
+   "seasonsAvailable": [
+    "2026 (weeks 11+)"
+   ],
+   "2025": "unavailable",
+   "cover": {
+    "n": 29,
+    "slope": 0.072,
+    "shareMovedTowardCoach": 0.414,
+    "shareMovedAway": 0.276
+   },
+   "total": {
+    "n": 29,
+    "slope": 0.0099,
+    "shareMovedTowardCoach": 0.483,
+    "shareMovedAway": 0.379
+   }
+  }
+ },
+ "props": {
+  "source": "assets/accuracy-scorecard.json prop lines (book = two-book no-vig close from the PropLine sample)",
+  "weeks": [
+   "2026 week 2",
+   "2026 week 3"
+  ],
+  "2025": "unavailable: no 2025 two-sided prop closes are saved",
+  "seasons": {
+   "2025": {
+    "status": "unavailable",
+    "n": 0
+   },
+   "2026": {
+    "n": 879,
+    "consensus": {
+     "brier": 0.25111,
+     "logLoss": 0.69546
+    },
+    "projection": {
+     "brier": 0.25112,
+     "logLoss": 0.69544
+    },
+    "blendWalkForward": {
+     "status": "scored",
+     "n": 449,
+     "brier": 0.25205,
+     "brierAnchor": 0.25141,
+     "logLoss": 0.69742,
+     "logLossAnchor": 0.69622,
+     "brierGain": -0.00063,
+     "brierGain90": [
+      -0.00225,
+      0.001
+     ],
+     "meanWeightPerUnit": [
+      1.62749
+     ],
+     "beatsAnchor": false
+    }
+   }
+  },
+  "winsBothSeasons": false,
+  "verdict": "rejected for now: 2025 is unavailable, so the both-seasons rule cannot pass"
+ }
+}
