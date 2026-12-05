@@ -34,6 +34,22 @@ USER_AGENT = (
 # before any graded result existed.
 REAL_CLOSE_GATE = 1000
 
+# A saved price is only the close when it was taken this close to kickoff.
+# Same limit as the accuracy scorecard (tools/accuracy_scorecard.py).
+CLOSE_MAX_MINUTES = 180
+
+# The box-score column each prop market is settled on.
+PROP_STATS = {
+    'player_pass_yds': 'passing_yards',
+    'player_rush_yds': 'rushing_yards',
+    'player_reception_yds': 'receiving_yards',
+    'player_receptions': 'receptions',
+    'player_pass_attempts': 'attempts',
+    'player_pass_completions': 'completions',
+    'player_pass_tds': 'passing_tds',
+    'player_rush_attempts': 'carries',
+}
+
 PROP_MARKETS = {
     'player_pass_yds': 'passing yards props',
     'player_rush_yds': 'rushing yards props',
@@ -384,6 +400,13 @@ def record_card(history, card):
         'book': str(card.get('book') or '').lower(),
         'chance': round(chance, 6),
     }
+    # The game's teams and kickoff let a card find its later prices even when
+    # the saved prices came from another event id (the Odds API uses a hash).
+    for field in ('away', 'home'):
+        if card.get(field):
+            row[field] = ABBR_ALIASES.get(str(card[field]), str(card[field]))
+    if card.get('kickoff'):
+        row['kickoff'] = _iso(card['kickoff'])
     if not row['eventId'] or not row['market']:
         return False
     identity = (row['at'], row['eventId'], row['market'], row['player'], row['side'], row['line'], row['book'])
@@ -404,31 +427,145 @@ def _implied(decimal):
     return 1 / decimal
 
 
+def ingest_cards(history, rows):
+    """Save the rows of Coach's suggestion log as cards. Returns how many were new.
+
+    Nothing called record_card before, so history['cards'] stayed empty and
+    every market in assets/self-grade.json showed 0 cards, 0 graded, 0 CLV.
+    A suggestion row is a card: the chance, the side, the book and the price
+    Coach showed, with the time. A row with no chance or no side is skipped.
+    """
+    added = 0
+    cutoff = _now() - timedelta(days=RETENTION_DAYS)
+    for row in rows or []:
+        at = _parse_time(_iso(row.get('at')))
+        if at is None or at < cutoff:
+            continue
+        if record_card(history, row):
+            added += 1
+    history['cards'] = [
+        card for card in history['cards']
+        if (_parse_time(card['at']) or _now()) >= cutoff
+    ]
+    history['cards'].sort(key=lambda card: (card['at'], card['eventId'], card['market'], card['player'], card['side'], card['book']))
+    return added
+
+
+def _normal_team(code):
+    return ABBR_ALIASES.get(str(code), str(code)) if code else None
+
+
+def _game_of(card):
+    """(away, home, kickoff) of a card, from the card or its nflverse event id."""
+    away, home = _normal_team(card.get('away')), _normal_team(card.get('home'))
+    parts = _event_parts(card.get('eventId'))
+    if parts and not (away and home):
+        away, home = parts[2], parts[3]
+    return away, home, _parse_time(card.get('kickoff'))
+
+
+def _same_game(row, away, home, kickoff):
+    if _normal_team(row.get('away')) != away or _normal_team(row.get('home')) != home:
+        return False
+    if kickoff is None:
+        return True
+    row_kickoff = _parse_time(row.get('kickoff'))
+    return row_kickoff is not None and abs((row_kickoff - kickoff).total_seconds()) <= 2 * 86400
+
+
+def _side_rows(history):
+    index = {}
+    for row in history['observations']:
+        if not row.get('decimal'):
+            continue
+        key = (row['book'], row['market'], row['player'], row['outcome'])
+        index.setdefault(key, []).append(row)
+    for rows in index.values():
+        rows.sort(key=lambda row: row['at'])
+    return index
+
+
+def _find_later(history, index, card, outcome):
+    """Prices saved after the card, before kickoff, for the same book and side.
+
+    Matches by team and kickoff, so a card named by nflverse event id finds
+    prices saved under any event id. A card with no teams falls back to the
+    event id.
+    """
+    away, home, kickoff = _game_of(card)
+    rows = index.get((card['book'], card['market'], card['player'], outcome), [])
+    found = []
+    for row in rows:
+        if row['at'] <= card['at']:
+            continue
+        if away and home:
+            if not _same_game(row, away, home, kickoff):
+                continue
+        elif row['eventId'] != card['eventId']:
+            continue
+        kick = _parse_time(row.get('kickoff')) or kickoff
+        at = _parse_time(row['at'])
+        if kick is not None and at is not None and at >= kick:
+            continue
+        found.append(row)
+    if kickoff is None and found:
+        kickoff = _parse_time(found[-1].get('kickoff'))
+    return found, kickoff
+
+
 def build_grade(history, results=None):
     """Grade stored cards. A result that is not supplied stays unavailable.
 
-    [results] maps (eventId, market, player, side) to 'hit', 'miss', or 'push'.
-    CLV is the closing implied probability minus the card's implied probability,
-    in probability points, for the same book, market, player and side. One
-    snapshot cannot be its own close, so CLV stays empty until a later price
-    exists.
+    [results] maps (eventId, market, player, side, line), or the older
+    (eventId, market, player, side), to 'hit', 'miss', or 'push'.
+    CLV is the card's implied probability minus the closing implied
+    probability, in probability points, for the same book, market, player,
+    side and line. laterClvSum and laterClvCount do the same against the
+    newest later price whatever its age. CLV needs a later price, not a result: a card is scored
+    against its close as soon as the game has started. A close at another
+    line is counted in clvLineMoved and not scored. A last price saved more
+    than CLOSE_MAX_MINUTES before kickoff is not a close (staleClose).
+    One snapshot cannot be its own close.
     """
     results = results or {}
-    closes = {}
-    for row in history['closes']:
-        closes.setdefault(_side_key(row), []).append(row)
+    index = _side_rows(history)
     markets = {**{key: _blank(key) for key in PROP_MARKETS}, **{key: _blank(key) for key in GAME_MARKETS}}
     for row in history['observations']:
         bucket = markets.setdefault(row['market'], _blank(row['market']))
         bucket['savedPrices'] += 1
+    now = _now()
     for card in history['cards']:
         bucket = markets.setdefault(card['market'], _blank(card['market']))
         bucket['cards'] += 1
         outcome = _card_outcome(card)
-        side_rows = closes.get((card['book'], card['eventId'], card['market'], card['player'], outcome), [])
-        later = [row for row in side_rows if row['at'] > card['at']]
+        later, kickoff = _find_later(history, index, card, outcome)
+        if later:
+            bucket['laterCount'] += 1
         close = later[-1] if later else None
-        result = results.get((card['eventId'], card['market'], card['player'], card['side']))
+        started = kickoff is not None and kickoff <= now
+        if close is not None and card.get('decimal') and close.get('line') == card.get('line'):
+            # The newest later price, whatever its age. Not a close unless it is
+            # within CLOSE_MAX_MINUTES of kickoff; see clvCount below.
+            opened = _implied(card['decimal'])
+            latest = _implied(close['decimal'])
+            if opened is not None and latest is not None:
+                bucket['laterClvSum'] = (bucket['laterClvSum'] or 0) + (opened - latest)
+                bucket['laterClvCount'] += 1
+        if close is not None and started and card.get('decimal'):
+            gap = (kickoff - _parse_time(close['at'])).total_seconds() / 60.0
+            if gap > CLOSE_MAX_MINUTES:
+                bucket['staleClose'] += 1
+            elif close.get('line') != card.get('line'):
+                bucket['clvLineMoved'] += 1
+            else:
+                opened = _implied(card['decimal'])
+                closed = _implied(close['decimal'])
+                if opened is not None and closed is not None:
+                    bucket['clvSum'] = (bucket['clvSum'] or 0) + (opened - closed)
+                    bucket['clvCount'] += 1
+        result = results.get((card['eventId'], card['market'], card['player'], card['side'], card.get('line')))
+        if result is None:
+            result = results.get((card['eventId'], card['market'], card['player'], card['side']))
         if result not in ('hit', 'miss', 'push'):
             continue
         bucket['graded'] += 1
@@ -437,12 +574,6 @@ def build_grade(history, results=None):
         elif result == 'push':
             bucket['pushes'] += 1
         bucket['chanceSum'] = (bucket['chanceSum'] or 0) + card['chance']
-        if close is not None and card.get('decimal'):
-            opened = _implied(card['decimal'])
-            closed = _implied(close['decimal'])
-            if opened is not None and closed is not None:
-                bucket['clvSum'] = (bucket['clvSum'] or 0) + (opened - closed)
-                bucket['clvCount'] += 1
     prop_closes = sum(1 for row in history['closes'] if str(row['market']).startswith('player_'))
     return {
         'schema': GRADE_SCHEMA,
@@ -459,6 +590,92 @@ def build_grade(history, results=None):
     }
 
 
+def _final_scores(games):
+    """(season, week, away, home) -> (home score, away score) from rows with scores."""
+    found = {}
+    for source in games:
+        for row in source or []:
+            try:
+                key = (int(row['season']), int(row['week']), _normal_team(row['away']), _normal_team(row['home']))
+                home, away = row.get('homeScore'), row.get('awayScore')
+            except (KeyError, TypeError, ValueError):
+                continue
+            if home is None or away is None:
+                continue
+            found.setdefault(key, (home, away))
+    return found
+
+
+def _stat_lookup(payload):
+    """(lowercase name, season, week) -> {team, stats} from the player box scores."""
+    keys = (payload or {}).get('statKeys') or []
+    found = {}
+    for row in (payload or {}).get('rows') or []:
+        if row.get('seasonType') not in (None, 'REG'):
+            continue
+        stats = row.get('stats') or []
+        key = (str(row.get('name') or '').strip().lower(), row.get('season'), row.get('week'))
+        found.setdefault(key, []).append({
+            'team': _normal_team(row.get('team')),
+            'stats': {name: stats[i] for i, name in enumerate(keys) if i < len(stats)},
+        })
+    return found
+
+
+def _settle(side, line, value):
+    if line is None or value is None:
+        return None
+    if abs(value - line) <= 1e-9:
+        return 'push'
+    over = value > line
+    return 'hit' if over == (side == 'over') else 'miss'
+
+
+def card_results(history, games=(), player_stats=None):
+    """Hit, miss or push for each card whose game is final. Anything else is left out.
+
+    [games] is a list of row lists with season, week, away, home, homeScore
+    and awayScore (assets/closing-lines.json and assets/nfl-history.json).
+    A prop is settled only from a box-score row for that player, that week and
+    one of the game's two teams. A name that matches no row stays unavailable.
+    """
+    scores = _final_scores(games)
+    lookup = None
+    results = {}
+    for card in history['cards']:
+        parts = _event_parts(card.get('eventId'))
+        if not parts:
+            continue
+        season, week, away, home = parts
+        side, line, market = card['side'], card.get('line'), card['market']
+        result = None
+        if market in GAME_MARKETS:
+            final = scores.get((season, week, away, home))
+            if final is None:
+                continue
+            home_score, away_score = final
+            if market == 'totals':
+                result = _settle(side, line, home_score + away_score)
+            elif market == 'h2h':
+                margin = (home_score - away_score) * (1 if side == 'home' else -1)
+                result = 'push' if margin == 0 else 'hit' if margin > 0 else 'miss'
+            elif line is not None:
+                margin = (home_score - away_score) * (1 if side == 'home' else -1) + line
+                result = 'push' if abs(margin) <= 1e-9 else 'hit' if margin > 0 else 'miss'
+        elif market in PROP_STATS and player_stats is not None:
+            if lookup is None:
+                lookup = _stat_lookup(player_stats)
+            rows = [
+                row for row in lookup.get((card['player'].strip().lower(), season, week), [])
+                if row['team'] in (away, home)
+            ]
+            if len(rows) == 1:
+                result = _settle(side, line, rows[0]['stats'].get(PROP_STATS[market]))
+        if result is not None:
+            results[(card['eventId'], market, card['player'], side, line)] = result
+    return results
+
+
 def _blank(market):
     return {
         'market': market,
@@ -471,6 +688,11 @@ def _blank(market):
         'chanceSum': None,
         'clvSum': None,
         'clvCount': 0,
+        'laterCount': 0,
+        'laterClvSum': None,
+        'laterClvCount': 0,
+        'clvLineMoved': 0,
+        'staleClose': 0,
     }
 
 
@@ -1062,6 +1284,9 @@ def main(argv):
     parser.add_argument('--coverage', default='assets/book-price-coverage.json')
     parser.add_argument('--roster', default='assets/nfl-player-stats.json')
     parser.add_argument('--schedule', default='backend/data/games.csv')
+    parser.add_argument('--cards', help="Coach's suggestion log; each row is saved as a card.")
+    parser.add_argument('--results', action='append', default=[], help='JSON with a games list and final scores. May repeat.')
+    parser.add_argument('--player-stats', help='Player box scores, used to settle prop cards.')
     args = parser.parse_args(argv)
     history = load_history(args.history)
     snapshot = None
@@ -1106,9 +1331,22 @@ def main(argv):
             if not pushed:
                 record_source(history, 'book-props-worker', 'unavailable', 'the private store was not accepted')
     refresh_derived(history)
-    if args.grade or args.scrape or args.dense or args.snapshot or args.snapshot_url:
+    results = None
+    if args.cards and Path(args.cards).exists():
+        ingest_cards(history, (json.loads(Path(args.cards).read_text()) or {}).get('rows'))
+        games = [
+            (json.loads(Path(path).read_text(encoding='utf-8-sig')) or {}).get('games') or []
+            for path in args.results if Path(path).exists()
+        ]
+        stats = None
+        if args.player_stats and Path(args.player_stats).exists() and any(
+            card['market'] in PROP_STATS for card in history['cards']
+        ):
+            stats = json.loads(Path(args.player_stats).read_text())
+        results = card_results(history, games, stats)
+    if args.grade or args.scrape or args.dense or args.snapshot or args.snapshot_url or args.cards:
         save_json(args.history, history)
-        save_json(args.grade_output, build_grade(history))
+        save_json(args.grade_output, build_grade(history, results))
         save_json(args.moves_output, line_timing.moves_document(history))
     return 0
 

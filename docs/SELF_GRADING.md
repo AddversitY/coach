@@ -20,6 +20,10 @@ GitHub Actions runs this every 30 minutes (`.github/workflows/price-history.yml`
 
 A card is a chance and a side saved before kickoff, next to the price that was on the card. After the game, the grade is the result (hit, miss or push) and the closing-line value: the card's implied probability minus the closing implied probability, for the same book and side. A push is not a hit. A card without a result, or without a later close, is not graded.
 
+Cards come from Coach's suggestion log (`assets/suggestion-log.json`): every row saved there, with its chance, side, book, line and price, becomes a card in `assets/price-history.json` the next time the price job runs (`tools/price_history.py --cards`). Before December 5, 2026 nothing saved a card, so every market read 0 cards, 0 graded and 0 CLV however many prices were saved. A card finds its later prices by the two teams and the kickoff, because the saved prices carry an Odds API hash id and the card carries the nflverse id.
+
+Each market in `assets/self-grade.json` reports, for its cards: `laterCount` (a later saved price exists), `clvCount` and `clvSum` (the card against the close, which is the last saved price before kickoff, at the same line, saved no more than 180 minutes before kickoff), `clvLineMoved` (the close was at another line, so it is not scored), `staleClose` (the last saved price was older than 180 minutes, so there is no close) and `laterClvCount` and `laterClvSum` (the card against the newest later price, whatever its age). CLV needs a later price and a started game, not a result. `graded`, `hits` and `pushes` need the final score, from `assets/closing-lines.json` and `assets/nfl-history.json`, or for a prop one matching box score in `assets/nfl-player-stats.json`. A prop whose box score is not in that file stays ungraded.
+
 `assets/self-grade.json` is the count by market. The chat reads it. "How good is Coach at receiving yards props?" answers from that file. With no graded receiving-yards card, the answer says the report is unavailable.
 
 ## Walk-forward hook
@@ -41,3 +45,11 @@ A call is skipped when the remaining-credit header is missing, when remaining cr
 ## What the chat says
 
 `assets/line-moves.json` is the movement card: open to close, the last 3 hours, a move through 3 or 7 on a spread, Pinnacle against the other books, and a fast move when three or more books move the same way inside 20 minutes. A public betting percentage is not in any free source this app is allowed to use, so a move against the public stays unavailable. The file saved on November 21, 2026 has one timestamp per price, so no move has been measured yet. Asking how the line moved says that. A game answer stays quiet until two prices exist. The sentence, once a move is measured, is a comparison. An example is "The line moved from -3 to -4.5 in the last 3 hours." It is not a pick. The served chance stays version 2. See `docs/MATCHUPS.md`.
+
+## Closing lines and the accuracy scorecard
+
+`assets/closing-lines.json` is the official nflverse close (line and prices) for every completed regular-season game since 2015. It was written once on November 21, 2026 and nothing refreshed it, so Weeks 11 to 13 were missing. `tools/closing_lines.py` now refreshes it in the price-history workflow, before the scorecard, and rewrites the file only when a game changed. If the download fails the saved file stays.
+
+The accuracy scorecard (`tools/accuracy_scorecard.py`) takes each game's close from, best first: nflverse (`closeSource: nflverse`), then Coach's own saved book prices (`closeSource: saved-pre-kickoff-snapshot`), used only when the last saved price was at most 180 minutes before kickoff. A market with neither stays unavailable. Saved prices with no week label (the Odds API rows) are placed by team and Eastern date from the schedule; before that fix they were dropped, and the saved price the scorecard did use for Weeks 11 and 12 was a copy of the published snapshot taken 3 to 11 days before kickoff, which is not a close. `fallbackCloses` in the closing-lines file keeps the saved-price stand-ins after those prices age out, and `coverage` counts each week's markets by source.
+
+Game chances are Coach's Line version 2 worked out from the close after the game, and its calibration was fit through November 30, so weeks before that are partly in-sample. This compares chances with the close. It is not a pick.
