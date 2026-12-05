@@ -130,9 +130,8 @@ Future<EloRatings> loadBundledEloRatings() async {
   // Backups stepping in (tools/backup_watch.py). Missing or broken stays out.
   try {
     final watch = jsonDecode(
-      (await rootBundle.loadString(
-        'assets/backup-watch.json',
-      )).replaceFirst('\uFEFF', ''),
+      (await rootBundle.loadString('assets/backup-watch.json'))
+          .replaceFirst('\uFEFF', ''),
     );
     if (watch is Map && watch['current'] is List) {
       merged['backupWatch'] = watch['current'];
@@ -161,6 +160,20 @@ Future<UsageBook> loadBundledPropUsage() async {
   final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));
   if (decoded is! Map) return UsageBook.fromJson(const {});
   return UsageBook.fromJson(Map<String, dynamic>.from(decoded));
+}
+
+/// Weekly Out list. An unreadable file is an empty list, which leaves
+/// the injury part of playing time unused.
+Future<List<List<dynamic>>> loadBundledOuts() async {
+  final json = await rootBundle.loadString('assets/nfl-outs.json');
+  final decoded = jsonDecode(json.replaceFirst('\uFEFF', ''));
+  if (decoded is! Map) return const [];
+  final rows = decoded['outs'];
+  if (rows is! List) return const [];
+  return [
+    for (final row in rows)
+      if (row is List) List<dynamic>.from(row),
+  ];
 }
 
 List<HistoricalGame> _decodeHistory(String json) {

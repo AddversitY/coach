@@ -339,6 +339,10 @@ PropProjection? projectProp({
   double? closingSpread,
   double? closingTotal,
   double? marketWeight,
+
+  /// Multiplier from earlier playing time. 1 leaves the current path.
+  double playingTimeFactor = 1,
+  String playingTimeDetail = '',
 }) {
   final cut = _Cut(season: beforeSeason, week: beforeWeek, date: beforeDate);
   final games = index.byPlayer[playerId];
@@ -554,6 +558,16 @@ PropProjection? projectProp({
         )
       : null;
   final sd = _spread(values, positionSd ?? _sdPrior(metric), _sdFloor(metric));
+  var playingDelta = 0.0;
+  var playingDetail = '';
+  if (playingTimeFactor.isFinite && playingTimeFactor > 0) {
+    if ((playingTimeFactor - 1).abs() >= 0.01) {
+      final next = mean * playingTimeFactor;
+      playingDelta = next - mean;
+      mean = next;
+    }
+    playingDetail = playingTimeDetail;
+  }
   final positionZero = tune.zeroInflated && metric == 'receptions'
       ? spreads?.zeroRate(
           position: position,
@@ -667,6 +681,12 @@ PropProjection? projectProp({
         delta: matesDelta,
       ),
       PropFactor(label: 'Matchup', detail: matchupDetail, delta: matchupDelta),
+      if (playingDetail.isNotEmpty)
+        PropFactor(
+          label: 'Playing time',
+          detail: playingDetail,
+          delta: playingDelta,
+        ),
       if (scriptVolumeDelta.abs() > 1e-9)
         PropFactor(
           label: 'Game script',

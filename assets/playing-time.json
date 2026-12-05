@@ -1,0 +1,48 @@
+{
+  "playingTimeAdopted": true,
+  "rule": "Closer on Brier, log loss, and projection error in both 2025 and 2026. 2024 is context. This is a comparison, not a pick.",
+  "seasons": {
+    "2024": {
+      "current": {
+        "games": 6996,
+        "brier": 0.234314,
+        "logLoss": 0.661476,
+        "projectionError": 0.855433
+      },
+      "playingTime": {
+        "games": 6996,
+        "brier": 0.233493,
+        "logLoss": 0.659812,
+        "projectionError": 0.852838
+      }
+    },
+    "2025": {
+      "current": {
+        "games": 6924,
+        "brier": 0.228907,
+        "logLoss": 0.650183,
+        "projectionError": 0.832633
+      },
+      "playingTime": {
+        "games": 6924,
+        "brier": 0.227784,
+        "logLoss": 0.647891,
+        "projectionError": 0.82871
+      }
+    },
+    "2026": {
+      "current": {
+        "games": 4722,
+        "brier": 0.235085,
+        "logLoss": 0.662898,
+        "projectionError": 0.855433
+      },
+      "playingTime": {
+        "games": 4722,
+        "brier": 0.234517,
+        "logLoss": 0.661737,
+        "projectionError": 0.854062
+      }
+    }
+  }
+}

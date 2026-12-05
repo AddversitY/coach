@@ -11,7 +11,10 @@ import '../domain/matchup.dart';
 import '../domain/nfl_teams.dart';
 import '../domain/odds.dart';
 import '../domain/parlay_value.dart';
+import '../domain/player_stats.dart';
 import '../domain/injury_report.dart';
+import '../data/nfl_assets.dart';
+import '../domain/playing_time.dart';
 import '../domain/prop_chance.dart';
 import '../domain/prop_history.dart';
 import '../domain/prop_evidence.dart';
@@ -90,9 +93,182 @@ class PropPricingMemo {
   ScriptBook? scripts;
 
   /// Filled when the app loads the derived share file. Unused while
-  /// [shareUsageAdopted] is off.
+  /// [shareUsageAdopted] is off. Also used by the playing-time layer
+  /// when [playingTimeAdopted] is on.
   static UsageBook? usage;
+
+  /// Pregame Out list from `assets/nfl-outs.json`. Null until it loads.
+  static List<List<dynamic>>? outs;
+
+  PlayingTimeBook? playingTime;
 }
+
+/// Loads snap and route shares and the Out list when the flag is on.
+/// A missing file leaves the card on the current projection.
+Future<void> loadPlayingTimeInputs() async {
+  if (!playingTimeAdopted) return;
+  try {
+    PropPricingMemo.usage ??= await loadBundledPropUsage();
+  } catch (_) {}
+  try {
+    PropPricingMemo.outs ??= await loadBundledOuts();
+  } catch (_) {}
+}
+
+PlayingTimeBook? _playingTimeBook(
+  PropPricingMemo cache,
+  List<PlayerGame> games, {
+  PlayingTimeBook? override,
+}) {
+  if (override != null) return override;
+  final cached = cache.playingTime;
+  if (cached != null) return cached;
+  final shares = PropPricingMemo.usage;
+  final listed = PropPricingMemo.outs;
+  if (shares == null || listed == null) return null;
+  return cache.playingTime = PlayingTimeBook.build(
+    games: games,
+    shares: shares,
+    outs: listed,
+  );
+}
+
+({double factor, String detail}) _playingTimeAdjustment({
+  required bool adopted,
+  required PlayingTimeBook? book,
+  required List<PlayerGame> games,
+  required String playerId,
+  required String metric,
+  required String team,
+  required String position,
+  required DateTime kickoff,
+}) {
+  if (!adopted) return (factor: 1, detail: '');
+  if (book == null) {
+    return (
+      factor: 1,
+      detail: 'Snap share and route share are unavailable. The projection stays on recent target or carry share.',
+    );
+  }
+  final stamp = playingTimeWeek(games: games, team: team, kickoff: kickoff);
+  if (stamp == null) {
+    return (
+      factor: 1,
+      detail:
+          'Playing time is unavailable. The projection stays on recent usage.',
+    );
+  }
+  final move = book.move(
+    playerId: playerId,
+    metric: metric,
+    team: team,
+    position: position,
+    season: stamp.$1,
+    week: stamp.$2,
+  );
+  return (factor: move.factor, detail: move.detail);
+}
+
+/// Sentence Coach adds when the flag is on. Null when the flag is off,
+/// so the answer stays on the current path. Missing inputs say
+/// unavailable and do not invent a number.
+String? playingTimeAnswer({
+  required bool adopted,
+  required PlayerStatsDataset data,
+  required String playerId,
+  required String metric,
+  required String team,
+  required String position,
+  required String opponent,
+  required DateTime kickoff,
+  double? line,
+  String sideWord = 'over',
+  UsageBook? shares,
+  List<List<dynamic>>? outs,
+  List<HistoricalGame> scores = const [],
+}) {
+  if (!adopted) return null;
+  const supported = {
+    'passing_yards',
+    'rushing_yards',
+    'receiving_yards',
+    'receptions',
+  };
+  if (!supported.contains(metric)) return null;
+  if (shares == null || outs == null) {
+    return 'The playing-time projection is unavailable. This is a comparison, not a pick.';
+  }
+  final index = usageIndexFor(data.rows, scores: scores);
+  final book = PlayingTimeBook.build(
+    games: data.rows,
+    shares: shares,
+    outs: outs,
+  );
+  final playing = _playingTimeAdjustment(
+    adopted: true,
+    book: book,
+    games: data.rows,
+    playerId: playerId,
+    metric: metric,
+    team: team,
+    position: position,
+    kickoff: kickoff,
+  );
+  final side = sideWord == 'under' ? LineSide.under : LineSide.over;
+  final pricedLine = line != null && line > 0 ? line : _standInLine(metric);
+  PropProjection? project(double factor, String detail) => projectProp(
+    index: index,
+    playerId: playerId,
+    metric: metric,
+    line: pricedLine,
+    side: side,
+    beforeSeason: 10000,
+    beforeWeek: 1,
+    beforeDate: kickoff,
+    team: team,
+    opponent: opponent,
+    market: 0.5,
+    lognormalYards: metric != 'receptions',
+    tune: servedPropTune,
+    playingTimeFactor: factor,
+    playingTimeDetail: detail,
+  );
+  final current = project(1, '');
+  final adjusted = project(playing.factor, playing.detail);
+  final shown = adjusted ?? current;
+  if (shown == null) {
+    return 'The playing-time projection is unavailable. This is a comparison, not a pick.';
+  }
+  final unit = shown.unit;
+  final adjustedText = _propNumber(shown.mean);
+  final buffer = StringBuffer();
+  if (current == null || (shown.mean - current.mean).abs() < 0.05) {
+    buffer.write('Playing time leaves the projection at $adjustedText $unit.');
+  } else {
+    buffer.write(
+      'Playing time puts the projection at $adjustedText $unit. Recent usage, without that adjustment, is ${_propNumber(current.mean)} $unit.',
+    );
+  }
+  if (line != null && line > 0 && shown.chance != null) {
+    final sideName = side == LineSide.under ? 'under' : 'over';
+    buffer.write(
+      ' At ${line.toStringAsFixed(1)}, the playing-time chance of the $sideName is ${(shown.chance! * 100).toStringAsFixed(1)}%.',
+    );
+  } else if (line != null && line > 0) {
+    buffer.write(' The chance at this line is unavailable.');
+  }
+  buffer.write(' This is a comparison, not a pick.');
+  return buffer.toString();
+}
+
+double _standInLine(String metric) => switch (metric) {
+  'passing_yards' => 200,
+  'rushing_yards' => 40,
+  'receiving_yards' => 40,
+  _ => 3,
+};
+
+String _propNumber(double value) => value.toStringAsFixed(1);
 
 ScriptBook? _scriptsFor(PropPricingMemo cache, List<HistoricalGame> scores) {
   if (!gameScriptMixAdopted &&
@@ -137,6 +313,11 @@ ShownProp showProp({
   InjuryReport? injuries,
   List<HistoricalGame> scores = const [],
   PropPricingMemo? memo,
+
+  /// Overrides [playingTimeAdopted]. Tests use this to show that the
+  /// card follows the flag. Null uses the recorded flag.
+  bool? playingTime,
+  PlayingTimeBook? playingTimeBook,
 }) {
   final cache = memo ?? PropPricingMemo();
   PropWindows? windowsFor(PropCardModel item) {
@@ -180,6 +361,7 @@ ShownProp showProp({
       : now;
   final currentInjuries = hasCurrentInjuries(injuries, asOf) ? injuries : null;
   final outs = _teammateOuts(currentInjuries, windows?.team, card.player);
+  final usePlayingTime = playingTime ?? playingTimeAdopted;
   PropProjection? project(PropCardModel item, double? market) {
     final key = jsonEncode([item.id, market]);
     if (cache.projections.containsKey(key)) return cache.projections[key];
@@ -248,6 +430,20 @@ ShownProp showProp({
       cache.projections[key] = anytime;
       return anytime;
     }
+    final playing = _playingTimeAdjustment(
+      adopted: usePlayingTime,
+      book: _playingTimeBook(
+        cache,
+        players.data.rows,
+        override: playingTimeBook,
+      ),
+      games: players.data.rows,
+      playerId: id,
+      metric: metric,
+      team: looked?.team ?? '',
+      position: looked?.position ?? '',
+      kickoff: cutoff,
+    );
     final projection = projectProp(
       index: usage,
       playerId: id,
@@ -281,6 +477,8 @@ ShownProp showProp({
       closingSpread: tune.scriptMix || tune.scriptVolume ? itemSpread : null,
       closingTotal: tune.scriptMix || tune.scriptVolume ? itemTotal : null,
       marketWeight: propModelWeight,
+      playingTimeFactor: playing.factor,
+      playingTimeDetail: playing.detail,
     );
     cache.projections[key] = projection;
     return projection;

@@ -84,6 +84,10 @@ class _ParlaysScreenState extends State<ParlaysScreen> {
       } catch (_) {}
     }
     try {
+      await loadPlayingTimeInputs();
+      if (mounted) setState(() {});
+    } catch (_) {}
+    try {
       final context = await (widget.loadMatchup ?? loadBundledMatchup)();
       if (!mounted) return;
       setState(() => matchup = context);

@@ -32,6 +32,7 @@ import '../domain/market_question.dart';
 import '../domain/nfl_teams.dart';
 import '../domain/play_units.dart';
 import '../domain/player_stats.dart';
+import '../domain/playing_time.dart';
 import '../domain/line_movement.dart';
 import '../domain/price_history.dart';
 import '../domain/prop_line_shop.dart';
@@ -49,6 +50,7 @@ import 'bet_ideas_view.dart';
 import 'briefing_view.dart';
 import 'market_answer_view.dart';
 import 'prop_depth_view.dart';
+import 'prop_pricing.dart';
 import 'trends_view.dart';
 
 const _sourceLabels = {
@@ -285,7 +287,12 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
     final extra = forecastNote(
       [
         for (final row in telemetry?.observations ?? const [])
-          {'kind': row.kind, 'eventId': row.eventId, 'value': row.value, 'observedAt': row.observedAt.toIso8601String()},
+          {
+            'kind': row.kind,
+            'eventId': row.eventId,
+            'value': row.value,
+            'observedAt': row.observedAt.toIso8601String(),
+          },
       ],
       question,
       eventId: conversation.event?.id,
@@ -399,6 +406,11 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
         usage = await loadBundledUsage();
       } catch (_) {
         usage = null;
+      }
+      try {
+        await loadPlayingTimeInputs();
+      } catch (_) {
+        // A missing file leaves the answer on the current projection.
       }
       if (prices != null && api != null) {
         prices = mergeLiveBookPrices(prices, await api!.loggedOutBookPrices());
@@ -1094,6 +1106,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       );
       if (note != null) answer = answer.withAddedText(note);
     }
+    if (askedBrief == null) answer = _withPlayingTime(answer, resolved);
     final turn =
         _Turn(displayQuestion ?? question, answer, at, researchQuery: resolved)
           ..analysis = result
@@ -1552,7 +1565,8 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       visual.remove('priceComparison');
       visual['historyOnlyNotice'] = 'Recorded history retained. The live assessment and saved-price comparison are withdrawn until refreshed.';
     }
-    final shown = turn.invalidation ??
+    final shown =
+        turn.invalidation ??
         turn.liveNotice ??
         (turn.lockedEvidence
             ? a.text
@@ -1564,10 +1578,11 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       for (final row in bookPrices?.prices ?? const <SavedBookPrice>[])
         row.player,
     };
-    final shopSentence = asksPropComparison(
-      turn.question,
-      hasPlayer: namedPlayer(turn.question, shopNames) != null,
-    )
+    final shopSentence =
+        asksPropComparison(
+          turn.question,
+          hasPlayer: namedPlayer(turn.question, shopNames) != null,
+        )
         ? bestPriceVsOtherBooksSentence(
             prices: bookPrices?.prices ?? const [],
             question: turn.question,
@@ -1583,10 +1598,14 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
         (turn.brief?.text.contains('its other lines') ?? false);
     final workerSaidSameLineOnly =
         shown.contains('A different line is not treated as the same chance') ||
-        (turn.brief?.text.contains('A different line is not treated as the same chance') ?? false);
+        (turn.brief?.text.contains(
+              'A different line is not treated as the same chance',
+            ) ??
+            false);
     final localFoundAnotherLine =
         shopSentence != null &&
-        (shopSentence.contains('at other lines') || shopSentence.contains('its other lines'));
+        (shopSentence.contains('at other lines') ||
+            shopSentence.contains('its other lines'));
     final slowSentence = slowBookText(
       slowBook,
       turn.question,
@@ -1594,15 +1613,18 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       home: turn.game?.event.home,
       away: turn.game?.event.away,
     );
-    final slow = slowSentence != null &&
+    final slow =
+        slowSentence != null &&
             !shown.contains("hasn't moved yet") &&
             !(turn.brief?.text.contains("hasn't moved yet") ?? false)
         ? slowSentence
         : null;
-    final shop = shopSentence != null &&
+    final shop =
+        shopSentence != null &&
             !alreadyCompared &&
             (!shown.contains('Best price vs other books') &&
-                    !(turn.brief?.text.contains('Best price vs other books') ?? false) ||
+                    !(turn.brief?.text.contains('Best price vs other books') ??
+                        false) ||
                 (workerSaidSameLineOnly && localFoundAnotherLine))
         ? shopSentence
         : null;
@@ -1696,10 +1718,7 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
               turn.invalidation != null ||
               turn.game!.raw['decision'] is! Map)
             if (turn.brief != null) BriefingView(brief: turn.brief!),
-          SelectableText(
-            shown,
-            style: CoachType.body,
-          ),
+          SelectableText(shown, style: CoachType.body),
           if (shop != null)
             Padding(
               padding: const EdgeInsets.only(top: 12),
@@ -1865,6 +1884,67 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
       : report['bookId'] == null
       ? null
       : [report['bookId'] as String];
+
+  CoachAnswer _withPlayingTime(CoachAnswer answer, String question) {
+    if (!playingTimeAdopted) return answer;
+    const quiet = {
+      CoachIntent.clarify,
+      CoachIntent.challenge,
+      CoachIntent.changes,
+      CoachIntent.history,
+      CoachIntent.live,
+      CoachIntent.evaluation,
+      CoachIntent.players,
+    };
+    if (quiet.contains(answer.intent)) return answer;
+    final player = answer.player;
+    final id = player?.id ?? session.playerId;
+    final metric = player != null ? answer.metric : session.metric;
+    final rows = data?.rows;
+    if (id == null || metric == null || rows == null) return answer;
+    PlayerGame? latest;
+    for (final row in rows) {
+      if (row.playerId != id) continue;
+      if (latest == null ||
+          row.season > latest.season ||
+          (row.season == latest.season && row.week >= latest.week)) {
+        latest = row;
+      }
+    }
+    if (latest == null) return answer;
+    try {
+      var opponent = latest.opponent;
+      final event = answer.event;
+      if (event != null) {
+        final club = canonicalTeam(latest.team);
+        if (club == canonicalTeam(event.home)) opponent = event.away;
+        if (club == canonicalTeam(event.away)) opponent = event.home;
+      }
+      final note = playingTimeAnswer(
+        adopted: true,
+        data: data!,
+        playerId: id,
+        metric: metric.key,
+        team: latest.team,
+        position: latest.position,
+        opponent: opponent,
+        kickoff: event?.startsAt ?? now,
+        line: answer.line ?? session.line,
+        sideWord: RegExp(r'\bunder\b', caseSensitive: false).hasMatch(question)
+            ? 'under'
+            : 'over',
+        shares: PropPricingMemo.usage,
+        outs: PropPricingMemo.outs,
+        scores: analysisScores ?? const [],
+      );
+      if (note == null || note.isEmpty) return answer;
+      return answer.withAddedText(note);
+    } catch (_) {
+      return answer.withAddedText(
+        'The playing-time projection is unavailable. This is a comparison, not a pick.',
+      );
+    }
+  }
 
   String _bookQuery(_Turn turn, List<String>? ids) {
     final game = turn.game!;
@@ -3588,7 +3668,8 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
                 };
                 if (row.kind == 'injury') {
                   final extra = usageContextText(usageReport, 'injury');
-                  if (extra != null && !detail.contains('does not change the chance')) {
+                  if (extra != null &&
+                      !detail.contains('does not change the chance')) {
                     detail = '$detail\n$extra';
                   }
                 }

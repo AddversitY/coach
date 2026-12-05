@@ -77,6 +77,7 @@ class _PropsScreenState extends State<PropsScreen> {
     matchup = _loadMatchup();
     facts = _loadFacts();
     _loadScores();
+    _loadPlayingTime();
     final market = widget.focusMarket;
     if (market != null) filter = PropFilter(market: market);
     _restoreFilter();
@@ -116,6 +117,15 @@ class _PropsScreenState extends State<PropsScreen> {
       return await (widget.loadMatchup ?? loadBundledMatchup)();
     } catch (_) {
       return null;
+    }
+  }
+
+  Future<void> _loadPlayingTime() async {
+    try {
+      await loadPlayingTimeInputs();
+      if (mounted) setState(() {});
+    } catch (_) {
+      // A missing file leaves the card on the current projection.
     }
   }
 

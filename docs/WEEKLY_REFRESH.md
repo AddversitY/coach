@@ -21,6 +21,8 @@ Vincent's rule: Coach adjusts its rating of every team and player each week, whe
 
 Walk-forward: Coach's Line, the margin curve, the points Elo and every player rate use only games before the game being rated (see `docs/MODEL.md`, `docs/ELO_RATINGS.md`, `model/player_efficiency.py`). A weekly refit refits the same promoted parameters on one more week. It does not add or promote anything.
 
+After the Out list and the usage shares are rebuilt, the same refit runs the playing-time walk-forward and sets `playingTimeAdopted` from it (`WRITE_PLAYING_TIME=1 flutter test test/playing_time_test.dart --name "records the playing-time flag"`). The flag is on only when playing time is closer on Brier, log loss, and projection error in both 2025 and 2026. If a later week stops winning both seasons, the flag turns off and the prop card goes back to the current projection. See `docs/PLAYING_TIME.md`.
+
 ## The gate still decides
 
 `tools/feature_gate.py` now re-runs every week. If a feature's status (promoted or rejected) would change, the job stops with an error and saves nothing, so a person reads the result first. On Dec 5 the promoted list was unchanged: only `travel_zones`. Player efficiency, injury, rest (other than travel zones) and weather features stay rejected and have zero weight in the served chance. They are still computed every week and shown with a wider band when one is missing.
