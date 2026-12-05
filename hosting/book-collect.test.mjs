@@ -90,8 +90,65 @@ test('field goals and kicking points are collected when a book posts them', () =
   assert.equal(kickerKind('Field Goals Made'), 'player_field_goals');
   assert.equal(kickerKind('Field Goals'), 'player_field_goals');
   assert.equal(kickerKind('Kicking'), 'player_kicking_points');
+  assert.equal(kickerKind('Total Successful Field Goals by the Player - Including Overtime'), 'player_field_goals');
+  assert.equal(kickerKind('Total Kicking points by the Player - Including Overtime'), 'player_kicking_points');
+  assert.equal(kickerKind('Total Successful Field Goals - Including Overtime'), null);
   assert.equal(kickerKind('Longest Field Goal'), null);
   assert.equal(kickerKind('Passing Yards'), null);
+});
+
+test('betrivers field-goal game totals are not stored as nameless player props', () => {
+  const side = (label, odds, line, participant) => ({englishLabel: label, participant, odds, line, status: 'OPEN'});
+  const offer = (label, outcomes) => ({eventId: 1028824942, criterion: {englishLabel: label}, outcomes});
+  const rows = parseKambiEvent({
+    events: [{id: 1028824942, start: '2026-12-06T18:00:00Z', awayName: 'DET Lions', homeName: 'ATL Falcons'}],
+    betOffers: [
+      offer('Total Passing Yards by the Player - Including Overtime', [
+        side('Over', 1910, 242500, 'Jared Goff'),
+        side('Under', 1910, 242500, 'Jared Goff'),
+      ]),
+      offer('Total Successful Field Goals - Including Overtime', [
+        side('Over', 1500, 2500),
+        side('Under', 2350, 2500),
+      ]),
+      offer('Total Successful Field Goals by the Player - Including Overtime', [
+        side('Over', 1830, 1500, 'Jake Bates'),
+        side('Under', 1910, 1500, 'Jake Bates'),
+      ]),
+      offer('Total Successful Field Goals by the Player - Including Overtime', [
+        side('Over', 2070, 1500, 'Jake Moody'),
+      ]),
+      offer('Total Successful Field Goals by the Player - Including Overtime', [
+        side('Over', 1830, 1500, ''),
+        side('Under', 1910, 1500, ''),
+      ]),
+      offer('Total Kicking points by the Player - Including Overtime', [
+        side('Over', 2050, 8500, 'Jake Bates'),
+        side('Under', 1760, 8500, 'Jake Bates'),
+      ]),
+      offer('Total Kicking points by the Player - Including Overtime', [
+        side('Over', 1930, 6500),
+        side('Under', 1870, 6500),
+      ]),
+      offer('Total Successful Field Goals by the Player - First Half', [
+        side('Over', 1450, 500, 'Jake Moody'),
+        side('Under', 2500, 500, 'Jake Moody'),
+      ]),
+    ],
+  }, NOW);
+  const kickers = rows.filter(row => row.market === 'player_field_goals' || row.market === 'player_kicking_points');
+  assert.equal(kickers.length, 4);
+  assert.deepEqual(kickers.map(row => `${row.market}:${row.player}:${row.outcome}:${row.line}`).sort(), [
+    'player_field_goals:Jake Bates:Over:1.5',
+    'player_field_goals:Jake Bates:Under:1.5',
+    'player_kicking_points:Jake Bates:Over:8.5',
+    'player_kicking_points:Jake Bates:Under:8.5',
+  ]);
+  assert.equal(kickers.every(row => row.player.trim()), true);
+  assert.equal(rows.some(row => row.market === 'player_field_goals' && row.line === 2.5), false);
+  assert.equal(rows.some(row => row.player === ''), false);
+  assert.equal(rows.filter(row => row.market === 'player_pass_yds').length, 2);
+  assert.equal(rows.find(row => row.market === 'player_pass_yds').player, 'Jared Goff');
 });
 
 test('fanduel asks for the kicking tab', async () => {

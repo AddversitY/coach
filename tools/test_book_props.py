@@ -237,7 +237,90 @@ class BookPropTests(unittest.TestCase):
         self.assertEqual(kicker_kind('Field Goals Made'), 'player_field_goals')
         self.assertEqual(kicker_kind('Field Goals'), 'player_field_goals')
         self.assertEqual(kicker_kind('Kicking'), 'player_kicking_points')
+        self.assertEqual(kicker_kind('Total Successful Field Goals by the Player - Including Overtime'), 'player_field_goals')
+        self.assertEqual(kicker_kind('Total Kicking points by the Player - Including Overtime'), 'player_kicking_points')
+        self.assertIsNone(kicker_kind('Total Successful Field Goals - Including Overtime'))
         self.assertIsNone(kicker_kind('Longest Field Goal'))
+
+    def test_betrivers_field_goal_game_totals_are_not_nameless_player_props(self):
+        import book_props
+
+        def side(label, odds, line, participant=None):
+            row = {'englishLabel': label, 'odds': odds, 'line': line, 'status': 'OPEN'}
+            if participant is not None:
+                row['participant'] = participant
+            return row
+
+        def offer(label, outcomes):
+            return {'eventId': 1028824942, 'criterion': {'englishLabel': label}, 'outcomes': outcomes}
+
+        payload = {
+            'events': [{
+                'id': 1028824942,
+                'start': '2026-12-06T18:00:00Z',
+                'awayName': 'DET Lions',
+                'homeName': 'ATL Falcons',
+                'state': 'NOT_STARTED',
+            }],
+            'betOffers': [
+                offer('Total Points - Including Overtime', [
+                    {'type': 'OT_OVER', 'line': 44500, 'odds': 1910, 'status': 'OPEN'},
+                    {'type': 'OT_UNDER', 'line': 44500, 'odds': 1910, 'status': 'OPEN'},
+                ]),
+                offer('Moneyline - Including Overtime', [
+                    {'participant': 'ATL Falcons', 'odds': 1600, 'status': 'OPEN'},
+                    {'participant': 'DET Lions', 'odds': 2450, 'status': 'OPEN'},
+                ]),
+                offer('Total Passing Yards by the Player - Including Overtime', [
+                    side('Over', 1910, 242500, 'Jared Goff'),
+                    side('Under', 1910, 242500, 'Jared Goff'),
+                ]),
+                offer('Total Successful Field Goals - Including Overtime', [
+                    side('Over', 1500, 2500),
+                    side('Under', 2350, 2500),
+                ]),
+                offer('Total Successful Field Goals by the Player - Including Overtime', [
+                    side('Over', 1830, 1500, 'Jake Bates'),
+                    side('Under', 1910, 1500, 'Jake Bates'),
+                ]),
+                offer('Total Successful Field Goals by the Player - Including Overtime', [
+                    side('Over', 2070, 1500, 'Jake Moody'),
+                ]),
+                offer('Total Successful Field Goals by the Player - Including Overtime', [
+                    side('Over', 1830, 1500, ''),
+                    side('Under', 1910, 1500, ''),
+                ]),
+                offer('Total Kicking points by the Player - Including Overtime', [
+                    side('Over', 2050, 8500, 'Jake Bates'),
+                    side('Under', 1760, 8500, 'Jake Bates'),
+                ]),
+                offer('Total Kicking points by the Player - Including Overtime', [
+                    side('Over', 1930, 6500),
+                    side('Under', 1870, 6500),
+                ]),
+                offer('Total Successful Field Goals by the Player - First Half', [
+                    side('Over', 1450, 500, 'Jake Moody'),
+                    side('Under', 2500, 500, 'Jake Moody'),
+                ]),
+            ],
+        }
+        rows = parse_kambi_event(payload, NOW)
+        kickers = [row for row in rows if row['market'] in ('player_field_goals', 'player_kicking_points')]
+        self.assertEqual(len(kickers), 4)
+        self.assertEqual(sorted(f"{row['market']}:{row['player']}:{row['outcome']}:{row['line']}" for row in kickers), [
+            'player_field_goals:Jake Bates:Over:1.5',
+            'player_field_goals:Jake Bates:Under:1.5',
+            'player_kicking_points:Jake Bates:Over:8.5',
+            'player_kicking_points:Jake Bates:Under:8.5',
+        ])
+        self.assertTrue(all(row['player'].strip() for row in kickers))
+        self.assertFalse(any(row['market'] == 'player_field_goals' and row['line'] == 2.5 for row in rows))
+        self.assertFalse(any(row['player'] == '' for row in rows))
+        self.assertEqual(sum(row['market'] == 'player_pass_yds' for row in rows), 2)
+        games = book_props.parse_kambi_games(payload, NOW)
+        self.assertIn(('totals', 'Over', 44.5), {(row['market'], row['outcome'], row['line']) for row in games})
+        self.assertIn(('h2h', 'Atlanta Falcons'), {(row['market'], row['outcome']) for row in games})
+        self.assertFalse(any(row['market'] in ('player_field_goals', 'player_kicking_points') for row in games))
 
     def test_fanduel_requests_the_kicking_tab(self):
         import book_props

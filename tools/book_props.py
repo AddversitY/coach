@@ -342,8 +342,17 @@ def _checked_recently(history, source, now):
     return False
 
 
+def _named_kicker(name):
+    text = str(name or '').strip()
+    if not _one_player(text):
+        return False
+    return text.lower() not in ('over', 'under', 'yes', 'no')
+
+
 def _row(book, source, event_id, kickoff, away, home, market, outcome, player, line, decimal, now):
     if decimal is None or decimal <= 1 or not outcome or not market:
+        return None
+    if market in ('player_field_goals', 'player_kicking_points') and not _named_kicker(player):
         return None
     return {
         'at': _iso(now),
@@ -605,15 +614,24 @@ def _mentions_yards(text):
 
 
 def kicker_kind(label):
-    """Field goals and kicking points, including a tab or group named only that."""
+    """Field goals and kicking points, including a tab or group named only that.
+
+    A game total such as "Total Successful Field Goals - Including Overtime"
+    is not a kicker. A player prop says "by the player". A tab named only
+    "Field Goals" or "Kicking" stays a player market.
+    """
     lowered = str(label or '').lower()
     if any(word in lowered for word in ('longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th')):
         return None
-    if 'kicking point' in lowered or 'kicker point' in lowered or re.search(r'\bkicking\b', lowered):
+    kicking = 'kicking point' in lowered or 'kicker point' in lowered or re.search(r'\bkicking\b', lowered)
+    field_goals = 'field goals made' in lowered or 'fg made' in lowered or re.search(r'\bfield goals\b', lowered)
+    if not kicking and not field_goals:
+        return None
+    if re.search(r'\btotal\b', lowered) and 'player' not in lowered:
+        return None
+    if kicking:
         return 'player_kicking_points'
-    if 'field goals made' in lowered or 'fg made' in lowered or re.search(r'\bfield goals\b', lowered):
-        return 'player_field_goals'
-    return None
+    return 'player_field_goals'
 
 
 def _fanduel_market(label):

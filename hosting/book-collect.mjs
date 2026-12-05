@@ -57,8 +57,14 @@ function iso(value) {
   const parsed = Date.parse(value || '');
   return Number.isFinite(parsed) ? new Date(parsed).toISOString().replace('.000Z', 'Z') : null;
 }
+function namedKicker(name) {
+  const text = String(name || '').trim();
+  if (!onePlayer(text)) return false;
+  return !['over', 'under', 'yes', 'no'].includes(text.toLowerCase());
+}
 function row(book, eventId, kickoff, away, home, market, outcome, player, line, decimal, now) {
   if (!(decimal > 1) || decimal > 100 || !outcome || !market) return null;
+  if ((market === 'player_field_goals' || market === 'player_kicking_points') && !namedKicker(player)) return null;
   return {at: new Date(now).toISOString(), book, eventId: String(eventId || ''), kickoff, away, home, market, outcome, player: player || '', line, decimal: Math.round(decimal * 1e6) / 1e6};
 }
 /** Every two-sided posted line. One-sided prices are dropped. No line is created. */
@@ -157,9 +163,13 @@ export function parseKambiEvent(payload, now) {
 export function kickerKind(label) {
   const lowered = String(label || '').toLowerCase();
   if (['longest', 'first', 'most', 'milestone', 'quarter', 'half', '1st', '2nd', '3rd', '4th'].some(word => lowered.includes(word))) return null;
-  if (lowered.includes('kicking point') || lowered.includes('kicker point') || /\bkicking\b/.test(lowered)) return 'player_kicking_points';
-  if (lowered.includes('field goals made') || lowered.includes('fg made') || /\bfield goals\b/.test(lowered)) return 'player_field_goals';
-  return null;
+  const kicking = lowered.includes('kicking point') || lowered.includes('kicker point') || /\bkicking\b/.test(lowered);
+  const fieldGoals = lowered.includes('field goals made') || lowered.includes('fg made') || /\bfield goals\b/.test(lowered);
+  if (!kicking && !fieldGoals) return null;
+  // "Total Successful Field Goals - Including Overtime" is the game total.
+  // A kicker prop says "by the player". A tab named only "Field Goals" or "Kicking" stays a player market.
+  if (/\btotal\b/.test(lowered) && !/\bplayer\b/.test(lowered)) return null;
+  return kicking ? 'player_kicking_points' : 'player_field_goals';
 }
 export function propKind(label) {
   const text = String(label || '').replace(/\s+/g, ' ').trim();
