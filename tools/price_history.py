@@ -241,7 +241,7 @@ def _side_key(row):
     return (row['book'], row['eventId'], row['market'], row['player'], row['outcome'])
 
 
-def add_observations(history, rows):
+def add_observations(history, rows, now=None):
     """Append new prices. Identical rows are not stored twice."""
     seen = {_key(row) for row in history['observations']}
     added = 0
@@ -255,7 +255,8 @@ def add_observations(history, rows):
     if added == 0:
         return 0
     _trim(history)
-    refresh_derived(history)
+    # The run's own clock, so the monthly credit budget is not reset mid-run.
+    refresh_derived(history, now)
     history['updatedAt'] = _iso(_now())
     return added
 
@@ -1197,7 +1198,7 @@ def capture_dense(
             summary['gameCredits'] = charged
             rows = line_timing.parse_odds_api(_json(result.body), line_timing._iso(now)) if result.status == 200 else []
             if rows:
-                add_observations(history, rows)
+                add_observations(history, rows, now)
             record_source(
                 history,
                 'the-odds-api-dense',
@@ -1207,14 +1208,15 @@ def capture_dense(
                     key,
                 ),
             )
-    needs_prop = any(line_timing.SLOT_MINUTES[slot] <= 6 * 60 for _cluster, slot, _kickoff in work)
-    event_id = line_timing.earliest_prop_event(event_payload, now) if event_payload else None
-    if key and in_season and needs_prop and event_id and not any(
+    # Any due slot can take one prop call: GitHub starts this job every few
+    # hours, so a run rarely lands inside six hours of a kickoff.
+    event_id = line_timing.prop_event(event_payload, history, now) if event_payload else None
+    if key and in_season and work and event_id and not any(
         line_timing.prop_slot_covered(history, event_id, slot) for _cluster, slot, _kickoff in work
     ):
         budget = line_timing.ensure_budget(history, now)
         remaining = budget.get('requestsRemaining')
-        allowed, reason = line_timing.allow_spend(budget, 'prop', remaining)
+        allowed, reason = line_timing.allow_spend(budget, 'prop', remaining, now)
         if not allowed:
             record_source(history, 'the-odds-api-props', 'unavailable', reason)
         else:
@@ -1236,7 +1238,7 @@ def capture_dense(
             summary['propCredits'] = charged
             rows = line_timing.parse_odds_api(_json(result.body), line_timing._iso(now)) if result.status == 200 else []
             if rows:
-                add_observations(history, rows)
+                add_observations(history, rows, now)
             record_source(
                 history,
                 'the-odds-api-props',

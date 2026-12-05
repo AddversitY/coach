@@ -41,6 +41,14 @@ CODES = {'JAC': 'JAX', 'LAR': 'LA'}  # Kalshi code -> nflverse code
 HISTORY_CODES = {'LA': 'LAR'}  # nflverse -> price-history code
 MIN_EDGE = 0.02
 PAUSE = 0.6
+# Spread and total markets on Kalshi are thin. Their mid is used only when the
+# bid-ask gap is this narrow, chosen before testing.
+MAX_LINE_GAP = 0.04
+# A book's newest saved price counts as current when it is this close to the
+# newest price saved for that game by any book.
+CURRENT_MINUTES = 90
+# A saved book price older than this is not compared with Kalshi's live price.
+MAX_AGE_HOURS = 12
 
 
 def kalshi_fee(price):
@@ -204,25 +212,115 @@ def live_rows(fetch=None):
     return out
 
 
+def live_lines(fetch=None, codes=None):
+    """Kalshi spread and total mids: {(away, home, date): {(market, team, strike): mid}}.
+
+    A spread market "TEAM wins by over X points" is that team covering -X. A
+    total market "over X points" is the over at X. Wide markets are skipped.
+    """
+    import re
+    out = {}
+    conv = lambda code: HISTORY_CODES.get(CODES.get(code, code), CODES.get(code, code))
+    for series, market_name in (('KXNFLSPREAD', 'spreads'), ('KXNFLTOTAL', 'totals')):
+        rows = markets(series, 'open', fetch)
+        known = set(codes or ())
+        for market in rows:
+            found = re.match(r'^([A-Z]+)\d+$', market['ticker'].rsplit('-', 1)[1])
+            if found:
+                known.add(found.group(1))
+        for market in rows:
+            away, home = split_teams(market['event_ticker'], known)
+            bid, ask = _f(market.get('yes_bid_dollars')), _f(market.get('yes_ask_dollars'))
+            strike = _f(market.get('floor_strike'))
+            if not away or bid is None or ask is None or strike is None or not (0 < bid <= ask < 1):
+                continue
+            if ask - bid > MAX_LINE_GAP or str(market.get('strike_type') or 'greater') != 'greater':
+                continue
+            team = None
+            if market_name == 'spreads':
+                found = re.match(r'^([A-Z]+)\d+$', market['ticker'].rsplit('-', 1)[1])
+                if not found:
+                    continue
+                team = conv(found.group(1))
+            date = datetime.strptime(market['event_ticker'].split('-')[1][:7], '%y%b%d').strftime('%Y-%m-%d')
+            out.setdefault((conv(away), conv(home), date), {})[(market_name, team, strike)] = (bid + ask) / 2
+    return out
+
+
+def _line_fair(row, side, prices):
+    """Kalshi's chance for a book's spread or total side at the same line, or None."""
+    line = row.get('line')
+    if line is None:
+        return None
+    if row['market'] == 'totals':
+        mid = prices.get(('totals', None, float(line)))
+        if mid is None:
+            return None
+        return mid if side == 'over' else 1 - mid
+    team = row['home'] if side == 'home' else row['away']
+    other = row['away'] if side == 'home' else row['home']
+    if line < 0:
+        mid = prices.get(('spreads', team, float(-line)))
+        return mid
+    mid = prices.get(('spreads', other, float(line)))
+    return None if mid is None else 1 - mid
+
+
+def current_rows(rows, now, minutes=CURRENT_MINUTES):
+    """Each book's newest saved price per game, when it is close to the game's newest price."""
+    newest_game, newest_book = {}, {}
+    for r in rows:
+        if (line_shop._parse(r.get('kickoff')) or now) <= now:
+            continue
+        saved = line_shop._parse(r.get('at'))
+        if saved is None or (now - saved).total_seconds() > MAX_AGE_HOURS * 3600:
+            continue
+        g = line_shop._game(r)
+        newest_game[g] = max(newest_game.get(g, ''), r['at'])
+        key = (g, r.get('book'))
+        newest_book[key] = max(newest_book.get(key, ''), r['at'])
+    kept = []
+    for r in rows:
+        g = line_shop._game(r)
+        if newest_book.get((g, r.get('book'))) != r['at'] or g not in newest_game:
+            continue
+        top, mine = line_shop._parse(newest_game[g]), line_shop._parse(r['at'])
+        if top and mine and (top - mine).total_seconds() <= minutes * 60:
+            kept.append(r)
+    return kept
+
+
 def _date_et(kickoff):
     parsed = line_shop._parse(kickoff)
     return (parsed - timedelta(hours=5)).strftime('%Y-%m-%d') if parsed else ''
 
 
-def compare(kalshi, history, now):
-    """Flags between Kalshi mids and the newest saved moneylines."""
-    rows = [r for r in (history.get('observations') or []) if r.get('market') == 'h2h' and r.get('decimal')]
-    latest = {}
-    for r in rows:
-        if (line_shop._parse(r.get('kickoff')) or now) <= now:
-            continue
-        g = line_shop._game(r)
-        latest[g] = max(latest.get(g, ''), r['at'])
+def compare(kalshi, history, now, lines=None, extra_rows=None):
+    """Flags between Kalshi mids and each book's newest saved prices.
+
+    Moneylines always; spreads and totals at the same line when ``lines``
+    (from live_lines) is given. ``extra_rows`` are logged-out book prices.
+    """
+    reference = [r for r in (history.get('observations') or []) if r.get('decimal')]
+    pool = reference + line_shop.normalize_rows(extra_rows or [], reference)
+    current = current_rows([r for r in pool if r.get('market') in ('h2h', 'spreads', 'totals')], now)
+    rows = [r for r in current if r.get('market') == 'h2h']
     flags = []
-    for r in rows:
-        g = line_shop._game(r)
-        if latest.get(g) != r['at']:
+    for r in [r for r in current if r.get('market') in ('spreads', 'totals')] if lines else []:
+        prices = lines.get((r['away'], r['home'], _date_et(r['kickoff'])))
+        side = line_shop._side(r)
+        if not prices or side is None or r['book'] == line_shop.SHARP_BOOK:
             continue
+        fair = _line_fair(r, side, prices)
+        if fair is None or not (line_shop.MIN_FAIR <= fair <= line_shop.MAX_FAIR):
+            continue
+        edge = line_shop.expected_value(fair, r['decimal'])
+        if edge >= MIN_EDGE:
+            flags.append({'at': r['at'], 'kickoff': r['kickoff'], 'away': r['away'], 'home': r['home'],
+                          'market': r['market'], 'player': '', 'side': side, 'line': r['line'], 'book': r['book'],
+                          'decimal': r['decimal'], 'kalshiFair': round(fair, 4), 'edge': round(edge, 4),
+                          'kind': 'book beats Kalshi'})
+    for r in rows:
         prices = kalshi.get((r['away'], r['home'], _date_et(r['kickoff'])))
         side = line_shop._side(r)
         if not prices or side not in ('home', 'away') or r['book'] == line_shop.SHARP_BOOK:
@@ -243,8 +341,7 @@ def compare(kalshi, history, now):
                           'kind': 'book beats Kalshi'})
     # Kalshi ask against the books' median fair chance.
     fair_books = {}
-    for (game, market, player, book, at, line), sides in line_shop._pairs(
-            [r for r in rows if latest.get(line_shop._game(r)) == r['at']]).items():
+    for (game, market, player, book, at, line), sides in line_shop._pairs(rows).items():
         if market != 'h2h' or 'home' not in sides or 'away' not in sides:
             continue
         chance = line_shop.no_vig(sides['home']['decimal'], sides['away']['decimal'])
@@ -276,6 +373,8 @@ def main(argv=None):
     parser.add_argument('--backtest-output', default='research/prediction-markets/backtest.json')
     parser.add_argument('--history', default='assets/price-history.json')
     parser.add_argument('--output', default='assets/prediction-markets.json')
+    parser.add_argument('--extra', action='append', default=[],
+                        help='Logged-out price file (private book store or /v1/book-prices). Repeatable.')
     args = parser.parse_args(argv)
     if args.backtest:
         result = backtest(args.schedule)
@@ -289,26 +388,42 @@ def main(argv=None):
     path = Path(args.output)
     log = json.loads(path.read_text()) if path.exists() else {'schema': SCHEMA, 'flags': []}
     history = json.loads(Path(args.history).read_text())
+    extra = line_shop.load_extra_rows(args.extra)
     try:
-        flags = compare(live_rows(), history, now)
+        winners = live_rows()
+        try:
+            lines = live_lines()
+            log['lineSource'] = {'status': 'ok', 'checkedAt': now.isoformat().replace('+00:00', 'Z')}
+        except Exception as error:  # noqa: BLE001 - spreads and totals stay unavailable
+            lines = None
+            log['lineSource'] = {'status': 'unavailable', 'detail': type(error).__name__}
+        flags = compare(winners, history, now, lines=lines, extra_rows=extra)
         log['source'] = {'status': 'ok', 'checkedAt': now.isoformat().replace('+00:00', 'Z')}
     except Exception as error:  # noqa: BLE001 - an unavailable feed is recorded, not invented
         flags = []
         log['source'] = {'status': 'unavailable', 'detail': type(error).__name__}
-    seen = {(f['away'], f['home'], f['kickoff'], f['side'], f['book'], f['kind']) for f in log['flags']}
+
+    def flag_key(f):
+        return (f['away'], f['home'], f['kickoff'], f.get('market') or 'h2h', f.get('line'), f['side'], f['book'], f['kind'])
+
+    seen = {flag_key(f) for f in log['flags']}
     for flag in flags:
-        key = (flag['away'], flag['home'], flag['kickoff'], flag['side'], flag['book'], flag['kind'])
+        key = flag_key(flag)
         if key not in seen:
             log['flags'].append(flag)
             seen.add(key)
     del log['flags'][:-3000]
     observations = [r for r in (history.get('observations') or []) if r.get('decimal')]
-    closes, _ = line_shop._closing_fair(observations)
+    # Pinnacle closes saved by the logged-out collectors score flags too.
+    closes, _ = line_shop._closing_fair(observations + line_shop.normalize_rows(extra, observations))
     values = []
     for flag in log['flags']:
         kickoff = line_shop._parse(flag.get('kickoff'))
         if kickoff and kickoff <= now:
-            flag['clv'] = line_shop.clv_of(flag, closes)
+            value = line_shop.clv_of(flag, closes)
+            # A score stays once set, even after the logged-out close rolls out of the store.
+            if value is not None or 'clv' not in flag:
+                flag['clv'] = value
             values.append(flag['clv'])
     summary = line_shop.summarize(values)
     passes, reason = line_shop.gate(summary)
