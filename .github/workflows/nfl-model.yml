@@ -1,13 +1,29 @@
-# Refits the Coach's Line from free nflverse files and checks the app.
+# Weekly refresh of every rating and the data behind it, from free nflverse files.
 # The trainer does not call The Odds API and does not use a key.
+#
+# What it does, in order (scheduled and manual runs only; a pull request skips
+# the refresh and just checks the code against the files already committed):
+#   1. Refresh player box scores, final scores, snaps and injuries (tools/refresh_research.py).
+#   2. Refit Coach's Line, the margin curve, the game and production models, and the
+#      points Elo and player ratings. Every fit walks forward: a game is rated using
+#      only games played before it.
+#   3. Rebuild the weekly Out lists and the usage and snap shares.
+#   4. Re-score the player efficiency, injury, rest and weather inputs against the
+#      gate (tools/feature_gate.py). A feature is promoted only if it wins on both
+#      2025 and 2026. If the promoted list ever changes, this job stops for a human.
+#   5. Commit, then run tools/check_freshness.py. A stale input makes this job fail
+#      (red) and the "Data freshness" job opens a visible issue.
 name: Coach's Line
 
 on:
   pull_request:
   workflow_dispatch:
   schedule:
-    # Tuesday 14:00 UTC, after the Monday game, during the season and out of it.
+    # Tuesday 14:00 UTC (9 AM Eastern), after Monday night football.
     - cron: "0 14 * * 2"
+    # Wednesday and Friday only refit when a finished game is not in the files yet
+    # (a late nflverse release, or the Thursday night game).
+    - cron: "0 14 * * 3,5"
 
 permissions:
   contents: write
@@ -17,15 +33,48 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  model:
-    name: Train and backtest
+  decide:
+    name: Is a refit due
+    if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 10
+    outputs:
+      run: ${{ steps.due.outputs.run }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compare the saved files with the newest finished game
+        id: due
+        run: |
+          # Tuesday always refits. Wednesday and Friday refit only when something is behind.
+          if [ "$(date -u +%u)" = "2" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          curl -fsSL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/games.csv" https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv
+          python tools/check_freshness.py --schedule "$RUNNER_TEMP/games.csv" --warn-only | tee "$RUNNER_TEMP/fresh.txt"
+          if grep -qE '\| (pending|stale|unavailable) \|' "$RUNNER_TEMP/fresh.txt"; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "Everything already covers the newest finished game. No refit."
+          fi
+
+  model:
+    name: Refresh, train and backtest
+    needs: decide
+    if: ${{ always() && (github.event_name != 'schedule' || needs.decide.outputs.run == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - name: Check out repository
         uses: actions/checkout@v5
         with:
           ref: ${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+
+      - name: Remember the commit this run started from
+        run: echo "START_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -34,6 +83,12 @@ jobs:
 
       - name: Install model packages
         run: pip install -r model/requirements.txt
+
+      - name: Refresh box scores, final scores, snaps and injuries first
+        if: github.event_name != 'pull_request'
+        run: |
+          python -m unittest discover -s tools -p 'test_refresh_research.py' -t tools
+          python tools/refresh_research.py
 
       - name: Test the residual search math
         run: python -m unittest discover -s tools -p 'test_residual_search.py' -t tools
@@ -77,6 +132,36 @@ jobs:
       - name: Refresh Coach ratings (Elo), an extra metric that is not part of any chance
         run: python model/elo_report.py --cache model/.cache/nflverse --schedule model/.cache/games.csv
 
+      - name: Rebuild the weekly Out lists and the usage and snap shares
+        if: github.event_name != 'pull_request'
+        run: |
+          SEASON=$(python -c "import pandas as pd; g = pd.read_csv('model/.cache/games.csv'); print(int(g.loc[g.result.notna(), 'season'].max()))")
+          python tools/build_outs.py --season "$SEASON" --download
+          mkdir -p "$RUNNER_TEMP/usage"
+          B=https://github.com/nflverse/nflverse-data/releases/download
+          curl -fsSL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/usage/play_by_play_$SEASON.csv" "$B/pbp/play_by_play_$SEASON.csv"
+          curl -fsSL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/usage/stats_player_week_$SEASON.csv" "$B/stats_player/stats_player_week_$SEASON.csv"
+          curl -fsSL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/usage/snap_counts_$SEASON.csv" "$B/snap_counts/snap_counts_$SEASON.csv"
+          python tools/build_prop_usage.py --cache "$RUNNER_TEMP/usage" --only-season "$SEASON"
+
+      - name: Re-score player efficiency, injury, rest and weather against the gate
+        if: github.event_name != 'pull_request'
+        run: |
+          python tools/feature_gate.py
+          python tools/feature_gate.py --check
+          # The promoted list may only change by a person reading the result.
+          git show HEAD:research/feature-registry.json > "$RUNNER_TEMP/registry_before.json"
+          python - "$RUNNER_TEMP/registry_before.json" research/feature-registry.json <<'PY'
+          import json, sys
+          before, after = (json.load(open(path)) for path in sys.argv[1:3])
+          a = {k: v.get("status") for k, v in before["features"].items()}
+          b = {k: v.get("status") for k, v in after["features"].items()}
+          changed = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+          if changed:
+              raise SystemExit("The gate changed these features: " + ", ".join(changed) + ". Not saved. Read research/feature-registry.json first.")
+          print("Promoted list unchanged:", sorted(k for k, v in b.items() if v == "promoted"))
+          PY
+
       - name: Set up Flutter to check the regenerated reports
         uses: subosito/flutter-action@v2
         with:
@@ -108,6 +193,12 @@ jobs:
             assets/workload-model.json
             assets/production-model.json
             assets/elo-ratings.json
+            assets/nfl-player-stats.json
+            assets/nfl-history.json
+            assets/nfl-matchup.json
+            assets/nfl-outs.json
+            assets/prop-usage.json
+            research/feature-registry.json
             research/elo-ratings/
 
       - name: Commit a refreshed model report
@@ -115,7 +206,7 @@ jobs:
         run: |
           git config user.name "odds-edge-model"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/nfl-model.json assets/parlay-calibration.json assets/game-forecast-model.json assets/forecast-lab.json assets/game-error-audit.json assets/regime-research.json assets/team-efficiency.json assets/football-research.json assets/workload-model.json assets/production-model.json assets/elo-ratings.json research/elo-ratings
+          git add assets/nfl-model.json assets/parlay-calibration.json assets/game-forecast-model.json assets/forecast-lab.json assets/game-error-audit.json assets/regime-research.json assets/team-efficiency.json assets/football-research.json assets/workload-model.json assets/production-model.json assets/elo-ratings.json assets/nfl-player-stats.json assets/nfl-history.json assets/nfl-matchup.json assets/nfl-outs.json assets/prop-usage.json research/feature-registry.json research/elo-ratings
           if git diff --cached --quiet; then
             echo "Model reports unchanged."
           else
@@ -123,13 +214,17 @@ jobs:
             git fetch origin main
             # Code may move during a long fit. Rebase those changes, but never
             # publish a model trained against a different evidence batch.
-            if ! git diff --quiet HEAD origin/main -- assets/nfl-history.json assets/nfl-player-stats.json assets/nfl-matchup.json; then
+            if ! git diff --quiet "$START_SHA" origin/main -- assets/nfl-history.json assets/nfl-player-stats.json assets/nfl-matchup.json; then
               echo "Evidence changed during fitting. Reports are saved as an artifact; a fresh fit is required."
               exit 1
             fi
             git rebase origin/main
             git push
           fi
+
+      - name: Fail loudly if any rating input is still behind the games
+        if: github.event_name != 'pull_request'
+        run: python tools/check_freshness.py --schedule model/.cache/games.csv
 
   app:
     name: Analyze, test, and build web

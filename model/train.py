@@ -13,6 +13,7 @@ Run from the repository root:
 from __future__ import annotations
 
 import json
+import time
 import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
@@ -80,19 +81,29 @@ def download(url: str, dest: Path, *, force: bool = False) -> bool:
     dest.parent.mkdir(parents=True, exist_ok=True)
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     temporary = dest.with_suffix(dest.suffix + ".part")
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response, temporary.open("wb") as handle:
-            while True:
-                chunk = response.read(1024 * 256)
-                if not chunk:
-                    break
-                handle.write(chunk)
-    except urllib.error.HTTPError as error:
-        if error.code == 404:
-            if temporary.exists():
-                temporary.unlink()
-            return False
-        raise
+    attempts = 4
+    for attempt in range(attempts):
+        try:
+            with urllib.request.urlopen(request, timeout=180) as response, temporary.open("wb") as handle:
+                while True:
+                    chunk = response.read(1024 * 256)
+                    if not chunk:
+                        break
+                    handle.write(chunk)
+            break
+        except urllib.error.HTTPError as error:
+            if error.code == 404:
+                if temporary.exists():
+                    temporary.unlink()
+                return False
+            # GitHub release links sometimes answer 618 (expired link) or 5xx
+            # for a moment. Try again before failing the weekly refresh.
+            if attempt == attempts - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == attempts - 1:
+                raise
+        time.sleep(2 ** attempt * 3)
     temporary.replace(dest)
     return True
 
