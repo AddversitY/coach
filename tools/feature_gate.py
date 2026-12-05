@@ -60,6 +60,15 @@ PROP_SPECS = (
     ("recv_ypt_prop", "receiving_yards", "recv_ypt"),
     ("recv_target_share_prop", "receiving_yards", "recv_target_share"),
 )
+# Price-comparison logs that are graded by closing-line value. Each one stays
+# unpromoted until 200 scored comparisons beat the close with the low end of
+# the 90% range above zero. A backtest is shown as evidence and never promotes.
+SIGNAL_LOGS = {
+    "prop-pricing": (
+        ROOT / "assets" / "prop-pricing.json",
+        ROOT / "research" / "prop-pricing" / "propline-backtest.json",
+    ),
+}
 MARKETS = {
     "win": ("win_p", "win_y"),
     "cover": ("cover_p", "cover_y"),
@@ -86,6 +95,76 @@ def check(path: Path | None = None) -> None:
     for name in (*SERVED_FEATURES, *CLOSE_FEATURES):
         if name not in text:
             raise SystemExit(f"{name} is served in Python and missing from the app line")
+    for name, row in (registry.get("signals") or {}).items():
+        if row.get("status") == "promoted" and decide_signal(row.get("scoredBets"), row.get("clvLow")) != "promoted":
+            raise SystemExit(f"{name} is a promoted signal without 200 scored bets above the close")
+
+
+def _read(path: Path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def betting_signals(logs: dict | None = None) -> dict:
+    """Gate each price-comparison log on its live closing-line record."""
+    out = {}
+    for name, (log_path, backtest_path) in (logs or SIGNAL_LOGS).items():
+        log = _read(log_path) or {}
+        clv = (log.get("summary") or {}).get("clv") or {}
+        n = clv.get("n") if isinstance(clv.get("n"), int) else None
+        low = clv.get("low") if isinstance(clv.get("low"), (int, float)) else None
+        backtest = _read(backtest_path) if backtest_path else None
+        evidence = None
+        if isinstance(backtest, dict) and isinstance(backtest.get("clv"), dict):
+            evidence = {
+                "logged": backtest.get("logged"),
+                "clv": backtest["clv"],
+                "beatClose": backtest.get("beatClose"),
+                "limits": backtest.get("limits"),
+            }
+        out[name] = {
+            "status": decide_signal(n, low),
+            "kind": "price_comparison",
+            "scoredBets": n,
+            "clvMean": clv.get("mean"),
+            "clvLow": low,
+            "clvHigh": clv.get("high"),
+            "backtest": evidence or "unavailable",
+            "note": (
+                "Promoted only after 200 scored comparisons beat the closing line with the low end "
+                "of the 90% range above zero. The backtest is evidence only. This is a comparison, not a pick."
+            ),
+        }
+    return out
+
+
+def signals_sentence(signals: dict) -> str:
+    parts = []
+    for name, row in signals.items():
+        n = row.get("scoredBets")
+        if n is None:
+            parts.append(f"{name} is {row['status']}: closing-line record unavailable.")
+        elif row.get("clvMean") is None:
+            parts.append(f"{name} is {row['status']}: {n} scored comparisons.")
+        else:
+            parts.append(
+                f"{name} is {row['status']}: {n} scored comparisons, average closing-line value "
+                f"{row['clvMean'] * 100:+.1f}% (low end {row['clvLow'] * 100:+.1f}%), 200 are needed."
+            )
+    return " ".join(parts) if parts else "No price-comparison signals are logged."
+
+
+def update_signals(path: Path | None = None) -> dict:
+    """Refresh only the signals block of the saved registry."""
+    target = path or REGISTRY
+    document = _read(target) or {}
+    document["signals"] = betting_signals()
+    document["signalsPlainLanguage"] = signals_sentence(document["signals"])
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
+    return document
 
 
 def _blank_coverage() -> dict:
@@ -871,10 +950,12 @@ def run(cache: Path = CACHE, write: bool = True) -> dict:
             ),
         },
         "features": features,
+        "signals": betting_signals(),
         "coverage": {str(season): bucket for season, bucket in coverage.items()},
         "latestSlate": slate,
         "plainLanguage": text,
     }
+    document["signalsPlainLanguage"] = signals_sentence(document["signals"])
     if write:
         REGISTRY.parent.mkdir(parents=True, exist_ok=True)
         REGISTRY.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
@@ -888,8 +969,13 @@ def main() -> None:
 
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--signals", action="store_true", help="Refresh only the price-comparison signals.")
     parser.add_argument("--cache", type=Path, default=CACHE)
     args = parser.parse_args()
+    if args.signals:
+        document = update_signals()
+        print(document["signalsPlainLanguage"])
+        return
     if args.check:
         check()
         print("Production features match the registry.")

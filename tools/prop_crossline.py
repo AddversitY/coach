@@ -506,7 +506,13 @@ def _wanted(flag, player='', market='', line=None, event_id=''):
     return True
 
 
-def _quote_at(market, books, curves, line):
+def consensus_at(market, books, curves, line, min_books=MIN_BOOKS):
+    """Average no-vig over-chance at one line across every book that can price it.
+
+    A book on that exact line uses its own no-vig chance. A book on other
+    lines is read off its fitted curve, or not used. None when fewer than
+    ``min_books`` books can price the line. Shared with tools/prop_pricing.py.
+    """
     estimates = []
     used_other = False
     for book, points in books.items():
@@ -518,12 +524,19 @@ def _quote_at(market, books, curves, line):
         estimates.append(chance)
         if not exact:
             used_other = True
-    if not used_other or len(estimates) < MIN_BOOKS:
+    if len(estimates) < min_books:
         return None
     consensus = sum(estimates) / len(estimates)
     if not 0 < consensus < 1:
         return None
-    return {'line': line, 'consensus': consensus, 'books': len(estimates)}
+    return {'line': line, 'consensus': consensus, 'books': len(estimates), 'usedOtherLine': used_other}
+
+
+def _quote_at(market, books, curves, line):
+    quote = consensus_at(market, books, curves, line, MIN_BOOKS)
+    if quote is None or not quote['usedOtherLine']:
+        return None
+    return {'line': quote['line'], 'consensus': quote['consensus'], 'books': quote['books']}
 
 
 def _line_text(line):
