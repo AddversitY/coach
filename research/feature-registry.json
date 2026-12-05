@@ -2001,5 +2001,911 @@
     }
   ],
   "plainLanguage": "This is a comparison, not a pick.\nA feature is promoted only when its Brier score and its log loss are both lower than the closing price in 2025 and in 2026.\nClosing-line value is unavailable, so nothing is a betting signal.\nPromoted against the closing chance: travel_zones. That weight is not added on top of Coach's Line, so the card number is unchanged.\nqb_epa_diff is rejected. 2025: win n=270 Brier 0.21633 against 0.21286, log loss 0.61948 against 0.61109; cover n=270 Brier 0.25009 against 0.24959, log loss 0.69332 against 0.69232. 2026: win n=177 Brier 0.21226 against 0.2121, log loss 0.61293 against 0.61291; cover n=171 Brier 0.25032 against 0.24997, log loss 0.69378 against 0.69308.\nqb_anya_diff is rejected. 2025: win n=270 Brier 0.21627 against 0.21286, log loss 0.61956 against 0.61109; cover n=270 Brier 0.25015 against 0.24959, log loss 0.69345 against 0.69232. 2026: win n=177 Brier 0.21261 against 0.2121, log loss 0.61385 against 0.61291; cover n=171 Brier 0.25009 against 0.24997, log loss 0.69333 against 0.69308.\nqb_success_diff is rejected. 2025: win n=270 Brier 0.21696 against 0.21286, log loss 0.6208 against 0.61109; cover n=270 Brier 0.2502 against 0.24959, log loss 0.69355 against 0.69232. 2026: win n=177 Brier 0.21239 against 0.2121, log loss 0.61313 against 0.61291; cover n=171 Brier 0.25021 against 0.24997, log loss 0.69357 against 0.69308.\nrush_success_diff is rejected. 2025: win n=271 Brier 0.21256 against 0.21214, log loss 0.61032 against 0.60938; cover n=271 Brier 0.24961 against 0.24959, log loss 0.69238 against 0.69232. 2026: win n=179 Brier 0.21014 against 0.21078, log loss 0.60866 against 0.61005; cover n=173 Brier 0.25001 against 0.24982, log loss 0.69317 against 0.69279.\nrecv_ypt_diff is rejected. 2025: win n=271 Brier 0.21193 against 0.21214, log loss 0.60862 against 0.60938; cover n=271 Brier 0.25061 against 0.24959, log loss 0.69438 against 0.69232. 2026: win n=179 Brier 0.20957 against 0.21078, log loss 0.60741 against 0.61005; cover n=173 Brier 0.25074 against 0.24982, log loss 0.69462 against 0.69279.\nrecv_target_share_diff is rejected. 2025: win n=271 Brier 0.2119 against 0.21214, log loss 0.60869 against 0.60938; cover n=271 Brier 0.24999 against 0.24959, log loss 0.69313 against 0.69232. 2026: win n=179 Brier 0.211 against 0.21078, log loss 0.61082 against 0.61005; cover n=173 Brier 0.24995 against 0.24982, log loss 0.69305 against 0.69279.\ninjury_points_diff is rejected. 2025: win n=271 Brier 0.21182 against 0.21214, log loss 0.60846 against 0.60938; cover n=271 Brier 0.24983 against 0.24959, log loss 0.6928 against 0.69232. 2026: win n=179 Brier 0.20963 against 0.21078, log loss 0.60704 against 0.61005; cover n=173 Brier 0.25006 against 0.24982, log loss 0.69327 against 0.69279.\nqb_out_diff is rejected. 2025: win n=271 Brier 0.21477 against 0.21214, log loss 0.61524 against 0.60938; cover n=271 Brier 0.25012 against 0.24959, log loss 0.69338 against 0.69232. 2026: win n=179 Brier 0.21145 against 0.21078, log loss 0.61179 against 0.61005; cover n=173 Brier 0.25 against 0.24982, log loss 0.69314 against 0.69279.\nrest_days_diff is rejected. 2025: win n=271 Brier 0.21277 against 0.21214, log loss 0.61076 against 0.60938; cover n=271 Brier 0.24991 against 0.24959, log loss 0.69297 against 0.69232. 2026: win n=179 Brier 0.20991 against 0.21078, log loss 0.60792 against 0.61005; cover n=173 Brier 0.25 against 0.24982, log loss 0.69315 against 0.69279.\nshort_week_diff is rejected. 2025: win n=271 Brier 0.21223 against 0.21214, log loss 0.60969 against 0.60938; cover n=271 Brier 0.24981 against 0.24959, log loss 0.69277 against 0.69232. 2026: win n=179 Brier 0.21104 against 0.21078, log loss 0.61068 against 0.61005; cover n=173 Brier 0.24988 against 0.24982, log loss 0.69291 against 0.69279.\nbye_diff is rejected. 2025: win n=271 Brier 0.21278 against 0.21214, log loss 0.61077 against 0.60938; cover n=271 Brier 0.25017 against 0.24959, log loss 0.6935 against 0.69232. 2026: win n=179 Brier 0.21013 against 0.21078, log loss 0.60849 against 0.61005; cover n=173 Brier 0.25038 against 0.24982, log loss 0.69391 against 0.69279.\ntravel_zones is promoted. 2025: win n=271 Brier 0.21208 against 0.21214, log loss 0.60923 against 0.60938; cover n=271 Brier 0.24925 against 0.24959, log loss 0.69164 against 0.69232. 2026: win n=178 Brier 0.21091 against 0.21125, log loss 0.61053 against 0.61101; cover n=172 Brier 0.24871 against 0.24974, log loss 0.6905 against 0.69262.\nweather_wind is rejected. 2025: win n=180 Brier 0.20942 against 0.20888, log loss 0.60312 against 0.60192; total n=180 Brier 0.25122 against 0.25012, log loss 0.69564 against 0.69339. 2026: win n=121 Brier 0.20493 against 0.2053, log loss 0.59215 against 0.59299; total n=122 Brier 0.2462 against 0.25025, log loss 0.68548 against 0.69364.\nweather_temp is rejected. 2025: win n=180 Brier 0.2113 against 0.20888, log loss 0.60834 against 0.60192; total n=180 Brier 0.25193 against 0.25012, log loss 0.69701 against 0.69339. 2026: win n=121 Brier 0.20577 against 0.2053, log loss 0.59439 against 0.59299; total n=122 Brier 0.25054 against 0.25025, log loss 0.69422 against 0.69364.\nweather_precip is rejected. 2025: win n=180 Brier 0.21044 against 0.20888, log loss 0.60561 against 0.60192; total n=180 Brier 0.25323 against 0.25012, log loss 0.70109 against 0.69339. 2026: win n=121 Brier 0.20612 against 0.2053, log loss 0.5954 against 0.59299; total n=122 Brier 0.24977 against 0.25025, log loss 0.6927 against 0.69364.\nrush_yac_diff is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_diff is rejected. 2025 unavailable. 2026 unavailable.\nqb_epa_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_anya_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrush_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrecv_ypt_prop is rejected. 2025: prop unavailable. 2026: prop n=193 Brier 0.25023 against 0.25009, log loss 0.69361 against 0.69332.\nrecv_target_share_prop is rejected. 2025: prop unavailable. 2026: prop n=189 Brier 0.24952 against 0.24993, log loss 0.6922 against 0.693.\nrush_yac_prop is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_prop is rejected. 2025 unavailable. 2026 unavailable.\n2025 required inputs: 272 played games, injury available 272, injury unavailable 0, rest available 272, rest unavailable 0, weather available 180, weather neutral 92, weather unavailable 0, uncertainty flagged 0.\n2026 required inputs: 180 played games, injury available 180, injury unavailable 0, rest available 179, rest unavailable 1, weather available 122, weather neutral 57, weather unavailable 1, uncertainty flagged 1. rest unavailable 2026_11_MIN_SF; weather unavailable 2026_11_MIN_SF.",
-  "signalsPlainLanguage": "prop-pricing is rejected: 0 scored comparisons."
+  "signalsPlainLanguage": "prop-pricing is rejected: 0 scored comparisons.",
+  "research": {
+    "marketAnchor": {
+      "source": "research/market-anchor/ (results.json, README.md)",
+      "rule": "Better only when Brier and log loss are strictly lower than the anchor in both 2025 and 2026 (>=80 rows each), week-based walk-forward, earlier weeks only, ridge 1 on standardized inputs, >=120 earlier rows.",
+      "framing": "A comparison, not a pick. Nothing here is served.",
+      "entries": {
+        "market_anchor_coach_v2_total": {
+          "status": "candidate",
+          "what": "Total: no-vig anchor (Pinnacle latest pre-kickoff when saved, else consensus close) plus Coach's Line v2 total nudge, weight fit walk-forward. Weather is the previous-day forecast where one is saved.",
+          "evidence": {
+            "total": {
+              "2025": {
+                "n": 272,
+                "brier": 0.24576,
+                "brierAnchor": 0.25041,
+                "logLoss": 0.68521,
+                "logLossAnchor": 0.69396,
+                "brierGain": 0.00465,
+                "brierGain90": [
+                  -0.00298,
+                  0.01165
+                ],
+                "beatsAnchor": true
+              },
+              "2026": {
+                "n": 180,
+                "brier": 0.24789,
+                "brierAnchor": 0.25013,
+                "logLoss": 0.68894,
+                "logLossAnchor": 0.69341,
+                "brierGain": 0.00224,
+                "brierGain90": [
+                  -0.00495,
+                  0.00947
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": true
+            },
+            "observedWeatherVersion": {
+              "2025": {
+                "n": 272,
+                "brier": 0.24818,
+                "brierAnchor": 0.25041,
+                "logLoss": 0.68997,
+                "logLossAnchor": 0.69396,
+                "brierGain": 0.00223,
+                "brierGain90": [
+                  -0.00435,
+                  0.00828
+                ],
+                "beatsAnchor": true
+              },
+              "2026": {
+                "n": 180,
+                "brier": 0.25001,
+                "brierAnchor": 0.25013,
+                "logLoss": 0.69301,
+                "logLossAnchor": 0.69341,
+                "brierGain": 0.00013,
+                "brierGain90": [
+                  -0.0056,
+                  0.00599
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": true
+            },
+            "context2023_2024": {
+              "2023": {
+                "n": 270,
+                "brier": 0.24295,
+                "brierAnchor": 0.25007,
+                "logLoss": 0.67849,
+                "logLossAnchor": 0.69329,
+                "brierGain": 0.00712,
+                "beatsAnchor": true
+              },
+              "2024": {
+                "n": 269,
+                "brier": 0.25323,
+                "brierAnchor": 0.24978,
+                "logLoss": 0.70002,
+                "logLossAnchor": 0.69271,
+                "brierGain": -0.00345,
+                "beatsAnchor": false
+              }
+            }
+          },
+          "note": "Wins 2025 and 2026, but the 90% range of the Brier gain includes zero in both seasons and the same fit lost in 2024. Log it; do not serve it yet."
+        },
+        "market_anchor_coach_v2_margin": {
+          "status": "rejected",
+          "what": "Moneyline and spread: anchor plus Coach's Line v2 margin nudge, weight fit walk-forward.",
+          "evidence": {
+            "win": {
+              "2025": {
+                "n": 271,
+                "brier": 0.21237,
+                "brierAnchor": 0.21214,
+                "logLoss": 0.60981,
+                "logLossAnchor": 0.60938,
+                "brierGain": -0.00023,
+                "brierGain90": [
+                  -0.00055,
+                  9e-05
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 179,
+                "brier": 0.21031,
+                "brierAnchor": 0.21036,
+                "logLoss": 0.60915,
+                "logLossAnchor": 0.60918,
+                "brierGain": 5e-05,
+                "brierGain90": [
+                  -0.00048,
+                  0.00057
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            },
+            "cover": {
+              "2025": {
+                "n": 271,
+                "brier": 0.25039,
+                "brierAnchor": 0.24959,
+                "logLoss": 0.69394,
+                "logLossAnchor": 0.69232,
+                "brierGain": -0.00081,
+                "brierGain90": [
+                  -0.00254,
+                  0.00079
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 173,
+                "brier": 0.25029,
+                "brierAnchor": 0.25048,
+                "logLoss": 0.69374,
+                "logLossAnchor": 0.69411,
+                "brierGain": 0.00019,
+                "brierGain90": [
+                  -0.00075,
+                  0.00109
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            }
+          },
+          "note": "Loses 2025 on both markets. The fitted spread weight is negative (the fit fades Coach's margin nudges)."
+        },
+        "market_anchor_coach_v1_ratings": {
+          "status": "rejected",
+          "what": "Anchor plus the ratings-only line (v1) gap, weight fit walk-forward.",
+          "evidence": {
+            "win": {
+              "2025": {
+                "n": 271,
+                "brier": 0.21449,
+                "brierAnchor": 0.21214,
+                "logLoss": 0.61369,
+                "logLossAnchor": 0.60938,
+                "brierGain": -0.00235,
+                "brierGain90": [
+                  -0.00547,
+                  0.00064
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 179,
+                "brier": 0.20939,
+                "brierAnchor": 0.21036,
+                "logLoss": 0.60776,
+                "logLossAnchor": 0.60918,
+                "brierGain": 0.00097,
+                "brierGain90": [
+                  -0.0019,
+                  0.00376
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            },
+            "cover": {
+              "2025": {
+                "n": 271,
+                "brier": 0.25026,
+                "brierAnchor": 0.24959,
+                "logLoss": 0.69366,
+                "logLossAnchor": 0.69232,
+                "brierGain": -0.00067,
+                "brierGain90": [
+                  -0.0017,
+                  0.00034
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 173,
+                "brier": 0.25103,
+                "brierAnchor": 0.25048,
+                "logLoss": 0.69521,
+                "logLossAnchor": 0.69411,
+                "brierGain": -0.00055,
+                "brierGain90": [
+                  -0.00149,
+                  0.00039
+                ],
+                "beatsAnchor": false
+              },
+              "winsBothSeasons": false
+            },
+            "total": {
+              "2025": {
+                "n": 272,
+                "brier": 0.25055,
+                "brierAnchor": 0.25041,
+                "logLoss": 0.69425,
+                "logLossAnchor": 0.69396,
+                "brierGain": -0.00015,
+                "brierGain90": [
+                  -0.00046,
+                  0.00019
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 180,
+                "brier": 0.24911,
+                "brierAnchor": 0.25013,
+                "logLoss": 0.69136,
+                "logLossAnchor": 0.69341,
+                "brierGain": 0.00103,
+                "brierGain90": [
+                  -0.00088,
+                  0.00289
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            }
+          }
+        },
+        "market_anchor_injury_points": {
+          "status": "rejected",
+          "what": "Anchor plus the injury-points difference.",
+          "evidence": {
+            "win": {
+              "2025": {
+                "n": 271,
+                "brier": 0.21182,
+                "brierAnchor": 0.21214,
+                "logLoss": 0.60846,
+                "logLossAnchor": 0.60938,
+                "brierGain": 0.00032,
+                "brierGain90": [
+                  -0.00166,
+                  0.0023
+                ],
+                "beatsAnchor": true
+              },
+              "2026": {
+                "n": 179,
+                "brier": 0.2092,
+                "brierAnchor": 0.21036,
+                "logLoss": 0.60612,
+                "logLossAnchor": 0.60918,
+                "brierGain": 0.00116,
+                "brierGain90": [
+                  -0.00131,
+                  0.00361
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": true
+            },
+            "cover": {
+              "2025": {
+                "n": 271,
+                "brier": 0.24983,
+                "brierAnchor": 0.24959,
+                "logLoss": 0.6928,
+                "logLossAnchor": 0.69232,
+                "brierGain": -0.00024,
+                "brierGain90": [
+                  -0.0011,
+                  0.00064
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 173,
+                "brier": 0.2507,
+                "brierAnchor": 0.25048,
+                "logLoss": 0.69456,
+                "logLossAnchor": 0.69411,
+                "brierGain": -0.00022,
+                "brierGain90": [
+                  -0.0016,
+                  0.0011
+                ],
+                "beatsAnchor": false
+              },
+              "winsBothSeasons": false
+            },
+            "context2023_2024": {
+              "2023": {
+                "n": 272,
+                "brier": 0.21935,
+                "brierAnchor": 0.21871,
+                "logLoss": 0.62865,
+                "logLossAnchor": 0.62735,
+                "brierGain": -0.00064,
+                "beatsAnchor": false
+              },
+              "2024": {
+                "n": 272,
+                "brier": 0.19992,
+                "brierAnchor": 0.20016,
+                "logLoss": 0.58664,
+                "logLossAnchor": 0.58749,
+                "brierGain": 0.00024,
+                "beatsAnchor": true
+              }
+            }
+          },
+          "note": "Wins the moneyline in both seasons but loses the spread in both, so it fails the every-market rule."
+        },
+        "market_anchor_weather_total": {
+          "status": "rejected",
+          "what": "Anchor plus forecast wind, or forecast rain, on totals (open-air games).",
+          "evidence": {
+            "wind": {
+              "2025": {
+                "n": 180,
+                "brier": 0.25122,
+                "brierAnchor": 0.25012,
+                "logLoss": 0.69564,
+                "logLossAnchor": 0.69339,
+                "brierGain": -0.00111,
+                "brierGain90": [
+                  -0.0044,
+                  0.00191
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 122,
+                "brier": 0.24611,
+                "brierAnchor": 0.25017,
+                "logLoss": 0.68531,
+                "logLossAnchor": 0.69348,
+                "brierGain": 0.00406,
+                "brierGain90": [
+                  -6e-05,
+                  0.00822
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            },
+            "rain": {
+              "2025": {
+                "n": 180,
+                "brier": 0.25323,
+                "brierAnchor": 0.25012,
+                "logLoss": 0.70109,
+                "logLossAnchor": 0.69339,
+                "brierGain": -0.00311,
+                "brierGain90": [
+                  -0.00876,
+                  0.00108
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 122,
+                "brier": 0.24966,
+                "brierAnchor": 0.25017,
+                "logLoss": 0.69248,
+                "logLossAnchor": 0.69348,
+                "brierGain": 0.00051,
+                "brierGain90": [
+                  -0.00279,
+                  0.00341
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            }
+          }
+        },
+        "market_anchor_rest_qb_out": {
+          "status": "rejected",
+          "what": "Anchor plus rest-days difference; anchor plus QB-out difference.",
+          "evidence": {
+            "rest_win": {
+              "2025": {
+                "n": 271,
+                "brier": 0.21277,
+                "brierAnchor": 0.21214,
+                "logLoss": 0.61076,
+                "logLossAnchor": 0.60938,
+                "brierGain": -0.00064,
+                "brierGain90": [
+                  -0.00169,
+                  0.00037
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 179,
+                "brier": 0.20949,
+                "brierAnchor": 0.21036,
+                "logLoss": 0.60702,
+                "logLossAnchor": 0.60918,
+                "brierGain": 0.00087,
+                "brierGain90": [
+                  -0.00068,
+                  0.00238
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            },
+            "rest_cover": {
+              "2025": {
+                "n": 271,
+                "brier": 0.24991,
+                "brierAnchor": 0.24959,
+                "logLoss": 0.69297,
+                "logLossAnchor": 0.69232,
+                "brierGain": -0.00032,
+                "brierGain90": [
+                  -0.00071,
+                  7e-05
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 173,
+                "brier": 0.25063,
+                "brierAnchor": 0.25048,
+                "logLoss": 0.69441,
+                "logLossAnchor": 0.69411,
+                "brierGain": -0.00015,
+                "brierGain90": [
+                  -0.00102,
+                  0.00068
+                ],
+                "beatsAnchor": false
+              },
+              "winsBothSeasons": false
+            },
+            "qb_out_win": {
+              "2025": {
+                "n": 271,
+                "brier": 0.21477,
+                "brierAnchor": 0.21214,
+                "logLoss": 0.61524,
+                "logLossAnchor": 0.60938,
+                "brierGain": -0.00263,
+                "brierGain90": [
+                  -0.00476,
+                  -0.00068
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 179,
+                "brier": 0.21104,
+                "brierAnchor": 0.21036,
+                "logLoss": 0.61092,
+                "logLossAnchor": 0.60918,
+                "brierGain": -0.00068,
+                "brierGain90": [
+                  -0.00158,
+                  6e-05
+                ],
+                "beatsAnchor": false
+              },
+              "winsBothSeasons": false
+            },
+            "qb_out_cover": {
+              "2025": {
+                "n": 271,
+                "brier": 0.25012,
+                "brierAnchor": 0.24959,
+                "logLoss": 0.69338,
+                "logLossAnchor": 0.69232,
+                "brierGain": -0.00053,
+                "brierGain90": [
+                  -0.00143,
+                  0.00031
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 173,
+                "brier": 0.25066,
+                "brierAnchor": 0.25048,
+                "logLoss": 0.69447,
+                "logLossAnchor": 0.69411,
+                "brierGain": -0.00018,
+                "brierGain90": [
+                  -0.00043,
+                  5e-05
+                ],
+                "beatsAnchor": false
+              },
+              "winsBothSeasons": false
+            }
+          }
+        },
+        "market_anchor_all_add_ons": {
+          "status": "rejected",
+          "what": "Anchor plus travel, rest and injury (sides) or wind and rain (totals) together.",
+          "evidence": {
+            "win": {
+              "2025": {
+                "n": 271,
+                "brier": 0.2124,
+                "brierAnchor": 0.21214,
+                "logLoss": 0.60972,
+                "logLossAnchor": 0.60938,
+                "brierGain": -0.00026,
+                "brierGain90": [
+                  -0.00257,
+                  0.00208
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 178,
+                "brier": 0.20851,
+                "brierAnchor": 0.21083,
+                "logLoss": 0.6045,
+                "logLossAnchor": 0.61013,
+                "brierGain": 0.00232,
+                "brierGain90": [
+                  -0.00076,
+                  0.00548
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            },
+            "cover": {
+              "2025": {
+                "n": 271,
+                "brier": 0.24981,
+                "brierAnchor": 0.24959,
+                "logLoss": 0.69276,
+                "logLossAnchor": 0.69232,
+                "brierGain": -0.00022,
+                "brierGain90": [
+                  -0.00153,
+                  0.00117
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 172,
+                "brier": 0.24964,
+                "brierAnchor": 0.2504,
+                "logLoss": 0.69237,
+                "logLossAnchor": 0.69395,
+                "brierGain": 0.00076,
+                "brierGain90": [
+                  -0.00227,
+                  0.0039
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": false
+            },
+            "total": {
+              "2025": {
+                "n": 272,
+                "brier": 0.25737,
+                "brierAnchor": 0.25041,
+                "logLoss": 0.71025,
+                "logLossAnchor": 0.69396,
+                "brierGain": -0.00696,
+                "brierGain90": [
+                  -0.0132,
+                  -0.00082
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "n": 180,
+                "brier": 0.25319,
+                "brierAnchor": 0.25013,
+                "logLoss": 0.69955,
+                "logLossAnchor": 0.69341,
+                "brierGain": -0.00305,
+                "brierGain90": [
+                  -0.00597,
+                  -0.0
+                ],
+                "beatsAnchor": false
+              },
+              "winsBothSeasons": false
+            }
+          }
+        },
+        "market_anchor_travel_zones": {
+          "status": "candidate",
+          "what": "Re-check of the already promoted travel_zones on the same anchor. Its promotion lives in features.travel_zones and is not changed here.",
+          "evidence": {
+            "win": {
+              "2025": {
+                "n": 271,
+                "brier": 0.21208,
+                "brierAnchor": 0.21214,
+                "logLoss": 0.60923,
+                "logLossAnchor": 0.60938,
+                "brierGain": 6e-05,
+                "brierGain90": [
+                  -0.0004,
+                  0.0005
+                ],
+                "beatsAnchor": true
+              },
+              "2026": {
+                "n": 178,
+                "brier": 0.21049,
+                "brierAnchor": 0.21083,
+                "logLoss": 0.60966,
+                "logLossAnchor": 0.61013,
+                "brierGain": 0.00034,
+                "brierGain90": [
+                  -0.00137,
+                  0.00228
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": true
+            },
+            "cover": {
+              "2025": {
+                "n": 271,
+                "brier": 0.24925,
+                "brierAnchor": 0.24959,
+                "logLoss": 0.69164,
+                "logLossAnchor": 0.69232,
+                "brierGain": 0.00034,
+                "brierGain90": [
+                  -0.00068,
+                  0.0014
+                ],
+                "beatsAnchor": true
+              },
+              "2026": {
+                "n": 172,
+                "brier": 0.24937,
+                "brierAnchor": 0.2504,
+                "logLoss": 0.69183,
+                "logLossAnchor": 0.69395,
+                "brierGain": 0.00103,
+                "brierGain90": [
+                  -0.00177,
+                  0.00382
+                ],
+                "beatsAnchor": true
+              },
+              "winsBothSeasons": true
+            },
+            "context2023_2024": {
+              "win": {
+                "2023": {
+                  "n": 272,
+                  "brier": 0.2194,
+                  "brierAnchor": 0.21871,
+                  "logLoss": 0.62887,
+                  "logLossAnchor": 0.62735,
+                  "brierGain": -0.00069,
+                  "beatsAnchor": false
+                },
+                "2024": {
+                  "n": 272,
+                  "brier": 0.20056,
+                  "brierAnchor": 0.20016,
+                  "logLoss": 0.58832,
+                  "logLossAnchor": 0.58749,
+                  "brierGain": -0.0004,
+                  "beatsAnchor": false
+                }
+              },
+              "cover": {
+                "2023": {
+                  "n": 258,
+                  "brier": 0.2499,
+                  "brierAnchor": 0.25,
+                  "logLoss": 0.69295,
+                  "logLossAnchor": 0.69315,
+                  "brierGain": 0.0001,
+                  "beatsAnchor": true
+                },
+                "2024": {
+                  "n": 268,
+                  "brier": 0.25197,
+                  "brierAnchor": 0.25107,
+                  "logLoss": 0.69709,
+                  "logLossAnchor": 0.69529,
+                  "brierGain": -0.0009,
+                  "beatsAnchor": false
+                }
+              }
+            }
+          },
+          "note": "Same numbers as the gate in 2025 and 2026. It lost in 2023 and 2024 on the moneyline, so the edge is small and fragile."
+        },
+        "timing_coach_vs_open": {
+          "status": "rejected",
+          "what": "Coach's ratings line against the weekly opener (ESPN BET open, ESPN public API) versus against the close; CLV of taking Coach's side at the open.",
+          "evidence": {
+            "cover": {
+              "2025": {
+                "status": "scored",
+                "n": 176,
+                "brier": 0.25332,
+                "brierAnchor": 0.25185,
+                "logLoss": 0.6998,
+                "logLossAnchor": 0.69685,
+                "brierGain": -0.00147,
+                "brierGain90": [
+                  -0.00295,
+                  -7e-05
+                ],
+                "meanWeightPerUnit": [
+                  -0.00911
+                ],
+                "beatsAnchor": false
+              },
+              "2026": {
+                "status": "unavailable",
+                "n": 0
+              }
+            },
+            "clvBetAtOpen": {
+              "v1gap>=1.5": {
+                "cover": {
+                  "2025": {
+                    "n": 123,
+                    "mean": -0.0059,
+                    "low90": -0.0199,
+                    "high90": 0.0082,
+                    "meanPointsTowardCoach": 0.724,
+                    "shareMovedTowardCoach": 0.447,
+                    "shareMovedAway": 0.22
+                  },
+                  "2026": {
+                    "n": 0,
+                    "mean": "unavailable"
+                  }
+                },
+                "win": {
+                  "2025": {
+                    "n": 123,
+                    "mean": 0.0031,
+                    "low90": -0.0181,
+                    "high90": 0.0243
+                  },
+                  "2026": {
+                    "n": 0,
+                    "mean": "unavailable"
+                  }
+                },
+                "total": {
+                  "2025": {
+                    "n": 104,
+                    "mean": -0.0421,
+                    "low90": -0.0592,
+                    "high90": -0.0251,
+                    "meanPointsTowardCoach": 0.058,
+                    "shareMovedTowardCoach": 0.337,
+                    "shareMovedAway": 0.375
+                  },
+                  "2026": {
+                    "n": 0,
+                    "mean": "unavailable"
+                  }
+                }
+              },
+              "v1gap>=3.0": {
+                "cover": {
+                  "2025": {
+                    "n": 70,
+                    "mean": -0.0012,
+                    "low90": -0.019,
+                    "high90": 0.0167,
+                    "meanPointsTowardCoach": 0.879,
+                    "shareMovedTowardCoach": 0.471,
+                    "shareMovedAway": 0.186
+                  },
+                  "2026": {
+                    "n": 0,
+                    "mean": "unavailable"
+                  }
+                },
+                "win": {
+                  "2025": {
+                    "n": 70,
+                    "mean": 0.0132,
+                    "low90": -0.0152,
+                    "high90": 0.0415
+                  },
+                  "2026": {
+                    "n": 0,
+                    "mean": "unavailable"
+                  }
+                },
+                "total": {
+                  "2025": {
+                    "n": 55,
+                    "mean": -0.0321,
+                    "low90": -0.0562,
+                    "high90": -0.008,
+                    "meanPointsTowardCoach": 0.291,
+                    "shareMovedTowardCoach": 0.327,
+                    "shareMovedAway": 0.345
+                  },
+                  "2026": {
+                    "n": 0,
+                    "mean": "unavailable"
+                  }
+                }
+              }
+            },
+            "movement": {
+              "spreadCloseMinusOpenOnV1Gap": {
+                "2025": {
+                  "n": 177,
+                  "slope": 0.1457,
+                  "correlation": 0.2943
+                },
+                "2026": {
+                  "n": 0,
+                  "slope": "unavailable"
+                }
+              },
+              "totalCloseMinusOpenOnV1Gap": {
+                "2025": {
+                  "n": 177,
+                  "slope": 0.0869,
+                  "correlation": 0.1296
+                },
+                "2026": {
+                  "n": 0,
+                  "slope": "unavailable"
+                }
+              }
+            }
+          },
+          "note": "2026 weekly openers are unavailable (ESPN's 2026 open is a DraftKings look-ahead line with no time stamp). 2025 lost at the open and at the close."
+        },
+        "prop_consensus_projection_blend": {
+          "status": "rejected",
+          "what": "Player props: two-book no-vig consensus versus Coach's projection and a walk-forward blend.",
+          "evidence": {
+            "2025": {
+              "status": "unavailable",
+              "n": 0
+            },
+            "2026": {
+              "n": 879,
+              "consensus": {
+                "brier": 0.25111,
+                "logLoss": 0.69546
+              },
+              "projection": {
+                "brier": 0.25112,
+                "logLoss": 0.69544
+              },
+              "blendWalkForward": {
+                "status": "scored",
+                "n": 449,
+                "brier": 0.25205,
+                "brierAnchor": 0.25141,
+                "logLoss": 0.69742,
+                "logLossAnchor": 0.69622,
+                "brierGain": -0.00063,
+                "brierGain90": [
+                  -0.00225,
+                  0.001
+                ],
+                "meanWeightPerUnit": [
+                  1.62749
+                ],
+                "beatsAnchor": false
+              }
+            }
+          },
+          "note": "rejected for now: 2025 is unavailable, so the both-seasons rule cannot pass"
+        }
+      }
+    }
+  }
 }

@@ -167,6 +167,16 @@ def update_signals(path: Path | None = None) -> dict:
     return document
 
 
+def carry_research(previous: dict | None, document: dict) -> dict:
+    """Keep the hand-written ``research`` block (candidate and rejected
+    research entries such as research/market-anchor) when the gate rewrites
+    the file. Nothing in it is served."""
+    block = (previous or {}).get("research") if isinstance(previous, dict) else None
+    if isinstance(block, dict):
+        document["research"] = block
+    return document
+
+
 def _blank_coverage() -> dict:
     return {
         "games": 0,
@@ -956,6 +966,7 @@ def run(cache: Path = CACHE, write: bool = True) -> dict:
         "plainLanguage": text,
     }
     document["signalsPlainLanguage"] = signals_sentence(document["signals"])
+    carry_research(_read(REGISTRY), document)
     if write:
         REGISTRY.parent.mkdir(parents=True, exist_ok=True)
         REGISTRY.write_text(json.dumps(document, indent=2) + "\n", encoding="utf-8")
