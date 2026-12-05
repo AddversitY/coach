@@ -6,14 +6,17 @@ import 'package:odds_edge/domain/player_stats.dart';
 import 'package:odds_edge/domain/playing_time_eval.dart';
 import 'package:odds_edge/domain/prop_context.dart';
 
+import 'playing_time_record.dart';
+
 /// Week-by-week score of the playing-time layer against the current card.
 ///
-/// From the repository root:
+/// This file imports the Flutter app, so the command that runs is the
+/// Flutter test, not `dart run`:
 /// `flutter test test/playing_time_test.dart --name walk-forward`
 ///
-/// Prints Brier, log loss, and projection error for 2024, 2025, and 2026.
-/// 2024 is context. The card changes only when 2025 and 2026 both improve.
-void main() {
+/// The weekly refit records the flag with
+/// `WRITE_PLAYING_TIME=1 flutter test test/playing_time_test.dart --name "records the playing-time flag"`.
+void main(List<String> args) {
   final report = scorePlayingTime(
     players: _players(),
     scores: _history(),
@@ -24,6 +27,10 @@ void main() {
     ],
   );
   stdout.writeln(report.text);
+  if (args.contains('--write')) {
+    writePlayingTimeFlag(report);
+    stdout.writeln('playingTimeAdopted set to ${report.beatsCurrent}.');
+  }
 }
 
 List<PlayerGame> _players() {

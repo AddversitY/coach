@@ -25,10 +25,39 @@ const playingTimeQbMinStarter = 0.55;
 const playingTimeStackFloor = 0.88;
 const playingTimeStackCeil = 1.22;
 
-/// On the card only when the walk-forward in
-/// `test/playing_time_test.dart` beats the current chance on Brier, log
-/// loss, and projection error in both 2025 and 2026.
-const playingTimeAdopted = false;
+/// Set by the weekly refit (`tools/playing_time_walkforward.dart --write`)
+/// from the both-seasons walk-forward. True only when playing time is
+/// closer on Brier, log loss, and projection error in both 2025 and 2026.
+/// The prop card and Coach answers read this flag. A later week that
+/// stops winning turns it off again.
+const playingTimeAdopted = true;
+
+/// Season and week of the game being priced: the team's last recorded
+/// game before [kickoff], then the next week. Null when that team has
+/// no earlier game, so the caller leaves the projection unchanged.
+(int, int)? playingTimeWeek({
+  required Iterable<PlayerGame> games,
+  required String team,
+  required DateTime kickoff,
+}) {
+  final club = boxScoreTeam(team);
+  if (club.isEmpty) return null;
+  var season = 0;
+  var week = 0;
+  for (final game in games) {
+    if (game.seasonType != 'REG') continue;
+    if (boxScoreTeam(game.team) != club) continue;
+    if (!game.date.isBefore(kickoff)) continue;
+    final later =
+        game.season > season || (game.season == season && game.week > week);
+    if (later) {
+      season = game.season;
+      week = game.week;
+    }
+  }
+  if (season == 0 || week == 0) return null;
+  return (season, week + 1);
+}
 
 /// Which earlier playing-time series the role change used.
 enum PlayingTimeBasis { route, snap, unavailable }

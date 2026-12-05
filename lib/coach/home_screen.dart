@@ -124,6 +124,12 @@ class _HomeScreenState extends State<HomeScreen> {
       }
     }
     try {
+      await loadPlayingTimeInputs();
+      if (mounted) setState(() {});
+    } catch (_) {
+      // A missing playing-time file leaves the card on the current projection.
+    }
+    try {
       final games = await loadBundledHistoryGames();
       if (!mounted) return;
       setState(() => scores = games);

@@ -2,12 +2,18 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:odds_edge/coach/prop_pricing.dart';
+import 'package:odds_edge/domain/coach_board.dart';
 import 'package:odds_edge/domain/history.dart';
+import 'package:odds_edge/domain/odds.dart';
 import 'package:odds_edge/domain/player_stats.dart';
 import 'package:odds_edge/domain/playing_time.dart';
 import 'package:odds_edge/domain/playing_time_eval.dart';
 import 'package:odds_edge/domain/prop_context.dart';
+import 'package:odds_edge/domain/prop_history.dart';
 import 'package:odds_edge/domain/prop_projection.dart';
+
+import '../tools/playing_time_record.dart';
 
 void main() {
   test('names fold the same way as the prop card', () {
@@ -197,12 +203,159 @@ void main() {
     }
     // A new week moves these scores, so the test does not pin them.
     // Playing time still has to move some games, and it can be on the
-    // card only when both seasons are closer. The flag itself stays a
-    // recorded decision.
+    // card only when both seasons are closer. The weekly refit sets the
+    // flag from that result.
     expect(report.playingTime[2025]!.moved, greaterThan(0));
     expect(report.playingTime[2026]!.moved, greaterThan(0));
     expect(!playingTimeAdopted || report.beatsCurrent, isTrue);
   }, timeout: const Timeout(Duration(minutes: 20)));
+
+  test('records the playing-time flag when the weekly refit asks', () {
+    if (Platform.environment['WRITE_PLAYING_TIME'] != '1') return;
+    final report = scorePlayingTime(
+      players: _players(),
+      scores: _history(),
+      shares: UsageBook.fromJson(_json('assets/prop-usage.json')),
+      outs: [
+        for (final row in (_json('assets/nfl-outs.json')['outs'] as List))
+          if (row is List) List<dynamic>.from(row),
+      ],
+    );
+    writePlayingTimeFlag(report);
+    expect(
+      File('lib/domain/playing_time.dart').readAsStringSync(),
+      contains('const playingTimeAdopted = ${report.beatsCurrent};'),
+    );
+    expect(
+      _json('assets/playing-time.json')['playingTimeAdopted'],
+      report.beatsCurrent,
+    );
+  }, timeout: const Timeout(Duration(minutes: 20)));
+
+  test('recorded flag matches the adoption file', () {
+    final json = _json('assets/playing-time.json');
+    expect(json['playingTimeAdopted'], playingTimeAdopted);
+  });
+
+  test('the card follows the playing-time flag', () {
+    final snaps = <int, double>{
+      for (var week = 1; week <= 5; week++) week: 0.30,
+      for (var week = 6; week <= 8; week++) week: 0.80,
+    };
+    final book = _book(snaps: snaps);
+    final games = [
+      for (var week = 1; week <= 8; week++) ...[
+        _game('wr', 'Alex Wide', 'WR', week, targets: 6),
+        _game('qb', 'Quinn Passer', 'QB', week, attempts: 32),
+      ],
+    ];
+    final kickoff = DateTime.utc(2025, 11, 2);
+    final now = DateTime.utc(2025, 11, 1);
+    final event = SportEvent('g', 'IND', 'HOU', kickoff);
+    OddsQuote quote(String outcome) => OddsQuote(
+      selection: Selection(
+        eventId: 'g',
+        market: 'player_reception_yds',
+        outcome: outcome,
+        participant: 'Alex Wide',
+        point: 40.5,
+      ),
+      bookId: 'sample',
+      book: 'Sample',
+      provider: 'sample',
+      decimal: 1.91,
+      sourceAt: now,
+      collectedAt: now,
+    );
+    final board = OddsBoard(
+      events: [event],
+      quotes: [quote('Over'), quote('Under')],
+      fetchedAt: now,
+    );
+    final cards = propCards(board, now);
+    final card = cards.firstWhere(
+      (item) => item.player == 'Alex Wide' && item.lineSide.name == 'over',
+    );
+    final directory = PlayerDirectory(PlayerStatsDataset(rows: games));
+    ShownProp price(bool on) => showProp(
+      card: card,
+      cards: cards,
+      directory: directory,
+      context: null,
+      board: board,
+      now: now,
+      playingTime: on,
+      playingTimeBook: on ? book : null,
+    );
+    final off = price(false);
+    final on = price(true);
+    expect(off.projection, isNotNull);
+    expect(on.projection, isNotNull);
+    expect(
+      off.projection!.factors.map((factor) => factor.label),
+      isNot(contains('Playing time')),
+    );
+    expect(
+      on.projection!.factors.map((factor) => factor.label),
+      contains('Playing time'),
+    );
+    expect(
+      on.projection!.mean,
+      closeTo(off.projection!.mean * playingTimeRoleCeil, 0.05),
+    );
+    expect(
+      on.projection!.rawChance,
+      isNot(closeTo(off.projection!.rawChance, 1e-6)),
+    );
+    expect(on.verdict.ourChance, isNot(off.verdict.ourChance));
+
+    final dataset = PlayerStatsDataset(rows: games);
+    expect(
+      playingTimeAnswer(
+        adopted: false,
+        data: dataset,
+        playerId: 'wr',
+        metric: 'receiving_yards',
+        team: 'HOU',
+        position: 'WR',
+        opponent: 'IND',
+        kickoff: kickoff,
+      ),
+      isNull,
+    );
+    expect(
+      playingTimeAnswer(
+        adopted: true,
+        data: dataset,
+        playerId: 'wr',
+        metric: 'receiving_yards',
+        team: 'HOU',
+        position: 'WR',
+        opponent: 'IND',
+        kickoff: kickoff,
+      ),
+      contains('unavailable'),
+    );
+    final said = playingTimeAnswer(
+      adopted: true,
+      data: dataset,
+      playerId: 'wr',
+      metric: 'receiving_yards',
+      team: 'HOU',
+      position: 'WR',
+      opponent: 'IND',
+      kickoff: kickoff,
+      line: 40.5,
+      shares: _shares([
+        for (final week in snaps.keys)
+          ['wr', 2025, week, 'WR', snaps[week], null, null, null],
+      ]),
+      outs: const [],
+    );
+    expect(said, contains('Playing time puts the projection'));
+    expect(said, contains('comparison, not a pick'));
+    expect(said!.toLowerCase(), isNot(contains('edge')));
+  });
 }
 
 PlayingTimeBook _book({
