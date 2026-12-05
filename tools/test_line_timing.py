@@ -39,12 +39,37 @@ class LineTimingTests(unittest.TestCase):
             + line_timing.BACKEND_PINNACLE
             + line_timing.GAME_LINE_CAP
             + line_timing.PROP_CAP,
-            400,
+            416,
         )
         self.assertLess(
-            400 + line_timing.CREDIT_RESERVE,
+            416 + line_timing.CREDIT_RESERVE,
             line_timing.FREE_PLAN_CREDITS,
         )
+
+    def test_prop_calls_are_paced_across_the_month(self):
+        budget = line_timing.budget_template('2026-12')
+        early = datetime(2026, 12, 2, 12, tzinfo=timezone.utc)
+        budget['propSpent'] = line_timing.prop_pace(early)
+        allowed, reason = line_timing.allow_spend(budget, 'prop', 400, early)
+        self.assertFalse(allowed)
+        self.assertIn('pace', reason)
+        late = datetime(2026, 12, 28, 12, tzinfo=timezone.utc)
+        self.assertTrue(line_timing.allow_spend(budget, 'prop', 400, late)[0])
+        self.assertEqual(line_timing.prop_pace(datetime(2026, 12, 31, tzinfo=timezone.utc)), line_timing.PROP_CAP)
+
+    def test_prop_event_prefers_a_game_with_fewer_saved_props(self):
+        now = datetime(2026, 12, 5, 20, tzinfo=timezone.utc)
+        events = [
+            {'id': 'early', 'commence_time': '2026-12-06T18:00:00Z'},
+            {'id': 'later', 'commence_time': '2026-12-06T21:25:00Z'},
+            {'id': 'far', 'commence_time': '2026-12-08T01:15:00Z'},
+        ]
+        history = {'observations': [
+            {'source': 'the-odds-api', 'eventId': 'early', 'market': 'player_pass_yds'},
+        ]}
+        self.assertEqual(line_timing.prop_event(events, {'observations': []}, now), 'early')
+        self.assertEqual(line_timing.prop_event(events, history, now), 'later')
+        self.assertIsNone(line_timing.prop_event(events[2:], history, now))
 
     def test_open_to_close_late_move_key_number_and_disagreement(self):
         kickoff = '2026-11-22T18:00:00Z'

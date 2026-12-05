@@ -1,8 +1,10 @@
-"""DraftKings and BetMGM player-prop prices from a Pennsylvania home connection.
+"""DraftKings, BetMGM and Pinnacle player-prop prices from a Pennsylvania home connection.
 
 DraftKings and BetMGM answer logged-out prop feeds from a PA residential
 connection and block GitHub, Cloudflare and other servers (see
-docs/HOME_COLLECTOR.md). The script can run on any machine whose traffic
+docs/HOME_COLLECTOR.md). Pinnacle's logged-out guest feed is read in the same
+run, so its sharp prices share a timestamp with DraftKings and BetMGM and the
+line-shop log can compare them. The script can run on any machine whose traffic
 comes out of that connection.
 
 Logged out, no account, no paid service. BetMGM uses only the anonymous
@@ -367,6 +369,28 @@ def _ladder_key(row):
     return (row.get('book'), row.get('eventId'), row.get('market'), row.get('player'))
 
 
+def _main_line_first(rows):
+    """Order rows so every ladder's main line (Over closest to even) and anytime TDs come before alternates.
+
+    Within each group the newest rows come first. Used only when the store is
+    over its cap, so a sharp book's main lines never push out another book's.
+    """
+    mains = {}
+    for row in rows:
+        if row.get('outcome') != 'Over' or not isinstance(row.get('line'), (int, float)):
+            continue
+        key = _ladder_key(row)
+        gap = abs(float(row.get('decimal') or 0) - EVEN)
+        if key not in mains or gap < mains[key][0]:
+            mains[key] = (gap, row.get('line'))
+
+    def rank(row):
+        main = row.get('market') == 'player_anytime_td' or mains.get(_ladder_key(row), (None, None))[1] == row.get('line')
+        return (0 if main else 1, -(parse_time(row.get('at')) or datetime.fromtimestamp(0, timezone.utc)).timestamp())
+
+    return sorted(rows, key=rank)
+
+
 def merge_store(stored, rows, now):
     """Keep other books. A fresh ladder replaces that player's old lines, including alternates."""
     cutoff = now.timestamp() - 36 * 3600
@@ -381,7 +405,10 @@ def merge_store(stored, rows, now):
         merged[_price_key(item)] = item
     for item in rows:
         merged[_price_key(item)] = item
-    observations = sorted(merged.values(), key=lambda r: str(r.get('at') or ''), reverse=True)[:STORE_CAP]
+    observations = sorted(merged.values(), key=lambda r: str(r.get('at') or ''), reverse=True)
+    if len(observations) > STORE_CAP:
+        observations = _main_line_first(observations)[:STORE_CAP]
+        observations.sort(key=lambda r: str(r.get('at') or ''), reverse=True)
     return {'schema': 'coach-book-prices-v1', 'observations': observations}
 
 
@@ -522,6 +549,97 @@ def collect_betmgm(now):
     return (parse_betmgm(body, now) if body else []), [status]
 
 
+# ---- Pinnacle (logged-out guest feed) ----------------------------------------
+# Pinnacle's own site reads this guest API. The key is published in the site's
+# public config, re-read each run, and never written. Do not send brandId=0:
+# the API answers 403 or an empty 204 to it.
+PIN_CONFIG = 'https://www.pinnacle.com/config/app.json'
+PIN_GUEST = 'https://guest.api.arcadia.pinnacle.com'
+PIN_LEAGUE = 889
+PIN_UNITS = {
+    'Passing Yards': 'player_pass_yds', 'Rushing Yards': 'player_rush_yds',
+    'Receiving Yards': 'player_reception_yds', 'Receptions': 'player_receptions',
+    'Rush Attempts': 'player_rush_attempts', 'Pass Attempts': 'player_pass_attempts',
+    'Pass Completions': 'player_pass_completions', 'Touchdown Passes': 'player_pass_tds',
+    'Field Goals': 'player_field_goals',
+}
+
+
+def american_decimal(value):
+    try:
+        odds = float(value)
+    except (TypeError, ValueError):
+        return None
+    if odds >= 100:
+        return round(1 + odds / 100, 6)
+    if odds <= -100:
+        return round(1 + 100 / -odds, 6)
+    return None
+
+
+def parse_pinnacle(matchups, markets, now):
+    """Pinnacle guest matchups + straight markets -> player-prop rows. Prices arrive in American odds."""
+    games, props = {}, {}
+    for item in matchups or []:
+        if not isinstance(item, dict) or item.get('isLive'):
+            continue
+        if item.get('type') == 'matchup' and not item.get('parentId'):
+            sides = {p.get('alignment'): p for p in item.get('participants') or []}
+            away, home = team_code(sides.get('away')), team_code(sides.get('home'))
+            if away and home:
+                games[item.get('id')] = (away, home, item.get('startTime'))
+    for item in matchups or []:
+        if not isinstance(item, dict) or item.get('type') != 'special':
+            continue
+        special = item.get('special') or {}
+        kind = PIN_UNITS.get(str(item.get('units') or ''))
+        found = re.match(r'^(.*?)\s+Total\s+', str(special.get('description') or ''))
+        game = games.get(item.get('parentId'))
+        if special.get('category') != 'Player Props' or not kind or not found or not game:
+            continue
+        names = {p.get('id'): p.get('name') for p in item.get('participants') or []}
+        props[item.get('id')] = (kind, found.group(1).strip(), names, game)
+    rows = []
+    for market in markets or []:
+        if not isinstance(market, dict) or market.get('period') != 0 or market.get('type') != 'total':
+            continue
+        if str(market.get('status') or 'open') != 'open' or market.get('matchupId') not in props:
+            continue
+        kind, player, names, (away, home, start) = props[market['matchupId']]
+        kickoff = parse_time(start)
+        if not kickoff or kickoff <= now:
+            continue
+        for price in market.get('prices') or []:
+            outcome = names.get(price.get('participantId'))
+            decimal = american_decimal(price.get('price'))
+            line = price.get('points')
+            if outcome not in ('Over', 'Under') or not decimal or not isinstance(line, (int, float)):
+                continue
+            rows.append({
+                'at': iso(now), 'book': 'pinnacle', 'eventId': str(market['matchupId']), 'kickoff': iso(kickoff),
+                'away': away, 'home': home, 'market': kind, 'outcome': outcome, 'player': player,
+                'line': float(line), 'decimal': decimal,
+            })
+    return select_main_lines(rows)
+
+
+def collect_pinnacle(fetch, now):
+    """Three logged-out requests: the public config, NFL matchups, and their straight markets."""
+    status, config = fetch(PIN_CONFIG)
+    haywire = (((config or {}).get('api') or {}).get('haywire') or {}) if status == 200 else {}
+    key = haywire.get('apiKey')
+    if not key:
+        return [], [status]
+    guest = str((((haywire.get('routes') or {}).get('nolicense') or {}).get('guestRoot')) or PIN_GUEST).rstrip('/')
+    base = f"{guest}/{haywire.get('apiVersion') or '0.1'}/leagues/{PIN_LEAGUE}"
+    headers = {'X-API-Key': key, 'Referer': 'https://www.pinnacle.com/'}
+    m_status, matchups = fetch(base + '/matchups', None, headers)
+    p_status, markets = fetch(base + '/markets/straight', None, headers)
+    if m_status != 200 or p_status != 200:
+        return [], [m_status, p_status]
+    return parse_pinnacle(matchups, markets, now), [200]
+
+
 def run(args, fetch=http_json, pause=time.sleep, now=None):
     now = now or datetime.now(timezone.utc)
     folder = Path(args.folder)
@@ -554,6 +672,14 @@ def run(args, fetch=http_json, pause=time.sleep, now=None):
         bm_rows = attach_identity(bm_rows, index)
         rows += bm_rows
         parts.append(f'BetMGM HTTP {sorted(set(map(str, bm_status)))} {len(bm_rows)}')
+    if 'pinnacle' in books:
+        try:
+            pin_rows, pin_status = collect_pinnacle(fetch, now)
+        except Exception:  # one book failing must not stop the others
+            pin_rows, pin_status = [], ['error']
+        pin_rows = attach_identity(pin_rows, index)
+        rows += pin_rows
+        parts.append(f'Pinnacle HTTP {sorted(set(map(str, pin_status)))} {len(pin_rows)}')
     if not args.force:
         rows = [r for r in rows if r['eventId'] in due]
     message = f'{"; ".join(parts)}; {len(rows)} prices for {len({r["eventId"] for r in rows})} games.'
@@ -600,7 +726,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--folder', default=str(Path(__file__).resolve().parent))
     parser.add_argument('--dry-run', action='store_true', help='collect and print, push nothing')
-    parser.add_argument('--books', default='draftkings,betmgm', help='comma list: draftkings,betmgm')
+    parser.add_argument('--books', default='draftkings,betmgm,pinnacle', help='comma list: draftkings,betmgm,pinnacle')
     parser.add_argument('--force', action='store_true', help='collect now even if no window is open')
     run(parser.parse_args(argv))
     return 0

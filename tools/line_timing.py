@@ -17,8 +17,13 @@ CREDIT_RESERVE = 50
 # 16 game-line calls x 3 credits. One call covers every game still on the board.
 GAME_LINE_CAP = 48
 GAME_LINE_COST = 3
-# 16 single-market prop calls. One market on the earliest game, not every prop.
-PROP_CAP = 16
+# 32 single-market prop calls. One market on one game inside the next 26 hours,
+# the game with the fewest saved prop prices first. Paced across the month.
+PROP_CAP = 32
+PROP_HORIZON_MINUTES = 26 * 60
+# A prop call is allowed only while this month's prop spend is at or under the
+# share of the cap for the day of the month, plus this many calls of slack.
+PROP_PACE_SLACK = 3
 PROP_COST = 1
 
 # Minutes before kickoff. "last" is the final look, about 10 minutes out.
@@ -88,8 +93,9 @@ def budget_template(month=None):
             'The free plan is 500 credits a month. The backend already plans about 240 '
             'for moneylines, spreads and totals, at most 60 for props, and at most 36 '
             'for Pinnacle, and it holds 50 in reserve. This capture may spend 48 on '
-            'game lines (16 calls of 3 credits) and 16 on one prop market (16 calls of '
-            '1 credit). 240+60+36+48+16=400, and the 50 reserve is not spent by this job. '
+            'game lines (16 calls of 3 credits) and 32 on props (32 calls of 1 credit, '
+            'one market on one game, paced across the month). 240+60+36+48+32=416, '
+            'and the 50 reserve is not spent by this job (416+50=466, under 500). '
             'A call is skipped when remaining credits are unknown or below 50 plus the '
             'call, or when this job\'s own cap is used up. Logged-out sportsbook pages '
             'cost nothing. This is not a pick.'
@@ -115,7 +121,16 @@ def ensure_budget(history, now):
     return stored
 
 
-def allow_spend(budget, kind, remaining):
+def prop_pace(now, cap=PROP_CAP, slack=PROP_PACE_SLACK):
+    """Prop calls allowed so far this month: the day's share of the cap plus slack."""
+    if now.month == 12:
+        days = 31
+    else:
+        days = (datetime(now.year, now.month + 1, 1) - datetime(now.year, now.month, 1)).days
+    return min(cap, int(cap * now.day / days + 0.999) + slack)
+
+
+def allow_spend(budget, kind, remaining, now=None):
     """Whether one Odds API call may be made. Remaining must be a real header."""
     cost = GAME_LINE_COST if kind == 'game' else PROP_COST
     cap = GAME_LINE_CAP if kind == 'game' else PROP_CAP
@@ -127,6 +142,8 @@ def allow_spend(budget, kind, remaining):
         return False, 'the reserve would be used'
     if spent + cost > cap:
         return False, 'the monthly cap for this capture is spent'
+    if kind == 'prop' and now is not None and spent + cost > prop_pace(now):
+        return False, 'this month\'s prop calls are ahead of pace'
     return True, ''
 
 
@@ -706,6 +723,33 @@ def earliest_prop_event(payload, now, horizon_minutes=6 * 60 + 20):
             continue
         if chosen is None or start < chosen[0]:
             chosen = (start, str(event['id']))
+    return None if chosen is None else chosen[1]
+
+
+def prop_event(payload, history, now, horizon_minutes=PROP_HORIZON_MINUTES):
+    """The game inside the horizon with the fewest saved Odds API prop prices; soonest on a tie.
+
+    GitHub runs this job every few hours, not every 30 minutes, so waiting for a
+    game inside six hours (the old rule) skipped every prop call from Nov 30 on.
+    """
+    if not isinstance(payload, list):
+        return None
+    saved = {}
+    for row in (history or {}).get('observations') or []:
+        if str(row.get('market') or '').startswith('player_') and row.get('source') == 'the-odds-api':
+            saved[row.get('eventId')] = saved.get(row.get('eventId'), 0) + 1
+    chosen = None
+    for event in payload:
+        if not isinstance(event, dict) or not event.get('id') or not event.get('commence_time'):
+            continue
+        start = _parse(event['commence_time'])
+        if start is None or start <= now:
+            continue
+        if (start - now).total_seconds() / 60 > horizon_minutes:
+            continue
+        rank = (saved.get(str(event['id']), 0), start)
+        if chosen is None or rank < chosen[0]:
+            chosen = (rank, str(event['id']))
     return None if chosen is None else chosen[1]
 
 

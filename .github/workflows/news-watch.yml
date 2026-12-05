@@ -33,8 +33,15 @@ jobs:
         run: python tools/qb_news.py --ratings assets/elo-ratings.json --history assets/price-history.json --output assets/qb-news.json || echo "Starter news skipped."
       - name: Backups stepping in (projection and first prop price after the news)
         run: python tools/backup_watch.py --output assets/backup-watch.json || echo "Backup watch skipped."
+      - name: Logged-out book prices saved by the price-history job (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: backend/data/book-props.json
+          key: book-props-${{ github.run_id }}
+          restore-keys: |
+            book-props-
       - name: Kalshi prices against the books
-        run: python tools/prediction_markets.py --history assets/price-history.json --output assets/prediction-markets.json || echo "Kalshi skipped."
+        run: python tools/prediction_markets.py --history assets/price-history.json --output assets/prediction-markets.json --extra backend/data/book-props.json || echo "Kalshi skipped."
       - name: Hourly wind for open-air games
         run: |
           if curl -fsSL --max-time 60 -o "$RUNNER_TEMP/coach-index.json" https://addversity.github.io/coach/data/coach-index.json; then
