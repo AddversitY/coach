@@ -185,7 +185,23 @@ void main() {
     expect(report.current[2026]!.n, greaterThanOrEqualTo(1000));
     expect(report.playingTime[2025]!.n, report.current[2025]!.n);
     expect(report.playingTime[2026]!.n, report.current[2026]!.n);
-    expect(playingTimeAdopted, report.beatsCurrent);
+    for (final season in <int>[2025, 2026]) {
+      for (final score in <PlayingTimeSeasonScore>[
+        report.current[season]!,
+        report.playingTime[season]!,
+      ]) {
+        expect(score.brier, inInclusiveRange(0, 1));
+        expect(score.logLoss.isFinite && score.logLoss > 0, isTrue);
+        expect(score.scaledError.isFinite && score.scaledError > 0, isTrue);
+      }
+    }
+    // A new week moves these scores, so the test does not pin them.
+    // Playing time still has to move some games, and it can be on the
+    // card only when both seasons are closer. The flag itself stays a
+    // recorded decision.
+    expect(report.playingTime[2025]!.moved, greaterThan(0));
+    expect(report.playingTime[2026]!.moved, greaterThan(0));
+    expect(!playingTimeAdopted || report.beatsCurrent, isTrue);
   }, timeout: const Timeout(Duration(minutes: 20)));
 }
 
