@@ -5,7 +5,9 @@ from datetime import datetime, timezone
 from accuracy_scorecard import (
     apply_platt,
     build_scorecard,
+    fallback_closes,
     no_vig,
+    schedule_from_csv,
     sentence,
     shifted_probability,
 )
@@ -290,6 +292,144 @@ class AccuracyScorecardTests(unittest.TestCase):
         self.assertIsNone(week['coachBrier'])
         self.assertIn('no final result', week['sentence'])
         self.assertEqual(card['lines'], [])
+
+
+def official(**changes):
+    row = {
+        'season': 2026, 'week': 10, 'home': 'KC', 'away': 'BUF',
+        'homeScore': 24, 'awayScore': 17,
+        'spreadLine': 3.5, 'totalLine': 44.5,
+        'homeSpreadOdds': -110.0, 'awaySpreadOdds': -110.0,
+        'overOdds': -110.0, 'underOdds': -110.0,
+        'homeMoneyline': -200.0, 'awayMoneyline': 170.0,
+    }
+    row.update(changes)
+    return {'games': [row]}
+
+
+def unlabeled(market, outcome, decimal, line, at='2026-11-15T17:30:00Z', kickoff='2026-11-15T18:00:00Z'):
+    row = close(market, outcome, decimal, line)
+    row.update({'at': at, 'kickoff': kickoff, 'season': None, 'week': None, 'eventId': 'abc123'})
+    return row
+
+
+def saved_spread(**changes):
+    return [
+        unlabeled('spreads', 'Kansas City Chiefs', 1.91, -3.5, **changes),
+        unlabeled('spreads', 'Buffalo Bills', 1.91, 3.5, **changes),
+    ]
+
+
+def build(**changes):
+    args = dict(
+        closes=[], schedule=[game(24, 17)], model=model(), props=[], chances=[],
+        previous=None, now=NOW, season=2026,
+    )
+    args.update(changes)
+    return build_scorecard(**args)
+
+
+class CloseSourceTests(unittest.TestCase):
+    def test_the_official_nflverse_close_grades_a_week_with_no_saved_price(self):
+        card = build(official=official())
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        self.assertEqual(week['status'], 'scored')
+        self.assertEqual(week['picks'], 3)
+        self.assertEqual(week['closeSources'], {'nflverse': 3})
+        spread = next(row for row in card['lines'] if row['family'] == 'spreads')
+        # nflverse spread_line is the home margin: +3.5 means the home team was favored.
+        self.assertIn(':spreads:-3.5', spread['id'])
+        self.assertEqual(spread['closeSource'], 'nflverse')
+        self.assertEqual(spread['result'], 1)
+        self.assertAlmostEqual(spread['book'], 0.5)
+        h2h = next(row for row in card['lines'] if row['family'] == 'h2h')
+        self.assertAlmostEqual(h2h['book'], 0.642857, places=5)
+        self.assertIn('closeSourceNote', card)
+
+    def test_a_missing_nflverse_price_is_unavailable_not_made_up(self):
+        card = build(official=official(homeSpreadOdds=None, homeMoneyline=None))
+        self.assertEqual({row['family'] for row in card['lines']}, {'totals'})
+
+    def test_a_game_nflverse_has_no_score_for_is_not_graded(self):
+        card = build(
+            schedule=[game(None, None)],
+            official=official(homeScore=None, awayScore=None),
+        )
+        self.assertEqual(card['lines'], [])
+
+    def test_a_fresh_saved_snapshot_is_the_labeled_fallback(self):
+        card = build(closes=saved_spread())
+        spread = next(row for row in card['lines'] if row['family'] == 'spreads')
+        self.assertEqual(spread['closeSource'], 'saved-pre-kickoff-snapshot')
+        self.assertEqual(spread['closeBook'], 'books')
+        self.assertEqual(spread['closeMinutesBeforeKickoff'], 30.0)
+
+    def test_nflverse_beats_a_saved_snapshot(self):
+        card = build(closes=saved_spread(), official=official())
+        spread = next(row for row in card['lines'] if row['family'] == 'spreads')
+        self.assertEqual(spread['closeSource'], 'nflverse')
+
+    def test_an_old_saved_snapshot_is_not_a_close(self):
+        card = build(closes=saved_spread(at='2026-11-12T18:00:00Z'))
+        self.assertEqual(card['lines'], [])
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        self.assertEqual(week['status'], 'unavailable')
+
+    def test_saved_prices_without_a_week_label_are_placed_by_team_and_date(self):
+        # 01:15 UTC on Nov 16 is still Sunday night, Nov 15, in the Eastern time zone.
+        scheduled = game(24, 17)
+        card = build(
+            closes=saved_spread(at='2026-11-16T01:00:00Z', kickoff='2026-11-16T01:15:00Z'),
+            schedule=[scheduled],
+        )
+        self.assertEqual([row['week'] for row in card['lines']], [10])
+
+    def test_a_price_for_another_week_is_not_placed(self):
+        card = build(closes=saved_spread(kickoff='2026-12-06T18:00:00Z', at='2026-12-06T17:30:00Z'))
+        self.assertEqual(card['lines'], [])
+
+    def test_old_game_rows_without_a_source_are_graded_again(self):
+        first = build(official=official())
+        stored = json.loads(json.dumps(first))
+        for row in stored['lines']:
+            row.pop('closeSource')
+            row['book'] = 0.9
+        second = build(official=official(), previous=stored)
+        self.assertTrue(all(row['closeSource'] == 'nflverse' for row in second['lines']))
+        self.assertTrue(all(row['book'] < 0.9 for row in second['lines']))
+
+    def test_fallback_closes_list_only_what_nflverse_lacks(self):
+        closes = saved_spread() + [
+            unlabeled('totals', 'Over', 1.91, 44.5),
+            unlabeled('totals', 'Under', 1.91, 44.5),
+        ]
+        rows = fallback_closes(
+            closes, [game(24, 17)], 2026,
+            official=official(totalLine=None), now=NOW,
+        )
+        self.assertEqual(sorted(row['market'] for row in rows), ['totals'])
+        self.assertEqual(rows[0]['closeSource'], 'saved-pre-kickoff-snapshot')
+        self.assertEqual(rows[0]['minutesBeforeKickoff'], 30.0)
+        # nflverse has the spread, so the saved spread is not repeated.
+
+    def test_stored_fallback_rows_grade_a_game(self):
+        rows = [{
+            'season': 2026, 'week': 10, 'away': 'BUF', 'home': 'KC', 'market': 'h2h',
+            'line': None, 'chance': 0.6, 'closeSource': 'saved-pre-kickoff-snapshot',
+            'closeBook': 'pinnacle', 'minutesBeforeKickoff': 9.0,
+        }]
+        card = build(official={'games': [], 'fallbackCloses': rows})
+        self.assertEqual(len(card['lines']), 1)
+        self.assertEqual(card['lines'][0]['closeSource'], 'saved-pre-kickoff-snapshot')
+        self.assertEqual(card['lines'][0]['closeBook'], 'pinnacle')
+
+    def test_schedule_csv_keeps_the_eastern_kickoff_time(self):
+        games = schedule_from_csv(
+            'game_type,season,week,gameday,gametime,away_team,home_team,away_score,home_score\n'
+            'REG,2026,13,2026-12-03,20:15,KC,LA,17,10\n'
+        )
+        self.assertEqual(games[0]['home'], 'LAR')
+        self.assertEqual(games[0]['kickoff'].isoformat(), '2026-12-04T01:15:00+00:00')
 
 
 if __name__ == '__main__':
