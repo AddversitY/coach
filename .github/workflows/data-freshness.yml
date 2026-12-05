@@ -1,0 +1,67 @@
+# Watches the watchers. Every day it checks that each rating and data file covers
+# the newest finished game and that the scheduled jobs keep succeeding. If
+# anything is behind, it opens (or updates) one GitHub issue titled
+# "Coach data is behind" and this job turns red. When everything is current again
+# it closes the issue. Free: only the built-in GitHub token, no key, no signup.
+name: Data freshness
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 11:30 UTC, after the Tuesday refit has had time, and every other day too.
+    - cron: "30 11 * * *"
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: data-freshness
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check the freshness tool
+        run: python -m unittest discover -s tools -p 'test_check_freshness.py' -t tools
+      - name: Download the free nflverse schedule
+        run: curl -fsSL --retry 4 --retry-delay 5 -o "$RUNNER_TEMP/games.csv" https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv
+      - name: Compare every input with the newest finished game
+        id: check
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python tools/check_freshness.py --schedule "$RUNNER_TEMP/games.csv" --repo "$GITHUB_REPOSITORY" --markdown "$RUNNER_TEMP/fresh.md"
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Open, update or close the visible flag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Coach data is behind"
+          NUMBER=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ "${{ steps.check.outputs.code }}" != "0" ]; then
+            if [ -n "$NUMBER" ]; then
+              gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/fresh.md"
+            else
+              gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/fresh.md"
+            fi
+          elif [ -n "$NUMBER" ]; then
+            gh issue close "$NUMBER" --comment "Every input covers the newest finished game again."
+          fi
+      - name: Turn red when something is behind
+        if: steps.check.outputs.code != '0'
+        run: |
+          echo "A rating input or scheduled job is behind. See the issue and the table in this run."
+          exit 1

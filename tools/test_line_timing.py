@@ -1,9 +1,21 @@
 import json
 import unittest
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
+from unittest import mock
 
 import line_timing
+import price_history
 from price_history import FetchResult, capture_dense, empty_history
+
+
+@contextmanager
+def frozen_clock(now):
+    """The capture code asks the real clock for the budget month. Pin it to the
+    test's own date so a test written in November does not fail in December
+    (the monthly credit counters reset when the real month changes)."""
+    with mock.patch.object(price_history, '_now', return_value=now):
+        yield
 
 
 class LineTimingTests(unittest.TestCase):
@@ -169,9 +181,10 @@ class LineTimingTests(unittest.TestCase):
             return FetchResult(403, json.dumps({'apiKey': secret}), {})
 
         history = empty_history()
-        summary = capture_dense(
-            history, None, fetch=fetch, pause=lambda _seconds: None, now=now, key=secret,
-        )
+        with frozen_clock(now):
+            summary = capture_dense(
+                history, None, fetch=fetch, pause=lambda _seconds: None, now=now, key=secret,
+            )
         text = json.dumps(history)
         self.assertNotIn(secret, text)
         self.assertEqual(summary['gameCredits'], 3)
@@ -211,9 +224,10 @@ class LineTimingTests(unittest.TestCase):
             'decimal': 1.91,
             'status': 'open',
         })
-        summary = capture_dense(
-            history, None, fetch=fetch, pause=lambda _seconds: None, now=now, key=secret,
-        )
+        with frozen_clock(now):
+            summary = capture_dense(
+                history, None, fetch=fetch, pause=lambda _seconds: None, now=now, key=secret,
+            )
         self.assertEqual(odds_calls, [])
         self.assertEqual(summary['gameCredits'], 0)
         self.assertNotIn(secret, json.dumps(history))
@@ -233,9 +247,10 @@ class LineTimingTests(unittest.TestCase):
         ))
         # A stored kickoff can look due if the clock is wrong. April must not spend.
         history['observations'][-1]['kickoff'] = (now + timedelta(minutes=90)).strftime('%Y-%m-%dT%H:%M:%SZ')
-        summary = capture_dense(
-            history, None, fetch=fetch, pause=lambda _seconds: None, now=now, key='offseason-secret',
-        )
+        with frozen_clock(now):
+            summary = capture_dense(
+                history, None, fetch=fetch, pause=lambda _seconds: None, now=now, key='offseason-secret',
+            )
         self.assertFalse(any('the-odds-api' in url or 'apiKey=' in url for url in calls))
         self.assertEqual(summary['gameCredits'], 0)
         self.assertEqual(summary['propCredits'], 0)

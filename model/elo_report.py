@@ -442,6 +442,7 @@ def app_ratings(current: dict) -> dict:
         "schema": 1,
         "season": current["season"],
         "asOfWeek": current["asOfWeek"],
+        "ratedThrough": current.get("ratedThrough"),
         "source": "nflverse play-by-play and snap counts (CC BY 4.0)",
         "note": ("Coach ratings are an extra number to weigh. They are not part of Coach's chance, "
                  "and in testing they did not beat the closing line (docs/ELO_RATINGS.md)."),
@@ -538,6 +539,10 @@ def main():
     (out / "skill_backtest.json").write_text(json.dumps(sb, indent=1))
     print("skill prop check", check)
     current = current_ratings(tr, pr_players, pr_props, games, snaps, plays, names, skill)
+    # The newest game date that actually has play-by-play behind the ratings.
+    # tools/check_freshness.py compares this with the newest finished game.
+    with_plays = games[games.game_id.isin(plays.game_id.unique()) & games.result.notna()]
+    current["ratedThrough"] = None if with_plays.empty else str(with_plays.gameday.max())
     g_now = games[games.season == season_now]
     pending = g_now.loc[g_now.result.isna(), "week"]
     next_week = int(pending.min()) if len(pending) else week_now + 1
