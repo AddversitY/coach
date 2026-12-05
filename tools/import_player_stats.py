@@ -14,6 +14,8 @@ import hashlib
 import json
 import os
 import tempfile
+import time
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -249,10 +251,26 @@ def atomic_write(destination: Path, bundle):
             pending.unlink()
 
 
+def _open_with_retry(request, timeout, attempts=4, pause=time.sleep):
+    """GitHub release links sometimes answer with an expired-link error (HTTP 618)
+    or a 5xx for a moment. Try again a few times before giving up. A 404 is a real
+    answer and is raised at once."""
+    for attempt in range(attempts):
+        try:
+            return urllib.request.urlopen(request, timeout=timeout)
+        except urllib.error.HTTPError as error:
+            if error.code == 404 or attempt == attempts - 1:
+                raise
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if attempt == attempts - 1:
+                raise
+        pause(2 ** attempt * 3)
+
+
 def _download(url: str, path: Path) -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
     request = urllib.request.Request(url, headers={"User-Agent": "odds-edge-player-stats"})
-    with urllib.request.urlopen(request, timeout=45) as response:
+    with _open_with_retry(request, 45) as response:
         payload = response.read(40_000_001)
         if len(payload) > 40_000_000:
             raise ValueError('Unexpectedly large player source')

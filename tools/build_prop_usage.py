@@ -37,9 +37,9 @@ def _snap_key(name: str, team: str, season: int, week: int) -> tuple:
     return (norm_name(name), team, season, week)
 
 
-def load_snaps(cache: Path) -> dict:
+def load_snaps(cache: Path, seasons=SEASONS) -> dict:
     snaps: dict = {}
-    for season in SEASONS:
+    for season in seasons:
         path = cache / f"snap_counts_{season}.csv"
         if not path.exists():
             continue
@@ -70,10 +70,10 @@ def load_snaps(cache: Path) -> dict:
     return snaps
 
 
-def load_red_zone(cache: Path) -> tuple[dict, dict]:
+def load_red_zone(cache: Path, seasons=SEASONS) -> tuple[dict, dict]:
     player: dict = defaultdict(float)
     team: dict = defaultdict(float)
-    for season in SEASONS:
+    for season in seasons:
         path = cache / f"play_by_play_{season}.csv"
         if not path.exists():
             continue
@@ -104,7 +104,7 @@ def load_red_zone(cache: Path) -> tuple[dict, dict]:
     return player, team
 
 
-def load_routes(cache: Path) -> tuple[dict, dict]:
+def load_routes(cache: Path, seasons=SEASONS) -> tuple[dict, dict]:
     """Share of team dropbacks where the player was on the field.
 
     The participation `route` column is the targeted player's charted
@@ -113,7 +113,7 @@ def load_routes(cache: Path) -> tuple[dict, dict]:
     """
     player: dict = defaultdict(float)
     team: dict = defaultdict(float)
-    for season in (2023, 2024, 2025):
+    for season in (s for s in (2023, 2024, 2025) if s in seasons):
         pbp = cache / f"play_by_play_{season}.csv"
         part = cache / f"pbp_participation_{season}.csv"
         if not pbp.exists() or not part.exists():
@@ -150,9 +150,9 @@ def load_routes(cache: Path) -> tuple[dict, dict]:
     return player, team
 
 
-def load_weeks(cache: Path) -> list[dict]:
+def load_weeks(cache: Path, seasons=SEASONS) -> list[dict]:
     rows = []
-    for season in SEASONS:
+    for season in seasons:
         path = cache / f"stats_player_week_{season}.csv"
         if not path.exists():
             continue
@@ -191,12 +191,15 @@ def load_weeks(cache: Path) -> list[dict]:
     return rows
 
 
-def build(cache: Path) -> dict:
-    snaps = load_snaps(cache)
-    red_player, red_team = load_red_zone(cache)
-    route_player, route_team = load_routes(cache)
-    out = []
-    for row in load_weeks(cache):
+def build(cache: Path, seasons=SEASONS, keep_rows=None) -> dict:
+    """Shares for ``seasons`` only. ``keep_rows`` are earlier rows from other
+    seasons that are carried over unchanged (they never change after a season ends)."""
+    seasons = tuple(seasons)
+    snaps = load_snaps(cache, seasons)
+    red_player, red_team = load_red_zone(cache, seasons)
+    route_player, route_team = load_routes(cache, seasons)
+    out = [list(row) for row in (keep_rows or []) if row[1] not in seasons]
+    for row in load_weeks(cache, seasons):
         snap = snaps.get(_snap_key(row["name"], row["team"], row["season"], row["week"]))
         if snap == "collision":
             snap = None
@@ -248,8 +251,16 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--cache", default="/tmp/prop-data/nfl")
     parser.add_argument("--out", default="assets/prop-usage.json")
+    parser.add_argument(
+        "--only-season", type=int, default=None,
+        help="Rebuild just this season and keep every other season from the existing --out file.",
+    )
     args = parser.parse_args()
-    payload = build(Path(args.cache))
+    if args.only_season is None:
+        payload = build(Path(args.cache))
+    else:
+        previous = json.loads(Path(args.out).read_text(encoding="utf-8-sig"))
+        payload = build(Path(args.cache), (args.only_season,), previous["rows"])
     destination = Path(args.out)
     destination.write_text(json.dumps(payload, separators=(",", ":")))
     print(f"rows {len(payload['rows'])} -> {destination}")

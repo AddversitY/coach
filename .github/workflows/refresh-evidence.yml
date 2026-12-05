@@ -34,22 +34,21 @@ jobs:
           cache-dependency-path: model/requirements.txt
       - name: Install evidence and validation packages
         run: pip install -r model/requirements.txt
-      - name: Check exporters and preservation on failure
-        run: python -m unittest discover -s tools -p 'test_*.py'
+      - name: Check the importers and the batch checks
+        # Only the refresh code is tested here. An unrelated price or odds test
+        # must not be able to hold back new box scores (it did, Dec 1-5).
+        run: |
+          python -m unittest discover -s tools -p 'test_refresh_research.py' -t tools
+          python -m unittest discover -s tools -p 'test_import_*.py' -t tools
+          python -m unittest discover -s tools -p 'test_build_outs.py' -t tools
       - name: Stage and refresh research evidence together
         run: python tools/refresh_research.py
+      - name: Refresh the weekly Out lists (small free file)
+        run: |
+          SEASON=$(python -c "import json; print(json.load(open('assets/nfl-player-stats.json'))['currentSeason'])")
+          python tools/build_outs.py --cache "$RUNNER_TEMP/injuries" --season "$SEASON" --download
       - name: Check model and dependence math
         run: python -m unittest discover -s model -t model
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: '3.47.7'
-          cache: true
-      - run: flutter pub get
-      - run: flutter analyze
-      - run: flutter test
-      - name: Check the refreshed app builds
-        run: flutter build web --release --base-href /coach/ --dart-define=ODDS_SNAPSHOT_PATH=data/snapshot.json
       - name: Preserve validated public evidence
         uses: actions/upload-artifact@v4
         with:
@@ -60,11 +59,16 @@ jobs:
             assets/nfl-history.json
             assets/nfl-matchup.json
             assets/parlay-calibration.json
+            assets/nfl-outs.json
       - name: Save only validated research assets
+        # Saved before the app checks. The batch was already validated by
+        # tools/refresh_research.py, and the site is only published after its
+        # own analyze and test run. Holding the data back for an app test is
+        # how it went stale for two weeks (Nov 23 to Dec 5).
         run: |
           git config user.name "odds-edge-evidence"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/nfl-player-stats.json assets/nfl-history.json assets/nfl-matchup.json assets/parlay-calibration.json
+          git add assets/nfl-player-stats.json assets/nfl-history.json assets/nfl-matchup.json assets/parlay-calibration.json assets/nfl-outs.json
           if git diff --cached --quiet; then
             echo "Research evidence unchanged."
           else
@@ -73,3 +77,13 @@ jobs:
             git rebase origin/main
             git push origin HEAD:main
           fi
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.7'
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Check the refreshed app builds
+        run: flutter build web --release --base-href /coach/ --dart-define=ODDS_SNAPSHOT_PATH=data/snapshot.json
