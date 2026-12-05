@@ -7,6 +7,8 @@ rerun does not re-read 400 MB of play-by-play.
 
 from __future__ import annotations
 
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -32,10 +34,20 @@ def fetch(url: str, path: Path) -> Path | None:
     if path.exists() and path.stat().st_size > 100:
         return path
     path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with urllib.request.urlopen(url, timeout=120) as response:
-            data = response.read()
-    except Exception:  # missing season (e.g. participation not posted yet)
+    data = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(url, timeout=120) as response:
+                data = response.read()
+            break
+        except urllib.error.HTTPError as error:
+            if error.code == 404:  # missing season (e.g. participation not posted yet)
+                return None
+        except Exception:
+            pass
+        # A moving GitHub release link (HTTP 618, 5xx) usually works a moment later.
+        time.sleep(2 ** attempt * 3)
+    if data is None:
         return None
     path.write_bytes(data)
     return path
