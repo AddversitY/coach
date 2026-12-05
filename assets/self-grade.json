@@ -1,6 +1,6 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-03T18:43:26.363313Z",
+  "updatedAt": "2026-12-05T18:56:30.834615Z",
   "propCloses": 1017,
   "realCloseGate": 1000,
   "sources": [
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "158 new prices, 152 with a player id",
-      "checkedAt": "2026-12-03T18:43:12.077161Z"
+      "detail": "773 new prices, 722 with a player id",
+      "checkedAt": "2026-12-05T18:56:14.375495Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "298 new prices, 302 with a player id",
-      "checkedAt": "2026-12-03T18:43:11.687832Z"
+      "detail": "1639 new prices, 1688 with a player id",
+      "checkedAt": "2026-12-05T18:56:13.175712Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "133 new prices, 135 with a player id",
-      "checkedAt": "2026-12-03T18:43:12.432619Z"
+      "detail": "696 new prices, 729 with a player id",
+      "checkedAt": "2026-12-05T18:56:15.505160Z"
     },
     {
       "source": "hardrock-public",
@@ -73,8 +73,8 @@
     {
       "source": "the-odds-api-dense",
       "status": "ok",
-      "detail": "1032 game prices, 3 credits",
-      "checkedAt": "2026-12-03T18:43:26.366475Z"
+      "detail": "960 game prices, 3 credits",
+      "checkedAt": "2026-12-05T18:56:30.838272Z"
     },
     {
       "source": "the-odds-api-props",
@@ -231,7 +231,7 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 5436,
+      "savedPrices": 5756,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -243,7 +243,7 @@
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 5460,
+      "savedPrices": 5780,
       "cards": 0,
       "graded": 0,
       "hits": 0,
@@ -255,7 +255,7 @@
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 5456,
+      "savedPrices": 5776,
       "cards": 0,
       "graded": 0,
       "hits": 0,
