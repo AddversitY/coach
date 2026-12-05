@@ -1040,7 +1040,7 @@ def prop_lines(props, chances):
             'book': _round(book),
             'result': result,
             'frozen': True,
-            'source': 'served-prop',
+            'source': row.get('source') or 'served-prop',
         }
         # One result is one line. A second saved close for that line, often
         # from another event id, would double-count it. Prefer the close
@@ -1136,6 +1136,12 @@ def build_scorecard(
     settled_props = set()
     for row in props or []:
         if row.get('actual') is None:
+            # A live priced prop with a saved close waits for its box score.
+            if row.get('source') == 'prop-pricing':
+                try:
+                    open_families.setdefault((int(row['season']), int(row['week'])), set()).add('props')
+                except (KeyError, TypeError, ValueError):
+                    pass
             continue
         try:
             settled_props.add((int(row['season']), int(row['week'])))
@@ -1279,6 +1285,21 @@ def _week_row(lines, *, status, season, week, open_families=()):
     return finished
 
 
+def add_live_props(props, chances, live):
+    """Add the priced props logged by tools/prop_pricing.py.
+
+    Coach's chance there is the no-vig consensus one hour before kickoff, and
+    the book's is the closing consensus at that line. A served chance for the
+    same line, when one exists, is used instead.
+    """
+    scorecard = (live or {}).get('scorecard') if isinstance(live, dict) else None
+    if not isinstance(scorecard, dict):
+        return list(props or []), list(chances or [])
+    closes = [row for row in scorecard.get('closes') or [] if isinstance(row, dict)]
+    extra = [row for row in scorecard.get('chances') or [] if isinstance(row, dict)]
+    return list(props or []) + closes, extra + list(chances or [])
+
+
 def build_from_files(
     *,
     history_path,
@@ -1291,6 +1312,7 @@ def build_from_files(
     schedule=None,
     fetch=True,
     closing_path=None,
+    live_props_path=None,
 ):
     now = now or datetime.now(timezone.utc)
     history = load_json(history_path) or {}
@@ -1307,6 +1329,7 @@ def build_from_files(
     props = props_file.get('rows') if isinstance(props_file, dict) else []
     chances_file = load_json(chances_path) or {}
     chances = chances_file.get('rows') if isinstance(chances_file, dict) else []
+    props, chances = add_live_props(props, chances, load_json(live_props_path) if live_props_path else None)
     previous = load_json(output_path) if output_path else None
     official = load_json(closing_path) if closing_path else None
     season = None
@@ -1337,6 +1360,7 @@ def main():
     parser.add_argument('--props', default='assets/prop-closes.json')
     parser.add_argument('--prop-chances', default='assets/prop-served-chances.json')
     parser.add_argument('--closing-lines', default='assets/closing-lines.json')
+    parser.add_argument('--live-props', default='assets/prop-pricing.json')
     parser.add_argument('--output', default='assets/accuracy-scorecard.json')
     parser.add_argument('--no-fetch', action='store_true')
     args = parser.parse_args()
@@ -1346,6 +1370,7 @@ def main():
         model_path=args.model,
         props_path=args.props,
         chances_path=args.prop_chances,
+        live_props_path=args.live_props,
         output_path=args.output,
         fetch=not args.no_fetch,
         closing_path=args.closing_lines,
