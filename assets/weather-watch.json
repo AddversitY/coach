@@ -115,7 +115,8 @@
     "book": "fanduel",
     "decimal": 1.91,
     "priceAt": "2026-11-29T11:47:12.732437Z"
-   }
+   },
+   "clv": null
   },
   {
    "away": "CIN",
@@ -139,7 +140,8 @@
     "book": "betmgm",
     "decimal": 1.91,
     "priceAt": "2026-12-03T18:43:00.422457Z"
-   }
+   },
+   "clv": null
   },
   {
    "away": "WAS",
@@ -163,7 +165,8 @@
     "book": "ballybet",
     "decimal": 1.94,
     "priceAt": "2026-12-03T18:43:00.422457Z"
-   }
+   },
+   "clv": null
   },
   {
    "away": "HOU",
@@ -191,199 +194,10 @@
   }
  ],
  "source": {
-  "status": "ok",
-  "checkedAt": "2026-12-06T09:30:33.452662Z",
-  "provider": "Open-Meteo"
+  "status": "unavailable",
+  "detail": "HTTPError"
  },
- "current": [
-  {
-   "away": "CIN",
-   "home": "CLE",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 12.0,
-   "gustMph": 28.2,
-   "rainMm": 2.2,
-   "tempF": 58.1,
-   "firstTotal": 47.0,
-   "totalNow": 40.5,
-   "windy": false,
-   "tier": "wind10-15",
-   "context": "Forecast context: 12 mph wind, 58.1 F, 2.2 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 40.5,
-    "book": "fanduel",
-    "decimal": 1.95,
-    "priceAt": "2026-12-06T00:52:07.381946Z"
-   }
-  },
-  {
-   "away": "JAX",
-   "home": "CHI",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 10.5,
-   "gustMph": 20.8,
-   "rainMm": 5.8,
-   "tempF": 50.7,
-   "firstTotal": 50.0,
-   "totalNow": 43.5,
-   "windy": false,
-   "tier": "wind10-15",
-   "context": "Forecast context: 10.5 mph wind, 50.7 F, 5.8 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 43.5,
-    "book": "ballybet",
-    "decimal": 1.91,
-    "priceAt": "2026-12-06T00:52:07.381946Z"
-   }
-  },
-  {
-   "away": "LAC",
-   "home": "TB",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 7.7,
-   "gustMph": 14.5,
-   "rainMm": 0.0,
-   "tempF": 81.4,
-   "firstTotal": 40.5,
-   "totalNow": 41.5,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 7.7 mph wind, 81.4 F, 0 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  },
-  {
-   "away": "SF",
-   "home": "NYG",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 7.8,
-   "gustMph": 16.3,
-   "rainMm": 0.0,
-   "tempF": 46.8,
-   "firstTotal": 47.5,
-   "totalNow": 46.5,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 7.8 mph wind, 46.8 F, 0 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  },
-  {
-   "away": "WAS",
-   "home": "TEN",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 8.7,
-   "gustMph": 28.4,
-   "rainMm": 2.9,
-   "tempF": 68.1,
-   "firstTotal": 47.0,
-   "totalNow": 42.5,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 8.7 mph wind, 68.1 F, 2.9 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  },
-  {
-   "away": "MIA",
-   "home": "DEN",
-   "kickoff": "2026-12-06T21:05:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 2.9,
-   "gustMph": 8.7,
-   "rainMm": 0.0,
-   "tempF": 33.4,
-   "firstTotal": 36.5,
-   "totalNow": 36.5,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 2.9 mph wind, 33.4 F, 0 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  },
-  {
-   "away": "BUF",
-   "home": "NE",
-   "kickoff": "2026-12-06T21:25:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 6.3,
-   "gustMph": 16.3,
-   "rainMm": 0.0,
-   "tempF": 39.1,
-   "firstTotal": 44.5,
-   "totalNow": 44.0,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 6.3 mph wind, 39.1 F, 0 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  },
-  {
-   "away": "HOU",
-   "home": "PIT",
-   "kickoff": "2026-12-07T01:20:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 15.9,
-   "gustMph": 43.0,
-   "rainMm": 4.0,
-   "tempF": 56.0,
-   "firstTotal": 42.0,
-   "totalNow": 36.75,
-   "windy": true,
-   "tier": "wind15+",
-   "context": "Forecast context: 15.9 mph wind, 56 F, 4 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 37.5,
-    "book": "fanduel",
-    "decimal": 1.83,
-    "priceAt": "2026-12-06T00:52:07.381946Z"
-   }
-  },
-  {
-   "away": "DAL",
-   "home": "SEA",
-   "kickoff": "2026-12-08T01:15:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 8.8,
-   "gustMph": 23.1,
-   "rainMm": 0.4,
-   "tempF": 46.1,
-   "firstTotal": 51.0,
-   "totalNow": 51.5,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 8.8 mph wind, 46.1 F, 0.4 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "checkedAt": "2026-12-06T09:30:33.452662Z",
-   "windMph": 3.1,
-   "gustMph": 6.7,
-   "rainMm": 0.0,
-   "tempF": 38.0,
-   "firstTotal": 38.5,
-   "totalNow": 38.5,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 3.1 mph wind, 38 F, 0 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  }
- ],
+ "current": [],
  "summary": {
   "clv": {
    "n": 0,

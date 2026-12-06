@@ -123,7 +123,8 @@
     "line": 6.5,
     "book": "ballybet",
     "decimal": 1.91
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-11-28T19:54:27.657584Z",
@@ -147,7 +148,8 @@
     "line": -5.5,
     "book": "draftkings",
     "decimal": 1.91
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-11-29T01:03:31.859483Z",
@@ -195,7 +197,8 @@
     "line": -5.5,
     "book": "ballybet",
     "decimal": 1.93
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-12-02T03:02:31.481499Z",
@@ -219,7 +222,8 @@
     "line": -4.5,
     "book": "draftkings",
     "decimal": 1.85
-   }
+   },
+   "clv": 0.0243
   },
   {
    "loggedAt": "2026-12-04T03:06:11.610875Z",
@@ -301,7 +305,7 @@
    "group": "RB",
    "rating": 81,
    "status": "Out",
-   "reportedAt": "2026-12-04T17:10Z",
+   "reportedAt": "2026-12-06T16:42Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -311,7 +315,17 @@
    "group": "RB",
    "rating": 77,
    "status": "Out",
-   "reportedAt": "2026-12-04T17:33Z",
+   "reportedAt": "2026-12-06T16:40Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 1.13
+  },
+  {
+   "team": "GB",
+   "player": "MarShawn Lloyd",
+   "group": "RB",
+   "rating": 46,
+   "status": "Out",
+   "reportedAt": "2026-12-06T17:06Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -336,6 +350,16 @@
    "expectedLineMovePoints": 0.57
   },
   {
+   "team": "TEN",
+   "player": "John Franklin-Myers",
+   "group": "DL",
+   "rating": 93,
+   "status": "Out",
+   "reportedAt": "2026-12-06T16:44Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
    "team": "BAL",
    "player": "Nnamdi Madubuike",
    "group": "DL",
@@ -356,12 +380,22 @@
    "expectedLineMovePoints": 0.57
   },
   {
+   "team": "CIN",
+   "player": "Tee Higgins",
+   "group": "WR",
+   "rating": 93,
+   "status": "Out",
+   "reportedAt": "2026-12-06T16:37Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.49
+  },
+  {
    "team": "ATL",
    "player": "Jahan Dotson",
    "group": "WR",
    "rating": 66,
    "status": "Out",
-   "reportedAt": "2026-12-04T20:44Z",
+   "reportedAt": "2026-12-06T16:35Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -381,7 +415,7 @@
    "group": "WR",
    "rating": 81,
    "status": "Out",
-   "reportedAt": "2026-12-02T17:42Z",
+   "reportedAt": "2026-12-06T16:36Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -411,7 +445,7 @@
    "group": "OL",
    "rating": 76,
    "status": "Out",
-   "reportedAt": "2026-12-05T01:57Z",
+   "reportedAt": "2026-12-06T16:34Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -422,6 +456,16 @@
    "rating": 56,
    "status": "Out",
    "reportedAt": "2026-12-01T12:40Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "NYG",
+   "player": "Francis Mauigoa",
+   "group": "OL",
+   "rating": 50,
+   "status": "Out",
+   "reportedAt": "2026-12-06T17:28Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -461,7 +505,7 @@
    "group": "OL",
    "rating": 53,
    "status": "Out",
-   "reportedAt": "2026-12-05T01:59Z",
+   "reportedAt": "2026-12-06T16:34Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -472,6 +516,16 @@
    "rating": 84,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-05T02:42Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "SF",
+   "player": "Dominick Puni",
+   "group": "OL",
+   "rating": 90,
+   "status": "Out",
+   "reportedAt": "2026-12-06T17:29Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -501,7 +555,17 @@
    "group": "CB",
    "rating": 88,
    "status": "Out",
-   "reportedAt": "2026-12-04T23:07Z",
+   "reportedAt": "2026-12-06T16:36Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "NO",
+   "player": "Quincy Riley",
+   "group": "CB",
+   "rating": 72,
+   "status": "Out",
+   "reportedAt": "2026-12-06T17:32Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -516,24 +580,14 @@
    "expectedLineMovePoints": 0.23
   },
   {
-   "team": "ATL",
-   "player": "Cameron Thomas",
-   "group": "DL",
-   "rating": 74,
-   "status": "Questionable",
-   "reportedAt": "2026-12-03T20:34Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "GB",
-   "player": "Lukas Van Ness",
-   "group": "DL",
-   "rating": 83,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:42Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
+   "team": "TEN",
+   "player": "Alontae Taylor",
+   "group": "CB",
+   "rating": 64,
+   "status": "Out",
+   "reportedAt": "2026-12-06T16:40Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
   },
   {
    "team": "NYJ",
@@ -546,102 +600,12 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "TEN",
-   "player": "John Franklin-Myers",
-   "group": "DL",
-   "rating": 93,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T00:40Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "SF",
-   "player": "DeForest Buckner",
-   "group": "DL",
-   "rating": 88,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:41Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "CIN",
-   "player": "Tee Higgins",
-   "group": "WR",
-   "rating": 93,
-   "status": "Questionable",
-   "reportedAt": "2026-12-04T20:10Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "NYG",
-   "player": "Malik Nabers",
-   "group": "WR",
-   "rating": 97,
-   "status": "Questionable",
-   "reportedAt": "2026-12-04T17:22Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
    "team": "MIN",
    "player": "Jordan Addison",
    "group": "WR",
    "rating": 82,
    "status": "Questionable",
-   "reportedAt": "2026-12-04T19:16Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "TEN",
-   "player": "Carnell Tate",
-   "group": "WR",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-12-04T21:03Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "GB",
-   "player": "Matthew Golden",
-   "group": "WR",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-04T21:30Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "GB",
-   "player": "Christian Watson",
-   "group": "WR",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T17:48Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "LAC",
-   "player": "Tre Harris",
-   "group": "WR",
-   "rating": 72,
-   "status": "Questionable",
-   "reportedAt": "2026-12-04T21:50Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "CLE",
-   "player": "Denzel Boston",
-   "group": "WR",
-   "rating": 83,
-   "status": "Questionable",
-   "reportedAt": "2026-12-04T17:17Z",
+   "reportedAt": "2026-12-06T12:52Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -666,6 +630,16 @@
    "expectedLineMovePoints": 0.11
   },
   {
+   "team": "NYG",
+   "player": "Abdul Carter",
+   "group": "LB",
+   "rating": 62,
+   "status": "Out",
+   "reportedAt": "2026-12-06T17:10Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.11
+  },
+  {
    "team": "ATL",
    "player": "Divine Deablo",
    "group": "LB",
@@ -681,7 +655,7 @@
    "group": "LB",
    "rating": 71,
    "status": "Out",
-   "reportedAt": "2026-12-05T00:18Z",
+   "reportedAt": "2026-12-06T16:34Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -721,7 +695,7 @@
    "group": "OL",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-02T22:07Z",
+   "reportedAt": "2026-12-06T15:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -736,42 +710,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "WAS",
-   "player": "Lucas Patrick",
-   "group": "OL",
-   "rating": 50,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T02:24Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "DAL",
    "player": "Tyler Booker",
    "group": "OL",
    "rating": 93,
    "status": "Questionable",
    "reportedAt": "2026-12-06T02:24Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "ATL",
-   "player": "Matthew Bergeron",
-   "group": "OL",
-   "rating": 74,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:58Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "NYG",
-   "player": "Francis Mauigoa",
-   "group": "OL",
-   "rating": 50,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T02:33Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -816,52 +760,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "LAC",
-   "player": "Travis Burke",
-   "group": "OL",
-   "rating": 48,
-   "status": "Questionable",
-   "reportedAt": "2026-12-03T00:00Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "SF",
-   "player": "Dominick Puni",
-   "group": "OL",
-   "rating": 90,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T02:39Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "DET",
-   "player": "Tate Ratledge",
-   "group": "OL",
-   "rating": 78,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T02:14Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "CHI",
-   "player": "Darnell Wright",
-   "group": "OL",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T02:10Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "CHI",
    "player": "Colston Loveland",
    "group": "TE",
    "rating": 95,
    "status": "Out",
-   "reportedAt": "2026-11-30T18:01Z",
+   "reportedAt": "2026-12-06T16:44Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -881,7 +785,7 @@
    "group": "TE",
    "rating": 90,
    "status": "Out",
-   "reportedAt": "2026-12-04T21:19Z",
+   "reportedAt": "2026-12-06T16:40Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -896,72 +800,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "NYG",
-   "player": "Deonte Banks",
-   "group": "CB",
-   "rating": 81,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:24Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "NO",
-   "player": "Quincy Riley",
-   "group": "CB",
-   "rating": 72,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:14Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "GB",
-   "player": "Keisean Nixon",
-   "group": "CB",
-   "rating": 83,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:39Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "LAC",
-   "player": "Tarheeb Still",
-   "group": "CB",
-   "rating": 69,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T00:13Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "TEN",
-   "player": "Alontae Taylor",
-   "group": "CB",
-   "rating": 64,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T00:40Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "NE",
    "player": "Christian Elliss",
    "group": "LB",
    "rating": 60,
    "status": "Questionable",
    "reportedAt": "2026-12-04T23:19Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
-   "team": "NYG",
-   "player": "Abdul Carter",
-   "group": "LB",
-   "rating": 62,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -976,22 +820,12 @@
    "expectedLineMovePoints": 0.03
   },
   {
-   "team": "GB",
-   "player": "Zaire Franklin",
-   "group": "LB",
-   "rating": 57,
-   "status": "Questionable",
-   "reportedAt": "2026-12-05T01:31Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
    "team": "PIT",
    "player": "Pat Freiermuth",
    "group": "TE",
    "rating": 83,
    "status": "Questionable",
-   "reportedAt": "2026-12-04T20:39Z",
+   "reportedAt": "2026-12-06T13:58Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -1008,12 +842,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-06T09:30:30.202686Z"
+  "checkedAt": "2026-12-06T18:13:32.614082Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-06T09:30:30.202686Z",
+   "loggedAt": "2026-12-06T18:13:32.614082Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
@@ -1025,19 +859,19 @@
    "home": "NE",
    "kickoff": "2026-12-06T21:25:00Z",
    "homeSpreadBeforeReport": 12.5,
-   "homeSpreadNow": 9.0,
-   "priceAt": "2026-12-06T00:52:07.381946Z",
+   "homeSpreadNow": 8.5,
+   "priceAt": "2026-12-06T17:46:04.035310Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Buffalo Bills",
-    "line": -8.5,
-    "book": "betmgm",
-    "decimal": 1.93
+    "line": -8.0,
+    "book": "espnbet",
+    "decimal": 1.87
    }
   },
   {
-   "loggedAt": "2026-12-06T09:30:30.202686Z",
+   "loggedAt": "2026-12-06T18:13:32.614082Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
@@ -1050,7 +884,7 @@
    "kickoff": "2026-12-11T01:15:00Z",
    "homeSpreadBeforeReport": null,
    "homeSpreadNow": 6.5,
-   "priceAt": "2026-12-06T00:52:07.381946Z",
+   "priceAt": "2026-12-06T17:46:04.035310Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -1061,35 +895,11 @@
    }
   },
   {
-   "loggedAt": "2026-12-06T09:30:30.202686Z",
+   "loggedAt": "2026-12-06T18:13:32.614082Z",
    "team": "CLE",
    "starter": "Deshaun Watson",
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-05T15:08Z",
-   "backup": null,
-   "starterRating": 68,
-   "backupRating": null,
-   "away": "CIN",
-   "home": "CLE",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "homeSpreadBeforeReport": 7.0,
-   "homeSpreadNow": 7.0,
-   "priceAt": "2026-12-06T00:52:07.381946Z",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Cincinnati Bengals",
-    "line": -7.0,
-    "book": "draftkings",
-    "decimal": 1.91
-   }
-  },
-  {
-   "loggedAt": "2026-12-06T09:30:30.202686Z",
-   "team": "CLE",
-   "starter": "Deshaun Watson",
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-05T15:08Z",
+   "reportedAt": "2026-12-06T15:21Z",
    "backup": null,
    "starterRating": 68,
    "backupRating": null,
@@ -1098,7 +908,7 @@
    "kickoff": "2026-12-13T18:00:00Z",
    "homeSpreadBeforeReport": -1.5,
    "homeSpreadNow": -1.5,
-   "priceAt": "2026-12-06T00:52:07.381946Z",
+   "priceAt": "2026-12-06T17:46:04.035310Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -1109,44 +919,20 @@
    }
   },
   {
-   "loggedAt": "2026-12-06T09:30:30.202686Z",
+   "loggedAt": "2026-12-06T18:13:32.614082Z",
    "team": "NO",
    "starter": "Tyler Shough",
    "status": "Out",
-   "reportedAt": "2026-12-02T21:37Z",
-   "backup": null,
-   "starterRating": 62,
-   "backupRating": null,
-   "away": "GB",
-   "home": "NO",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "homeSpreadBeforeReport": 5.5,
-   "homeSpreadNow": 6.0,
-   "priceAt": "2026-12-06T00:52:07.381946Z",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Green Bay Packers",
-    "line": -5.5,
-    "book": "draftkings",
-    "decimal": 1.82
-   }
-  },
-  {
-   "loggedAt": "2026-12-06T09:30:30.202686Z",
-   "team": "NO",
-   "starter": "Tyler Shough",
-   "status": "Out",
-   "reportedAt": "2026-12-02T21:37Z",
+   "reportedAt": "2026-12-06T16:41Z",
    "backup": null,
    "starterRating": 62,
    "backupRating": null,
    "away": "NO",
    "home": "CAR",
    "kickoff": "2026-12-13T18:00:00Z",
-   "homeSpreadBeforeReport": null,
+   "homeSpreadBeforeReport": -6.5,
    "homeSpreadNow": -6.5,
-   "priceAt": "2026-12-06T00:52:07.381946Z",
+   "priceAt": "2026-12-06T17:46:04.035310Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -1159,12 +945,12 @@
  ],
  "summary": {
   "clv": {
-   "n": 0,
-   "mean": null,
-   "low": null,
-   "high": null
+   "n": 1,
+   "mean": 0.0243,
+   "low": 0.0243,
+   "high": 0.0243
   },
   "passes": false,
-  "reason": "only 0 scored bets; 200 are needed"
+  "reason": "only 1 scored bets; 200 are needed"
  }
 }
