@@ -425,7 +425,9 @@ function postedPrices(board, line) {
     if (estimateOver(board.market, pairs, line, board.curves.get(book)) == null) continue;
     const main = mainPoint(points);
     const decimal = main.sides.Over.row.decimal;
-    parts.push(`${bookLabel(book)} Over ${lineText(main.line)} at ${americanLabel(decimal)} (decimal ${decimalLabel(decimal)})`);
+    const under = main.sides.Under?.row.decimal;
+    const underText = under > 1 ? `, Under ${lineText(main.line)} at ${americanLabel(under)} (decimal ${decimalLabel(under)})` : '';
+    parts.push(`${bookLabel(book)} Over ${lineText(main.line)} at ${americanLabel(decimal)} (decimal ${decimalLabel(decimal)})${underText}`);
   }
   return parts.length ? `Saved prices: ${parts.join('; ')}.` : '';
 }
