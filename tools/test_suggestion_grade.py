@@ -40,6 +40,21 @@ class SuggestionGradeTests(unittest.TestCase):
         self.assertGreater(graded[0]['clvMarket'], 0)  # Took -3 at even money; closed -3.5 at 50%.
         self.assertEqual(graded[0]['result'], 'push')
 
+    def test_summary_counts_only_the_first_sighting_of_each_bet(self):
+        first = suggestion(clvPinnacle=None, clvMarket=0.05, profit=1.0)
+        later = suggestion(at='2026-11-22T11:00:00Z', player=None, book='betmgm', line=-3.5,
+                           decimal=1.91, clvPinnacle=0.1, clvMarket=None, profit=-1.0)
+        report = G.summary([later] * 200 + [first])
+        for group in ('all', 'spreads'):
+            summary = report[group]
+            self.assertEqual(summary['rows'], 201)
+            self.assertEqual(summary['n'], 1)
+            self.assertEqual(summary['clv']['n'], 1)
+            self.assertEqual(summary['clv']['mean'], 0.05)
+            self.assertEqual(summary['clvPinnacle']['n'], 0)
+            self.assertEqual(summary['profitPerUnit']['mean'], 1.0)
+            self.assertFalse(summary['passes'])
+
     def test_future_games_are_not_graded(self):
         graded = G.grade({'rows': [suggestion()]}, {'observations': []}, None,
                          now=datetime(2026, 11, 22, 12, tzinfo=timezone.utc))

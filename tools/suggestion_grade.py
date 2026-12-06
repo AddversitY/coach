@@ -28,8 +28,8 @@ SCHEMA = 'coach-suggestion-log-v1'
 MAX_ROWS = 20000
 
 
-def _key(row):
-    return (row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'), row.get('line'), row.get('book'))
+def _bet_key(row):
+    return (row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'))
 
 
 def append(log, suggestions):
@@ -37,10 +37,10 @@ def append(log, suggestions):
     rows = log.setdefault('rows', [])
     last = {}
     for row in rows:
-        last[(row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'))] = row
+        last[_bet_key(row)] = row
     added = 0
     for row in suggestions:
-        ident = (row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'))
+        ident = _bet_key(row)
         prior = last.get(ident)
         if prior and prior.get('line') == row.get('line') and prior.get('decimal') == row.get('decimal') \
                 and prior.get('book') == row.get('book'):
@@ -145,11 +145,17 @@ def summary(graded):
     groups = {'all': graded}
     for row in graded:
         groups.setdefault(row['market'] if row['market'] in ('h2h', 'spreads', 'totals') else 'props', []).append(row)
-    for name, rows in groups.items():
+    for name, all_rows in groups.items():
+        first = {}
+        for row in sorted(all_rows, key=lambda row: str(row.get('at') or '')):
+            first.setdefault(_bet_key(row), row)
+        rows = list(first.values())
         clv = line_shop.summarize([row['clvPinnacle'] if row['clvPinnacle'] is not None else row['clvMarket'] for row in rows])
         passes, reason = line_shop.gate(clv)
         out[name] = {
-            'suggestions': len(rows),
+            'suggestions': len(all_rows),
+            'rows': len(all_rows),
+            'n': len(rows),
             'clv': clv,
             'clvPinnacle': line_shop.summarize([row['clvPinnacle'] for row in rows], rounds=500),
             'beatClose': line_shop._mean(
