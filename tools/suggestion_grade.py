@@ -32,6 +32,12 @@ def _bet_key(row):
     return (row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'))
 
 
+def _seen_at(row):
+    """When a row was logged, for ordering. A row without a time sorts last."""
+    parsed = line_shop._parse(row.get('at'))
+    return (parsed is None, parsed or datetime.min.replace(tzinfo=timezone.utc))
+
+
 def append(log, suggestions):
     """Add new suggestions. A suggestion is new when its price, book or line changed."""
     rows = log.setdefault('rows', [])
@@ -53,7 +59,7 @@ def append(log, suggestions):
     return added
 
 
-def _market_closes(observations):
+def _market_closes(observations, max_minutes=None):
     """Median no-vig closing chance of the non-Pinnacle books, per game, market, player and line."""
     pairs = line_shop._pairs(observations)
     kickoffs = {line_shop._game(row): line_shop._parse(row.get('kickoff')) for row in observations}
@@ -64,6 +70,8 @@ def _market_closes(observations):
         kickoff = kickoffs.get(game)
         parsed = line_shop._parse(at)
         if kickoff is None or parsed is None or parsed >= kickoff:
+            continue
+        if max_minutes is not None and (kickoff - parsed).total_seconds() > max_minutes * 60:
             continue
         first, second = ('home', 'away') if market in ('h2h', 'spreads') else ('over', 'under')
         if first not in sides or second not in sides:
@@ -111,8 +119,8 @@ def _result(row, games):
 
 def grade(log, history, closing_games=None, now=None):
     observations = [row for row in (history.get('observations') or []) if row.get('decimal')]
-    sharp, _ = line_shop._closing_fair(observations)
-    market = _market_closes(observations)
+    sharp, _ = line_shop._closing_fair(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
+    market = _market_closes(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
     games = {}
     for game in (closing_games or {}).get('games') or []:
         games[(game['season'], game['week'], game['home'], game['away'])] = game
@@ -147,7 +155,7 @@ def summary(graded):
         groups.setdefault(row['market'] if row['market'] in ('h2h', 'spreads', 'totals') else 'props', []).append(row)
     for name, all_rows in groups.items():
         first = {}
-        for row in sorted(all_rows, key=lambda row: str(row.get('at') or '')):
+        for row in sorted(all_rows, key=_seen_at):
             first.setdefault(_bet_key(row), row)
         rows = list(first.values())
         clv = line_shop.summarize([row['clvPinnacle'] if row['clvPinnacle'] is not None else row['clvMarket'] for row in rows])

@@ -204,6 +204,15 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual([row['resultStatus'] for row in rows],
                          ['waiting', 'unavailable', 'unavailable'])
 
+    def test_a_row_dropped_by_the_old_rule_is_looked_at_again(self):
+        stats = self.stats(260)
+        dropped = {'season': 2026, 'week': 13, 'away': 'DAL', 'home': 'NYG', 'player': 'Later Player',
+                   'market': 'player_pass_yds', 'prior': 0.5, 'actual': None, 'resultStatus': 'unavailable'}
+        unpriced = {**dropped, 'prior': None}
+        prop_pricing._fill_results({'scorecardRows': [dropped, unpriced]}, stats)
+        self.assertEqual(dropped['resultStatus'], 'waiting')
+        self.assertEqual(unpriced['resultStatus'], 'unavailable')
+
     def test_a_player_missing_from_loaded_box_scores_is_not_scored(self):
         log = self.logged()
         empty = {'statKeys': ['passing_yards'], 'rows': [

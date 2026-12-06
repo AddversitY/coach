@@ -117,6 +117,14 @@ class HistoryTests(unittest.TestCase):
         scored = L.history_clv(history, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
         self.assertEqual([(flag['market'], flag['at']) for flag in scored], [('spreads', early_at)])
 
+    def test_combined_gate_counts_a_bet_once_across_sources(self):
+        history = self.history()
+        now = datetime(2026, 11, 23, tzinfo=timezone.utc)
+        flag = L.history_clv(history, now=now)[0]
+        report = L.build_report(history, previous={'loggedOut': {'flags': [dict(flag)]}}, now=now)
+        self.assertEqual(report['live']['clv']['n'], 1)
+        self.assertEqual(report['combined']['clv']['n'], 1)
+
     def test_event_codes_normalize_legacy_team_codes(self):
         self.assertEqual(L._event_codes('nflverse:2026_13_WSH_LA'), ('WAS', 'LAR'))
 

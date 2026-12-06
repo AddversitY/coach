@@ -144,7 +144,7 @@ def main(argv=None):
             seen.add((row['away'], row['home'], row['kickoff']))
     del log['alerts'][:-2000]
     observations = [r for r in history.get('observations') or [] if r.get('decimal')]
-    closes, _ = line_shop._closing_fair(observations)
+    closes, _ = line_shop._closing_fair(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
     values, candidate_values = [], []
     for alert in log['alerts']:
         kickoff = line_shop._parse(alert['kickoff'])
