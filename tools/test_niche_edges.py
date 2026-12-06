@@ -21,6 +21,27 @@ class EdgeLogTests(unittest.TestCase):
                                    {'away': 'LAR', 'home': 'SF', 'decimal': 2.0}, {'away': 'A', 'home': 'B'}])
         self.assertEqual([(r['away'], r['home']) for r in rows], [('LA', 'SEA'), ('LA', 'SF')])
 
+    def test_normalized_rams_rows_form_a_moneyline_close(self):
+        rows = edge_log.normalize([
+            {**quote('pinnacle', 'h2h', outcome, None, 1.91), 'home': 'LAR'}
+            for outcome in ('Los Angeles Rams', 'Kansas City Chiefs')
+        ])
+        self.assertEqual(rows[0]['home'], 'LA')
+        self.assertEqual(edge_log.line_shop._side(rows[0]), 'home')
+        game = edge_log.line_shop._game(rows[0])
+        self.assertEqual(edge_log.consensus_closes(rows)[(game, 'h2h', '')], [(None, 0.5)])
+
+    def test_score_falls_back_to_consensus_when_pinnacle_is_stale(self):
+        rows = [
+            quote(book, 'h2h', outcome, None, 1.91, at=at)
+            for book, at in [('pinnacle', '2026-11-26T12:00:00Z'), ('fanduel', '2026-11-26T17:00:00Z')]
+            for outcome in ('Buffalo Bills', 'Kansas City Chiefs')
+        ]
+        alert = {'away': 'KC', 'home': 'BUF', 'kickoff': KICK,
+                 'bet': {'market': 'h2h', 'side': 'home', 'decimal': 2.1}}
+        edge_log.score({'alerts': [alert]}, rows, now=datetime(2026, 11, 27, tzinfo=timezone.utc))
+        self.assertEqual(alert['clvReference'], 'book consensus')
+
     def test_best_price_prefers_the_better_number_then_the_price(self):
         rows = [quote('fanduel', 'totals', 'Under', 47.5, 1.91), quote('draftkings', 'totals', 'Under', 48.5, 1.87),
                 quote('pinnacle', 'totals', 'Under', 49.5, 1.95), quote('betmgm', 'totals', 'Over', 47.5, 1.95)]
