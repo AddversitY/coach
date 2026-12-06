@@ -209,7 +209,7 @@ def merge(log, alerts):
 
 def score(log, history, now):
     observations = [row for row in (history.get('observations') or []) if row.get('decimal')]
-    closes, _ = line_shop._closing_fair(observations)
+    closes, _ = line_shop._closing_fair(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
     values = []
     for alert in log.get('alerts') or []:
         kickoff = line_shop._parse(alert.get('kickoff'))

@@ -42,6 +42,14 @@ class QbNewsTests(unittest.TestCase):
         # Best number on the Chargers: -6 beats -6.5.
         self.assertEqual(alert['bet']['line'], -6.0)
 
+    def test_score_rejects_a_stale_pinnacle_close(self):
+        rows = [row('2026-11-30T12:00:00Z', outcome, line, 1.91, book='pinnacle')
+                for outcome, line in [('Los Angeles Chargers', -3), ('New England Patriots', 3)]]
+        alert = {'away': 'NE', 'home': 'LAC', 'kickoff': rows[0]['kickoff'],
+                 'bet': {'market': 'spreads', 'side': 'home', 'line': -3, 'decimal': 2.05}}
+        summary = Q.score({'alerts': [alert]}, {'observations': rows}, datetime(2026, 12, 1, tzinfo=timezone.utc))
+        self.assertEqual(summary['clv']['n'], 0)
+
     def test_first_sighting_is_kept(self):
         log = {'alerts': []}
         statuses = Q.quarterback_statuses(self.payload)
