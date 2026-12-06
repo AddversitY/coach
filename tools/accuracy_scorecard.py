@@ -638,7 +638,9 @@ def _group_games(closes, schedule=None):
     return games
 
 
-def _book_pairs(rows, left_name, right_name, *, lined):
+def _book_pairs(rows, left_name, right_name, *, lined, market=None):
+    if market is None:
+        market = 'totals' if (left_name, right_name) == ('Over', 'Under') else 'spreads'
     books = {}
     for row in rows:
         outcome = str(row.get('outcome') or '')
@@ -662,7 +664,8 @@ def _book_pairs(rows, left_name, right_name, *, lined):
         if lined:
             if left_line is None or right_line is None:
                 continue
-            if abs(left_line - right_line) > 0.11 and abs(left_line + right_line) > 0.11:
+            difference = left_line + right_line if market == 'spreads' else left_line - right_line
+            if abs(difference) > 0.11:
                 continue
             point = _half(left_line)
         else:
@@ -818,7 +821,7 @@ def _saved_agreed(game, kickoff, market, *, fresh_only):
         left, right, lined = NAMES[home], NAMES[away], True
     else:
         left, right, lined = NAMES[home], NAMES[away], False
-    agreed = _consensus(_book_pairs(rows, left, right, lined=lined))
+    agreed = _consensus(_book_pairs(rows, left, right, lined=lined, market=market))
     if agreed is None:
         return None
     latest = max((_parse_time(row.get('at')) for row in rows if _parse_time(row.get('at'))), default=None)
@@ -1236,9 +1239,9 @@ def build_scorecard(
             'official closing line and prices) or a saved pre-kickoff snapshot '
             'of the books, used only when that snapshot was taken within '
             f'{MAX_SAVED_CLOSE_MINUTES} minutes of kickoff. Game chances are '
-            "Coach's Line version 2 worked out from the close after the game; "
-            'its calibration was fit through Nov 30, so earlier weeks are '
-            'partly in-sample.'
+            "Coach's Line version 2 worked out from the close after the game. "
+            f"Game weeks played on or before {(model or {}).get('asOf') or 'an unknown date'} "
+            'are in-sample for both the nudge weights and the calibration.'
         ),
         'lines': lines,
         'weeks': week_rows,

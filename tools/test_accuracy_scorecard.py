@@ -1,9 +1,12 @@
 import json
 import unittest
 from datetime import datetime, timezone
+from unittest.mock import patch
 
 from accuracy_scorecard import (
+    _saved_agreed,
     apply_platt,
+    build_from_files,
     build_scorecard,
     fallback_closes,
     no_vig,
@@ -68,6 +71,34 @@ class AccuracyScorecardTests(unittest.TestCase):
         self.assertAlmostEqual(no_vig(1.91, 1.91), 0.5)
         self.assertIsNone(no_vig(1.91, None))
         self.assertIsNone(no_vig(1.0, 1.91))
+
+    def test_saved_pairs_require_matching_lines_for_the_market(self):
+        kickoff = datetime(2026, 11, 15, 18, tzinfo=timezone.utc)
+        cases = [
+            ('spreads', 'Kansas City Chiefs', 'Buffalo Bills', -3, -3, 3),
+            ('totals', 'Over', 'Under', 45, -45, 45),
+        ]
+        for market, left, right, line, bad_line, good_line in cases:
+            with self.subTest(market=market):
+                saved = {'home': 'KC', 'away': 'BUF', 'rows': [
+                    close(market, left, 1.91, line), close(market, right, 1.91, bad_line),
+                ]}
+                self.assertIsNone(_saved_agreed(saved, kickoff, market, fresh_only=True))
+                saved['rows'][1]['line'] = good_line
+                self.assertEqual(_saved_agreed(saved, kickoff, market, fresh_only=True)['line'], line)
+
+    def test_close_disclosure_uses_the_model_as_of_date(self):
+        for model_file, date in [({'asOf': '2026-12-03'}, '2026-12-03'), ({}, 'an unknown date')]:
+            with self.subTest(date=date), patch('accuracy_scorecard.load_json', side_effect=lambda path: model_file if path == 'model' else {}):
+                card = build_from_files(
+                    history_path='history', results_path='results', model_path='model',
+                    props_path='props', chances_path='chances', output_path=None,
+                    now=NOW, schedule=[], fetch=False,
+                )
+                self.assertIn(
+                    f'Game weeks played on or before {date} are in-sample for both the nudge weights and the calibration.',
+                    card['closeSourceNote'],
+                )
 
     def test_zero_residual_leaves_the_market_before_calibration(self):
         self.assertAlmostEqual(shifted_probability(0.62, 0, 13), 0.62)
