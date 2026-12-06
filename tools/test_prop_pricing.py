@@ -194,6 +194,16 @@ class ScorecardTests(unittest.TestCase):
         self.assertEqual(line['result'], 1)
         self.assertEqual(line['market'], 'passing_yards')
 
+    def test_partial_week_stats_only_settle_games_with_box_scores(self):
+        stats = self.stats(260)
+        stats['rows'][0]['team'] = 'LAR'
+        waiting = {'season': 2026, 'week': 13, 'away': 'SEA', 'home': 'SF',
+                   'player': 'Missing Player', 'resultStatus': 'waiting'}
+        rows = [waiting, {**waiting, 'away': 'LA', 'home': 'ARI'}, {**waiting, 'week': 12}]
+        prop_pricing._fill_results({'scorecardRows': rows}, stats)
+        self.assertEqual([row['resultStatus'] for row in rows],
+                         ['waiting', 'unavailable', 'unavailable'])
+
     def test_a_player_missing_from_loaded_box_scores_is_not_scored(self):
         log = self.logged()
         empty = {'statKeys': ['passing_yards'], 'rows': [
