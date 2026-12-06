@@ -59,6 +59,11 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
+      - name: Install Python test dependencies
+        # tools/test_residual_search.py (Nov 28), test_feature_gate.py and test_prop_pricing.py
+        # import numpy, pandas and scikit-learn. Without them this step has failed on every
+        # push since Nov 28, so Pages (and the Worker's evidence index) stopped updating.
+        run: python -m pip install --disable-pip-version-check -r model/requirements.txt
       - name: Test schedule and evidence normalization
         run: python -m unittest discover -s tools -p 'test_*.py'
       - name: Build hosted preview

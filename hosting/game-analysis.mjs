@@ -21,34 +21,114 @@ const CONTEXT_WORDS=new Set(('a an the this that it same game matchup spread spr
  'i me my we our you your please analyze analysis compare comparison show look like think tell explain interpret research evidence scenario scenarios option options '+
  'better best strongest worth win wins winner lose loses loss tie draw push risk risks against opposing case estimate estimates predict prediction projection probability probabilities chance forecast '+
  'quarterback quarterbacks role roles workload workloads efficiency pace rest weather injury injuries availability news status snapshot coverage return profit higher lower more less '+
- 'fresh current recent old stale updated update next now today tomorrow week tonight sunday monday tuesday wednesday thursday friday saturday nfl '+
+ 'fresh current recent old stale updated update next now today tomorrow week tonight sunday snf monday mnf tuesday wednesday thursday thurs tnf friday saturday nfl '+
  'argues could go wrong recorded history performance chart points scored allowed margin score reason reasoning refresh check again '+
  'whats whos hows lets dont doesnt isnt arent cant couldnt wouldnt shouldnt thats its still good bad risky solid safer safe take play be being looks feel feels think likely unlikely favor favors favourite favorite underdog confidence consistent consistency floor ceiling variance volatile volatility seems supported support difference changed changes affect affected wind rain temperature money moneyline overunder ou').split(/\s+/));
 function contextualGameQuestion(question){
- let q=question.toLowerCase().replace(/\b20\d{2}-\d{2}-\d{2}\b/g,'');
+ let q=question.toLowerCase().replace(/\b\d{4}-\d{2}-\d{2}\b/g,'');
  for(const book of Object.values(BOOKS))q=q.replaceAll(book.toLowerCase(),'');
  const words=normalize(q.replace(/[+-]?\d+(?:\.\d+)?/g,'')).split(/\s+/).filter(Boolean);
  return words.length>0&&words.every(w=>CONTEXT_WORDS.has(w));
 }
 export function quoteId(q){return JSON.stringify([q.bookId,q.selection]);}
 
-export function resolveGame(index,question,context={},now=Date.now()){
-  const day=value=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(value)).map(x=>[x.type,x.value]));return Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day));};
-  const today=day(now),monday=today-((new Date(today).getUTCDay()+6)%7)*86400000;
-  const dateText=question.match(/\b(20\d{2}-\d{2}-\d{2})\b/)?.[1];
-  const exact=dateText?Date.parse(dateText+'T00:00:00Z'):/\btomorrow\b/i.test(question)?today+86400000:/\btoday\b/i.test(question)?today:null;
-  const start=/\bnext week\b/i.test(question)?monday+7*86400000:/\bthis week\b/i.test(question)?monday:null;
-  const future=index.events.filter(e=>Date.parse(e.startsAt)>now&&(exact==null||day(e.startsAt)===exact)&&(start==null||day(e.startsAt)>=start&&day(e.startsAt)<start+7*86400000)).sort((a,b)=>Date.parse(a.startsAt)-Date.parse(b.startsAt));
-  const q=normalize(question),names=[...new Set([...Object.values(index.clubs||{}),...future.flatMap(e=>[e.home,e.away])])];
-  const matched=names.filter(name=>(' '+q+' ').includes(' '+normalize(name)+' ')||(' '+q+' ').includes(' '+normalize(name.split(' ').at(-1))+' ')||future.some(e=>{const code=e.home===name?e.homeCode:e.awayCode;return [e.home,e.away].includes(name)&&typeof code==='string'&&new RegExp('\\b'+code+'\\b','i').test(question);}));
-  const namedPlayers=(index.players||[]).filter(p=>(' '+q+' ').includes(' '+normalize(p.name)+' '));
-  if(namedPlayers.length){
-    const exactPlayers=namedPlayers.filter(p=>!namedPlayers.some(other=>other.name!==p.name&&normalize(other.name).includes(normalize(p.name))));
-    const options=future.filter(e=>exactPlayers.every(p=>p.events?.includes(e.id))&&matched.every(name=>[e.home,e.away].includes(name)));
-    return options[0]||null;
+const TEAM_SHORT_NAMES={bengals:['cincy'],colts:['indy'],raiders:['vegas'],eagles:['philly'],buccaneers:['tampa','bucs'],patriots:['pats'],'49ers':['niners'],jaguars:['jags'],packers:['pack'],dolphins:['fins','phins'],commanders:['commies'],chargers:['bolts']};
+const SHARED_CITIES=new Set(['new york','los angeles']);
+const SURNAME_STOP_WORDS=new Set('american anytime back ball bank bankable bear bell black blow blowout blue book books brown cash catch catches close closing cold cook corner corners early edge end field final football full gold goodwin gray green hall half halves hard head hill hit hits hold home hot hunt kick kickoff king late leg legs light lock locks long loss love mark match means move moved movement open opener opening page parlay parlays pass passing pick picks play plays point price prince prop props quarterback quick rec receiver receivers receiving reception receptions reed rice rich right rush rushing running safety sharp sharps short shop side sides slot small snap snaps split splits stake start starter starters starting stay stone straight strong swift target targets touchdown touchdowns trade turn unit units value void walker ward watch week west white wide will winter wood woods yard yards yds young'.split(' '));
+const EASTERN_KICKOFF=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+const GAME_WEEKDAYS=[[/\b(?:sunday|snf)\b/i,0],[/\b(?:monday|mnf)\b/i,1],[/\b(?:thursday|thurs|tnf)\b/i,4],[/\bsaturday\b/i,6]];
+const DAY_MS=86400000;
+const teamText=s=>' '+String(s||'').replace(/['’]/g,'').replace(/[^a-z0-9]+/gi,' ').trim()+' ';
+function easternKickoff(value){
+  const p=Object.fromEntries(EASTERN_KICKOFF.formatToParts(value).map(x=>[x.type,x.value]));
+  return {day:Date.UTC(Number(p.year),Number(p.month)-1,Number(p.day)),hour:Number(p.hour)};
+}
+const UPPERCASE_CODES=new Set(['WAS','MIN','TEN','CAR','SEA','DEN','IND','ARI','PIT']);
+function mentionedClubs(index,question,namedPlayers){
+  let text=teamText(question);
+  for(const p of namedPlayers)text=text.replaceAll(new RegExp(teamText(p.name),'gi'),' ');
+  const words=new Set(text.trim().split(/\s+/)),lower=text.toLowerCase();
+  const clubs=new Map();
+  for(const e of index.events){
+    for(const side of ['home','away']){
+      if(e[side])clubs.set(e[side],e[side+'Code']);
+    }
   }
-  if(matched.length){const options=future.filter(e=>matched.every(name=>[e.home,e.away].includes(name)));return options[0]||null;}
-  return contextualGameQuestion(question)?future.find(e=>e.id===context.eventId)||null:null;
+  for(const [code,name] of Object.entries(index.clubs||{}))clubs.set(name,code);
+  const aliases=new Set(),matched=[];
+  for(const [name,code] of clubs){
+    const names=clubNames(name);
+    for(const alias of names)aliases.add(alias);
+    if(code)aliases.add(code.toLowerCase());
+    const hasCode=code&&(code.length===2||UPPERCASE_CODES.has(code)?words.has(code.toUpperCase()):lower.includes(' '+code.toLowerCase()+' '));
+    if(hasCode||names.some(alias=>lower.includes(' '+alias+' ')))matched.push({code,name});
+  }
+  const surnames=new Map();
+  for(const p of index.players||[]){
+    const last=normalize(p.name).split(' ').at(-1);
+    surnames.set(last,surnames.has(last)?null:p.team);
+  }
+  for(const word of words){
+    const last=word.toLowerCase(),code=surnames.get(last);
+    if(code&&surnameWord(last,aliases))matched.push({code});
+  }
+  return matched;
+}
+function clubNames(name){
+  const full=teamText(name).trim().toLowerCase(),parts=full.split(' '),nickname=parts.pop(),city=parts.join(' ');
+  const names=[full,nickname,...(TEAM_SHORT_NAMES[nickname]||[])];
+  if(city&&!SHARED_CITIES.has(city))names.push(city);
+  return names;
+}
+const surnameWord=(last,aliases)=>last.length>=4&&!aliases.has(last)&&!CONTEXT_WORDS.has(last)&&!SURNAME_STOP_WORDS.has(last);
+// The one recorded player in this game whose last name is a word of the question, by the surname-hint rules.
+function surnameCandidate(index,event,question){
+  const aliases=new Set([event.home,event.away,...Object.values(index.clubs||{})].filter(Boolean).flatMap(clubNames));
+  for(const code of [event.homeCode,event.awayCode,...Object.keys(index.clubs||{})])if(code)aliases.add(code.toLowerCase());
+  const words=new Set(teamText(question).trim().toLowerCase().split(/\s+/)),last=p=>normalize(p.name).split(' ').at(-1);
+  const found=(index.players||[]).filter(p=>(p.events?.length?p.events.includes(event.id):[event.homeCode,event.awayCode].includes(p.team))&&words.has(last(p))&&surnameWord(last(p),aliases));
+  return found.length===1?found[0].name:null;
+}
+
+export function mentionedPlayers(index,question){
+  const q=' '+normalize(question)+' ';
+  const players=index.players||[];
+  const named=players.filter(p=>q.includes(' '+normalize(p.name)+' '));
+  if(named.length)return named.filter(p=>!named.some(other=>other.name!==p.name&&normalize(other.name).includes(normalize(p.name))));
+  const first=q.match(/\bis ([a-z]{4,}) (?:playing|starting|out|active|in)\b/)?.[1];
+  const matches=first?players.filter(p=>normalize(p.name).split(' ')[0]===first):[];
+  return matches.length===1?matches:[];
+}
+
+export function mentionedTeamCodes(index,question){
+  return [...new Set(mentionedClubs(index,question,mentionedPlayers(index,question)).map(p=>p.code).filter(Boolean))];
+}
+
+export function resolveGame(index,question,context={},now=Date.now()){
+  const {day:today}=easternKickoff(now),monday=today-((new Date(today).getUTCDay()+6)%7)*DAY_MS;
+  const dateText=question.match(/\b(\d{4}-\d{2}-\d{2})\b/)?.[1];
+  const exact=dateText?Date.parse(dateText+'T00:00:00Z'):/\btomorrow\b/i.test(question)?today+DAY_MS:null;
+  const start=/\bnext week\b/i.test(question)?monday+7*DAY_MS:/\bthis week\b/i.test(question)?monday:null;
+  const weekdays=GAME_WEEKDAYS.filter(([pattern])=>pattern.test(question)).map(([,weekday])=>weekday);
+  const sundayNight=/\b(?:snf|sunday[\s-]+night)\b/i.test(question);
+  const exactPlayers=mentionedPlayers(index,question);
+  const matched=mentionedClubs(index,question,exactPlayers);
+  const contextual=!matched.length&&!exactPlayers.length&&contextualGameQuestion(question);
+  if(!matched.length&&!exactPlayers.length&&!contextual)return null;
+  const options=[];
+  for(const e of index.events){
+    const time=Date.parse(e.startsAt);
+    if(!(time>now)||contextual&&e.id!==context.eventId)continue;
+    if(!exactPlayers.every(p=>p.events?.includes(e.id)))continue;
+    if(!matched.every(({code,name})=>code&&[e.homeCode,e.awayCode].includes(code)||name&&[e.home,e.away].includes(name)))continue;
+    const {day,hour}=easternKickoff(time),weekday=new Date(day).getUTCDay();
+    if(exact!=null&&day!==exact||start!=null&&(day<start||day>=start+7*DAY_MS))continue;
+    if(weekdays.length&&!weekdays.includes(weekday)||sundayNight&&(weekday!==0||hour<19))continue;
+    options.push({event:e,time,day});
+  }
+  options.sort((a,b)=>a.time-b.time);
+  const sameDay=/\b(?:today|tonight)\b/i.test(question)?options.find(o=>o.day===today):null;
+  return (sameDay||options[0])?.event||null;
 }
 
 export function validQuotes(source,event,now){
@@ -202,5 +282,5 @@ export function analyzeGame(source,event,{now=Date.now(),telemetry=null,bookId=n
   const savedPriceAt=source.snapshot.odds?.fetchedAt;
   report.priceCoverage.savedSourceAt=savedPriceAt||null;
   report.priceCoverage.savedQuotesExpired=Number.isFinite(Date.parse(savedPriceAt))&&now-Date.parse(savedPriceAt)>18*3600000;
-  report.context=context;report.decision=decisionBrief(report,context,{question});report.visualEvidence=visualEvidence(source,event,report,question,now,scopedQuotes);report.comparison=compareResearch(report);return report;
+  report.context=context;report.decision=decisionBrief(report,context,{question,surnamePlayer:surnameCandidate(source.index,event,question)});report.visualEvidence=visualEvidence(source,event,report,question,now,scopedQuotes);report.comparison=compareResearch(report);return report;
 }

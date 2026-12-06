@@ -209,3 +209,35 @@ test('logged-out book prices require the ingest secret and drop extra fields', a
   const invented = await worker.fetch(new Request('https://coach.example/v1/book-prices', {method:'POST', headers:{authorization:'Bearer ingest-secret'}, body:JSON.stringify({observations:[{...row, decimal:1}]})}), env);
   assert.equal(invented.status, 400);
 });
+
+test('game analysis requests the bundled research assets from the Flutter web paths',async()=>{
+ const original=globalThis.fetch,paths=[];
+ const index={...source.index,schemaVersion:1,retrievedAt:at,
+  events:[{...event,forecast:{homeMean:24,awayMean:20,modelVersion:'test'}}],
+  scoreModel:{version:'test',trainedAt:at,cutoff:at.slice(0,10),residuals:Array.from({length:120},()=>[0,0])}};
+ try{
+  resetSourceCacheForTests();
+  globalThis.fetch=async url=>{
+   const {pathname}=new URL(url);paths.push(pathname);
+   return Response.json(pathname.endsWith('/coach-index.json')?index:{schemaVersion:1});
+  };
+  const env={STATE:{idFromName:name=>name,get:()=>({fetch:async()=>Response.json({observations:[]})})}};
+  const response=await worker.fetch(new Request('https://coach.test/v1/game-analysis',{
+   method:'POST',headers:{Origin:'https://addversity.github.io','Content-Type':'application/json'},
+   body:JSON.stringify({question:'Recorded Player passing yards price'}),
+  }),env);
+  assert.equal(response.status,200);
+  assert.equal((await response.json()).available,true);
+  assert.deepEqual(paths.filter(path=>path.startsWith('/coach/assets/')).sort(),[
+   '/coach/assets/assets/line-moves.json','/coach/assets/assets/prop-consensus.json','/coach/assets/assets/prop-crossline.json',
+   '/coach/assets/assets/slow-book.json','/coach/assets/assets/usage-redistribution.json',
+  ]);
+ }finally{globalThis.fetch=original;resetSourceCacheForTests();}
+});
+
+test('Coach uses plain language and stays on the requested game, player and league',()=>{
+ for(const rule of [/casual bettor in plain words/, /"provided evidence", "supplied data", "team_evidence" or "inputs"/,
+  /"Coach's data" or "I don't have"/, /not_in_research_window.*first sentence.*researchWindowEndsAt.*savedMarketLines.text.*do not discuss other games/,
+  /recorded team differs/, /Coach covers only the NFL/, /Never give units, bankroll, stake sizes, Kelly, locks or guarantees/,
+  /Coach does not size bets and this is a comparison, not a pick/])assert.match(SYSTEM,rule);
+});

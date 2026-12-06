@@ -98,7 +98,13 @@ export function contextEvidence(context){
   }))};
 }
 
-export function decisionBrief(report,context,{question=''}={}){
+const PROP_LABELS={player_pass_yds:'passing yards',player_rush_yds:'rushing yards',player_reception_yds:'receiving yards',player_receptions:'receptions'};
+// Names the candidate but never selects it; the example uses only the question's own market, side and line.
+function surnameClarification(player,market,picked){
+  const example=picked?` (for example: ${[player,PROP_LABELS[market],picked.word,picked.point].filter(Boolean).join(' ')})`:'';
+  return `Did you mean ${player}? Ask again with his full name, the market, side and line${example}.`;
+}
+export function decisionBrief(report,context,{question='',surnamePlayer=null}={}){
   const q=question.toLowerCase(),names=[...new Set([...context.teams.flatMap(t=>t.usage),...(report.projections||[])].filter(p=>(' '+name(q)+' ').includes(' '+name(p.name)+' ')).map(p=>p.name))];
   const mentionedTeams=[report.event.home,report.event.away].filter(team=>[team,team.split(' ').at(-1),report.event[team===report.event.home?'homeCode':'awayCode']].filter(Boolean).some(alias=>(' '+name(q)+' ').includes(' '+name(alias)+' ')));
   const selectedTeam=mentionedTeams.length===1?mentionedTeams[0]:null;
@@ -111,7 +117,7 @@ export function decisionBrief(report,context,{question=''}={}){
   const parlay=/\b(parlay|sgp)\b|same.game.parlay/i.test(q),playerRequest=names.length>0||requested?.startsWith('player_');
   const missingPlayerMarket=names.length===1&&(sideWord||totalPhrase)&&!requested;
   const unsupported=unsupportedScope(question);
-  const clarification=unsupported?'Coach currently compares pregame full-game markets. This requested period or market scope is not supported; no full-game price will be substituted.':parlay?null:playerRequest&&names.length!==1?'Which recorded player should I use? Give one full player name with the market, side and line.':missingPlayerMarket?'Which player market do you mean: passing yards, rushing yards, receiving yards or receptions?':requested==='spreads'&&!selectedTeam?'Which team is taking that spread? Include its name and signed line.':requested==='spreads'&&spreadLine===null?'Which spread line should I compare? Include the team and signed number.':requested==='h2h'&&!selectedTeam?'Which team’s moneyline should I compare?':requested&&requested!=='h2h'&&requested!=='spreads'&&!picked?'Which exact selection should I compare? Include over or under and the numerical line.':null;
+  const clarification=unsupported?'Coach currently compares pregame full-game markets. This requested period or market scope is not supported; no full-game price will be substituted.':parlay?null:playerRequest&&names.length!==1?(!names.length&&surnamePlayer?surnameClarification(surnamePlayer,requested,picked):'Which recorded player should I use? Give one full player name with the market, side and line.'):missingPlayerMarket?'Which player market do you mean: passing yards, rushing yards, receiving yards or receptions?':requested==='spreads'&&!selectedTeam?'Which team is taking that spread? Include its name and signed line.':requested==='spreads'&&spreadLine===null?'Which spread line should I compare? Include the team and signed number.':requested==='h2h'&&!selectedTeam?'Which team’s moneyline should I compare?':requested&&requested!=='h2h'&&requested!=='spreads'&&!picked?'Which exact selection should I compare? Include over or under and the numerical line.':null;
   const ranked=rows.filter(r=>requested&&!clarification&&!parlay&&!r.blocked&&(!playerRequest||names.length===1)&&r.selection.market===requested&&(!selectedTeam||!['spreads','h2h'].includes(r.selection.market)||r.selection.outcome===selectedTeam)&&(!names.length||names.includes(r.selection.participant))&&(!picked||r.selection.outcome.toLowerCase()===picked.word&&r.selection.point===picked.point)&&(spreadLine==null||r.selection.point===spreadLine)),best=ranked[0];
   const home=report.event.home,away=report.event.away;
   const homeChance=report.score?.homeWin,tie=report.score?.tie||0,awayChance=1-homeChance-tie;

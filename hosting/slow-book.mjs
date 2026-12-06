@@ -12,7 +12,7 @@ const NICKNAMES = {
   chiefs: 'KC', raiders: 'LV', chargers: 'LAC', rams: 'LAR', dolphins: 'MIA',
   vikings: 'MIN', patriots: 'NE', saints: 'NO', giants: 'NYG', jets: 'NYJ',
   eagles: 'PHI', steelers: 'PIT', '49ers': 'SF', seahawks: 'SEA', buccaneers: 'TB',
-  titans: 'TEN', commanders: 'WAS',
+  titans: 'TEN', commanders: 'WAS', pats: 'NE', niners: 'SF', bucs: 'TB', jags: 'JAX',
 };
 const BOOK_NAMES = {
   fanduel: 'FanDuel', bovada: 'Bovada', betrivers: 'BetRivers', draftkings: 'DraftKings',
@@ -288,49 +288,59 @@ export function flagSentence(flag, now) {
   return `This book hasn't moved yet: ${bookName(flag.book)} is still at ${fmt(flag.market, flag.old)} on the ${subject} (${flag.away} at ${flag.home}). ${movedText}.`;
 }
 
-function codesIn(question) {
-  const text = String(question || '');
-  const found = new Set();
-  for (const [nickname, code] of Object.entries(NICKNAMES)) {
-    if (new RegExp(`\\b${nickname}\\b`, 'i').test(text)) found.add(code);
-  }
-  for (const code of new Set([...Object.values(NICKNAMES), 'LA'])) {
-    if (new RegExp(`\\b${code}\\b`, 'i').test(text)) found.add(code);
-  }
-  if (found.has('LAR') || (found.has('LA') && /rams/i.test(text))) {
-    found.add('LA');
-    found.add('LAR');
-  }
-  if (/\bLA\b/i.test(text) || /\bLAR\b/i.test(text)) {
-    found.add('LA');
-    found.add('LAR');
-  }
-  return found;
+const UPPERCASE_CODES = new Set(['WAS', 'MIN', 'TEN', 'CAR', 'SEA', 'DEN', 'IND', 'ARI', 'PIT']);
+const TEAM_CODES = new Set([...Object.values(NICKNAMES), 'LA']);
+const teamCode = (code) => code === 'LA' ? 'LAR' : code;
+
+function teamPatterns() {
+  return [
+    ...Object.entries(NICKNAMES).map(([name, code]) => [name, code, 'i']),
+    ...[...TEAM_CODES].map(code => [code, teamCode(code), code.length === 2 || UPPERCASE_CODES.has(code) ? '' : 'i']),
+  ];
 }
 
-function flagCodes(flag) {
-  const codes = new Set();
-  for (const code of [flag.away, flag.home]) {
-    if (!code) continue;
-    codes.add(code);
-    if (code === 'LA' || code === 'LAR') { codes.add('LA'); codes.add('LAR'); }
-  }
-  return codes;
+const TEAM_PATTERNS = teamPatterns();
+
+function codesIn(question) {
+  return new Set(TEAM_PATTERNS
+    .filter(([name, , mode]) => new RegExp(`\\b${name}\\b`, mode).test(question))
+    .map(([, code]) => code));
 }
 
 export function asksSlow(question) {
   return /\b(slow|lag|lags|hasn't moved|has not moved|moved yet)\b/i.test(String(question || ''));
 }
 
-function matches(flag, question, home, away) {
-  const codes = flagCodes(flag);
-  if (home && away) {
-    const wanted = flagCodes({away, home});
-    if ([...wanted].every((code) => codes.has(code)) && wanted.size === codes.size) return true;
-  }
-  const player = String(flag.player || '').trim();
-  if (player.length >= 3 && String(question || '').toLowerCase().includes(player.toLowerCase())) return true;
-  return [...codesIn(question)].some((code) => codes.has(code));
+function sameGame(flag, home, away, kickoff) {
+  if (teamCode(flag.home) !== teamCode(home) || teamCode(flag.away) !== teamCode(away)) return false;
+  if (!flag.kickoff || !kickoff) return true;
+  const flagTime = atMs(flag.kickoff), gameTime = atMs(kickoff);
+  return flagTime != null && gameTime != null && Math.floor(flagTime / 60000) === Math.floor(gameTime / 60000);
+}
+
+function marketIn(question) {
+  if (/\b(?:ml|money\s*line)\b/i.test(question)) return 'h2h';
+  if (/\bspreads?\b/i.test(question)) return 'spreads';
+  if (/\b(?:totals?|over|under)\b/i.test(question)) return 'totals';
+  const handicap = '[+-]\\d+(?:\\.\\d+)?';
+  if (TEAM_PATTERNS.some(([name, , mode]) =>
+    new RegExp(`(?:\\b${name}\\s*${handicap}\\b|${handicap}\\s+${name}\\b)`, mode).test(question))) return 'spreads';
+  return null;
+}
+
+const personWords = (name) => String(name || '').toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+
+function playersIn(question, names) {
+  const words = ` ${personWords(question)} `;
+  const known = [...new Set(names.map(personWords).filter(Boolean))];
+  const full = known.filter(name => words.includes(` ${name} `));
+  return new Set(known.filter(name => {
+    if (full.includes(name)) return true;
+    const surname = name.split(' ').at(-1);
+    return surname.length >= 4 && !codesIn(surname).size &&
+      words.includes(` ${surname} `) && !full.some(fullName => fullName.split(' ').includes(surname)) &&
+      known.filter(other => other.split(' ').at(-1) === surname).length === 1;
+  }));
 }
 
 export function recordSentence(summary) {
@@ -344,11 +354,22 @@ export function recordSentence(summary) {
   return `Slow-book closing-line record: ${clv.n} scored bets, average closing-line value ${pct(clv.mean)}${span}.${cleared}`;
 }
 
-export function slowBookText(flags, question, summary, now, home = null, away = null) {
-  let matched = (flags || []).filter((flag) => matches(flag, question, home, away));
-  if (asksSlow(question) && codesIn(question).size === 0 && !home) matched = [...(flags || [])];
+export function slowBookText(flags, question, summary, now, home = null, away = null, kickoff = null, playerNames = []) {
+  flags = flags || [];
+  question = String(question || '');
+  const explicit = asksSlow(question);
+  const codes = codesIn(question);
+  const players = playersIn(question, [...playerNames, ...flags.map(flag => flag.player)]);
+  const market = players.size ? null : marketIn(question);
+  const matched = flags.filter(flag => {
+    const player = players.has(personWords(flag.player));
+    if (players.size && !player || market && flag.market !== market) return false;
+    if (home && away) return sameGame(flag, home, away, kickoff);
+    return player || codes.has(teamCode(flag.home)) || codes.has(teamCode(flag.away)) ||
+      (explicit && !codes.size && !players.size);
+  });
   if (!matched.length) {
-    if (!asksSlow(question)) return null;
+    if (!explicit) return null;
     return `This book hasn't moved yet: unavailable. This is a comparison, not a pick. ${recordSentence(summary)}`;
   }
   const shown = matched.slice(0, 4);
