@@ -739,8 +739,13 @@ def build_report(history, propline_results=None, now=None, extra_rows=None, prev
     live_clv = summarize([row['clv'] for row in scored])
     earlier = ((previous or {}).get('loggedOut') or {}).get('flags') or []
     logged = logged_out_log(earlier, history, extra_rows or [], now=now)
+    # One score per bet across both sources: the earliest sighting wins.
+    first = {}
+    for flag in sorted(list(scored) + [flag for flag in logged if flag.get('clv') is not None],
+                       key=lambda flag: _parse(flag.get('at')) or now):
+        first.setdefault((_game(flag), flag.get('market'), flag.get('player') or '', flag.get('side')), flag)
     logged_scored = [flag['clv'] for flag in logged if flag.get('clv') is not None]
-    combined_clv = summarize([row['clv'] for row in scored] + logged_scored)
+    combined_clv = summarize([flag['clv'] for flag in first.values()])
     # The gate counts every scored bet: Odds API snapshots and logged-out pages.
     live_ok, live_reason = gate(combined_clv)
     propline_ok = bool(propline_results) and all(

@@ -85,7 +85,7 @@ def best_price(rows, away, home, market, side, player='', now=None):
             'kickoff': best.get('kickoff'), 'player': player or ''}
 
 
-def consensus_closes(rows):
+def consensus_closes(rows, max_minutes=None):
     """Median no-vig close across books: {(game, market, player): [(line, first-side chance)]}.
 
     Each book's last two-sided pair before kickoff; the median chance per line.
@@ -95,6 +95,8 @@ def consensus_closes(rows):
     for (game, market, player, book, at, line), sides in line_shop._pairs(rows).items():
         kickoff, parsed = kickoffs.get(game), line_shop._parse(at)
         if kickoff is None or parsed is None or parsed >= kickoff:
+            continue
+        if max_minutes is not None and (kickoff - parsed).total_seconds() > max_minutes * 60:
             continue
         first, second = ('home', 'away') if market in ('h2h', 'spreads') else ('over', 'under')
         if first not in sides or second not in sides:
@@ -133,7 +135,7 @@ def score(log, rows, now=None, group_field='angle'):
     """CLV for every alert whose game has kicked off; summary overall and per group."""
     now = now or datetime.now(timezone.utc)
     pinnacle, _ = line_shop._closing_fair(rows, max_minutes=line_shop.CLOSE_MAX_MINUTES)
-    consensus = consensus_closes(rows)
+    consensus = consensus_closes(rows, max_minutes=line_shop.CLOSE_MAX_MINUTES)
     groups = {}
     overall = []
     for alert in log.get('alerts') or []:

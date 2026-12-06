@@ -209,7 +209,7 @@ def merge(log, alerts):
 
 def score(log, history, now):
     observations = [row for row in (history.get('observations') or []) if row.get('decimal')]
-    closes, _ = line_shop._closing_fair(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
+    closes, last_at = line_shop._closing_fair(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
     values = []
     for alert in log.get('alerts') or []:
         kickoff = line_shop._parse(alert.get('kickoff'))
@@ -217,7 +217,12 @@ def score(log, history, now):
         if not bet or kickoff is None or kickoff > now:
             continue
         flag = {**bet, 'away': alert['away'], 'home': alert['home'], 'kickoff': alert['kickoff'], 'player': ''}
-        alert['clv'] = line_shop.clv_of(flag, closes)
+        close_at = line_shop._parse(last_at.get((line_shop._game(flag), flag['market'], '')))
+        price_at = line_shop._parse(alert.get('priceAt'))
+        if close_at is not None and price_at is not None and close_at <= price_at:
+            alert['clv'] = None  # The close has to be saved after the price.
+        else:
+            alert['clv'] = line_shop.clv_of(flag, closes)
         values.append(alert['clv'])
     summary = line_shop.summarize(values)
     passes, reason = line_shop.gate(summary)

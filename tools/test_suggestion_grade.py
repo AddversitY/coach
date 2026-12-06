@@ -55,6 +55,11 @@ class SuggestionGradeTests(unittest.TestCase):
             self.assertEqual(summary['profitPerUnit']['mean'], 1.0)
             self.assertFalse(summary['passes'])
 
+    def test_first_sighting_is_ordered_by_time_not_text(self):
+        early = suggestion(at='2026-11-22T12:30:00+03:00', clvPinnacle=None, clvMarket=0.05, profit=1.0)
+        later = suggestion(at='2026-11-22T11:00:00Z', clvPinnacle=None, clvMarket=-0.05, profit=-1.0)
+        self.assertEqual(G.summary([later, early])['all']['clv']['mean'], 0.05)
+
     def test_future_games_are_not_graded(self):
         graded = G.grade({'rows': [suggestion()]}, {'observations': []}, None,
                          now=datetime(2026, 11, 22, 12, tzinfo=timezone.utc))

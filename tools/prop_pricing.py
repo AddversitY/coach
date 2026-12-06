@@ -352,7 +352,11 @@ def _fill_results(log, stats):
     by_id, by_name, latest = _stats_index(stats)
     played = {(season, week, team) for season, week, _, team in by_name if team}
     for row in log.get('scorecardRows') or []:
-        if row.get('resultStatus') != 'waiting':
+        # A priced row marked unavailable without a result is looked at again:
+        # the old rule dropped Sunday rows after a Thursday box score.
+        retry = row.get('resultStatus') == 'unavailable' and row.get('prior') is not None \
+            and row.get('actual') is None
+        if row.get('resultStatus') != 'waiting' and not retry:
             continue
         when = (row['season'], row['week'])
         values = by_id.get((when[0], when[1], row.get('playerId') or ''))
@@ -367,6 +371,8 @@ def _fill_results(log, stats):
         if values is None:
             if (latest is not None and when < latest) or any((*when, team) in played for team in teams):
                 row['resultStatus'] = 'unavailable'
+            else:
+                row['resultStatus'] = 'waiting'
             continue
         actual = STATS[row['market']][1](values)
         if actual is None:
