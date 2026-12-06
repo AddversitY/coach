@@ -115,7 +115,7 @@ class PriceHistoryTests(unittest.TestCase):
         self.assertEqual(market['graded'], 1)
         self.assertEqual(market['hits'], 1)
         self.assertEqual(market['clvCount'], 1)
-        self.assertAlmostEqual(market['clvSum'], (1 / 1.91) - (1 / 1.80), places=6)
+        self.assertAlmostEqual(market['clvSum'], 1 / 1.80 - 1 / 1.91, places=6)
         empty = build_grade(empty_history())
         self.assertEqual(empty['markets']['player_reception_yds']['graded'], 0)
 
@@ -157,7 +157,7 @@ class PriceHistoryTests(unittest.TestCase):
         self.assertEqual(market['cards'], 1)
         self.assertEqual(market['laterCount'], 1)
         self.assertEqual(market['clvCount'], 1)
-        self.assertAlmostEqual(market['clvSum'], 1 / 1.91 - 1 / 1.80, places=6)
+        self.assertAlmostEqual(market['clvSum'], 1 / 1.80 - 1 / 1.91, places=6)
         # No result was supplied, so nothing is graded. CLV does not wait for it.
         self.assertEqual(market['graded'], 0)
 
@@ -182,7 +182,7 @@ class PriceHistoryTests(unittest.TestCase):
         self.assertEqual(market['clvCount'], 0)
         self.assertEqual(market['staleClose'], 1)
         self.assertEqual(market['laterClvCount'], 1)
-        self.assertAlmostEqual(market['laterClvSum'], 1 / 1.91 - 1 / 1.80, places=6)
+        self.assertAlmostEqual(market['laterClvSum'], 1 / 1.80 - 1 / 1.91, places=6)
 
     def test_a_card_with_no_later_price_is_not_its_own_close(self):
         history = empty_history()

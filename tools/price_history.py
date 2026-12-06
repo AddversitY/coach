@@ -519,8 +519,9 @@ def build_grade(history, results=None):
 
     [results] maps (eventId, market, player, side, line), or the older
     (eventId, market, player, side), to 'hit', 'miss', or 'push'.
-    CLV is the card's implied probability minus the closing implied
-    probability, in probability points, for the same book, market, player,
+    CLV is the closing implied probability minus the card's implied
+    probability, so positive means the card beat the close. It is measured
+    in probability points for the same book, market, player,
     side and line. laterClvSum and laterClvCount do the same against the
     newest later price whatever its age. CLV needs a later price, not a result: a card is scored
     against its close as soon as the game has started. A close at another
@@ -550,7 +551,7 @@ def build_grade(history, results=None):
             opened = _implied(card['decimal'])
             latest = _implied(close['decimal'])
             if opened is not None and latest is not None:
-                bucket['laterClvSum'] = (bucket['laterClvSum'] or 0) + (opened - latest)
+                bucket['laterClvSum'] = (bucket['laterClvSum'] or 0) + (latest - opened)
                 bucket['laterClvCount'] += 1
         if close is not None and started and card.get('decimal'):
             gap = (kickoff - _parse_time(close['at'])).total_seconds() / 60.0
@@ -562,7 +563,7 @@ def build_grade(history, results=None):
                 opened = _implied(card['decimal'])
                 closed = _implied(close['decimal'])
                 if opened is not None and closed is not None:
-                    bucket['clvSum'] = (bucket['clvSum'] or 0) + (opened - closed)
+                    bucket['clvSum'] = (bucket['clvSum'] or 0) + (closed - opened)
                     bucket['clvCount'] += 1
         result = results.get((card['eventId'], card['market'], card['player'], card['side'], card.get('line')))
         if result is None:
