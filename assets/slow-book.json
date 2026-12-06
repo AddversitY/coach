@@ -3512,14 +3512,6 @@
   },
   {
    "book": "draftkings",
-   "market": "player_pass_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
-  },
-  {
-   "book": "draftkings",
    "market": "spreads",
    "reference": "consensus",
    "moves": 14,
@@ -3570,14 +3562,6 @@
    "book": "espnbet",
    "market": "totals",
    "reference": "pinnacle",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
-  },
-  {
-   "book": "fanduel",
-   "market": "player_pass_yds",
-   "reference": "consensus",
    "moves": 1,
    "medianHours": null,
    "stillOpen": 1
@@ -3680,52 +3664,6 @@
   }
  ],
  "current": [
-  {
-   "away": "DET",
-   "home": "ATL",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "market": "player_pass_yds",
-   "player": "Jared Goff",
-   "book": "draftkings",
-   "reference": "consensus",
-   "old": 256.5,
-   "new": 257.5,
-   "movedAt": "2026-12-06T00:52:07.381946Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_pass_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 256.5,
-    "book": "draftkings",
-    "decimal": 1.89,
-    "priceAt": "2026-12-06T00:52:07.381946Z",
-    "player": "Jared Goff"
-   }
-  },
-  {
-   "away": "DET",
-   "home": "ATL",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "market": "player_pass_yds",
-   "player": "Jared Goff",
-   "book": "fanduel",
-   "reference": "consensus",
-   "old": 256.5,
-   "new": 257.5,
-   "movedAt": "2026-12-06T00:52:07.381946Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_pass_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 256.5,
-    "book": "fanduel",
-    "decimal": 1.88,
-    "priceAt": "2026-12-06T00:52:07.381946Z",
-    "player": "Jared Goff"
-   }
-  },
   {
    "away": "LAC",
    "home": "TB",

@@ -1,7 +1,7 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-06T00:53:09.003636Z",
-  "propCloses": 1032,
+  "updatedAt": "2026-12-06T08:42:36.527240Z",
+  "propCloses": 1122,
   "realCloseGate": 1000,
   "sources": [
     {
@@ -12,15 +12,15 @@
     },
     {
       "source": "betrivers-public",
-      "status": "ok",
-      "detail": "1205 new prices, 455 with a player id",
-      "checkedAt": "2026-12-06T00:52:44.880128Z"
+      "status": "unavailable",
+      "detail": "HTTP 410",
+      "checkedAt": "2026-12-06T08:42:07.921005Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "1354 new prices, 990 with a player id",
-      "checkedAt": "2026-12-06T00:52:43.715505Z"
+      "detail": "372 new prices, 285 with a player id",
+      "checkedAt": "2026-12-06T08:42:07.920977Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "461 new prices, 455 with a player id",
-      "checkedAt": "2026-12-06T00:52:45.477026Z"
+      "detail": "129 new prices, 130 with a player id",
+      "checkedAt": "2026-12-06T08:42:08.283897Z"
     },
     {
       "source": "hardrock-public",
@@ -60,9 +60,9 @@
     },
     {
       "source": "pinnacle-public",
-      "status": "ok",
-      "detail": "550 new prices, 334 with a player id",
-      "checkedAt": "2026-12-06T00:52:46.146368Z"
+      "status": "unavailable",
+      "detail": "HTTP 403",
+      "checkedAt": "2026-12-06T08:42:08.283947Z"
     },
     {
       "source": "the-odds-api",
@@ -79,8 +79,8 @@
     {
       "source": "the-odds-api-props",
       "status": "ok",
-      "detail": "15 player_pass_yds prices, 1 credits",
-      "checkedAt": "2026-12-06T00:52:58.180381Z"
+      "detail": "90 player_rush_yds prices, 1 credits",
+      "checkedAt": "2026-12-06T08:42:19.151866Z"
     }
   ],
   "markets": {
@@ -88,7 +88,7 @@
       "market": "player_pass_yds",
       "label": "passing yards props",
       "savedPrices": 101,
-      "cards": 6,
+      "cards": 9,
       "graded": 3,
       "hits": 0,
       "pushes": 0,
@@ -104,8 +104,8 @@
     "player_rush_yds": {
       "market": "player_rush_yds",
       "label": "rushing yards props",
-      "savedPrices": 181,
-      "cards": 6,
+      "savedPrices": 271,
+      "cards": 9,
       "graded": 6,
       "hits": 3,
       "pushes": 0,
@@ -292,15 +292,15 @@
       "market": "h2h",
       "label": "moneylines",
       "savedPrices": 6076,
-      "cards": 285,
+      "cards": 299,
       "graded": 231,
       "hits": 87,
       "pushes": 0,
       "chanceSum": 94.20140799999996,
-      "clvSum": -0.9096615703327464,
+      "clvSum": 0.9096615703327464,
       "clvCount": 64,
       "laterCount": 266,
-      "laterClvSum": -2.145774114014424,
+      "laterClvSum": 2.145774114014424,
       "laterClvCount": 266,
       "clvLineMoved": 0,
       "staleClose": 157
@@ -309,15 +309,15 @@
       "market": "spreads",
       "label": "spreads",
       "savedPrices": 6100,
-      "cards": 265,
+      "cards": 277,
       "graded": 230,
       "hits": 109,
       "pushes": 15,
       "chanceSum": 116.15312800000005,
-      "clvSum": -0.1390130743171767,
+      "clvSum": 0.1390130743171767,
       "clvCount": 15,
       "laterCount": 243,
-      "laterClvSum": -0.6627492913255049,
+      "laterClvSum": 0.6627492913255049,
       "laterClvCount": 90,
       "clvLineMoved": 44,
       "staleClose": 154
@@ -326,15 +326,15 @@
       "market": "totals",
       "label": "totals",
       "savedPrices": 6096,
-      "cards": 247,
+      "cards": 260,
       "graded": 199,
       "hits": 96,
       "pushes": 1,
       "chanceSum": 101.447949,
-      "clvSum": -0.010317911828881199,
+      "clvSum": 0.010317911828881199,
       "clvCount": 9,
       "laterCount": 228,
-      "laterClvSum": -0.07381886437242824,
+      "laterClvSum": 0.07381886437242824,
       "laterClvCount": 65,
       "clvLineMoved": 43,
       "staleClose": 138

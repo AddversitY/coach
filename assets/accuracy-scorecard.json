@@ -1,9 +1,9 @@
 {
   "schema": "coach-accuracy-scorecard-v1",
-  "updatedAt": "2026-12-06T00:52:59.783464Z",
+  "updatedAt": "2026-12-06T08:42:20.515463Z",
   "season": 2026,
   "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. A week with no saved close is unavailable. This is not a pick.",
-  "closeSourceNote": "Each game line says where its close came from: nflverse (the official closing line and prices) or a saved pre-kickoff snapshot of the books, used only when that snapshot was taken within 180 minutes of kickoff. Game chances are Coach's Line version 2 worked out from the close after the game; its calibration was fit through Nov 30, so earlier weeks are partly in-sample.",
+  "closeSourceNote": "Each game line says where its close came from: nflverse (the official closing line and prices) or a saved pre-kickoff snapshot of the books, used only when that snapshot was taken within 180 minutes of kickoff. Game chances are Coach's Line version 2 worked out from the close after the game. The published nudge weights and calibration are refit on every completed game in the model file (as of 2026-12-03), so treat game weeks up to that date as in-sample, not as a forecast test.",
   "lines": [
     {
       "id": "game:2026:1:ARI:LAC:h2h:ml",
