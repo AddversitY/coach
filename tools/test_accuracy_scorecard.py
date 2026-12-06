@@ -96,7 +96,7 @@ class AccuracyScorecardTests(unittest.TestCase):
                     now=NOW, schedule=[], fetch=False,
                 )
                 self.assertIn(
-                    f'Game weeks played on or before {date} are in-sample for both the nudge weights and the calibration.',
+                    f'(as of {date}), so treat game weeks up to that date as in-sample',
                     card['closeSourceNote'],
                 )
 

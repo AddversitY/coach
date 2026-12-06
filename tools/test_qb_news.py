@@ -50,6 +50,15 @@ class QbNewsTests(unittest.TestCase):
         summary = Q.score({'alerts': [alert]}, {'observations': rows}, datetime(2026, 12, 1, tzinfo=timezone.utc))
         self.assertEqual(summary['clv']['n'], 0)
 
+    def test_score_needs_a_close_saved_after_the_price(self):
+        kickoff_rows = [row('2026-11-30T23:00:00Z', outcome, line, 1.91, book='pinnacle')
+                        for outcome, line in [('Los Angeles Chargers', -3), ('New England Patriots', 3)]]
+        alert = {'away': 'NE', 'home': 'LAC', 'kickoff': kickoff_rows[0]['kickoff'], 'priceAt': '2026-11-30T23:30:00Z',
+                 'bet': {'market': 'spreads', 'side': 'home', 'line': -3, 'decimal': 2.05}}
+        summary = Q.score({'alerts': [alert]}, {'observations': kickoff_rows}, datetime(2026, 12, 2, tzinfo=timezone.utc))
+        self.assertIsNone(alert['clv'])
+        self.assertEqual(summary['clv']['n'], 0)
+
     def test_first_sighting_is_kept(self):
         log = {'alerts': []}
         statuses = Q.quarterback_statuses(self.payload)

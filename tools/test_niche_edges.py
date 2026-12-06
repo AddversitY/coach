@@ -42,6 +42,14 @@ class EdgeLogTests(unittest.TestCase):
         edge_log.score({'alerts': [alert]}, rows, now=datetime(2026, 11, 27, tzinfo=timezone.utc))
         self.assertEqual(alert['clvReference'], 'book consensus')
 
+    def test_a_stale_pinnacle_pair_is_not_a_book_consensus_close(self):
+        rows = [quote('pinnacle', 'h2h', team, None, 1.91, at='2026-11-26T12:00:00Z')
+                for team in ('Buffalo Bills', 'Kansas City Chiefs')]
+        alert = {'away': 'KC', 'home': 'BUF', 'kickoff': KICK,
+                 'bet': {'market': 'h2h', 'side': 'home', 'decimal': 2.1}}
+        edge_log.score({'alerts': [alert]}, rows, now=datetime(2026, 11, 27, tzinfo=timezone.utc))
+        self.assertIsNone(alert.get('clv'))
+
     def test_best_price_prefers_the_better_number_then_the_price(self):
         rows = [quote('fanduel', 'totals', 'Under', 47.5, 1.91), quote('draftkings', 'totals', 'Under', 48.5, 1.87),
                 quote('pinnacle', 'totals', 'Under', 49.5, 1.95), quote('betmgm', 'totals', 'Over', 47.5, 1.95)]

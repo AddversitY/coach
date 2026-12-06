@@ -1240,8 +1240,9 @@ def build_scorecard(
             'of the books, used only when that snapshot was taken within '
             f'{MAX_SAVED_CLOSE_MINUTES} minutes of kickoff. Game chances are '
             "Coach's Line version 2 worked out from the close after the game. "
-            f"Game weeks played on or before {(model or {}).get('asOf') or 'an unknown date'} "
-            'are in-sample for both the nudge weights and the calibration.'
+            "The published nudge weights and calibration are refit on every completed game "
+            f"in the model file (as of {(model or {}).get('asOf') or 'an unknown date'}), so treat "
+            'game weeks up to that date as in-sample, not as a forecast test.'
         ),
         'lines': lines,
         'weeks': week_rows,
