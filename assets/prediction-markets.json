@@ -1772,26 +1772,11 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-05T20:09:17.780170Z"
+  "checkedAt": "2026-12-06T01:41:22.906586Z"
  },
  "current": [
   {
-   "at": "2026-12-03T18:43:00.422457Z",
-   "kickoff": "2026-12-13T21:25:00Z",
-   "away": "LAR",
-   "home": "SF",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "draftkings",
-   "decimal": 1.56,
-   "kalshiFair": 0.6583,
-   "edge": 0.0269,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-05T18:55:15.130738Z",
+   "at": "2026-12-06T00:52:07.381946Z",
    "kickoff": "2026-12-06T21:25:00Z",
    "away": "BUF",
    "home": "NE",
@@ -1806,7 +1791,7 @@
    "kind": "book beats Kalshi"
   },
   {
-   "at": "2026-12-05T18:55:15.130738Z",
+   "at": "2026-12-06T00:52:07.381946Z",
    "kickoff": "2026-12-06T21:25:00Z",
    "away": "BUF",
    "home": "NE",
@@ -1821,7 +1806,22 @@
    "kind": "book beats Kalshi"
   },
   {
-   "at": "2026-12-05T18:55:15.130738Z",
+   "at": "2026-12-06T00:52:07.381946Z",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "KC",
+   "home": "CIN",
+   "market": "h2h",
+   "player": "",
+   "side": "away",
+   "line": null,
+   "book": "fanduel",
+   "decimal": 2.02,
+   "kalshiFair": 0.5074,
+   "edge": 0.0249,
+   "kind": "book beats Kalshi"
+  },
+  {
+   "at": "2026-12-06T00:52:07.381946Z",
    "kickoff": "2026-12-13T18:00:00Z",
    "away": "TEN",
    "home": "DET",
@@ -1834,21 +1834,6 @@
    "kalshiFair": 0.145,
    "edge": 0.073,
    "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-05T20:09:17.780170Z",
-   "kickoff": "2026-12-06T18:00:00Z",
-   "away": "MIA",
-   "home": "DEN",
-   "market": "h2h",
-   "player": "",
-   "side": "away",
-   "line": null,
-   "book": "kalshi",
-   "decimal": 10.0,
-   "booksFair": 0.1063,
-   "edge": 0.0626,
-   "kind": "Kalshi beats the books"
   }
  ],
  "summary": {
@@ -1861,5 +1846,9 @@
   "passes": false,
   "reason": "only 28 scored bets; 200 are needed"
  },
- "notice": "Kalshi exchange prices next to sportsbook prices. Research, not a pick."
+ "notice": "Kalshi exchange prices next to sportsbook prices. Research, not a pick.",
+ "lineSource": {
+  "status": "ok",
+  "checkedAt": "2026-12-06T01:41:22.906586Z"
+ }
 }
