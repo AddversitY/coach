@@ -306,6 +306,7 @@ def load_schedule(path: Path) -> list[dict]:
                     "roof": row.get("roof") or "",
                     "stadium": row.get("stadium") or "",
                     "gametime": row.get("gametime") or "",
+                    "location": row.get("location") or "",
                 }
             )
     return games
@@ -324,7 +325,8 @@ def load_snaps(cache: Path) -> dict:
                 if row.get("game_type") not in (None, "", "REG"):
                     continue
                 team = canon_team(row.get("team") or "")
-                share = _share(row.get("offense_pct"))
+                # Defenders only have defense_pct; take the larger, like build_features.
+                share = _share(max(_finite(row.get("offense_pct")) or 0.0, _finite(row.get("defense_pct")) or 0.0))
                 if share <= 0:
                     continue
                 indexed.setdefault((row.get("game_id"), team), []).append(
@@ -778,7 +780,8 @@ def walk_games(games, plays, snaps, reports, forecasts, props):
                 if game["date"] is not None:
                     last_date[team] = game["date"]
             point = STADIUMS.get(game["stadium"])
-            if point is not None:
+            # A neutral-site game (London, Munich, ...) is not the home team's home.
+            if point is not None and game.get("location") != "Neutral":
                 home_lon[game["home"]] = point[1]
     if upcoming:
         soonest = min(item[0] * 100 + item[1] for item in upcoming)

@@ -749,6 +749,8 @@ class GameContext:
     temp_f: float | None
     precip: float | None
     game_lon: float | None
+    # nflverse location == "Neutral" (London, Munich, Sao Paulo, ...).
+    neutral: bool = False
 
 
 @dataclass(frozen=True)
@@ -931,7 +933,8 @@ def assemble_v2(
                 last_starter[game.home] = game.home_qb_id
             if game.away_qb_id:
                 last_starter[game.away] = game.away_qb_id
-            if game.game_lon is not None:
+            # A neutral site is not the home team's home; keep its last true home.
+            if game.game_lon is not None and not game.neutral:
                 team_lon[game.home] = game.game_lon
         for row in snap_by_week.get((season, week), []):
             key_name = norm_name(row.name)

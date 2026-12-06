@@ -8,6 +8,7 @@ from required_inputs import (
     MISSING_SIGMA_FACTOR,
     record_game,
     rest_days,
+    travel_zones,
     uncertainty_band,
     weather_record,
 )
@@ -110,6 +111,22 @@ class RequiredInputTests(unittest.TestCase):
         self.assertTrue(band["uncertainty"]["flag"])
         self.assertIn("rest", band["uncertainty"]["missing"])
         self.assertNotIn("weather", band["uncertainty"]["missing"])
+
+
+class TravelZoneTests(unittest.TestCase):
+    def test_a_domestic_trip_is_unchanged(self):
+        self.assertAlmostEqual(travel_zones(-74.0, -122.0), 48.0 / 15.0)
+        self.assertAlmostEqual(travel_zones(-122.0, -74.0), -48.0 / 15.0)
+
+    def test_a_trip_across_the_date_line_goes_the_short_way(self):
+        # San Francisco to Melbourne: about 92 degrees west, not 267 east.
+        zones = travel_zones(144.98, -122.39)
+        self.assertAlmostEqual(zones, (144.98 + 122.39 - 360.0) / 15.0)
+        self.assertGreaterEqual(zones, -12.0)
+        self.assertLess(zones, 12.0)
+
+    def test_missing_longitude_is_none(self):
+        self.assertIsNone(travel_zones(None, -74.0))
 
 
 if __name__ == "__main__":

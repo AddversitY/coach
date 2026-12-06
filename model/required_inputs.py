@@ -66,7 +66,9 @@ def travel_zones(game_longitude, away_home_longitude) -> float | None:
     home = _finite(away_home_longitude)
     if game is None or home is None:
         return None
-    return (game - home) / 15.0
+    # Wrap into [-180, 180) so a trip across the date line (Melbourne) is the short way.
+    gap = (game - home + 180.0) % 360.0 - 180.0
+    return gap / 15.0
 
 
 def rest_record(home_days, away_days, zones) -> dict:

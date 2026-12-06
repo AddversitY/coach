@@ -331,5 +331,28 @@ class AdoptionTest(unittest.TestCase):
         self.assertAlmostEqual(projected, 3.0 + 1.0 - 1.0, places=6)
 
 
+class NeutralSiteTest(unittest.TestCase):
+    def test_a_london_home_game_does_not_move_the_home_team(self):
+        games = [
+            _context(week=1, game_id="w1", home="TB", away="MIN", game_lon=-82.5),
+            _context(week=2, game_id="w2", home="TB", away="CHI", game_lon=-0.28, neutral=True),
+            _context(week=3, game_id="w3", home="CLE", away="TB", game_lon=-81.7),
+        ]
+        built, _ = assemble_v2(games, [], [], [])
+        week3 = next(row for row in built if row.game_id == "w3")
+        # Tampa to Cleveland is under 1.5 zones: no travel points.
+        self.assertEqual(week3.travel_margin, 0.0)
+
+    def test_a_true_home_game_still_sets_the_home_longitude(self):
+        games = [
+            _context(week=1, game_id="w1", home="SF", away="X", game_lon=-122.0),
+            _context(week=2, game_id="w2", home="NYG", away="SF", game_lon=-74.0),
+        ]
+        built, _ = assemble_v2(games, [], [], [])
+        week2 = next(row for row in built if row.game_id == "w2")
+        self.assertEqual(week2.travel_margin, travel_margin_points(-122.0, -74.0))
+        self.assertGreater(week2.travel_margin, 0.0)
+
+
 if __name__ == "__main__":
     unittest.main()
