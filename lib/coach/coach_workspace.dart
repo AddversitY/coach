@@ -1013,9 +1013,15 @@ class _CoachWorkspaceState extends State<CoachWorkspace> {
             session.eventId = game.event.id;
             session.playerId = requestedPlayer;
           } else if (raw['reason'] == 'choose_game') {
+            final notice = raw['notice'];
             answer = CoachAnswer(
               title: 'Choose a matching game',
-              text: 'I could not resolve an upcoming game for that request. Choose the exact matchup and date below.',
+              text:
+                  notice is String &&
+                      notice.trim().isNotEmpty &&
+                      notice.length <= 1200
+                  ? notice
+                  : 'I could not resolve an upcoming game for that request. Choose the exact matchup and date below.',
               intent: CoachIntent.clarify,
               games: [
                 for (final item in raw['games'] as List? ?? [])

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {analyze, slowBookText} from './slow-book.mjs';
 
 const NOW = new Date('2026-11-28T18:00:00Z');
@@ -90,4 +91,39 @@ test('Kalshi is used when a series is saved', () => {
   assert.equal(result.kalshi, 'saved');
   assert.equal(result.current[0].reference, 'kalshi');
   assert.match(slowBookText(result.current, 'Chiefs moneyline', {clv: {n: 0}}, NOW), /Kalshi moved to 56\.0%/);
+});
+
+const replay = JSON.parse(readFileSync(new URL('./fixtures/slow-book-flags.json', import.meta.url)));
+const [billsSpread, goffYards, lionsTotal] = replay.current;
+const slowText = (question, home, away, kickoff, players, flags = replay.current) =>
+  slowBookText(flags, question, replay.summary, NOW, home, away, kickoff, players);
+
+test('resolved slow-book notes use the exact home, away and kickoff minute', () => {
+  assert.equal(slowText('jefferson over 85.5 rec yds at NE thursday?', 'NE', 'MIN', '2026-12-11T01:15:00Z'), null);
+  assert.equal(slowText('Bills spread at NE', 'BUF', 'NE'), null);
+  assert.equal(slowText('Bills spread at NE', 'NE', 'BUF', '2026-12-13T21:25:00Z'), null);
+  assert.match(slowText('Bills spread at NE', 'NE', 'BUF', '2026-12-06T16:25:59-05:00'), /Hard Rock is still at 9\.5.*moved to 8\.5/);
+  assert.match(slowText('Rams spread', 'LA', 'BUF', billsSpread.kickoff, [], [{...billsSpread,home:'LAR'}]), /BUF at LAR/);
+  assert.match(slowText('slow books at NE', 'NE', 'MIN'), /unavailable/);
+});
+
+test('slow-book flags stay on the requested market or player', () => {
+  const text = slowText('Did the total for Lions-Falcons really drop from 49.5 to 47?', 'ATL', 'DET', lionsTotal.kickoff);
+  assert.match(text, /49\.5 on the total.*moved to 47\.0/);
+  assert.doesNotMatch(text, /Goff/);
+  assert.match(slowText('Goff over 245.5', 'ATL', 'DET'), /Jared Goff passing yards/);
+  assert.equal(slowText('Gibbs over 49.5', 'ATL', 'DET', lionsTotal.kickoff, ['Jahmyr Gibbs']), null);
+  assert.equal(slowText('Falcons +2.5', 'ATL', 'DET'), null);
+  assert.equal(slowText('Falcons ML', 'ATL', 'DET'), null);
+  assert.match(slowText('which slow books on the Lions total?', 'ATL', 'DET', lionsTotal.kickoff, [], [goffYards]), /unavailable/);
+});
+
+test('lowercase words do not match team codes and lowercase nicknames still work', () => {
+  const flags = [{...lionsTotal, home:'WAS'}, {...billsSpread,home:'TEN'}];
+  assert.equal(slowText('the total was 44', null, null, null, [], flags), null);
+  assert.equal(slowText('ten point favorites', null, null, null, [], flags), null);
+  assert.match(slowText('WAS total was 44', null, null, null, [], flags), /DET at WAS/);
+  for (const [alias, code] of [['pats','NE'], ['niners','SF'], ['bucs','TB'], ['jags','JAX']]) {
+    assert.match(slowText(alias + ' spread', null, null, null, [], [{...billsSpread,home:code}]), /Hard Rock/);
+  }
 });

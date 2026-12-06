@@ -94,6 +94,34 @@ void main() {
     },
   );
 
+  const matchupNotice =
+      "Chargers at Raiders is outside Coach's game research window.";
+  const fallbackNotice =
+      'I could not resolve an upcoming game for that request. Choose the exact matchup and date below.';
+  for (final (label, notice, expected) in [
+    ('valid', matchupNotice, matchupNotice),
+    ('missing', null, fallbackNotice),
+    ('blank', '   ', fallbackNotice),
+    ('non-text', 42, fallbackNotice),
+    ('too long', 'x' * 1201, fallbackNotice),
+  ]) {
+    testWidgets('choose_game notice is $label', (tester) async {
+      await tester.pumpWidget(
+        frame(
+          gameLoader: (_) async => {
+            'available': false,
+            'reason': 'choose_game',
+            'notice': ?notice,
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      await send(tester, 'Analyze Bills');
+      expect(find.text('Choose a matching game'), findsOneWidget);
+      expect(find.text(expected), findsOneWidget);
+    });
+  }
+
   testWidgets(
     'availability expiry retains dated graphs while withdrawing decisions and price comparisons',
     (tester) async {
