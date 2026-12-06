@@ -148,8 +148,49 @@
       },
       "clv": -0.0619,
       "clvReference": "book consensus"
+    },
+    {
+      "away": "BUF",
+      "home": "NE",
+      "kickoff": "2026-12-06T21:25:00Z",
+      "player": "Rhamondre Stevenson",
+      "market": "player_receptions",
+      "side": "over",
+      "line": 3.5,
+      "book": "pinnacle",
+      "angle": "prop-consensus",
+      "signal": "prop-consensus",
+      "checkedAt": "2026-12-06T00:53:02.244785Z",
+      "bet": {
+        "market": "player_receptions",
+        "side": "over",
+        "outcome": "Over",
+        "line": 3.5,
+        "book": "pinnacle",
+        "decimal": 2.27,
+        "priceAt": "2026-12-05T21:07:22Z",
+        "player": "Rhamondre Stevenson",
+        "fairChance": 0.454,
+        "consensusBooks": 4,
+        "edge": 0.0306
+      }
     }
   ],
-  "current": [],
-  "checkedAt": "2026-12-05T18:56:36.567009Z"
+  "current": [
+    {
+      "book": "pinnacle",
+      "player": "Rhamondre Stevenson",
+      "market": "player_receptions",
+      "outcome": "Over",
+      "line": 3.5,
+      "decimal": 2.27,
+      "fairChance": 0.454,
+      "books": 4,
+      "at": "2026-12-05T21:07:22Z",
+      "away": "BUF",
+      "home": "NE",
+      "kickoff": "2026-12-06T21:25:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-06T00:53:02.244785Z"
 }
