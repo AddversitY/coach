@@ -415,16 +415,28 @@ def main(argv=None):
     del log['flags'][:-3000]
     observations = [r for r in (history.get('observations') or []) if r.get('decimal')]
     # Pinnacle closes saved by the logged-out collectors score flags too.
-    closes, _ = line_shop._closing_fair(observations + line_shop.normalize_rows(extra, observations))
+    combined = observations + line_shop.normalize_rows(extra, observations)
+    closes, last_at = line_shop._closing_fair(combined, max_minutes=line_shop.CLOSE_MAX_MINUTES)
+    _all_closes, all_last_at = line_shop._closing_fair(combined)
+    stale_keys = set(all_last_at) - set(last_at)
     values = []
     for flag in log['flags']:
         kickoff = line_shop._parse(flag.get('kickoff'))
         if kickoff and kickoff <= now:
-            value = line_shop.clv_of(flag, closes)
-            # A score stays once set, even after the logged-out close rolls out of the store.
-            if value is not None or 'clv' not in flag:
-                flag['clv'] = value
-            values.append(flag['clv'])
+            # Grade only against a Pinnacle close saved after the flag and
+            # within CLOSE_MAX_MINUTES of kickoff. A close that exists but fails
+            # that rule removes an older score; a close that has rolled out of
+            # the store keeps the score it already has.
+            key = (line_shop._game(flag), flag['market'], '')
+            close_at = line_shop._parse(last_at.get(key))
+            at = line_shop._parse(flag.get('at'))
+            if close_at is not None and at is not None and close_at > at:
+                value = line_shop.clv_of(flag, closes)
+                if value is not None:
+                    flag['clv'] = value
+            elif key in last_at or key in stale_keys:
+                flag['clv'] = None
+            values.append(flag.get('clv'))
     summary = line_shop.summarize(values)
     passes, reason = line_shop.gate(summary)
     log.update({'schema': SCHEMA, 'current': flags, 'summary': {'clv': summary, 'passes': passes, 'reason': reason},

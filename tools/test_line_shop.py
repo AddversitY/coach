@@ -81,11 +81,44 @@ class HistoryTests(unittest.TestCase):
         self.assertEqual(L.flags_from_history(self.history(), now=after), [])
 
     def test_early_flag_is_scored_against_the_moved_close(self):
-        scored = L.history_clv(self.history())
+        scored = L.history_clv(self.history(), now=datetime(2026, 11, 23, tzinfo=timezone.utc))
         spread = [row for row in scored if row['market'] == 'spreads']
         self.assertEqual(len(spread), 1)
         # Close is KC -3.5 at 50%, so KC -3 is better than 50%: positive CLV.
         self.assertGreater(spread[0]['clv'], 0.025)
+
+    def test_future_game_is_not_scored(self):
+        now = datetime(2026, 11, 22, 17, 55, tzinfo=timezone.utc)
+        self.assertEqual(L.history_clv(self.history(), now=now), [])
+        self.assertEqual(L.build_report(self.history(), now=now)['live']['clv']['n'], 0)
+
+    def test_six_hour_old_snapshot_is_not_a_close(self):
+        history = self.history()
+        for row in history['observations']:
+            if row['at'].endswith('17:50:00Z'):
+                row['at'] = '2026-11-22T12:00:00Z'
+        rows = history['observations']
+        self.assertTrue(L._closing_fair(rows)[0])
+        self.assertEqual(L._closing_fair(rows, max_minutes=L.CLOSE_MAX_MINUTES), ({}, {}))
+        now = datetime(2026, 11, 23, tzinfo=timezone.utc)
+        self.assertEqual(L.history_clv(history, now=now), [])
+        early = [row for row in rows if row['at'].endswith('10:00:00Z')]
+        flag = next(flag for flag in L._flag_rows(early) if flag['market'] == 'spreads')
+        logged = L.logged_out_log([flag], history, [], now=now)
+        self.assertIsNone(logged[0].get('clv'))
+
+    def test_repeated_flags_score_only_the_earliest_sighting(self):
+        history = self.history()
+        rows = history['observations']
+        early_at = '2026-11-22T10:00:00Z'
+        early = [row for row in rows if row['at'] == early_at and row['market'] == 'spreads']
+        for at in ('2026-11-22T11:00:00Z', '2026-11-22T12:00:00Z'):
+            rows[:0] = [{**row, 'at': at} for row in early]
+        scored = L.history_clv(history, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
+        self.assertEqual([(flag['market'], flag['at']) for flag in scored], [('spreads', early_at)])
+
+    def test_event_codes_normalize_legacy_team_codes(self):
+        self.assertEqual(L._event_codes('nflverse:2026_13_WSH_LA'), ('WAS', 'LAR'))
 
     def test_report_is_not_adopted_without_enough_bets(self):
         report = L.build_report(self.history(), {}, now=datetime(2026, 11, 22, 9, tzinfo=timezone.utc))

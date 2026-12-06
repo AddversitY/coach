@@ -132,7 +132,7 @@ def merge(log, current, key_fields):
 def score(log, rows, now=None, group_field='angle'):
     """CLV for every alert whose game has kicked off; summary overall and per group."""
     now = now or datetime.now(timezone.utc)
-    pinnacle, _ = line_shop._closing_fair(rows)
+    pinnacle, _ = line_shop._closing_fair(rows, max_minutes=line_shop.CLOSE_MAX_MINUTES)
     consensus = consensus_closes(rows)
     groups = {}
     overall = []

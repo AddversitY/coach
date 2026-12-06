@@ -30,6 +30,8 @@ from pathlib import Path
 
 SCHEMA = 'coach-line-shop-v1'
 SHARP_BOOK = 'pinnacle'
+CLOSE_MAX_MINUTES = 180
+_TEAM_ALIASES = {'LA': 'LAR', 'STL': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'JAC': 'JAX', 'WSH': 'WAS'}
 # Fair chances outside this range are long shots where a no-vig split is
 # unreliable. Chosen before testing.
 MIN_FAIR = 0.10
@@ -173,9 +175,9 @@ def _side(row):
         return lowered
     home, away = row.get('home') or '', row.get('away') or ''
     names = _team_names()
-    if outcome == names.get(home) or outcome == home:
+    if outcome == names.get(_TEAM_ALIASES.get(home, home)) or outcome == home:
         return 'home'
-    if outcome == names.get(away) or outcome == away:
+    if outcome == names.get(_TEAM_ALIASES.get(away, away)) or outcome == away:
         return 'away'
     return None
 
@@ -316,11 +318,12 @@ def flags_from_history(history, now=None, min_edge=MIN_EDGE):
     return _flag_rows(current, min_edge=min_edge)
 
 
-def _closing_fair(rows):
+def _closing_fair(rows, max_minutes=None):
     """Pinnacle's last fair chance before kickoff for each game, market and player.
 
     {(game, market, player): [(line, first-side chance)]} from the last
     Pinnacle snapshot before kickoff (every line posted in that snapshot).
+    If max_minutes is set, skip snapshots older than that at kickoff.
     """
     fair = _fair_table(rows)
     last_at = {}
@@ -332,13 +335,16 @@ def _closing_fair(rows):
         parsed = _parse(at)
         if kickoff is None or parsed is None or parsed >= kickoff:
             continue
+        if max_minutes is not None and kickoff - parsed > timedelta(minutes=max_minutes):
+            continue
         key = (game, market, player)
-        if key not in last_at or at > last_at[key]:
+        if key not in last_at or parsed > _parse(last_at[key]):
             last_at[key] = at
     out = {}
     for (game, market, player, at, line), chance in fair.items():
-        if last_at.get((game, market, player)) == at:
-            out.setdefault((game, market, player), []).append((line, chance))
+        key = (game, market, player)
+        if at is not None and last_at.get(key) == at:
+            out.setdefault(key, []).append((line, chance))
     return out, last_at
 
 
@@ -364,24 +370,31 @@ def clv_of(flag, closes):
     return round(expected_value(chance, flag['decimal']), 4)
 
 
-def history_clv(history, min_edge=MIN_EDGE):
-    """Score every flag from every pre-close snapshot against Pinnacle's close."""
+def history_clv(history, min_edge=MIN_EDGE, now=None):
+    """Score the first eligible flag for each bet after kickoff."""
+    now = now or datetime.now(timezone.utc)
     rows = [row for row in (history.get('observations') or []) if row.get('decimal')]
-    closes, last_at = _closing_fair(rows)
+    closes, last_at = _closing_fair(rows, max_minutes=CLOSE_MAX_MINUTES)
     by_at = {}
     for row in rows:
-        by_at.setdefault(row.get('at'), []).append(row)
-    scored = []
-    for at, group in by_at.items():
+        at = _parse(row.get('at'))
+        if at is not None:
+            by_at.setdefault(at, []).append(row)
+    scored = {}
+    for at, group in sorted(by_at.items()):
         for flag in _flag_rows(group, min_edge=min_edge):
-            game = (flag['away'] or '', flag['home'] or '', str(flag['kickoff'] or '')[:16])
-            close_at = last_at.get((game, flag['market'], flag['player']))
-            if close_at is None or at >= close_at:
-                continue  # Only flags made before the close can be scored.
+            kickoff = _parse(flag.get('kickoff'))
+            if kickoff is None or kickoff > now:
+                continue
+            key = (_game(flag), flag['market'], flag['player'])
+            bet = (*key, flag['side'])
+            close_at = _parse(last_at.get(key))
+            if bet in scored or close_at is None or at >= close_at:
+                continue
             value = clv_of(flag, closes)
             if value is not None:
-                scored.append({**flag, 'clv': value})
-    return scored
+                scored[bet] = {**flag, 'clv': value}
+    return list(scored.values())
 
 
 
@@ -405,8 +418,8 @@ def _event_codes(event_id):
     found = _EVENT_ID.match(str(event_id or ''))
     if not found:
         return None, None
-    alias = {'LA': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LAR', 'JAC': 'JAX'}
-    return alias.get(found.group(1), found.group(1)), alias.get(found.group(2), found.group(2))
+    away, home = found.groups()
+    return _TEAM_ALIASES.get(away, away), _TEAM_ALIASES.get(home, home)
 
 
 def _person(name):
@@ -535,13 +548,13 @@ def logged_out_log(previous, history, extra_rows, now=None, min_edge=MIN_EDGE):
     known = {_flag_key(flag): flag for flag in previous or [] if isinstance(flag, dict)}
     # The same bet already scored from an Odds API snapshot in that hour is not counted twice.
     taken = {_flag_key({**flag, 'player': _person(flag.get('player')) if flag.get('player') else ''})
-             for flag in history_clv(history, min_edge=min_edge)}
+             for flag in history_clv(history, min_edge=min_edge, now=now)}
     for flag in paired_flags(extra, sharp, now, min_edge=min_edge):
         key = _flag_key(flag)
         if key in known or key in taken:
             continue
         known[key] = {**flag, 'source': 'logged-out'}
-    closes, last_at = _closing_fair(history_rows + extra)
+    closes, last_at = _closing_fair(history_rows + extra, max_minutes=CLOSE_MAX_MINUTES)
     for flag in known.values():
         if flag.get('clv') is not None:
             continue
@@ -722,7 +735,7 @@ def _mean(values):
 def build_report(history, propline_results=None, now=None, extra_rows=None, previous=None):
     now = now or datetime.now(timezone.utc)
     flags = flags_from_history(history, now=now)
-    scored = history_clv(history)
+    scored = history_clv(history, now=now)
     live_clv = summarize([row['clv'] for row in scored])
     earlier = ((previous or {}).get('loggedOut') or {}).get('flags') or []
     logged = logged_out_log(earlier, history, extra_rows or [], now=now)
