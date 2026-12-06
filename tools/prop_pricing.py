@@ -332,7 +332,9 @@ def _stats_index(stats):
         latest = when if latest is None or when > latest else latest
         by_id[(when[0], when[1], str(row.get('playerId') or ''))] = values
         name = prop_consensus_name(row.get('name'))
-        by_name[(when[0], when[1], name, str(row.get('team') or ''))] = (str(row.get('playerId') or ''), values)
+        team = str(row.get('team') or '')
+        team = 'LA' if team == 'LAR' else team
+        by_name[(*when, name, team)] = (str(row.get('playerId') or ''), values)
     return by_id, by_name, latest
 
 
@@ -348,20 +350,22 @@ def prop_consensus_name(name):
 
 def _fill_results(log, stats):
     by_id, by_name, latest = _stats_index(stats)
+    played = {(season, week, team) for season, week, _, team in by_name if team}
     for row in log.get('scorecardRows') or []:
         if row.get('resultStatus') != 'waiting':
             continue
         when = (row['season'], row['week'])
         values = by_id.get((when[0], when[1], row.get('playerId') or ''))
+        teams = tuple('LA' if team == 'LAR' else team for team in (row.get('away'), row.get('home')))
         if values is None:
-            for team in (row.get('away'), row.get('home')):
-                hit = by_name.get((when[0], when[1], prop_consensus_name(row.get('player')), str(team or '')))
+            for team in teams:
+                hit = by_name.get((*when, prop_consensus_name(row.get('player')), str(team or '')))
                 if hit:
                     row['playerId'] = row.get('playerId') or hit[0]
                     values = hit[1]
                     break
         if values is None:
-            if latest is not None and when <= latest:
+            if (latest is not None and when < latest) or any((*when, team) in played for team in teams):
                 row['resultStatus'] = 'unavailable'
             continue
         actual = STATS[row['market']][1](values)
