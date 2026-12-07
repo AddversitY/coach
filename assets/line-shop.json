@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-06T17:47:46.307378Z",
+  "updatedAt": "2026-12-07T00:04:18.725261Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -12,7 +12,7 @@
     "gateMinBets": 200
   },
   "adopted": false,
-  "adoptedReason": "only 1 scored bets; 200 are needed",
+  "adoptedReason": "only 38 scored bets; 200 are needed",
   "live": {
     "clv": {
       "n": 1,
@@ -42,25 +42,32 @@
   },
   "combined": {
     "clv": {
-      "n": 1,
-      "mean": 0.0896,
-      "low": 0.0896,
-      "high": 0.0896
+      "n": 38,
+      "mean": 0.0307,
+      "low": 0.0208,
+      "high": 0.0412
     },
     "note": "Odds API snapshots plus logged-out book pages paired with the nearest Pinnacle snapshot."
   },
   "loggedOut": {
     "pairMinutes": 20,
     "clv": {
-      "n": 0,
-      "mean": null,
-      "low": null,
-      "high": null
+      "n": 69,
+      "mean": 0.0224,
+      "low": 0.0155,
+      "high": 0.0287
     },
-    "beatClose": null,
-    "logged": 80,
-    "waiting": 80,
-    "byGroup": {},
+    "beatClose": 0.7826,
+    "logged": 99,
+    "waiting": 30,
+    "byGroup": {
+      "props": {
+        "n": 69,
+        "mean": 0.0224,
+        "low": 0.0157,
+        "high": 0.0288
+      }
+    },
     "flags": [
       {
         "at": "2026-12-05T20:49:45Z",
@@ -77,7 +84,8 @@
         "fairChance": 0.5618,
         "edge": 0.0339,
         "pairedWith": "2026-12-05T20:49:45Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0519
       },
       {
         "at": "2026-12-05T21:07:22Z",
@@ -94,7 +102,8 @@
         "fairChance": 0.5384,
         "edge": 0.023,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.007
       },
       {
         "at": "2026-12-05T21:07:22Z",
@@ -111,7 +120,8 @@
         "fairChance": 0.3832,
         "edge": 0.0616,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0214
       },
       {
         "at": "2026-12-05T21:07:22Z",
@@ -128,7 +138,8 @@
         "fairChance": 0.5828,
         "edge": 0.049,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0033
       },
       {
         "at": "2026-12-05T21:07:22Z",
@@ -145,7 +156,8 @@
         "fairChance": 0.5491,
         "edge": 0.035,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0393
       },
       {
         "at": "2026-12-05T21:07:22Z",
@@ -162,7 +174,8 @@
         "fairChance": 0.5105,
         "edge": 0.0313,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.01
       },
       {
         "at": "2026-12-05T21:07:22Z",
@@ -179,7 +192,8 @@
         "fairChance": 0.5452,
         "edge": 0.0276,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0248
       },
       {
         "at": "2026-12-05T21:22:40.383Z",
@@ -196,7 +210,8 @@
         "fairChance": 0.3832,
         "edge": 0.0539,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.014
       },
       {
         "at": "2026-12-05T21:22:40.383Z",
@@ -213,7 +228,8 @@
         "fairChance": 0.5828,
         "edge": 0.049,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0033
       },
       {
         "at": "2026-12-05T21:22:40.383Z",
@@ -230,7 +246,8 @@
         "fairChance": 0.5491,
         "edge": 0.0268,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0469
       },
       {
         "at": "2026-12-05T21:22:40.383Z",
@@ -247,7 +264,8 @@
         "fairChance": 0.5105,
         "edge": 0.0211,
         "pairedWith": "2026-12-05T21:07:22Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -281,7 +299,8 @@
         "fairChance": 0.3832,
         "edge": 0.0347,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0044
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -298,7 +317,8 @@
         "fairChance": 0.5452,
         "edge": 0.0304,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0222
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -315,7 +335,8 @@
         "fairChance": 0.5599,
         "edge": 0.0247,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0182
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -332,7 +353,8 @@
         "fairChance": 0.3832,
         "edge": 0.0539,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.014
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -349,7 +371,8 @@
         "fairChance": 0.5678,
         "edge": 0.0221,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0033
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -366,7 +389,8 @@
         "fairChance": 0.572,
         "edge": 0.0296,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0301
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -383,7 +407,8 @@
         "fairChance": 0.3755,
         "edge": 0.0327,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0297
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -400,7 +425,8 @@
         "fairChance": 0.5471,
         "edge": 0.0231,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0329
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -417,7 +443,8 @@
         "fairChance": 0.5452,
         "edge": 0.0276,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0248
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -434,7 +461,8 @@
         "fairChance": 0.5432,
         "edge": 0.0239,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0393
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -451,7 +479,8 @@
         "fairChance": 0.5599,
         "edge": 0.0266,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.02
       },
       {
         "at": "2026-12-06T00:52:07.381946Z",
@@ -485,7 +514,8 @@
         "fairChance": 0.3755,
         "edge": 0.0215,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0185
       },
       {
         "at": "2026-12-06T01:00:41.419Z",
@@ -502,7 +532,8 @@
         "fairChance": 0.3832,
         "edge": 0.0539,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.014
       },
       {
         "at": "2026-12-06T01:00:41.419Z",
@@ -519,7 +550,8 @@
         "fairChance": 0.5678,
         "edge": 0.0221,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0033
       },
       {
         "at": "2026-12-06T01:00:41.419Z",
@@ -536,7 +568,8 @@
         "fairChance": 0.572,
         "edge": 0.0296,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0301
       },
       {
         "at": "2026-12-06T01:00:41.419Z",
@@ -553,7 +586,8 @@
         "fairChance": 0.3755,
         "edge": 0.0327,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0297
       },
       {
         "at": "2026-12-06T01:00:41.419Z",
@@ -570,7 +604,8 @@
         "fairChance": 0.5471,
         "edge": 0.0231,
         "pairedWith": "2026-12-06T00:52:07.381946Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0329
       },
       {
         "at": "2026-12-06T01:07:52Z",
@@ -604,7 +639,8 @@
         "fairChance": 0.6211,
         "edge": 0.0988,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0963
       },
       {
         "at": "2026-12-06T17:23:02.174Z",
@@ -621,7 +657,8 @@
         "fairChance": 0.5,
         "edge": 0.075,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.075
       },
       {
         "at": "2026-12-06T17:23:02.174Z",
@@ -638,7 +675,8 @@
         "fairChance": 0.5392,
         "edge": 0.0293,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0277
       },
       {
         "at": "2026-12-06T17:23:02.174Z",
@@ -655,7 +693,8 @@
         "fairChance": 0.562,
         "edge": 0.152,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.152
       },
       {
         "at": "2026-12-06T17:23:02.174Z",
@@ -672,7 +711,8 @@
         "fairChance": 0.5412,
         "edge": 0.0332,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0332
       },
       {
         "at": "2026-12-06T17:23:02.174Z",
@@ -689,7 +729,8 @@
         "fairChance": 0.5518,
         "edge": 0.0319,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0319
       },
       {
         "at": "2026-12-06T17:23:02.174Z",
@@ -706,7 +747,8 @@
         "fairChance": 0.5279,
         "edge": 0.0307,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0307
       },
       {
         "at": "2026-12-06T17:36:41.842Z",
@@ -723,7 +765,8 @@
         "fairChance": 0.4097,
         "edge": 0.0448,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0272
       },
       {
         "at": "2026-12-06T17:36:41.842Z",
@@ -740,7 +783,8 @@
         "fairChance": 0.5321,
         "edge": 0.027,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.027
       },
       {
         "at": "2026-12-06T17:36:41.842Z",
@@ -757,7 +801,8 @@
         "fairChance": 0.5452,
         "edge": 0.025,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0004
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -774,7 +819,8 @@
         "fairChance": 0.438,
         "edge": 0.0513,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0513
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -791,7 +837,8 @@
         "fairChance": 0.47,
         "edge": 0.0339,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0339
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -808,7 +855,8 @@
         "fairChance": 0.5479,
         "edge": 0.0247,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.021
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -825,7 +873,8 @@
         "fairChance": 0.4208,
         "edge": 0.0731,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0731
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -842,7 +891,8 @@
         "fairChance": 0.5511,
         "edge": 0.0344,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0344
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -859,7 +909,8 @@
         "fairChance": 0.6178,
         "edge": 0.0216,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0216
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -876,7 +927,8 @@
         "fairChance": 0.5363,
         "edge": 0.0375,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0509
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -893,7 +945,8 @@
         "fairChance": 0.3879,
         "edge": 0.0782,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0782
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -910,7 +963,8 @@
         "fairChance": 0.438,
         "edge": 0.0557,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0557
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -927,7 +981,8 @@
         "fairChance": 0.5412,
         "edge": 0.0244,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0244
       },
       {
         "at": "2026-12-06T17:38:35Z",
@@ -944,7 +999,8 @@
         "fairChance": 0.5479,
         "edge": 0.0203,
         "pairedWith": "2026-12-06T17:38:35Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0167
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -961,7 +1017,8 @@
         "fairChance": 0.5583,
         "edge": 0.0216,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0182
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1114,7 +1171,8 @@
         "fairChance": 0.5227,
         "edge": 0.0454,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0454
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1131,7 +1189,8 @@
         "fairChance": 0.5511,
         "edge": 0.0305,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0305
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1148,7 +1207,8 @@
         "fairChance": 0.6178,
         "edge": 0.0297,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0297
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1182,7 +1242,8 @@
         "fairChance": 0.5363,
         "edge": 0.0238,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.037
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1199,7 +1260,8 @@
         "fairChance": 0.5363,
         "edge": 0.0238,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0238
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1216,7 +1278,8 @@
         "fairChance": 0.3879,
         "edge": 0.0666,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0666
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1233,7 +1296,8 @@
         "fairChance": 0.438,
         "edge": 0.0513,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0513
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1250,7 +1314,8 @@
         "fairChance": 0.47,
         "edge": 0.0339,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0339
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1267,7 +1332,8 @@
         "fairChance": 0.5479,
         "edge": 0.0247,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.021
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1284,7 +1350,8 @@
         "fairChance": 0.415,
         "edge": 0.0582,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0582
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1301,7 +1368,8 @@
         "fairChance": 0.4301,
         "edge": 0.0323,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0323
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1318,7 +1386,8 @@
         "fairChance": 0.5205,
         "edge": 0.021,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0191
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1335,7 +1404,8 @@
         "fairChance": 0.3758,
         "edge": 0.0221,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0221
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1352,7 +1422,8 @@
         "fairChance": 0.3758,
         "edge": 0.0221,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0185
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1369,7 +1440,8 @@
         "fairChance": 0.5479,
         "edge": 0.0329,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0292
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1386,7 +1458,8 @@
         "fairChance": 0.47,
         "edge": 0.0245,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0245
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1403,7 +1476,8 @@
         "fairChance": 0.415,
         "edge": 0.0457,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0457
       },
       {
         "at": "2026-12-06T17:46:04.035310Z",
@@ -1420,6 +1494,331 @@
         "fairChance": 0.5452,
         "edge": 0.0277,
         "pairedWith": "2026-12-06T17:46:04.035310Z",
+        "source": "logged-out",
+        "clv": 0.0277
+      },
+      {
+        "at": "2026-12-06T17:59:52Z",
+        "kickoff": "2026-12-06T18:05:00Z",
+        "away": "CIN",
+        "home": "CLE",
+        "market": "player_reception_yds",
+        "player": "jerry jeudy",
+        "side": "under",
+        "outcome": "Under",
+        "line": 18.5,
+        "book": "draftkings",
+        "decimal": 1.869565,
+        "fairChance": 0.5504,
+        "edge": 0.029,
+        "pairedWith": "2026-12-06T17:46:04.035310Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T17:59:52Z",
+        "kickoff": "2026-12-06T18:00:00Z",
+        "away": "GB",
+        "home": "NO",
+        "market": "player_reception_yds",
+        "player": "juwan johnson",
+        "side": "under",
+        "outcome": "Under",
+        "line": 20.5,
+        "book": "draftkings",
+        "decimal": 1.925926,
+        "fairChance": 0.5321,
+        "edge": 0.0248,
+        "pairedWith": "2026-12-06T17:59:52Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:40:40.483Z",
+        "kickoff": "2026-12-06T21:05:28Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_pass_tds",
+        "player": "joe milton",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "fanduel",
+        "decimal": 2.72,
+        "fairChance": 0.3758,
+        "edge": 0.0221,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out",
+        "clv": 0.0221
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:25:00Z",
+        "away": "BUF",
+        "home": "NE",
+        "market": "player_pass_attempts",
+        "player": "josh allen",
+        "side": "over",
+        "outcome": "Over",
+        "line": 28.5,
+        "book": "betmgm",
+        "decimal": 2.049999,
+        "fairChance": 0.4978,
+        "edge": 0.0206,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:05:00Z",
+        "away": "MIA",
+        "home": "DEN",
+        "market": "player_receptions",
+        "player": "rj harvey",
+        "side": "over",
+        "outcome": "Over",
+        "line": 2.5,
+        "book": "betmgm",
+        "decimal": 1.83,
+        "fairChance": 0.5681,
+        "edge": 0.0396,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:25:00Z",
+        "away": "BUF",
+        "home": "NE",
+        "market": "player_receptions",
+        "player": "dj moore",
+        "side": "under",
+        "outcome": "Under",
+        "line": 3.5,
+        "book": "draftkings",
+        "decimal": 2.31,
+        "fairChance": 0.4482,
+        "edge": 0.0353,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:25:00Z",
+        "away": "BUF",
+        "home": "NE",
+        "market": "player_reception_yds",
+        "player": "dalton kincaid",
+        "side": "under",
+        "outcome": "Under",
+        "line": 38.5,
+        "book": "draftkings",
+        "decimal": 1.900901,
+        "fairChance": 0.5371,
+        "edge": 0.021,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:25:00Z",
+        "away": "CAR",
+        "home": "MIN",
+        "market": "player_field_goals",
+        "player": "ryan fitzgerald",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "draftkings",
+        "decimal": 2.06,
+        "fairChance": 0.4978,
+        "edge": 0.0255,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:05:34Z",
+        "away": "MIA",
+        "home": "DEN",
+        "market": "player_field_goals",
+        "player": "daniel carlson",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "draftkings",
+        "decimal": 2.67,
+        "fairChance": 0.3883,
+        "edge": 0.0368,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:05:28Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_pass_tds",
+        "player": "kedon slovis",
+        "side": "under",
+        "outcome": "Under",
+        "line": 0.5,
+        "book": "draftkings",
+        "decimal": 2.69,
+        "fairChance": 0.3908,
+        "edge": 0.0511,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:05:28Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_receptions",
+        "player": "saquon barkley",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "draftkings",
+        "decimal": 2.8,
+        "fairChance": 0.3744,
+        "edge": 0.0484,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:05:28Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_receptions",
+        "player": "makai lemon",
+        "side": "over",
+        "outcome": "Over",
+        "line": 3.5,
+        "book": "draftkings",
+        "decimal": 1.909091,
+        "fairChance": 0.5432,
+        "edge": 0.037,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:32Z",
+        "kickoff": "2026-12-06T21:05:28Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_receptions",
+        "player": "zach ertz",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "draftkings",
+        "decimal": 2.19,
+        "fairChance": 0.473,
+        "edge": 0.0359,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:44.948Z",
+        "kickoff": "2026-12-06T21:05:00Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_pass_tds",
+        "player": "kedon slovis",
+        "side": "under",
+        "outcome": "Under",
+        "line": 0.5,
+        "book": "bovada",
+        "decimal": 2.7,
+        "fairChance": 0.3908,
+        "edge": 0.055,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:44.948Z",
+        "kickoff": "2026-12-06T21:05:00Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_receptions",
+        "player": "saquon barkley",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "bovada",
+        "decimal": 2.8,
+        "fairChance": 0.3744,
+        "edge": 0.0484,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T20:54:44.948Z",
+        "kickoff": "2026-12-06T21:05:00Z",
+        "away": "PHI",
+        "home": "ARI",
+        "market": "player_receptions",
+        "player": "zach ertz",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "bovada",
+        "decimal": 2.2,
+        "fairChance": 0.473,
+        "edge": 0.0406,
+        "pairedWith": "2026-12-06T20:54:32Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-06T23:40:41.799Z",
+        "kickoff": "2026-12-07T01:20:00Z",
+        "away": "HOU",
+        "home": "PIT",
+        "market": "player_rush_yds",
+        "player": "mason rudolph",
+        "side": "over",
+        "outcome": "Over",
+        "line": 5.5,
+        "book": "betrivers",
+        "decimal": 1.93,
+        "fairChance": 0.53,
+        "edge": 0.023,
+        "pairedWith": "2026-12-06T23:40:54Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-07T00:03:47.822286Z",
+        "kickoff": "2026-12-07T01:20:00Z",
+        "away": "HOU",
+        "home": "PIT",
+        "market": "player_rush_yds",
+        "player": "mason rudolph",
+        "side": "over",
+        "outcome": "Over",
+        "line": 5.5,
+        "book": "betrivers",
+        "decimal": 1.93,
+        "fairChance": 0.53,
+        "edge": 0.023,
+        "pairedWith": "2026-12-07T00:03:47.822286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-07T00:03:47.822286Z",
+        "kickoff": "2026-12-07T01:20:00Z",
+        "away": "HOU",
+        "home": "PIT",
+        "market": "spreads",
+        "player": "",
+        "side": "away",
+        "outcome": "Houston Texans",
+        "line": -7.5,
+        "book": "bovada",
+        "decimal": 3.6,
+        "fairChance": 0.2836,
+        "edge": 0.021,
+        "pairedWith": "2026-12-07T00:03:47.822286Z",
         "source": "logged-out"
       }
     ]
@@ -1525,96 +1924,5 @@
       }
     }
   },
-  "flags": [
-    {
-      "at": "2026-12-06T17:46:04.035310Z",
-      "kickoff": "2026-12-06T18:05:00Z",
-      "away": "LAC",
-      "home": "TB",
-      "market": "h2h",
-      "player": "",
-      "side": "away",
-      "outcome": "Los Angeles Chargers",
-      "line": null,
-      "book": "ballybet",
-      "decimal": 3.55,
-      "fairChance": 0.2921,
-      "edge": 0.037
-    },
-    {
-      "at": "2026-12-06T17:46:04.035310Z",
-      "kickoff": "2026-12-06T18:05:00Z",
-      "away": "CIN",
-      "home": "CLE",
-      "market": "player_reception_yds",
-      "player": "Jerry Jeudy",
-      "side": "under",
-      "outcome": "Under",
-      "line": 18.5,
-      "book": "draftkings",
-      "decimal": 1.88,
-      "fairChance": 0.5504,
-      "edge": 0.0347
-    },
-    {
-      "at": "2026-12-06T00:52:07.381946Z",
-      "kickoff": "2026-12-06T18:00:00Z",
-      "away": "SF",
-      "home": "NYG",
-      "market": "h2h",
-      "player": "",
-      "side": "home",
-      "outcome": "New York Giants",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 4.1,
-      "fairChance": 0.2505,
-      "edge": 0.027
-    },
-    {
-      "at": "2026-12-06T00:52:07.381946Z",
-      "kickoff": "2026-12-06T18:00:00Z",
-      "away": "LAC",
-      "home": "TB",
-      "market": "h2h",
-      "player": "",
-      "side": "away",
-      "outcome": "Los Angeles Chargers",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 3.5,
-      "fairChance": 0.2934,
-      "edge": 0.0268
-    },
-    {
-      "at": "2026-12-06T00:52:07.381946Z",
-      "kickoff": "2026-12-06T18:00:00Z",
-      "away": "DET",
-      "home": "ATL",
-      "market": "h2h",
-      "player": "",
-      "side": "home",
-      "outcome": "Atlanta Falcons",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 3.65,
-      "fairChance": 0.2803,
-      "edge": 0.0232
-    },
-    {
-      "at": "2026-12-06T17:46:04.035310Z",
-      "kickoff": "2026-12-06T18:05:00Z",
-      "away": "DET",
-      "home": "ATL",
-      "market": "h2h",
-      "player": "",
-      "side": "home",
-      "outcome": "Atlanta Falcons",
-      "line": null,
-      "book": "ballybet",
-      "decimal": 3.6,
-      "fairChance": 0.2839,
-      "edge": 0.0221
-    }
-  ]
+  "flags": []
 }

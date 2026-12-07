@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 4,
-      "mean": 0.0626,
-      "low": -0.0048,
-      "high": 0.1338
+      "n": 11,
+      "mean": 0.0345,
+      "low": -0.0063,
+      "high": 0.075
     },
     "passes": false,
-    "reason": "only 4 scored bets; 200 are needed",
+    "reason": "only 11 scored bets; 200 are needed",
     "byAngle": {
       "prop-consensus": {
         "clv": {
-          "n": 4,
-          "mean": 0.0626,
-          "low": -0.0048,
-          "high": 0.1306
+          "n": 11,
+          "mean": 0.0345,
+          "low": -0.0076,
+          "high": 0.075
         },
         "passes": false,
-        "reason": "only 4 scored bets; 200 are needed"
+        "reason": "only 11 scored bets; 200 are needed"
       }
     }
   },
@@ -173,7 +173,9 @@
         "fairChance": 0.454,
         "consensusBooks": 4,
         "edge": 0.0306
-      }
+      },
+      "clv": 0.013,
+      "clvReference": "pinnacle"
     },
     {
       "away": "JAX",
@@ -199,7 +201,9 @@
         "fairChance": 0.3244,
         "consensusBooks": 4,
         "edge": 0.0347
-      }
+      },
+      "clv": -0.0454,
+      "clvReference": "pinnacle"
     },
     {
       "away": "CIN",
@@ -225,7 +229,9 @@
         "fairChance": 0.5992,
         "consensusBooks": 4,
         "edge": 0.0602
-      }
+      },
+      "clv": 0.0963,
+      "clvReference": "pinnacle"
     },
     {
       "away": "SF",
@@ -251,7 +257,9 @@
         "fairChance": 0.3404,
         "consensusBooks": 5,
         "edge": 0.0349
-      }
+      },
+      "clv": -0.0451,
+      "clvReference": "pinnacle"
     },
     {
       "away": "GB",
@@ -277,7 +285,9 @@
         "fairChance": 0.4754,
         "consensusBooks": 4,
         "edge": 0.0887
-      }
+      },
+      "clv": 0.0031,
+      "clvReference": "pinnacle"
     },
     {
       "away": "GB",
@@ -303,7 +313,9 @@
         "fairChance": 0.5246,
         "consensusBooks": 4,
         "edge": 0.0754
-      }
+      },
+      "clv": 0.152,
+      "clvReference": "pinnacle"
     },
     {
       "away": "GB",
@@ -329,94 +341,11 @@
         "fairChance": 0.4754,
         "consensusBooks": 4,
         "edge": 0.0364
-      }
+      },
+      "clv": -0.0451,
+      "clvReference": "pinnacle"
     }
   ],
-  "current": [
-    {
-      "book": "pinnacle",
-      "player": "Kyle Monangai",
-      "market": "player_receptions",
-      "outcome": "Over",
-      "line": 1.5,
-      "decimal": 3.19,
-      "fairChance": 0.3244,
-      "books": 4,
-      "at": "2026-12-06T17:38:35Z",
-      "away": "JAX",
-      "home": "CHI",
-      "kickoff": "2026-12-06T18:00:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Dohnte Meyers",
-      "market": "player_receptions",
-      "outcome": "Under",
-      "line": 1.5,
-      "decimal": 1.76923,
-      "fairChance": 0.5992,
-      "books": 4,
-      "at": "2026-12-06T17:23:02.174Z",
-      "away": "CIN",
-      "home": "CLE",
-      "kickoff": "2026-12-06T18:00:00Z"
-    },
-    {
-      "book": "pinnacle",
-      "player": "J.J. McCarthy",
-      "market": "player_pass_tds",
-      "outcome": "Over",
-      "line": 1.5,
-      "decimal": 3.04,
-      "fairChance": 0.3404,
-      "books": 5,
-      "at": "2026-12-06T17:38:35Z",
-      "away": "SF",
-      "home": "NYG",
-      "kickoff": "2026-12-06T18:00:00Z"
-    },
-    {
-      "book": "draftkings",
-      "player": "Josh Jacobs",
-      "market": "player_receptions",
-      "outcome": "Over",
-      "line": 2.5,
-      "decimal": 2.29,
-      "fairChance": 0.4754,
-      "books": 4,
-      "at": "2026-12-06T17:38:35Z",
-      "away": "GB",
-      "home": "NO",
-      "kickoff": "2026-12-06T18:00:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Josh Jacobs",
-      "market": "player_receptions",
-      "outcome": "Under",
-      "line": 2.5,
-      "decimal": 2.05,
-      "fairChance": 0.5246,
-      "books": 4,
-      "at": "2026-12-06T17:23:02.174Z",
-      "away": "GB",
-      "home": "NO",
-      "kickoff": "2026-12-06T18:00:00Z"
-    },
-    {
-      "book": "pinnacle",
-      "player": "Josh Jacobs",
-      "market": "player_receptions",
-      "outcome": "Over",
-      "line": 2.5,
-      "decimal": 2.18,
-      "fairChance": 0.4754,
-      "books": 4,
-      "at": "2026-12-06T17:38:35Z",
-      "away": "GB",
-      "home": "NO",
-      "kickoff": "2026-12-06T18:00:00Z"
-    }
-  ],
-  "checkedAt": "2026-12-06T17:47:49.221870Z"
+  "current": [],
+  "checkedAt": "2026-12-07T00:04:20.200387Z"
 }

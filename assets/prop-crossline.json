@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 2,
-      "mean": -0.052,
-      "low": -0.1349,
-      "high": 0.0309
+      "n": 4,
+      "mean": 0.1677,
+      "low": -0.0439,
+      "high": 0.3874
     },
     "passes": false,
-    "reason": "only 2 scored bets; 200 are needed",
+    "reason": "only 4 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 2,
-          "mean": -0.052,
-          "low": -0.1349,
-          "high": 0.0309
+          "n": 4,
+          "mean": 0.1677,
+          "low": -0.0024,
+          "high": 0.4169
         },
         "passes": false,
-        "reason": "only 2 scored bets; 200 are needed"
+        "reason": "only 4 scored bets; 200 are needed"
       }
     }
   },
@@ -235,7 +235,9 @@
         "books": 3,
         "edge": 0.0985,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.5456,
+      "clvReference": "pinnacle"
     },
     {
       "away": "DET",
@@ -291,9 +293,11 @@
         "books": 3,
         "edge": 0.0378,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.2292,
+      "clvReference": "pinnacle"
     }
   ],
   "current": [],
-  "checkedAt": "2026-12-06T17:47:49.499270Z"
+  "checkedAt": "2026-12-07T00:04:20.533202Z"
 }
