@@ -297,6 +297,30 @@
     "book": "ballybet",
     "decimal": 1.92
    }
+  },
+  {
+   "loggedAt": "2026-12-07T22:10:08.332910Z",
+   "team": "ATL",
+   "starter": "Michael Penix Jr.",
+   "status": "Out",
+   "reportedAt": "2026-12-07T17:50Z",
+   "backup": "Cooper Rush",
+   "starterRating": 54,
+   "backupRating": 43,
+   "away": "ATL",
+   "home": "CLE",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "homeSpreadBeforeReport": -4.0,
+   "homeSpreadNow": -4.0,
+   "priceAt": "2026-12-07T08:50:44.265770Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Cleveland Browns",
+    "line": -3.5,
+    "book": "fanduel",
+    "decimal": 1.83
+   }
   }
  ],
  "starters": [
@@ -306,7 +330,7 @@
    "group": "RB",
    "rating": 81,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:42Z",
+   "reportedAt": "2026-12-07T20:54Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -316,17 +340,7 @@
    "group": "RB",
    "rating": 77,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:40Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 1.13
-  },
-  {
-   "team": "GB",
-   "player": "MarShawn Lloyd",
-   "group": "RB",
-   "rating": 46,
-   "status": "Out",
-   "reportedAt": "2026-12-06T17:06Z",
+   "reportedAt": "2026-12-07T16:24Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -356,7 +370,7 @@
    "group": "DL",
    "rating": 93,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:44Z",
+   "reportedAt": "2026-12-07T16:48Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -376,7 +390,7 @@
    "group": "DL",
    "rating": 93,
    "status": "Out",
-   "reportedAt": "2026-12-06T20:00Z",
+   "reportedAt": "2026-12-07T16:40Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -386,7 +400,7 @@
    "group": "WR",
    "rating": 93,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:37Z",
+   "reportedAt": "2026-12-07T20:15Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -396,7 +410,7 @@
    "group": "WR",
    "rating": 66,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:35Z",
+   "reportedAt": "2026-12-07T16:07Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -406,19 +420,19 @@
    "group": "WR",
    "rating": 81,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:36Z",
+   "reportedAt": "2026-12-07T16:49Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
   {
-   "team": "BUF",
-   "player": "Keon Coleman",
-   "group": "WR",
-   "rating": 75,
-   "status": "Out",
-   "reportedAt": "2026-12-07T01:29Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.49
+   "team": "MIA",
+   "player": "Ollie Gordon II",
+   "group": "RB",
+   "rating": 72,
+   "status": "Questionable",
+   "reportedAt": "2026-12-07T19:39Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.31
   },
   {
    "team": "DET",
@@ -426,7 +440,7 @@
    "group": "RB",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-06T22:03Z",
+   "reportedAt": "2026-12-07T18:04Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -436,7 +450,7 @@
    "group": "OL",
    "rating": 97,
    "status": "Out",
-   "reportedAt": "2026-12-03T02:40Z",
+   "reportedAt": "2026-12-07T16:26Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -446,7 +460,7 @@
    "group": "OL",
    "rating": 83,
    "status": "Out",
-   "reportedAt": "2026-12-03T02:45Z",
+   "reportedAt": "2026-12-07T16:26Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -456,7 +470,7 @@
    "group": "OL",
    "rating": 76,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:34Z",
+   "reportedAt": "2026-12-07T16:48Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -476,7 +490,7 @@
    "group": "OL",
    "rating": 50,
    "status": "Out",
-   "reportedAt": "2026-12-06T17:28Z",
+   "reportedAt": "2026-12-07T16:43Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -506,7 +520,7 @@
    "group": "OL",
    "rating": 47,
    "status": "Out",
-   "reportedAt": "2026-12-06T19:51Z",
+   "reportedAt": "2026-12-07T16:38Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -516,7 +530,7 @@
    "group": "OL",
    "rating": 53,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:34Z",
+   "reportedAt": "2026-12-07T16:28Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -541,12 +555,22 @@
    "expectedLineMovePoints": 0.25
   },
   {
+   "team": "DET",
+   "player": "Penei Sewell",
+   "group": "OL",
+   "rating": 94,
+   "status": "Out",
+   "reportedAt": "2026-12-07T19:25Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
    "team": "MIN",
    "player": "Isaiah Rodgers",
    "group": "CB",
    "rating": 93,
    "status": "Out",
-   "reportedAt": "2026-12-06T20:04Z",
+   "reportedAt": "2026-12-07T16:39Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -566,7 +590,7 @@
    "group": "CB",
    "rating": 88,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:36Z",
+   "reportedAt": "2026-12-07T16:49Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -596,7 +620,7 @@
    "group": "CB",
    "rating": 64,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:40Z",
+   "reportedAt": "2026-12-07T16:48Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -626,7 +650,7 @@
    "group": "LB",
    "rating": 60,
    "status": "Out",
-   "reportedAt": "2026-12-06T23:56Z",
+   "reportedAt": "2026-12-07T16:21Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -636,7 +660,7 @@
    "group": "LB",
    "rating": 62,
    "status": "Out",
-   "reportedAt": "2026-12-06T17:10Z",
+   "reportedAt": "2026-12-07T16:43Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -656,7 +680,7 @@
    "group": "LB",
    "rating": 71,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:34Z",
+   "reportedAt": "2026-12-07T16:28Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -676,7 +700,7 @@
    "group": "LB",
    "rating": 61,
    "status": "Out",
-   "reportedAt": "2026-12-05T20:57Z",
+   "reportedAt": "2026-12-07T16:12Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -711,22 +735,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "DET",
-   "player": "Penei Sewell",
-   "group": "OL",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-12-06T22:02Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "CHI",
    "player": "Colston Loveland",
    "group": "TE",
    "rating": 95,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:44Z",
+   "reportedAt": "2026-12-07T16:10Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -736,7 +750,7 @@
    "group": "TE",
    "rating": 91,
    "status": "Out",
-   "reportedAt": "2026-12-06T19:36Z",
+   "reportedAt": "2026-12-07T16:44Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -746,7 +760,7 @@
    "group": "TE",
    "rating": 90,
    "status": "Out",
-   "reportedAt": "2026-12-06T16:40Z",
+   "reportedAt": "2026-12-07T16:24Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -771,6 +785,16 @@
    "expectedLineMovePoints": 0.03
   },
   {
+   "team": "BUF",
+   "player": "Greg Rousseau",
+   "group": "LB",
+   "rating": 95,
+   "status": "Questionable",
+   "reportedAt": "2026-12-07T21:38Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.03
+  },
+  {
    "team": "SF",
    "player": "Malik Mustapha",
    "group": "S",
@@ -786,43 +810,43 @@
    "group": "S",
    "rating": 59,
    "status": "Out",
-   "reportedAt": "2026-12-06T19:36Z",
+   "reportedAt": "2026-12-07T16:44Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": -0.04
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-07T08:47:05.284323Z"
+  "checkedAt": "2026-12-07T22:10:08.332910Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-07T08:47:05.284323Z",
+   "loggedAt": "2026-12-07T22:10:08.332910Z",
    "team": "NE",
    "starter": "Drake Maye",
    "status": "Out",
-   "reportedAt": "2026-12-06T20:00Z",
+   "reportedAt": "2026-12-07T16:40Z",
    "backup": "Tommy DeVito",
    "starterRating": 86,
    "backupRating": 45,
    "away": "MIN",
    "home": "NE",
    "kickoff": "2026-12-11T01:15:00Z",
-   "homeSpreadBeforeReport": 6.5,
-   "homeSpreadNow": 6.25,
-   "priceAt": "2026-12-07T00:03:47.822286Z",
+   "homeSpreadBeforeReport": 5.5,
+   "homeSpreadNow": 5.5,
+   "priceAt": "2026-12-07T08:50:44.265770Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Minnesota Vikings",
-    "line": -5.5,
-    "book": "fanduel",
-    "decimal": 1.86
+    "line": -4.5,
+    "book": "hardrockbet",
+    "decimal": 1.91
    }
   },
   {
-   "loggedAt": "2026-12-07T08:47:05.284323Z",
+   "loggedAt": "2026-12-07T22:10:08.332910Z",
    "team": "CLE",
    "starter": "Deshaun Watson",
    "status": "Injured Reserve",
@@ -834,38 +858,62 @@
    "home": "CLE",
    "kickoff": "2026-12-13T18:00:00Z",
    "homeSpreadBeforeReport": -1.5,
-   "homeSpreadNow": -3.5,
-   "priceAt": "2026-12-07T00:03:47.822286Z",
+   "homeSpreadNow": -4.0,
+   "priceAt": "2026-12-07T08:50:44.265770Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Atlanta Falcons",
-    "line": 4.0,
-    "book": "espnbet",
-    "decimal": 1.91
+    "line": 4.5,
+    "book": "draftkings",
+    "decimal": 1.86
    }
   },
   {
-   "loggedAt": "2026-12-07T08:47:05.284323Z",
+   "loggedAt": "2026-12-07T22:10:08.332910Z",
+   "team": "ATL",
+   "starter": "Michael Penix Jr.",
+   "status": "Out",
+   "reportedAt": "2026-12-07T17:50Z",
+   "backup": "Cooper Rush",
+   "starterRating": 54,
+   "backupRating": 43,
+   "away": "ATL",
+   "home": "CLE",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "homeSpreadBeforeReport": -4.0,
+   "homeSpreadNow": -4.0,
+   "priceAt": "2026-12-07T08:50:44.265770Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Cleveland Browns",
+    "line": -3.5,
+    "book": "fanduel",
+    "decimal": 1.83
+   }
+  },
+  {
+   "loggedAt": "2026-12-07T22:10:08.332910Z",
    "team": "NO",
    "starter": "Tyler Shough",
    "status": "Out",
-   "reportedAt": "2026-12-06T16:41Z",
+   "reportedAt": "2026-12-07T16:41Z",
    "backup": null,
    "starterRating": 62,
    "backupRating": null,
    "away": "NO",
    "home": "CAR",
    "kickoff": "2026-12-13T18:00:00Z",
-   "homeSpreadBeforeReport": -6.5,
-   "homeSpreadNow": -6.5,
-   "priceAt": "2026-12-07T00:03:47.822286Z",
+   "homeSpreadBeforeReport": -6.0,
+   "homeSpreadNow": -6.0,
+   "priceAt": "2026-12-07T08:50:44.265770Z",
    "bet": {
     "market": "spreads",
     "side": "home",
     "outcome": "Carolina Panthers",
-    "line": -6.5,
-    "book": "fanduel",
+    "line": -5.5,
+    "book": "betmgm",
     "decimal": 1.91
    }
   }

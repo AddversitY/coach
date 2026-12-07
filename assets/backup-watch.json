@@ -4563,7 +4563,7 @@
    "loggedAt": "2026-12-06T01:41:20.854081Z"
   }
  ],
- "checkedAt": "2026-12-07T08:47:05.850647Z",
+ "checkedAt": "2026-12-07T22:10:09.423317Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -4571,6 +4571,29 @@
  },
  "notice": "Backups stepping in for a starter ruled out: Coach projection, the first price seen after the news, and closing line value after kickoff. Research, not a pick.",
  "current": [
+  {
+   "team": "ATL",
+   "group": "QB",
+   "out": [
+    {
+     "player": "Michael Penix Jr.",
+     "status": "Out",
+     "reportedAt": "2026-12-07T17:50Z",
+     "rating": 54
+    }
+   ],
+   "backup": "Jack Strand",
+   "backupId": "00-0041194",
+   "backupRating": null,
+   "backupRecentSnaps": 0.42,
+   "projection": {
+    "player_pass_yds": 241.9,
+    "player_pass_attempts": 35.4,
+    "player_pass_completions": 22.4
+   },
+   "prices": [],
+   "eventId": null
+  },
   {
    "team": "CLE",
    "group": "QB",
@@ -4601,7 +4624,7 @@
     {
      "player": "Brenton Strange",
      "status": "Out",
-     "reportedAt": "2026-12-06T16:40Z",
+     "reportedAt": "2026-12-07T16:24Z",
      "rating": 90
     }
    ],
@@ -4623,7 +4646,7 @@
     {
      "player": "Tyler Shough",
      "status": "Out",
-     "reportedAt": "2026-12-06T16:41Z",
+     "reportedAt": "2026-12-07T16:41Z",
      "rating": 62
     }
    ],
@@ -4646,7 +4669,7 @@
     {
      "player": "Cam Skattebo",
      "status": "Out",
-     "reportedAt": "2026-12-06T16:42Z",
+     "reportedAt": "2026-12-07T20:54Z",
      "rating": 81
     }
    ],
@@ -4691,7 +4714,7 @@
     {
      "player": "Antonio Williams",
      "status": "Out",
-     "reportedAt": "2026-12-06T16:36Z",
+     "reportedAt": "2026-12-07T16:49Z",
      "rating": 81
     }
    ],
