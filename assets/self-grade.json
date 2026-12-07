@@ -1,7 +1,7 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-07T00:04:27.278047Z",
-  "propCloses": 1518,
+  "updatedAt": "2026-12-07T08:51:30.657728Z",
+  "propCloses": 1548,
   "realCloseGate": 1000,
   "sources": [
     {
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "360 new prices, 154 with a player id",
-      "checkedAt": "2026-12-07T00:04:02.489557Z"
+      "detail": "332 new prices, 120 with a player id",
+      "checkedAt": "2026-12-07T08:51:01.431830Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "381 new prices, 295 with a player id",
-      "checkedAt": "2026-12-07T00:04:01.886936Z"
+      "detail": "302 new prices, 209 with a player id",
+      "checkedAt": "2026-12-07T08:51:00.606116Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "128 new prices, 129 with a player id",
-      "checkedAt": "2026-12-07T00:04:02.903730Z"
+      "detail": "98 new prices, 95 with a player id",
+      "checkedAt": "2026-12-07T08:51:01.916387Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "152 new prices, 98 with a player id",
-      "checkedAt": "2026-12-07T00:04:03.325071Z"
+      "detail": "120 new prices, 68 with a player id",
+      "checkedAt": "2026-12-07T08:51:02.431545Z"
     },
     {
       "source": "the-odds-api",
@@ -73,22 +73,22 @@
     {
       "source": "the-odds-api-dense",
       "status": "ok",
-      "detail": "647 game prices, 3 credits",
-      "checkedAt": "2026-12-07T00:04:15.237963Z"
+      "detail": "736 game prices, 3 credits",
+      "checkedAt": "2026-12-07T08:51:14.549699Z"
     },
     {
       "source": "the-odds-api-props",
       "status": "ok",
-      "detail": "202 player_receptions prices, 1 credits",
-      "checkedAt": "2026-12-07T00:04:15.615439Z"
+      "detail": "30 player_pass_yds prices, 1 credits",
+      "checkedAt": "2026-12-07T08:51:14.997486Z"
     }
   ],
   "markets": {
     "player_pass_yds": {
       "market": "player_pass_yds",
       "label": "passing yards props",
-      "savedPrices": 101,
-      "cards": 9,
+      "savedPrices": 131,
+      "cards": 12,
       "graded": 3,
       "hits": 0,
       "pushes": 0,
@@ -291,52 +291,52 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 6595,
-      "cards": 318,
-      "graded": 260,
-      "hits": 101,
+      "savedPrices": 6839,
+      "cards": 333,
+      "graded": 282,
+      "hits": 110,
       "pushes": 0,
-      "chanceSum": 105.61900899999995,
-      "clvSum": 0.9066406284199959,
-      "clvCount": 93,
-      "laterCount": 295,
-      "laterClvSum": 2.7042988488707267,
-      "laterClvCount": 295,
+      "chanceSum": 113.53415299999996,
+      "clvSum": 0.9386931876953561,
+      "clvCount": 96,
+      "laterCount": 305,
+      "laterClvSum": 3.0680507681584115,
+      "laterClvCount": 305,
       "clvLineMoved": 0,
       "staleClose": 173
     },
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 6648,
-      "cards": 303,
-      "graded": 251,
-      "hits": 116,
+      "savedPrices": 6894,
+      "cards": 317,
+      "graded": 268,
+      "hits": 124,
       "pushes": 15,
-      "chanceSum": 126.61931600000007,
-      "clvSum": 0.11769766228350231,
-      "clvCount": 23,
-      "laterCount": 267,
-      "laterClvSum": 0.7041771971387571,
-      "laterClvCount": 96,
-      "clvLineMoved": 55,
+      "chanceSum": 135.25043100000002,
+      "clvSum": 0.12790174391615539,
+      "clvCount": 24,
+      "laterCount": 281,
+      "laterClvSum": 0.6622574138164405,
+      "laterClvCount": 100,
+      "clvLineMoved": 57,
       "staleClose": 165
     },
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 6636,
-      "cards": 286,
-      "graded": 227,
-      "hits": 112,
+      "savedPrices": 6882,
+      "cards": 302,
+      "graded": 245,
+      "hits": 118,
       "pushes": 1,
-      "chanceSum": 115.65989100000002,
+      "chanceSum": 124.789225,
       "clvSum": 0.029045971540547555,
-      "clvCount": 13,
-      "laterCount": 252,
-      "laterClvSum": 0.09572940117009132,
-      "laterClvCount": 70,
-      "clvLineMoved": 66,
+      "clvCount": 14,
+      "laterCount": 272,
+      "laterClvSum": 0.13650762043356734,
+      "laterClvCount": 77,
+      "clvLineMoved": 69,
       "staleClose": 148
     }
   },

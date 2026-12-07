@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-07T00:04:18.725261Z",
+  "updatedAt": "2026-12-07T08:51:19.153210Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -12,7 +12,7 @@
     "gateMinBets": 200
   },
   "adopted": false,
-  "adoptedReason": "only 38 scored bets; 200 are needed",
+  "adoptedReason": "only 40 scored bets; 200 are needed",
   "live": {
     "clv": {
       "n": 1,
@@ -42,30 +42,30 @@
   },
   "combined": {
     "clv": {
-      "n": 38,
-      "mean": 0.0307,
-      "low": 0.0208,
-      "high": 0.0412
+      "n": 40,
+      "mean": 0.0291,
+      "low": 0.0199,
+      "high": 0.0391
     },
     "note": "Odds API snapshots plus logged-out book pages paired with the nearest Pinnacle snapshot."
   },
   "loggedOut": {
     "pairMinutes": 20,
     "clv": {
-      "n": 69,
-      "mean": 0.0224,
-      "low": 0.0155,
-      "high": 0.0287
+      "n": 72,
+      "mean": 0.0218,
+      "low": 0.0153,
+      "high": 0.0282
     },
-    "beatClose": 0.7826,
-    "logged": 99,
+    "beatClose": 0.7778,
+    "logged": 102,
     "waiting": 30,
     "byGroup": {
       "props": {
-        "n": 69,
-        "mean": 0.0224,
-        "low": 0.0157,
-        "high": 0.0288
+        "n": 72,
+        "mean": 0.0218,
+        "low": 0.0155,
+        "high": 0.0277
       }
     },
     "flags": [
@@ -622,7 +622,8 @@
         "fairChance": 0.5491,
         "edge": 0.0224,
         "pairedWith": "2026-12-06T01:07:52Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0231
       },
       {
         "at": "2026-12-06T17:23:02.174Z",
@@ -1785,7 +1786,8 @@
         "fairChance": 0.53,
         "edge": 0.023,
         "pairedWith": "2026-12-06T23:40:54Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.023
       },
       {
         "at": "2026-12-07T00:03:47.822286Z",
@@ -1802,7 +1804,8 @@
         "fairChance": 0.53,
         "edge": 0.023,
         "pairedWith": "2026-12-07T00:03:47.822286Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.023
       },
       {
         "at": "2026-12-07T00:03:47.822286Z",
@@ -1819,6 +1822,57 @@
         "fairChance": 0.2836,
         "edge": 0.021,
         "pairedWith": "2026-12-07T00:03:47.822286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-07T01:06:42.139Z",
+        "kickoff": "2026-12-08T01:15:00Z",
+        "away": "DAL",
+        "home": "SEA",
+        "market": "player_pass_attempts",
+        "player": "sam darnold",
+        "side": "under",
+        "outcome": "Under",
+        "line": 30.5,
+        "book": "betrivers",
+        "decimal": 1.94,
+        "fairChance": 0.5293,
+        "edge": 0.0269,
+        "pairedWith": "2026-12-07T01:00:01Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-07T08:50:44.265770Z",
+        "kickoff": "2026-12-08T01:15:00Z",
+        "away": "DAL",
+        "home": "SEA",
+        "market": "player_pass_attempts",
+        "player": "sam darnold",
+        "side": "under",
+        "outcome": "Under",
+        "line": 30.5,
+        "book": "betrivers",
+        "decimal": 1.94,
+        "fairChance": 0.5643,
+        "edge": 0.0947,
+        "pairedWith": "2026-12-07T08:50:44.265770Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-07T08:50:44.265770Z",
+        "kickoff": "2026-12-08T01:15:00Z",
+        "away": "DAL",
+        "home": "SEA",
+        "market": "h2h",
+        "player": "",
+        "side": "away",
+        "outcome": "Dallas Cowboys",
+        "line": null,
+        "book": "fanduel",
+        "decimal": 3.6,
+        "fairChance": 0.2835,
+        "edge": 0.0206,
+        "pairedWith": "2026-12-07T08:50:44.265770Z",
         "source": "logged-out"
       }
     ]
@@ -1924,5 +1978,36 @@
       }
     }
   },
-  "flags": []
+  "flags": [
+    {
+      "at": "2026-12-07T08:50:44.265770Z",
+      "kickoff": "2026-12-13T18:00:00Z",
+      "away": "TEN",
+      "home": "DET",
+      "market": "h2h",
+      "player": "",
+      "side": "away",
+      "outcome": "Tennessee Titans",
+      "line": null,
+      "book": "fanduel",
+      "decimal": 5.4,
+      "fairChance": 0.1898,
+      "edge": 0.0249
+    },
+    {
+      "at": "2026-12-07T08:50:44.265770Z",
+      "kickoff": "2026-12-08T01:15:00Z",
+      "away": "DAL",
+      "home": "SEA",
+      "market": "h2h",
+      "player": "",
+      "side": "away",
+      "outcome": "Dallas Cowboys",
+      "line": null,
+      "book": "fanduel",
+      "decimal": 3.6,
+      "fairChance": 0.2839,
+      "edge": 0.0221
+    }
+  ]
 }

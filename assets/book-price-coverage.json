@@ -1,12 +1,12 @@
 {
   "schema": "coach-book-price-coverage-v1",
-  "updatedAt": "2026-12-07T00:04:03.318590Z",
+  "updatedAt": "2026-12-07T08:51:02.426373Z",
   "store": "Normalized prices are in the gitignored file backend/data/book-props.json, kept between runs by the GitHub Actions cache. The Worker durable object keeps the latest snapshot when BOOK_PROPS_INGEST_SECRET is set. Raw book payloads are not stored. This public file has counts only.",
   "consensusAdopted": false,
   "consensusReason": "Two-sided closes are unavailable for 2025 and 2026.",
-  "games": 24,
-  "prices": 19414,
-  "closes": 9543,
+  "games": 25,
+  "prices": 19048,
+  "closes": 9881,
   "books": [
     {
       "book": "betmgm",
@@ -20,18 +20,18 @@
     {
       "book": "betrivers",
       "status": "ok",
-      "prices": 4136,
-      "closes": 2392,
-      "matchedPlayers": 412,
-      "unmatchedPlayers": 37
+      "prices": 4141,
+      "closes": 2463,
+      "matchedPlayers": 425,
+      "unmatchedPlayers": 38
     },
     {
       "book": "bovada",
       "status": "ok",
-      "prices": 9129,
-      "closes": 3547,
-      "matchedPlayers": 556,
-      "unmatchedPlayers": 27
+      "prices": 9324,
+      "closes": 3660,
+      "matchedPlayers": 567,
+      "unmatchedPlayers": 28
     },
     {
       "book": "caesars",
@@ -72,9 +72,9 @@
     {
       "book": "fanduel",
       "status": "ok",
-      "prices": 4801,
-      "closes": 2590,
-      "matchedPlayers": 603,
+      "prices": 4167,
+      "closes": 2676,
+      "matchedPlayers": 614,
       "unmatchedPlayers": 21
     },
     {
@@ -89,52 +89,22 @@
     {
       "book": "pinnacle",
       "status": "ok",
-      "prices": 1348,
-      "closes": 1014,
-      "matchedPlayers": 195,
+      "prices": 1416,
+      "closes": 1082,
+      "matchedPlayers": 209,
       "unmatchedPlayers": 2
     }
   ],
   "markets": {
-    "player_reception_yds": {
-      "market": "player_reception_yds",
-      "prices": 4888,
-      "closes": 2034
-    },
-    "player_receptions": {
-      "market": "player_receptions",
-      "prices": 2358,
-      "closes": 1500
-    },
-    "player_rush_yds": {
-      "market": "player_rush_yds",
-      "prices": 2282,
-      "closes": 914
-    },
     "player_anytime_td": {
       "market": "player_anytime_td",
-      "prices": 4894,
-      "closes": 2303
-    },
-    "player_pass_tds": {
-      "market": "player_pass_tds",
-      "prices": 514,
-      "closes": 330
-    },
-    "player_pass_yds": {
-      "market": "player_pass_yds",
-      "prices": 1378,
-      "closes": 328
-    },
-    "player_field_goals": {
-      "market": "player_field_goals",
-      "prices": 104,
-      "closes": 86
+      "prices": 4730,
+      "closes": 2375
     },
     "player_longest_reception": {
       "market": "player_longest_reception",
-      "prices": 1490,
-      "closes": 1018
+      "prices": 1516,
+      "closes": 1044
     },
     "player_longest_rush": {
       "market": "player_longest_rush",
@@ -143,18 +113,48 @@
     },
     "player_pass_attempts": {
       "market": "player_pass_attempts",
-      "prices": 344,
-      "closes": 232
+      "prices": 352,
+      "closes": 244
     },
     "player_pass_completions": {
       "market": "player_pass_completions",
-      "prices": 206,
-      "closes": 140
+      "prices": 214,
+      "closes": 148
+    },
+    "player_pass_tds": {
+      "market": "player_pass_tds",
+      "prices": 502,
+      "closes": 346
+    },
+    "player_pass_yds": {
+      "market": "player_pass_yds",
+      "prices": 1390,
+      "closes": 344
+    },
+    "player_reception_yds": {
+      "market": "player_reception_yds",
+      "prices": 4784,
+      "closes": 2112
+    },
+    "player_receptions": {
+      "market": "player_receptions",
+      "prices": 2242,
+      "closes": 1554
     },
     "player_rush_attempts": {
       "market": "player_rush_attempts",
-      "prices": 340,
-      "closes": 240
+      "prices": 348,
+      "closes": 248
+    },
+    "player_rush_yds": {
+      "market": "player_rush_yds",
+      "prices": 2248,
+      "closes": 958
+    },
+    "player_field_goals": {
+      "market": "player_field_goals",
+      "prices": 106,
+      "closes": 90
     },
     "player_kicking_points": {
       "market": "player_kicking_points",
@@ -165,55 +165,107 @@
   "unmappedMarketLabels": [
     {
       "label": "betrivers: First Half",
-      "count": 130
+      "count": 125
     },
     {
       "label": "betrivers: Total Points - Including Overtime",
-      "count": 51
+      "count": 57
     },
     {
       "label": "betrivers: Point Spread - Including Overtime",
-      "count": 49
-    },
-    {
-      "label": "betrivers: Player to score a TD in Quarter 4",
-      "count": 28
-    },
-    {
-      "label": "betrivers: Player to score a TD in Quarter 2",
-      "count": 28
-    },
-    {
-      "label": "betrivers: Player to score a TD in Quarter 3",
-      "count": 28
-    },
-    {
-      "label": "betrivers: 2nd Half Including Overtime",
-      "count": 28
-    },
-    {
-      "label": "betrivers: Player to score a TD in Quarter 1",
-      "count": 28
-    },
-    {
-      "label": "betrivers: 2+ Touchdown To Be Scored By The Player - Including Overtime",
-      "count": 20
-    },
-    {
-      "label": "pinnacle: Touchdowns",
-      "count": 20
+      "count": 47
     },
     {
       "label": "bovada: Moneyline",
-      "count": 13
+      "count": 32
     },
     {
       "label": "bovada: Point Spread",
-      "count": 13
+      "count": 32
     },
     {
       "label": "bovada: Total",
-      "count": 13
+      "count": 32
+    },
+    {
+      "label": "bovada: Dynamic Winning Margin",
+      "count": 28
+    },
+    {
+      "label": "bovada: Total Points Range",
+      "count": 28
+    },
+    {
+      "label": "bovada: To Win and Allow 0 Points",
+      "count": 28
+    },
+    {
+      "label": "bovada: Odd/Even Total Points",
+      "count": 28
+    },
+    {
+      "label": "bovada: Correct Score Range",
+      "count": 28
+    },
+    {
+      "label": "bovada: Both teams to score 10 or more points?",
+      "count": 27
+    },
+    {
+      "label": "betrivers: 2nd Half Including Overtime",
+      "count": 24
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 1",
+      "count": 24
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 3",
+      "count": 24
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 4",
+      "count": 24
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 2",
+      "count": 24
+    },
+    {
+      "label": "betrivers: 2+ Touchdown To Be Scored By The Player - Including Overtime",
+      "count": 22
+    },
+    {
+      "label": "bovada: Winning Margin",
+      "count": 20
+    },
+    {
+      "label": "bovada: Spread",
+      "count": 19
+    },
+    {
+      "label": "bovada: Total Points",
+      "count": 19
+    },
+    {
+      "label": "bovada: Both Teams To Score",
+      "count": 19
+    },
+    {
+      "label": "bovada: Both teams to score 14 or more points?",
+      "count": 19
+    },
+    {
+      "label": "bovada: Both teams to score 17 or more points?",
+      "count": 19
+    },
+    {
+      "label": "bovada: Both teams to score 7 or more points?",
+      "count": 19
+    },
+    {
+      "label": "bovada: Double Chance",
+      "count": 19
     },
     {
       "label": "betrivers: 1st Half",
@@ -221,43 +273,35 @@
     },
     {
       "label": "betrivers: 3+ Touchdown To Be Scored By The Player - Including Overtime",
+      "count": 10
+    },
+    {
+      "label": "bovada: Both teams to score 13 or more points?",
       "count": 9
     },
     {
-      "label": "betrivers: Player to make an Interception - Including Overtime",
+      "label": "bovada: Both teams to score 21 or more points?",
       "count": 9
     },
     {
-      "label": "bovada: Winning Margin",
-      "count": 8
+      "label": "bovada: Both teams to score 24 or more points?",
+      "count": 9
     },
     {
-      "label": "bovada: Odd/Even Total Points",
-      "count": 8
+      "label": "bovada: Both teams to score 27 or more points?",
+      "count": 9
     },
     {
-      "label": "bovada: C.J. Stroud (HOU)",
-      "count": 7
+      "label": "bovada: Both teams to score 30 or more points?",
+      "count": 9
     },
     {
-      "label": "bovada: Both teams to score 10 or more points?",
-      "count": 6
+      "label": "bovada: Both teams to score 34 or more points?",
+      "count": 9
     },
     {
-      "label": "bovada: Dynamic Winning Margin",
-      "count": 6
-    },
-    {
-      "label": "bovada: Total Points Range",
-      "count": 6
-    },
-    {
-      "label": "bovada: To Win and Allow 0 Points",
-      "count": 6
-    },
-    {
-      "label": "bovada: Correct Score Range",
-      "count": 6
+      "label": "bovada: Will the game go to Overtime?",
+      "count": 9
     },
     {
       "label": "bovada: Dak Prescott (DAL)",
@@ -272,32 +316,8 @@
       "count": 6
     },
     {
-      "label": "betrivers: Player to have at least 0.5 Sacks - Including Overtime",
+      "label": "pinnacle: Touchdowns",
       "count": 6
-    },
-    {
-      "label": "bovada: Player to Score 2 or More Touchdowns",
-      "count": 5
-    },
-    {
-      "label": "bovada: Total Points",
-      "count": 5
-    },
-    {
-      "label": "bovada: Houston Texans",
-      "count": 5
-    },
-    {
-      "label": "bovada: Pittsburgh Steelers",
-      "count": 5
-    },
-    {
-      "label": "bovada: Mason Rudolph (PIT)",
-      "count": 5
-    },
-    {
-      "label": "bovada: Jaylen Warren (PIT)",
-      "count": 5
     },
     {
       "label": "bovada: Dallas Cowboys",
@@ -312,68 +332,16 @@
       "count": 5
     },
     {
-      "label": "fanduel: Total Points",
+      "label": "fanduel: Moneyline",
       "count": 5
     },
     {
-      "label": "fanduel: Moneyline",
+      "label": "fanduel: Total Points",
       "count": 5
     },
     {
       "label": "fanduel: Spread",
       "count": 5
-    },
-    {
-      "label": "bovada: Player to Score 3 or More Touchdowns",
-      "count": 4
-    },
-    {
-      "label": "bovada: Spread",
-      "count": 4
-    },
-    {
-      "label": "bovada: First Touchdown Scorer",
-      "count": 4
-    },
-    {
-      "label": "bovada: David Montgomery (HOU)",
-      "count": 4
-    },
-    {
-      "label": "bovada: Rico Dowdle (PIT)",
-      "count": 4
-    },
-    {
-      "label": "bovada: Woody Marks (HOU)",
-      "count": 4
-    },
-    {
-      "label": "bovada: Total Touchdowns",
-      "count": 4
-    },
-    {
-      "label": "bovada: First Scoring Play",
-      "count": 4
-    },
-    {
-      "label": "bovada: Both Teams To Score",
-      "count": 4
-    },
-    {
-      "label": "bovada: Both teams to score 14 or more points?",
-      "count": 4
-    },
-    {
-      "label": "bovada: Both teams to score 17 or more points?",
-      "count": 4
-    },
-    {
-      "label": "bovada: Both teams to score 7 or more points?",
-      "count": 4
-    },
-    {
-      "label": "bovada: Double Chance",
-      "count": 4
     },
     {
       "label": "bovada: Javonte Williams (DAL)",
@@ -384,139 +352,79 @@
       "count": 4
     },
     {
-      "label": "pinnacle: Interceptions",
-      "count": 4
+      "label": "bovada: Minnesota Vikings",
+      "count": 3
     },
     {
-      "label": "bovada: To Score 2+ Touchdowns",
-      "count": 2
+      "label": "bovada: New England Patriots",
+      "count": 3
     },
     {
-      "label": "bovada: First Drive Specials",
-      "count": 2
+      "label": "bovada: Atlanta Falcons",
+      "count": 3
     },
     {
-      "label": "bovada: First Drive Parlays",
-      "count": 2
+      "label": "bovada: Cleveland Browns",
+      "count": 3
     },
     {
-      "label": "bovada: Most Passing Yards",
-      "count": 2
+      "label": "bovada: Chicago Bears",
+      "count": 3
     },
     {
-      "label": "bovada: Most Rushing Yards",
-      "count": 2
+      "label": "bovada: Miami Dolphins",
+      "count": 3
     },
     {
-      "label": "bovada: Dalton Schultz (HOU)",
-      "count": 2
+      "label": "bovada: Denver Broncos",
+      "count": 3
     },
     {
-      "label": "bovada: Darnell Washington (PIT)",
-      "count": 2
+      "label": "bovada: New York Jets",
+      "count": 3
     },
     {
-      "label": "bovada: DK Metcalf (PIT)",
-      "count": 2
+      "label": "bovada: Baltimore Ravens",
+      "count": 3
     },
     {
-      "label": "bovada: Germie Bernard (PIT)",
-      "count": 2
+      "label": "bovada: Tampa Bay Buccaneers",
+      "count": 3
     },
     {
-      "label": "bovada: Marvin Harrison Jr. (HOU)",
-      "count": 2
+      "label": "bovada: Detroit Lions",
+      "count": 3
     },
     {
-      "label": "bovada: Michael Pittman (PIT)",
-      "count": 2
+      "label": "bovada: Tennessee Titans",
+      "count": 3
     },
     {
-      "label": "bovada: Nico Collins (HOU)",
-      "count": 2
+      "label": "bovada: Las Vegas Raiders",
+      "count": 3
     },
     {
-      "label": "bovada: Pat Freiermuth (PIT)",
-      "count": 2
+      "label": "bovada: Los Angeles Chargers",
+      "count": 3
     },
     {
-      "label": "bovada: Tank Dell (HOU)",
-      "count": 2
+      "label": "bovada: Los Angeles Rams",
+      "count": 3
     },
     {
-      "label": "bovada: Xavier Hutchinson (HOU)",
-      "count": 2
+      "label": "bovada: San Francisco 49ers",
+      "count": 3
     },
     {
-      "label": "bovada: Team to Have 1st Field Goal",
-      "count": 2
+      "label": "bovada: Buffalo Bills",
+      "count": 3
     },
     {
-      "label": "bovada: Touchdown (Yes/No)",
-      "count": 2
+      "label": "bovada: Green Bay Packers",
+      "count": 3
     },
     {
-      "label": "bovada: First Team To Score",
-      "count": 2
-    },
-    {
-      "label": "bovada: Both teams to score 13 or more points?",
-      "count": 2
-    },
-    {
-      "label": "bovada: Both teams to score 21 or more points?",
-      "count": 2
-    },
-    {
-      "label": "bovada: Both teams to score 24 or more points?",
-      "count": 2
-    },
-    {
-      "label": "bovada: Both teams to score 27 or more points?",
-      "count": 2
-    },
-    {
-      "label": "bovada: Both teams to score 30 or more points?",
-      "count": 2
-    },
-    {
-      "label": "bovada: Both teams to score 34 or more points?",
-      "count": 2
-    },
-    {
-      "label": "bovada: Half Time / Full Time",
-      "count": 2
-    },
-    {
-      "label": "bovada: Will the game go to Overtime?",
-      "count": 2
-    },
-    {
-      "label": "bovada: Correct Score",
-      "count": 2
-    },
-    {
-      "label": "bovada: Player Stats Specials",
-      "count": 2
-    },
-    {
-      "label": "bovada: Half and Quarter Game Specials",
-      "count": 2
-    },
-    {
-      "label": "bovada: Game Specials",
-      "count": 2
-    },
-    {
-      "label": "bovada: Requested Specials",
-      "count": 2
-    },
-    {
-      "label": "bovada: Squares Game (Fixed Odds)",
-      "count": 2
-    },
-    {
-      "label": "bovada: Squares Game Any Quarter (Fixed Odds)",
+      "label": "bovada: First Touchdown Scorer",
       "count": 2
     },
     {
@@ -544,19 +452,11 @@
       "count": 2
     },
     {
-      "label": "betrivers: 2+ Interceptions Thrown By The Player - Including Overtime",
+      "label": "bovada: Total Touchdowns",
       "count": 2
     },
     {
-      "label": "betrivers: 1+ Interceptions Thrown By The Player - Including Overtime",
-      "count": 2
-    },
-    {
-      "label": "betrivers: 1+ Touchdown Passes By The Player - Including Overtime",
-      "count": 2
-    },
-    {
-      "label": "betrivers: 2+ Touchdown Passes By The Player - Including Overtime",
+      "label": "bovada: First Scoring Play",
       "count": 2
     },
     {
@@ -564,19 +464,47 @@
       "count": 2
     },
     {
-      "label": "betrivers: 200+ Passing & Rushing Yards By The Player - Including Overtime",
+      "label": "betrivers: 4+ Touchdown Passes By The Player - Including Overtime",
       "count": 2
     },
     {
-      "label": "betrivers: 180+ Passing & Rushing Yards By The Player - Including Overtime",
+      "label": "betrivers: 3+ Touchdown Passes By The Player - Including Overtime",
       "count": 2
     },
     {
-      "label": "betrivers: 175+ Passing & Rushing Yards By The Player - Including Overtime",
+      "label": "betrivers: 2+ Interceptions Thrown By The Player - Including Overtime",
       "count": 2
     },
     {
-      "label": "betrivers: Total Passing & Rushing Yards by the Player - Including Overtime",
+      "label": "betrivers: 2+ Touchdown Passes By The Player - Including Overtime",
+      "count": 2
+    },
+    {
+      "label": "betrivers: 1+ Touchdown Passes By The Player - Including Overtime",
+      "count": 2
+    },
+    {
+      "label": "betrivers: 3+ Interceptions Thrown By The Player - Including Overtime",
+      "count": 2
+    },
+    {
+      "label": "betrivers: 1+ Interceptions Thrown By The Player - Including Overtime",
+      "count": 2
+    },
+    {
+      "label": "betrivers: 300+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 2
+    },
+    {
+      "label": "betrivers: 225+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 2
+    },
+    {
+      "label": "betrivers: 275+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 2
+    },
+    {
+      "label": "betrivers: 250+ Passing & Rushing Yards By The Player - Including Overtime",
       "count": 2
     },
     {
@@ -584,7 +512,7 @@
       "count": 2
     },
     {
-      "label": "betrivers: At least 1 offensive play from scrimmage needs to be run to count as a drive",
+      "label": "betrivers: Total Passing & Rushing Yards by the Player - Including Overtime",
       "count": 2
     },
     {
@@ -592,31 +520,63 @@
       "count": 2
     },
     {
-      "label": "fanduel: To Score a TD",
-      "count": 2
-    },
-    {
       "label": "fanduel: To Score 2+ Touchdowns",
       "count": 2
     },
     {
-      "label": "bovada: Overtime Yes/No",
+      "label": "pinnacle: Interceptions",
+      "count": 2
+    },
+    {
+      "label": "bovada: Player to Score 2 or More Touchdowns",
       "count": 1
     },
     {
-      "label": "bovada: Most Receiving Yards",
+      "label": "bovada: Player to Score 3 or More Touchdowns",
       "count": 1
     },
     {
-      "label": "bovada: Houston Texans To Win Both Halves",
+      "label": "bovada: To Score 2+ Touchdowns",
       "count": 1
     },
     {
-      "label": "bovada: Pittsburgh Steelers To Win Both Halves",
+      "label": "bovada: First Drive Specials",
+      "count": 1
+    },
+    {
+      "label": "bovada: First Drive Parlays",
+      "count": 1
+    },
+    {
+      "label": "bovada: Most Passing Yards",
+      "count": 1
+    },
+    {
+      "label": "bovada: Most Rushing Yards",
       "count": 1
     },
     {
       "label": "bovada: Emanuel Wilson (SEA)",
+      "count": 1
+    },
+    {
+      "label": "bovada: Jashaun Corbin (DAL)",
+      "count": 1
+    },
+    {
+      "label": "bovada: Team to Have 1st Field Goal",
+      "count": 1
+    },
+    {
+      "label": "bovada: Touchdown (Yes/No)",
+      "count": 1
+    },
+    {
+      "label": "bovada: First Team To Score",
+      "count": 1
+    },
+    {
+      "label": "bovada: Half Time / Full Time",
       "count": 1
     },
     {
@@ -628,7 +588,47 @@
       "count": 1
     },
     {
+      "label": "bovada: Correct Score",
+      "count": 1
+    },
+    {
+      "label": "bovada: Player Stats Specials",
+      "count": 1
+    },
+    {
+      "label": "bovada: Half and Quarter Game Specials",
+      "count": 1
+    },
+    {
+      "label": "bovada: Game Specials",
+      "count": 1
+    },
+    {
+      "label": "bovada: Requested Specials",
+      "count": 1
+    },
+    {
+      "label": "bovada: Squares Game (Fixed Odds)",
+      "count": 1
+    },
+    {
+      "label": "bovada: Squares Game Any Quarter (Fixed Odds)",
+      "count": 1
+    },
+    {
       "label": "betrivers: Moneyline - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: First Successful Field Goal - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Total Touchdowns by Dallas Cowboys - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: First Team to Score - Including Overtime",
       "count": 1
     },
     {
@@ -636,7 +636,11 @@
       "count": 1
     },
     {
-      "label": "betrivers: Total Touchdowns by Pittsburgh Steelers - Including Overtime",
+      "label": "betrivers: Total Touchdowns by Seattle Seahawks - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Total Yards of Longest Successful Field Goal (void if no Successful Field Goal) ",
       "count": 1
     },
     {
@@ -644,11 +648,51 @@
       "count": 1
     },
     {
+      "label": "betrivers: Total Yards of Shortest Successful Field Goal (void if no Successful Field Goal)",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Seattle Seahawks to Score in every Quarter - Regular Time",
+      "count": 1
+    },
+    {
       "label": "betrivers: End of Quarter 4",
       "count": 1
     },
     {
-      "label": "betrivers: Total Successful Field Goals - Including Overtime",
+      "label": "betrivers: Winning Margin Bands - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Total Points by Dallas Cowboys - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Dallas Cowboys to Score in every Quarter - Regular Time",
+      "count": 1
+    },
+    {
+      "label": "betrivers: To go into Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: First to 35 Points (Draw: No Teams to Reach 35) - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Dallas Cowboys to Score in Both Halves",
+      "count": 1
+    },
+    {
+      "label": "betrivers: First to 15 Points (Draw: No Teams to Reach 15) - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Total Yards of Shortest Touchdown (void if no Touchdown) - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Dallas Cowboys to score first and win - Including Overtime",
       "count": 1
     },
     {
@@ -656,7 +700,11 @@
       "count": 1
     },
     {
-      "label": "betrivers: Pittsburgh Steelers to win both halves",
+      "label": "betrivers: First to 30 Points (Draw: No Teams to Reach 30) - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Total Points Odd/Even - Including Overtime",
       "count": 1
     },
     {
@@ -668,15 +716,27 @@
       "count": 1
     },
     {
-      "label": "betrivers: A Safety to be Scored - Including Overtime",
+      "label": "betrivers: Seattle Seahawks to win both halves",
       "count": 1
     },
     {
-      "label": "betrivers: Pittsburgh Steelers to score first and win - Including Overtime",
+      "label": "betrivers: Seattle Seahawks to score first and win - Including Overtime",
       "count": 1
     },
     {
-      "label": "betrivers: First to 30 Points (Draw: No Teams to Reach 30) - Including Overtime",
+      "label": "betrivers: Total Touchdowns - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Total Points by Seattle Seahawks - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Total Successful Field Goals - Including Overtime",
+      "count": 1
+    },
+    {
+      "label": "betrivers: Dallas Cowboys to win both halves",
       "count": 1
     },
     {
@@ -684,83 +744,23 @@
       "count": 1
     },
     {
-      "label": "betrivers: Houston Texans to win both halves",
-      "count": 1
-    },
-    {
-      "label": "betrivers: First to 10 Points (Draw: No Teams to Reach 10) - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: First Team to Score - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: Total Yards of Shortest Touchdown (void if no Touchdown) - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: Winning Margin Bands - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: Houston Texans to score first and win - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: First to 35 Points (Draw: No Teams to Reach 35) - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: Total Points Odd/Even - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: Total Yards of Longest Successful Field Goal (void if no Successful Field Goal) ",
-      "count": 1
-    },
-    {
-      "label": "betrivers: First Successful Field Goal - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: Pittsburgh Steelers to Score in Both Halves",
-      "count": 1
-    },
-    {
       "label": "betrivers: First Scoring Play - Including Overtime",
       "count": 1
     },
     {
-      "label": "betrivers: Pittsburgh Steelers to Score in every Quarter - Regular Time",
+      "label": "betrivers: Last Touchdown Scorer",
       "count": 1
     },
     {
-      "label": "betrivers: To go into Overtime",
+      "label": "betrivers: First Touchdown Scorer - Including Overtime",
       "count": 1
     },
     {
-      "label": "betrivers: Houston Texans to Score in every Quarter - Regular Time",
+      "label": "betrivers: 14UP Early Payout",
       "count": 1
     },
     {
-      "label": "betrivers: First to 15 Points (Draw: No Teams to Reach 15) - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: Houston Texans to Score in Both Halves",
-      "count": 1
-    },
-    {
-      "label": "betrivers: 3+ Touchdown Passes By The Player - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: 3+ Interceptions Thrown By The Player - Including Overtime",
-      "count": 1
-    },
-    {
-      "label": "betrivers: 250+ Passing & Rushing Yards By The Player - Including Overtime",
+      "label": "betrivers: 200+ Passing & Rushing Yards By The Player - Including Overtime",
       "count": 1
     }
   ],
