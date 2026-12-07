@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-07T08:51:19.153210Z",
+  "updatedAt": "2026-12-07T22:43:38.242674Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -58,8 +58,8 @@
       "high": 0.0282
     },
     "beatClose": 0.7778,
-    "logged": 102,
-    "waiting": 30,
+    "logged": 103,
+    "waiting": 31,
     "byGroup": {
       "props": {
         "n": 72,
@@ -1874,6 +1874,23 @@
         "edge": 0.0206,
         "pairedWith": "2026-12-07T08:50:44.265770Z",
         "source": "logged-out"
+      },
+      {
+        "at": "2026-12-07T22:43:06.141453Z",
+        "kickoff": "2026-12-08T01:15:00Z",
+        "away": "DAL",
+        "home": "SEA",
+        "market": "player_receptions",
+        "player": "cooper kupp",
+        "side": "over",
+        "outcome": "Over",
+        "line": 2.5,
+        "book": "fanduel",
+        "decimal": 2.06,
+        "fairChance": 0.5,
+        "edge": 0.03,
+        "pairedWith": "2026-12-07T22:43:06.141453Z",
+        "source": "logged-out"
       }
     ]
   },
@@ -1980,7 +1997,7 @@
   },
   "flags": [
     {
-      "at": "2026-12-07T08:50:44.265770Z",
+      "at": "2026-12-07T22:43:06.141453Z",
       "kickoff": "2026-12-13T18:00:00Z",
       "away": "TEN",
       "home": "DET",
@@ -1990,24 +2007,24 @@
       "outcome": "Tennessee Titans",
       "line": null,
       "book": "fanduel",
-      "decimal": 5.4,
-      "fairChance": 0.1898,
-      "edge": 0.0249
+      "decimal": 4.85,
+      "fairChance": 0.2214,
+      "edge": 0.0739
     },
     {
-      "at": "2026-12-07T08:50:44.265770Z",
-      "kickoff": "2026-12-08T01:15:00Z",
-      "away": "DAL",
-      "home": "SEA",
-      "market": "h2h",
+      "at": "2026-12-07T22:43:06.141453Z",
+      "kickoff": "2026-12-13T18:00:00Z",
+      "away": "HOU",
+      "home": "WAS",
+      "market": "spreads",
       "player": "",
-      "side": "away",
-      "outcome": "Dallas Cowboys",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 3.6,
-      "fairChance": 0.2839,
-      "edge": 0.0221
+      "side": "home",
+      "outcome": "Washington Commanders",
+      "line": 3.0,
+      "book": "espnbet",
+      "decimal": 1.95,
+      "fairChance": 0.5282,
+      "edge": 0.03
     }
   ]
 }
