@@ -1316,7 +1316,9 @@
     "decimal": 1.93,
     "priceAt": "2026-11-27T14:12:34.917108Z",
     "player": ""
-   }
+   },
+   "clv": -0.0189,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -1339,7 +1341,9 @@
     "decimal": 1.93,
     "priceAt": "2026-11-27T14:12:34.917108Z",
     "player": ""
-   }
+   },
+   "clv": -0.0189,
+   "clvReference": "pinnacle"
   },
   {
    "away": "NYJ",
@@ -3241,7 +3245,9 @@
     "decimal": 1.93,
     "priceAt": "2026-12-05T18:55:15.130738Z",
     "player": ""
-   }
+   },
+   "clv": -0.0671,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -3264,7 +3270,9 @@
     "decimal": 1.93,
     "priceAt": "2026-12-05T18:55:15.130738Z",
     "player": ""
-   }
+   },
+   "clv": -0.0671,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -3287,7 +3295,9 @@
     "decimal": 1.86,
     "priceAt": "2026-12-05T18:55:15.130738Z",
     "player": ""
-   }
+   },
+   "clv": -0.1009,
+   "clvReference": "pinnacle"
   },
   {
    "away": "KC",
@@ -4064,7 +4074,9 @@
     "decimal": 1.93,
     "priceAt": "2026-12-06T17:46:04.035310Z",
     "player": ""
-   }
+   },
+   "clv": -0.0671,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -4087,7 +4099,9 @@
     "decimal": 1.93,
     "priceAt": "2026-12-06T17:46:04.035310Z",
     "player": ""
-   }
+   },
+   "clv": -0.0671,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -4110,7 +4124,9 @@
     "decimal": 1.86,
     "priceAt": "2026-12-06T17:46:04.035310Z",
     "player": ""
-   }
+   },
+   "clv": -0.1009,
+   "clvReference": "pinnacle"
   },
   {
    "away": "KC",
@@ -4227,7 +4243,9 @@
     "decimal": 1.85,
     "priceAt": "2026-12-07T00:03:47.822286Z",
     "player": ""
-   }
+   },
+   "clv": -0.1058,
+   "clvReference": "pinnacle"
   },
   {
    "away": "MIN",
@@ -4664,7 +4682,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-07T08:50:44.265770Z",
     "player": "Sam Darnold"
-   }
+   },
+   "clv": -0.0288,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -4687,7 +4707,9 @@
     "decimal": 1.9,
     "priceAt": "2026-12-07T08:50:44.265770Z",
     "player": ""
-   }
+   },
+   "clv": -0.0816,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -4710,7 +4732,9 @@
     "decimal": 1.91,
     "priceAt": "2026-12-07T08:50:44.265770Z",
     "player": ""
-   }
+   },
+   "clv": -0.0768,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -4733,7 +4757,9 @@
     "decimal": 1.91,
     "priceAt": "2026-12-07T08:50:44.265770Z",
     "player": ""
-   }
+   },
+   "clv": -0.0768,
+   "clvReference": "pinnacle"
   },
   {
    "away": "MIN",
@@ -5009,7 +5035,9 @@
     "decimal": 1.88,
     "priceAt": "2026-12-07T22:43:06.141453Z",
     "player": "Javonte Williams"
-   }
+   },
+   "clv": -0.1026,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -5032,7 +5060,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-07T22:43:06.141453Z",
     "player": "Sam Darnold"
-   }
+   },
+   "clv": -0.0938,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -5055,7 +5085,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-07T22:43:06.141453Z",
     "player": ""
-   }
+   },
+   "clv": -0.0546,
+   "clvReference": "pinnacle"
   },
   {
    "away": "DAL",
@@ -5078,7 +5110,9 @@
     "decimal": 1.89,
     "priceAt": "2026-12-07T22:43:06.141453Z",
     "player": ""
-   }
+   },
+   "clv": -0.0605,
+   "clvReference": "pinnacle"
   },
   {
    "away": "CHI",
@@ -5754,6 +5788,14 @@
  "follow": [
   {
    "book": "ballybet",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "ballybet",
    "market": "spreads",
    "reference": "consensus",
    "moves": 23,
@@ -5783,6 +5825,14 @@
    "moves": 7,
    "medianHours": 10.51,
    "stillOpen": 4
+  },
+  {
+   "book": "betmgm",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
   },
   {
    "book": "betmgm",
@@ -5818,6 +5868,14 @@
   },
   {
    "book": "betrivers",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "betrivers",
    "market": "spreads",
    "reference": "consensus",
    "moves": 22,
@@ -5847,6 +5905,14 @@
    "moves": 6,
    "medianHours": 17.41,
    "stillOpen": 3
+  },
+  {
+   "book": "draftkings",
+   "market": "player_pass_yds",
+   "reference": "pinnacle",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
   },
   {
    "book": "draftkings",
@@ -5908,6 +5974,14 @@
    "book": "espnbet",
    "market": "totals",
    "reference": "pinnacle",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "fanduel",
+   "market": "player_rush_yds",
+   "reference": "consensus",
    "moves": 1,
    "medianHours": null,
    "stillOpen": 1
@@ -6010,98 +6084,6 @@
   }
  ],
  "current": [
-  {
-   "away": "DAL",
-   "home": "SEA",
-   "kickoff": "2026-12-08T01:15:00Z",
-   "market": "player_rush_yds",
-   "player": "Javonte Williams",
-   "book": "fanduel",
-   "reference": "consensus",
-   "old": 57.5,
-   "new": 58.5,
-   "movedAt": "2026-12-07T22:00:46.197Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 57.5,
-    "book": "fanduel",
-    "decimal": 1.88,
-    "priceAt": "2026-12-07T22:43:06.141453Z",
-    "player": "Javonte Williams"
-   }
-  },
-  {
-   "away": "DAL",
-   "home": "SEA",
-   "kickoff": "2026-12-08T01:15:00Z",
-   "market": "player_rush_yds",
-   "player": "Sam Darnold",
-   "book": "hardrockbet",
-   "reference": "consensus",
-   "old": 7.5,
-   "new": 6.5,
-   "movedAt": "2026-12-07T22:00:46.197Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 7.5,
-    "book": "hardrockbet",
-    "decimal": 1.87,
-    "priceAt": "2026-12-07T22:43:06.141453Z",
-    "player": "Sam Darnold"
-   }
-  },
-  {
-   "away": "DAL",
-   "home": "SEA",
-   "kickoff": "2026-12-08T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "fanduel",
-   "reference": "consensus",
-   "old": -6.5,
-   "new": -6.0,
-   "movedAt": "2026-12-07T22:43:06.141453Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Dallas Cowboys",
-    "line": 6.5,
-    "book": "fanduel",
-    "decimal": 1.83,
-    "priceAt": "2026-12-07T22:43:06.141453Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "DAL",
-   "home": "SEA",
-   "kickoff": "2026-12-08T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": 51.0,
-   "new": 51.5,
-   "movedAt": "2026-12-03T18:43:00.422457Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "over",
-    "outcome": "Over",
-    "line": 51.0,
-    "book": "betmgm",
-    "decimal": 1.89,
-    "priceAt": "2026-12-07T22:43:06.141453Z",
-    "player": ""
-   }
-  },
   {
    "away": "CHI",
    "home": "MIA",
@@ -6772,23 +6754,23 @@
  ],
  "summary": {
   "clv": {
-   "n": 113,
-   "mean": -0.0471,
-   "low": -0.0538,
-   "high": -0.0407
+   "n": 130,
+   "mean": -0.0501,
+   "low": -0.056,
+   "high": -0.0441
   },
   "passes": false,
-  "reason": "only 113 scored bets; 200 are needed",
+  "reason": "only 130 scored bets; 200 are needed",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 113,
-     "mean": -0.0471,
-     "low": -0.0539,
-     "high": -0.0413
+     "n": 130,
+     "mean": -0.0501,
+     "low": -0.0561,
+     "high": -0.0441
     },
     "passes": false,
-    "reason": "only 113 scored bets; 200 are needed"
+    "reason": "only 130 scored bets; 200 are needed"
    }
   }
  },

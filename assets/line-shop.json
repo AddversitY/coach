@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-07T22:43:38.242674Z",
+  "updatedAt": "2026-12-08T08:06:29.831076Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -12,12 +12,12 @@
     "gateMinBets": 200
   },
   "adopted": false,
-  "adoptedReason": "only 40 scored bets; 200 are needed",
+  "adoptedReason": "only 42 scored bets; 200 are needed",
   "live": {
     "clv": {
-      "n": 1,
-      "mean": 0.0896,
-      "low": 0.0896,
+      "n": 2,
+      "mean": 0.0779,
+      "low": 0.0662,
       "high": 0.0896
     },
     "beatClose": 1.0,
@@ -37,35 +37,57 @@
         "fairChance": 0.2786,
         "edge": 0.0503,
         "clv": 0.0896
+      },
+      {
+        "at": "2026-12-03T18:43:00.422457Z",
+        "kickoff": "2026-12-08T01:15:00Z",
+        "away": "DAL",
+        "home": "SEA",
+        "market": "h2h",
+        "player": "",
+        "side": "away",
+        "outcome": "Dallas Cowboys",
+        "line": null,
+        "book": "ballybet",
+        "decimal": 3.65,
+        "fairChance": 0.2836,
+        "edge": 0.0352,
+        "clv": 0.0662
       }
     ]
   },
   "combined": {
     "clv": {
-      "n": 40,
-      "mean": 0.0291,
-      "low": 0.0199,
-      "high": 0.0391
+      "n": 42,
+      "mean": 0.0281,
+      "low": 0.0181,
+      "high": 0.0377
     },
     "note": "Odds API snapshots plus logged-out book pages paired with the nearest Pinnacle snapshot."
   },
   "loggedOut": {
     "pairMinutes": 20,
     "clv": {
-      "n": 72,
-      "mean": 0.0218,
-      "low": 0.0153,
-      "high": 0.0282
+      "n": 74,
+      "mean": 0.0212,
+      "low": 0.0146,
+      "high": 0.0276
     },
-    "beatClose": 0.7778,
+    "beatClose": 0.7703,
     "logged": 103,
-    "waiting": 31,
+    "waiting": 29,
     "byGroup": {
+      "game lines": {
+        "n": 1,
+        "mean": 0.0541,
+        "low": 0.0541,
+        "high": 0.0541
+      },
       "props": {
-        "n": 72,
-        "mean": 0.0218,
-        "low": 0.0155,
-        "high": 0.0277
+        "n": 73,
+        "mean": 0.0208,
+        "low": 0.0143,
+        "high": 0.0274
       }
     },
     "flags": [
@@ -1839,7 +1861,8 @@
         "fairChance": 0.5293,
         "edge": 0.0269,
         "pairedWith": "2026-12-07T01:00:01Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": null
       },
       {
         "at": "2026-12-07T08:50:44.265770Z",
@@ -1856,7 +1879,8 @@
         "fairChance": 0.5643,
         "edge": 0.0947,
         "pairedWith": "2026-12-07T08:50:44.265770Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": null
       },
       {
         "at": "2026-12-07T08:50:44.265770Z",
@@ -1873,7 +1897,8 @@
         "fairChance": 0.2835,
         "edge": 0.0206,
         "pairedWith": "2026-12-07T08:50:44.265770Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0541
       },
       {
         "at": "2026-12-07T22:43:06.141453Z",
@@ -1890,7 +1915,8 @@
         "fairChance": 0.5,
         "edge": 0.03,
         "pairedWith": "2026-12-07T22:43:06.141453Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0507
       }
     ]
   },
