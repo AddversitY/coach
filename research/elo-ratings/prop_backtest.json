@@ -1,24 +1,24 @@
 {
  "projectionQuality": {
   "receiving_yards": {
-   "playerGames": 58276,
-   "mae": 15.79,
+   "playerGames": 58571,
+   "mae": 15.78,
    "correlation": 0.614
   },
   "receptions": {
-   "playerGames": 58276,
+   "playerGames": 58571,
    "mae": 1.27,
    "correlation": 0.634
   },
   "rushing_yards": {
-   "playerGames": 48859,
+   "playerGames": 49101,
    "mae": 8.32,
-   "correlation": 0.735
+   "correlation": 0.734
   },
   "passing_yards": {
-   "playerGames": 6417,
-   "mae": 70.62,
-   "correlation": 0.578
+   "playerGames": 6450,
+   "mae": 70.76,
+   "correlation": 0.576
   }
  },
  "props": {

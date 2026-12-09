@@ -42,21 +42,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 177,
-              "brier": 0.21226,
-              "brierBaseline": 0.2121,
-              "logLoss": 0.61293,
-              "logLossBaseline": 0.61291,
+              "n": 190,
+              "brier": 0.21371,
+              "brierBaseline": 0.21315,
+              "logLoss": 0.61617,
+              "logLossBaseline": 0.61508,
               "meanBeta": 0.05549,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 171,
-              "brier": 0.25032,
-              "brierBaseline": 0.24997,
-              "logLoss": 0.69378,
-              "logLossBaseline": 0.69308,
+              "n": 184,
+              "brier": 0.24978,
+              "brierBaseline": 0.24946,
+              "logLoss": 0.6927,
+              "logLossBaseline": 0.69206,
               "meanBeta": -0.02927,
               "beats": false
             }
@@ -104,21 +104,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 177,
-              "brier": 0.21261,
-              "brierBaseline": 0.2121,
-              "logLoss": 0.61385,
-              "logLossBaseline": 0.61291,
+              "n": 190,
+              "brier": 0.2139,
+              "brierBaseline": 0.21315,
+              "logLoss": 0.61666,
+              "logLossBaseline": 0.61508,
               "meanBeta": 0.04348,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 171,
-              "brier": 0.25009,
-              "brierBaseline": 0.24997,
-              "logLoss": 0.69333,
-              "logLossBaseline": 0.69308,
+              "n": 184,
+              "brier": 0.24955,
+              "brierBaseline": 0.24946,
+              "logLoss": 0.69224,
+              "logLossBaseline": 0.69206,
               "meanBeta": -0.03272,
               "beats": false
             }
@@ -166,21 +166,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 177,
-              "brier": 0.21239,
-              "brierBaseline": 0.2121,
-              "logLoss": 0.61313,
-              "logLossBaseline": 0.61291,
+              "n": 190,
+              "brier": 0.21389,
+              "brierBaseline": 0.21315,
+              "logLoss": 0.61654,
+              "logLossBaseline": 0.61508,
               "meanBeta": 0.08001,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 171,
-              "brier": 0.25021,
-              "brierBaseline": 0.24997,
-              "logLoss": 0.69357,
-              "logLossBaseline": 0.69308,
+              "n": 184,
+              "brier": 0.24972,
+              "brierBaseline": 0.24946,
+              "logLoss": 0.69258,
+              "logLossBaseline": 0.69206,
               "meanBeta": 0.01544,
               "beats": false
             }
@@ -228,21 +228,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.21014,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.60866,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.21131,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.61119,
+              "logLossBaseline": 0.61239,
               "meanBeta": 0.03513,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.25001,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69317,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.24951,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69216,
+              "logLossBaseline": 0.6918,
               "meanBeta": -0.01788,
               "beats": false
             }
@@ -290,21 +290,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.20957,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.60741,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.21079,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.60987,
+              "logLossBaseline": 0.61239,
               "meanBeta": 0.08405,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.25074,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69462,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.25026,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69367,
+              "logLossBaseline": 0.6918,
               "meanBeta": -0.04996,
               "beats": false
             }
@@ -352,21 +352,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.211,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.61082,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.21202,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.61283,
+              "logLossBaseline": 0.61239,
               "meanBeta": -0.04532,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.24995,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69305,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.24948,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69211,
+              "logLossBaseline": 0.6918,
               "meanBeta": 0.01906,
               "beats": false
             }
@@ -414,21 +414,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.20963,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.60704,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.2107,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.60923,
+              "logLossBaseline": 0.61239,
               "meanBeta": -0.0994,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.25006,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69327,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.24942,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69198,
+              "logLossBaseline": 0.6918,
               "meanBeta": -0.03888,
               "beats": false
             }
@@ -476,21 +476,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.21145,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.61179,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.21248,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.61389,
+              "logLossBaseline": 0.61239,
               "meanBeta": -0.02391,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.25,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69314,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.24953,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69221,
+              "logLossBaseline": 0.6918,
               "meanBeta": 0.00274,
               "beats": false
             }
@@ -538,21 +538,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.20991,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.60792,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.21113,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.61058,
+              "logLossBaseline": 0.61239,
               "meanBeta": 0.04172,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.25,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69315,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.24945,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69204,
+              "logLossBaseline": 0.6918,
               "meanBeta": 0.01273,
               "beats": false
             }
@@ -600,21 +600,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.21104,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.61068,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.21215,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.61297,
+              "logLossBaseline": 0.61239,
               "meanBeta": 0.00828,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.24988,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69291,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.24938,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69191,
+              "logLossBaseline": 0.6918,
               "meanBeta": -0.01917,
               "beats": false
             }
@@ -662,21 +662,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 179,
-              "brier": 0.21013,
-              "brierBaseline": 0.21078,
-              "logLoss": 0.60849,
-              "logLossBaseline": 0.61005,
+              "n": 192,
+              "brier": 0.21131,
+              "brierBaseline": 0.2119,
+              "logLoss": 0.61097,
+              "logLossBaseline": 0.61239,
               "meanBeta": 0.04526,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 173,
-              "brier": 0.25038,
-              "brierBaseline": 0.24982,
-              "logLoss": 0.69391,
-              "logLossBaseline": 0.69279,
+              "n": 186,
+              "brier": 0.24984,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.69283,
+              "logLossBaseline": 0.6918,
               "meanBeta": -0.01972,
               "beats": false
             }
@@ -694,7 +694,7 @@
       "status": "promoted",
       "kind": "rest",
       "model": "game",
-      "weight": -0.05104772,
+      "weight": -0.05594891,
       "evidence": {
         "2025": {
           "markets": {
@@ -724,21 +724,21 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 178,
-              "brier": 0.21091,
-              "brierBaseline": 0.21125,
-              "logLoss": 0.61053,
-              "logLossBaseline": 0.61101,
+              "n": 191,
+              "brier": 0.21186,
+              "brierBaseline": 0.21235,
+              "logLoss": 0.61245,
+              "logLossBaseline": 0.61329,
               "meanBeta": -0.05661,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 172,
-              "brier": 0.24871,
-              "brierBaseline": 0.24974,
-              "logLoss": 0.6905,
-              "logLossBaseline": 0.69262,
+              "n": 185,
+              "brier": 0.24786,
+              "brierBaseline": 0.24925,
+              "logLoss": 0.6888,
+              "logLossBaseline": 0.69164,
               "meanBeta": -0.07769,
               "beats": true
             }
@@ -751,10 +751,10 @@
         "clvLow": null,
         "note": "Closing-line value is unavailable. The free schedule and the saved prop file record the closing price, not an earlier price. A signal needs 200 scored bets with the low end of the 90% interval above zero. This is a comparison, not a pick."
       },
-      "beta": -0.05104772,
-      "trainMean": 0.08031333,
-      "trainSd": 1.57672368,
-      "trainRows": 1244,
+      "beta": -0.05594891,
+      "trainMean": 0.07898877,
+      "trainSd": 1.57624095,
+      "trainRows": 1257,
       "application": "logit_on_close",
       "stackedOnServedLine": false,
       "note": "The weight is the logistic coefficient on the closing win chance, fit on the completed rows only. It is not added on top of Coach's Line. That line already has its own residual, and this test did not score the two together."
@@ -768,23 +768,13 @@
         "2025": {
           "markets": {
             "win": {
-              "status": "scored",
-              "n": 180,
-              "brier": 0.20942,
-              "brierBaseline": 0.20888,
-              "logLoss": 0.60312,
-              "logLossBaseline": 0.60192,
-              "meanBeta": 0.00616,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             },
             "total": {
-              "status": "scored",
-              "n": 180,
-              "brier": 0.25122,
-              "brierBaseline": 0.25012,
-              "logLoss": 0.69564,
-              "logLossBaseline": 0.69339,
-              "meanBeta": -0.03276,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             }
           }
@@ -792,24 +782,14 @@
         "2026": {
           "markets": {
             "win": {
-              "status": "scored",
-              "n": 121,
-              "brier": 0.20493,
-              "brierBaseline": 0.2053,
-              "logLoss": 0.59215,
-              "logLossBaseline": 0.59299,
-              "meanBeta": 0.01366,
-              "beats": true
+              "status": "unavailable",
+              "n": 0,
+              "beats": false
             },
             "total": {
-              "status": "scored",
-              "n": 122,
-              "brier": 0.2462,
-              "brierBaseline": 0.25025,
-              "logLoss": 0.68548,
-              "logLossBaseline": 0.69364,
-              "meanBeta": -0.12189,
-              "beats": true
+              "status": "unavailable",
+              "n": 0,
+              "beats": false
             }
           }
         }
@@ -830,23 +810,13 @@
         "2025": {
           "markets": {
             "win": {
-              "status": "scored",
-              "n": 180,
-              "brier": 0.2113,
-              "brierBaseline": 0.20888,
-              "logLoss": 0.60834,
-              "logLossBaseline": 0.60192,
-              "meanBeta": -0.09151,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             },
             "total": {
-              "status": "scored",
-              "n": 180,
-              "brier": 0.25193,
-              "brierBaseline": 0.25012,
-              "logLoss": 0.69701,
-              "logLossBaseline": 0.69339,
-              "meanBeta": -0.00821,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             }
           }
@@ -854,23 +824,13 @@
         "2026": {
           "markets": {
             "win": {
-              "status": "scored",
-              "n": 121,
-              "brier": 0.20577,
-              "brierBaseline": 0.2053,
-              "logLoss": 0.59439,
-              "logLossBaseline": 0.59299,
-              "meanBeta": 0.05097,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             },
             "total": {
-              "status": "scored",
-              "n": 122,
-              "brier": 0.25054,
-              "brierBaseline": 0.25025,
-              "logLoss": 0.69422,
-              "logLossBaseline": 0.69364,
-              "meanBeta": -0.01141,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             }
           }
@@ -892,23 +852,13 @@
         "2025": {
           "markets": {
             "win": {
-              "status": "scored",
-              "n": 180,
-              "brier": 0.21044,
-              "brierBaseline": 0.20888,
-              "logLoss": 0.60561,
-              "logLossBaseline": 0.60192,
-              "meanBeta": 0.00473,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             },
             "total": {
-              "status": "scored",
-              "n": 180,
-              "brier": 0.25323,
-              "brierBaseline": 0.25012,
-              "logLoss": 0.70109,
-              "logLossBaseline": 0.69339,
-              "meanBeta": 0.0725,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             }
           }
@@ -916,24 +866,14 @@
         "2026": {
           "markets": {
             "win": {
-              "status": "scored",
-              "n": 121,
-              "brier": 0.20612,
-              "brierBaseline": 0.2053,
-              "logLoss": 0.5954,
-              "logLossBaseline": 0.59299,
-              "meanBeta": 0.01356,
+              "status": "unavailable",
+              "n": 0,
               "beats": false
             },
             "total": {
-              "status": "scored",
-              "n": 122,
-              "brier": 0.24977,
-              "brierBaseline": 0.25025,
-              "logLoss": 0.6927,
-              "logLossBaseline": 0.69364,
-              "meanBeta": -0.05559,
-              "beats": true
+              "status": "unavailable",
+              "n": 0,
+              "beats": false
             }
           }
         }
@@ -1287,584 +1227,374 @@
       "injuryUnavailable": 0,
       "restAvailable": 272,
       "restUnavailable": 0,
-      "weatherAvailable": 180,
+      "weatherAvailable": 0,
       "weatherNeutral": 92,
-      "weatherUnavailable": 0,
-      "uncertaintyFlagged": 0
+      "weatherUnavailable": 180,
+      "uncertaintyFlagged": 180,
+      "weatherUnavailableGames": [
+        "2025_01_DAL_PHI",
+        "2025_01_CIN_CLE",
+        "2025_01_CAR_JAX",
+        "2025_01_LV_NE",
+        "2025_01_PIT_NYJ",
+        "2025_01_NYG_WAS",
+        "2025_01_TEN_DEN",
+        "2025_01_SF_SEA",
+        "2025_01_DET_GB",
+        "2025_01_BAL_BUF",
+        "2025_01_MIN_CHI",
+        "2025_02_WAS_GB",
+        "2025_02_CLE_BAL",
+        "2025_02_JAX_CIN",
+        "2025_02_NE_MIA",
+        "2025_02_BUF_NYJ",
+        "2025_02_SEA_PIT",
+        "2025_02_LA_TEN",
+        "2025_02_PHI_KC",
+        "2025_03_MIA_BUF",
+        "2025_03_ATL_CAR",
+        "2025_03_GB_CLE",
+        "2025_03_HOU_JAX",
+        "2025_03_PIT_NE",
+        "2025_03_LA_PHI",
+        "2025_03_NYJ_TB",
+        "2025_03_IND_TEN",
+        "2025_03_LV_WAS",
+        "2025_03_NO_SEA",
+        "2025_03_DAL_CHI",
+        "2025_03_ARI_SF",
+        "2025_03_KC_NYG",
+        "2025_03_DET_BAL",
+        "2025_04_MIN_PIT",
+        "2025_04_NO_BUF",
+        "2025_04_CAR_NE",
+        "2025_04_LAC_NYG",
+        "2025_04_PHI_TB",
+        "2025_04_JAX_SF",
+        "2025_04_BAL_KC",
+        "2025_04_NYJ_MIA",
+        "2025_04_CIN_DEN",
+        "2025_05_MIN_CLE",
+        "2025_05_HOU_BAL",
+        "2025_05_MIA_CAR",
+        "2025_05_DAL_NYJ",
+        "2025_05_DEN_PHI",
+        "2025_05_TB_SEA",
+        "2025_05_DET_CIN",
+        "2025_05_NE_BUF",
+        "2025_05_KC_JAX",
+        "2025_06_PHI_NYG",
+        "2025_06_DEN_NYJ",
+        "2025_06_LA_BAL",
+        "2025_06_DAL_CAR",
+        "2025_06_SEA_JAX",
+        "2025_06_LAC_MIA",
+        "2025_06_CLE_PIT",
+        "2025_06_CIN_GB",
+        "2025_06_SF_TB",
+        "2025_06_DET_KC",
+        "2025_06_CHI_WAS",
+        "2025_07_PIT_CIN",
+        "2025_07_LA_JAX",
+        "2025_07_NO_CHI",
+        "2025_07_MIA_CLE",
+        "2025_07_LV_KC",
+        "2025_07_CAR_NYJ",
+        "2025_07_NE_TEN",
+        "2025_07_NYG_DEN",
+        "2025_07_ATL_SF",
+        "2025_07_HOU_SEA",
+        "2025_08_CHI_BAL",
+        "2025_08_BUF_CAR",
+        "2025_08_NYJ_CIN",
+        "2025_08_CLE_NE",
+        "2025_08_NYG_PHI",
+        "2025_08_DAL_DEN",
+        "2025_08_GB_PIT",
+        "2025_08_WAS_KC",
+        "2025_09_BAL_MIA",
+        "2025_09_CHI_CIN",
+        "2025_09_CAR_GB",
+        "2025_09_ATL_NE",
+        "2025_09_SF_NYG",
+        "2025_09_IND_PIT",
+        "2025_09_LAC_TEN",
+        "2025_09_KC_BUF",
+        "2025_09_SEA_WAS",
+        "2025_10_LV_DEN",
+        "2025_10_NO_CAR",
+        "2025_10_NYG_CHI",
+        "2025_10_BUF_MIA",
+        "2025_10_CLE_NYJ",
+        "2025_10_NE_TB",
+        "2025_10_ARI_SEA",
+        "2025_10_LA_SF",
+        "2025_10_DET_WAS",
+        "2025_10_PHI_GB",
+        "2025_11_NYJ_NE",
+        "2025_11_WAS_MIA",
+        "2025_11_TB_BUF",
+        "2025_11_LAC_JAX",
+        "2025_11_GB_NYG",
+        "2025_11_CIN_PIT",
+        "2025_11_HOU_TEN",
+        "2025_11_BAL_CLE",
+        "2025_11_KC_DEN",
+        "2025_11_DET_PHI",
+        "2025_12_NYJ_BAL",
+        "2025_12_PIT_CHI",
+        "2025_12_NE_CIN",
+        "2025_12_MIN_GB",
+        "2025_12_IND_KC",
+        "2025_12_SEA_TEN",
+        "2025_12_CAR_SF",
+        "2025_13_CIN_BAL",
+        "2025_13_CHI_PHI",
+        "2025_13_LA_CAR",
+        "2025_13_SF_CLE",
+        "2025_13_NO_MIA",
+        "2025_13_ATL_NYJ",
+        "2025_13_ARI_TB",
+        "2025_13_JAX_TEN",
+        "2025_13_MIN_SEA",
+        "2025_13_BUF_PIT",
+        "2025_13_DEN_WAS",
+        "2025_13_NYG_NE",
+        "2025_14_PIT_BAL",
+        "2025_14_CIN_BUF",
+        "2025_14_TEN_CLE",
+        "2025_14_IND_JAX",
+        "2025_14_MIA_NYJ",
+        "2025_14_NO_TB",
+        "2025_14_CHI_GB",
+        "2025_14_HOU_KC",
+        "2025_15_ATL_TB",
+        "2025_15_CLE_CHI",
+        "2025_15_BAL_CIN",
+        "2025_15_NYJ_JAX",
+        "2025_15_LAC_KC",
+        "2025_15_BUF_NE",
+        "2025_15_WAS_NYG",
+        "2025_15_LV_PHI",
+        "2025_15_GB_DEN",
+        "2025_15_IND_SEA",
+        "2025_15_TEN_SF",
+        "2025_15_MIA_PIT",
+        "2025_16_LA_SEA",
+        "2025_16_PHI_WAS",
+        "2025_16_GB_CHI",
+        "2025_16_TB_CAR",
+        "2025_16_BUF_CLE",
+        "2025_16_CIN_MIA",
+        "2025_16_MIN_NYG",
+        "2025_16_KC_TEN",
+        "2025_16_JAX_DEN",
+        "2025_16_NE_BAL",
+        "2025_17_DAL_WAS",
+        "2025_17_DEN_KC",
+        "2025_17_BAL_GB",
+        "2025_17_SEA_CAR",
+        "2025_17_ARI_CIN",
+        "2025_17_PIT_CLE",
+        "2025_17_TB_MIA",
+        "2025_17_NE_NYJ",
+        "2025_17_NO_TEN",
+        "2025_17_PHI_BUF",
+        "2025_17_CHI_SF",
+        "2025_18_CAR_TB",
+        "2025_18_SEA_SF",
+        "2025_18_CLE_CIN",
+        "2025_18_TEN_JAX",
+        "2025_18_DAL_NYG",
+        "2025_18_NYJ_BUF",
+        "2025_18_DET_CHI",
+        "2025_18_LAC_DEN",
+        "2025_18_MIA_NE",
+        "2025_18_WAS_PHI",
+        "2025_18_BAL_PIT"
+      ]
     },
     "2026": {
-      "games": 180,
-      "injuryAvailable": 180,
+      "games": 193,
+      "injuryAvailable": 193,
       "injuryUnavailable": 0,
-      "restAvailable": 179,
+      "restAvailable": 192,
       "restUnavailable": 1,
-      "weatherAvailable": 122,
-      "weatherNeutral": 57,
-      "weatherUnavailable": 1,
-      "uncertaintyFlagged": 1,
-      "restUnavailableGames": [
-        "2026_11_MIN_SF"
-      ],
+      "weatherAvailable": 0,
+      "weatherNeutral": 60,
+      "weatherUnavailable": 133,
+      "uncertaintyFlagged": 133,
       "weatherUnavailableGames": [
+        "2026_01_NE_SEA",
+        "2026_01_CHI_CAR",
+        "2026_01_TB_CIN",
+        "2026_01_CLE_JAX",
+        "2026_01_ATL_PIT",
+        "2026_01_NYJ_TEN",
+        "2026_01_WAS_PHI",
+        "2026_01_DAL_NYG",
+        "2026_01_DEN_KC",
+        "2026_02_DET_BUF",
+        "2026_02_NO_BAL",
+        "2026_02_MIN_CHI",
+        "2026_02_PIT_NE",
+        "2026_02_GB_NYJ",
+        "2026_02_CLE_TB",
+        "2026_02_PHI_TEN",
+        "2026_02_JAX_DEN",
+        "2026_02_MIA_SF",
+        "2026_02_IND_KC",
+        "2026_03_ATL_GB",
+        "2026_03_LAC_BUF",
+        "2026_03_CAR_CLE",
+        "2026_03_HOU_IND",
+        "2026_03_NE_JAX",
+        "2026_03_KC_MIA",
+        "2026_03_TEN_NYG",
+        "2026_03_CIN_PIT",
+        "2026_03_SEA_WAS",
+        "2026_03_ARI_SF",
+        "2026_03_MIN_TB",
+        "2026_03_BAL_DAL",
+        "2026_03_LA_DEN",
+        "2026_03_PHI_CHI",
+        "2026_04_PIT_CLE",
+        "2026_04_IND_WAS",
+        "2026_04_TEN_BAL",
+        "2026_04_NE_BUF",
+        "2026_04_NYJ_CHI",
+        "2026_04_JAX_CIN",
+        "2026_04_ARI_NYG",
+        "2026_04_LA_PHI",
+        "2026_04_GB_TB",
+        "2026_04_LAC_SEA",
+        "2026_04_DEN_SF",
+        "2026_04_DET_CAR",
+        "2026_05_PHI_JAX",
+        "2026_05_CHI_GB",
+        "2026_05_CIN_MIA",
+        "2026_05_LV_NE",
+        "2026_05_CLE_NYJ",
+        "2026_05_IND_PIT",
+        "2026_05_HOU_TEN",
+        "2026_05_NYG_WAS",
+        "2026_05_SF_SEA",
+        "2026_05_BAL_ATL",
+        "2026_06_SEA_DEN",
+        "2026_06_HOU_JAX",
+        "2026_06_BAL_CLE",
+        "2026_06_TEN_IND",
+        "2026_06_NYJ_NE",
+        "2026_06_NO_NYG",
+        "2026_06_CAR_PHI",
+        "2026_06_PIT_TB",
+        "2026_06_LAC_KC",
+        "2026_06_DAL_GB",
+        "2026_06_WAS_SF",
+        "2026_07_NE_CHI",
+        "2026_07_SF_ATL",
+        "2026_07_CIN_BAL",
+        "2026_07_TB_CAR",
+        "2026_07_MIA_NYJ",
+        "2026_07_CLE_TEN",
+        "2026_07_KC_SEA",
+        "2026_07_DAL_PHI",
+        "2026_08_CAR_GB",
+        "2026_08_BAL_BUF",
+        "2026_08_TEN_CIN",
+        "2026_08_IND_JAX",
+        "2026_08_LV_NYJ",
+        "2026_08_CLE_PIT",
+        "2026_08_ATL_TB",
+        "2026_08_KC_DEN",
+        "2026_08_NE_MIA",
+        "2026_08_PHI_WAS",
+        "2026_08_CHI_SEA",
+        "2026_09_JAX_BAL",
+        "2026_09_DEN_CAR",
+        "2026_09_DAL_IND",
+        "2026_09_NYJ_KC",
+        "2026_09_DET_MIA",
+        "2026_09_NYG_PHI",
+        "2026_09_LA_WAS",
+        "2026_09_GB_NE",
+        "2026_09_ARI_SEA",
+        "2026_09_LV_SF",
+        "2026_09_TB_CHI",
+        "2026_10_WAS_NYG",
+        "2026_10_HOU_CLE",
+        "2026_10_MIN_GB",
+        "2026_10_BUF_NYJ",
+        "2026_10_JAX_TEN",
+        "2026_10_LA_ARI",
+        "2026_10_PIT_CIN",
+        "2026_10_LAC_BAL",
+        "2026_11_IND_HOU",
+        "2026_11_MIA_BUF",
+        "2026_11_BAL_CAR",
+        "2026_11_NO_CHI",
+        "2026_11_ARI_KC",
+        "2026_11_PIT_PHI",
+        "2026_11_LV_DEN",
+        "2026_11_JAX_NYG",
+        "2026_11_MIN_SF",
+        "2026_11_CIN_WAS",
+        "2026_12_KC_BUF",
+        "2026_12_DEN_PIT",
+        "2026_12_NO_CIN",
+        "2026_12_TEN_JAX",
+        "2026_12_NYJ_MIA",
+        "2026_12_WAS_ARI",
+        "2026_12_SEA_SF",
+        "2026_12_LV_CLE",
+        "2026_12_CAR_TB",
+        "2026_13_JAX_CHI",
+        "2026_13_CIN_CLE",
+        "2026_13_SF_NYG",
+        "2026_13_LAC_TB",
+        "2026_13_WAS_TEN",
+        "2026_13_PHI_ARI",
+        "2026_13_MIA_DEN",
+        "2026_13_BUF_NE",
+        "2026_13_HOU_PIT",
+        "2026_13_DAL_SEA"
+      ],
+      "restUnavailableGames": [
         "2026_11_MIN_SF"
       ]
     }
   },
   "latestSlate": [
     {
-      "gameId": "2026_13_DET_ATL",
-      "home": "ATL",
-      "away": "DET",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.705,
-        "awayPoints": 0.040600000000000004,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 10.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": -0.09034666666666738,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_JAX_CHI",
-      "home": "CHI",
-      "away": "JAX",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.626,
-        "awayPoints": 3.076125,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 10.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": -0.3986266666666666,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_CIN_CLE",
-      "home": "CLE",
-      "away": "CIN",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.1925,
-        "awayPoints": 0.0,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": 0.18777333333333293,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_GB_NO",
-      "home": "NO",
-      "away": "GB",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.0,
-        "awayPoints": 0.0,
-        "homeQbOut": 1,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 11.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": -0.13459999999999941,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "neutral",
-        "missing": [],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "dome",
-        "note": "Dome or closed roof. Weather is neutral."
-      },
-      "uncertainty": {
-        "flag": false,
-        "sigma": 13.0,
-        "missing": [],
-        "servedChanceChanged": false
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_SF_NYG",
-      "home": "NYG",
-      "away": "SF",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.578375,
-        "awayPoints": 0.0,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": 3.19302,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_LAC_TB",
-      "home": "TB",
-      "away": "LAC",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.0,
-        "awayPoints": 1.29675,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 6.0,
-          "shortWeek": true,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": 2.3890466666666668,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_WAS_TEN",
-      "home": "TEN",
-      "away": "WAS",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 1.9825,
-        "awayPoints": 0.9824999999999999,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": -0.6604533333333327,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_PHI_ARI",
-      "home": "ARI",
-      "away": "PHI",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.30333333333333334,
-        "awayPoints": 0.701125,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 10.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": -2.473006666666667,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_MIA_DEN",
-      "home": "DEN",
-      "away": "MIA",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.0,
-        "awayPoints": 1.6020000000000003,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 9.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "travelZones": -1.65208,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_CAR_MIN",
-      "home": "MIN",
-      "away": "CAR",
-      "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.0,
-        "awayPoints": 0.0,
-        "homeQbOut": 0,
-        "awayQbOut": 0
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 6.0,
-          "shortWeek": true,
-          "bye": false
-        },
-        "travelZones": -0.8269933333333331,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "neutral",
-        "missing": [],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "dome",
-        "note": "Dome or closed roof. Weather is neutral."
-      },
-      "uncertainty": {
-        "flag": false,
-        "sigma": 13.0,
-        "missing": [],
-        "servedChanceChanged": false
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
-      "gameId": "2026_13_BUF_NE",
+      "gameId": "2026_14_MIN_NE",
       "home": "NE",
-      "away": "BUF",
+      "away": "MIN",
       "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.0,
-        "awayPoints": 0.0,
-        "homeQbOut": 0,
-        "awayQbOut": 0
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
       },
       "rest": {
         "status": "available",
         "missing": [],
         "home": {
           "status": "available",
-          "days": 7.0,
-          "shortWeek": false,
+          "days": 4.0,
+          "shortWeek": true,
           "bye": false
         },
         "away": {
           "status": "available",
-          "days": 10.0,
-          "shortWeek": false,
+          "days": 4.0,
+          "shortWeek": true,
           "bye": false
         },
-        "travelZones": 0.5015133333333334,
+        "travelZones": 1.4662266666666663,
         "travelStatus": "available"
       },
       "weather": {
@@ -1884,6 +1614,7 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
+          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -1892,23 +1623,419 @@
       "comparison": "A comparison, not a pick."
     },
     {
-      "gameId": "2026_13_HOU_PIT",
-      "home": "PIT",
+      "gameId": "2026_14_TB_BAL",
+      "home": "BAL",
+      "away": "TB",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 14.0,
+          "shortWeek": false,
+          "bye": true
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 0.39204000000000006,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_NO_CAR",
+      "home": "CAR",
+      "away": "NO",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 0.6152266666666663,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_ATL_CLE",
+      "home": "CLE",
+      "away": "ATL",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 0.1800866666666669,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_TEN_DET",
+      "home": "DET",
+      "away": "TEN",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 0.2483800000000002,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "neutral",
+        "missing": [],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "dome",
+        "note": "Dome or closed roof. Weather is neutral."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_CHI_MIA",
+      "home": "MIA",
+      "away": "CHI",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 0.4918533333333329,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_DEN_NYJ",
+      "home": "NYJ",
+      "away": "DEN",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 14.0,
+          "shortWeek": false,
+          "bye": true
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 2.06304,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_IND_PHI",
+      "home": "PHI",
+      "away": "IND",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 14.0,
+          "shortWeek": false,
+          "bye": true
+        },
+        "travelZones": 0.7330933333333329,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_HOU_WAS",
+      "home": "WAS",
       "away": "HOU",
       "injury": {
-        "status": "available",
-        "missing": [],
-        "homePoints": 0.0,
-        "awayPoints": 0.53125,
-        "homeQbOut": 0,
-        "awayQbOut": 0
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
       },
       "rest": {
         "status": "available",
         "missing": [],
         "home": {
           "status": "available",
-          "days": 9.0,
+          "days": 7.0,
           "shortWeek": false,
           "bye": false
         },
@@ -1918,7 +2045,7 @@
           "shortWeek": false,
           "bye": false
         },
-        "travelZones": 1.026326666666667,
+        "travelZones": 1.2364133333333334,
         "travelStatus": "available"
       },
       "weather": {
@@ -1938,6 +2065,7 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
+          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -1946,16 +2074,298 @@
       "comparison": "A comparison, not a pick."
     },
     {
-      "gameId": "2026_13_DAL_SEA",
-      "home": "SEA",
-      "away": "DAL",
+      "gameId": "2026_14_LAC_LV",
+      "home": "LV",
+      "away": "LAC",
       "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
         "status": "available",
         "missing": [],
-        "homePoints": 0.0,
-        "awayPoints": 0.0,
-        "homeQbOut": 0,
-        "awayQbOut": 0
+        "home": {
+          "status": "available",
+          "days": 14.0,
+          "shortWeek": false,
+          "bye": true
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 0.21037999999999973,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "neutral",
+        "missing": [],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "dome",
+        "note": "Dome or closed roof. Weather is neutral."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_KC_CIN",
+      "home": "CIN",
+      "away": "KC",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 10.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": 0.6645200000000008,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_NYG_SEA",
+      "home": "SEA",
+      "away": "NYG",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 6.0,
+          "shortWeek": true,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": -3.2171399999999997,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_LA_SF",
+      "home": "SF",
+      "away": "LAR",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 10.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": -0.24205333333333384,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_BUF_GB",
+      "home": "GB",
+      "away": "BUF",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
+      },
+      "rest": {
+        "status": "available",
+        "missing": [],
+        "home": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "away": {
+          "status": "available",
+          "days": 7.0,
+          "shortWeek": false,
+          "bye": false
+        },
+        "travelZones": -0.6183466666666665,
+        "travelStatus": "available"
+      },
+      "weather": {
+        "status": "unavailable",
+        "missing": [
+          "wind",
+          "temperature",
+          "precipitation"
+        ],
+        "windMph": null,
+        "tempF": null,
+        "precipMm": null,
+        "source": "unavailable",
+        "note": "Pre-kickoff forecast is incomplete."
+      },
+      "uncertainty": {
+        "flag": true,
+        "sigma": 14.95,
+        "missing": [
+          "injury",
+          "weather"
+        ],
+        "servedChanceChanged": false,
+        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+      },
+      "comparison": "A comparison, not a pick."
+    },
+    {
+      "gameId": "2026_14_PIT_JAX",
+      "home": "JAX",
+      "away": "PIT",
+      "injury": {
+        "status": "unavailable",
+        "missing": [
+          "injuryReport"
+        ],
+        "homePoints": null,
+        "awayPoints": null,
+        "homeQbOut": null,
+        "awayQbOut": null
       },
       "rest": {
         "status": "available",
@@ -1968,11 +2378,11 @@
         },
         "away": {
           "status": "available",
-          "days": 11.0,
+          "days": 8.0,
           "shortWeek": false,
           "bye": false
         },
-        "travelZones": -1.6824733333333333,
+        "travelZones": -0.10809999999999984,
         "travelStatus": "available"
       },
       "weather": {
@@ -1992,6 +2402,7 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
+          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2000,7 +2411,7 @@
       "comparison": "A comparison, not a pick."
     }
   ],
-  "plainLanguage": "This is a comparison, not a pick.\nA feature is promoted only when its Brier score and its log loss are both lower than the closing price in 2025 and in 2026.\nClosing-line value is unavailable, so nothing is a betting signal.\nPromoted against the closing chance: travel_zones. That weight is not added on top of Coach's Line, so the card number is unchanged.\nqb_epa_diff is rejected. 2025: win n=270 Brier 0.21633 against 0.21286, log loss 0.61948 against 0.61109; cover n=270 Brier 0.25009 against 0.24959, log loss 0.69332 against 0.69232. 2026: win n=177 Brier 0.21226 against 0.2121, log loss 0.61293 against 0.61291; cover n=171 Brier 0.25032 against 0.24997, log loss 0.69378 against 0.69308.\nqb_anya_diff is rejected. 2025: win n=270 Brier 0.21627 against 0.21286, log loss 0.61956 against 0.61109; cover n=270 Brier 0.25015 against 0.24959, log loss 0.69345 against 0.69232. 2026: win n=177 Brier 0.21261 against 0.2121, log loss 0.61385 against 0.61291; cover n=171 Brier 0.25009 against 0.24997, log loss 0.69333 against 0.69308.\nqb_success_diff is rejected. 2025: win n=270 Brier 0.21696 against 0.21286, log loss 0.6208 against 0.61109; cover n=270 Brier 0.2502 against 0.24959, log loss 0.69355 against 0.69232. 2026: win n=177 Brier 0.21239 against 0.2121, log loss 0.61313 against 0.61291; cover n=171 Brier 0.25021 against 0.24997, log loss 0.69357 against 0.69308.\nrush_success_diff is rejected. 2025: win n=271 Brier 0.21256 against 0.21214, log loss 0.61032 against 0.60938; cover n=271 Brier 0.24961 against 0.24959, log loss 0.69238 against 0.69232. 2026: win n=179 Brier 0.21014 against 0.21078, log loss 0.60866 against 0.61005; cover n=173 Brier 0.25001 against 0.24982, log loss 0.69317 against 0.69279.\nrecv_ypt_diff is rejected. 2025: win n=271 Brier 0.21193 against 0.21214, log loss 0.60862 against 0.60938; cover n=271 Brier 0.25061 against 0.24959, log loss 0.69438 against 0.69232. 2026: win n=179 Brier 0.20957 against 0.21078, log loss 0.60741 against 0.61005; cover n=173 Brier 0.25074 against 0.24982, log loss 0.69462 against 0.69279.\nrecv_target_share_diff is rejected. 2025: win n=271 Brier 0.2119 against 0.21214, log loss 0.60869 against 0.60938; cover n=271 Brier 0.24999 against 0.24959, log loss 0.69313 against 0.69232. 2026: win n=179 Brier 0.211 against 0.21078, log loss 0.61082 against 0.61005; cover n=173 Brier 0.24995 against 0.24982, log loss 0.69305 against 0.69279.\ninjury_points_diff is rejected. 2025: win n=271 Brier 0.21182 against 0.21214, log loss 0.60846 against 0.60938; cover n=271 Brier 0.24983 against 0.24959, log loss 0.6928 against 0.69232. 2026: win n=179 Brier 0.20963 against 0.21078, log loss 0.60704 against 0.61005; cover n=173 Brier 0.25006 against 0.24982, log loss 0.69327 against 0.69279.\nqb_out_diff is rejected. 2025: win n=271 Brier 0.21477 against 0.21214, log loss 0.61524 against 0.60938; cover n=271 Brier 0.25012 against 0.24959, log loss 0.69338 against 0.69232. 2026: win n=179 Brier 0.21145 against 0.21078, log loss 0.61179 against 0.61005; cover n=173 Brier 0.25 against 0.24982, log loss 0.69314 against 0.69279.\nrest_days_diff is rejected. 2025: win n=271 Brier 0.21277 against 0.21214, log loss 0.61076 against 0.60938; cover n=271 Brier 0.24991 against 0.24959, log loss 0.69297 against 0.69232. 2026: win n=179 Brier 0.20991 against 0.21078, log loss 0.60792 against 0.61005; cover n=173 Brier 0.25 against 0.24982, log loss 0.69315 against 0.69279.\nshort_week_diff is rejected. 2025: win n=271 Brier 0.21223 against 0.21214, log loss 0.60969 against 0.60938; cover n=271 Brier 0.24981 against 0.24959, log loss 0.69277 against 0.69232. 2026: win n=179 Brier 0.21104 against 0.21078, log loss 0.61068 against 0.61005; cover n=173 Brier 0.24988 against 0.24982, log loss 0.69291 against 0.69279.\nbye_diff is rejected. 2025: win n=271 Brier 0.21278 against 0.21214, log loss 0.61077 against 0.60938; cover n=271 Brier 0.25017 against 0.24959, log loss 0.6935 against 0.69232. 2026: win n=179 Brier 0.21013 against 0.21078, log loss 0.60849 against 0.61005; cover n=173 Brier 0.25038 against 0.24982, log loss 0.69391 against 0.69279.\ntravel_zones is promoted. 2025: win n=271 Brier 0.21208 against 0.21214, log loss 0.60923 against 0.60938; cover n=271 Brier 0.24925 against 0.24959, log loss 0.69164 against 0.69232. 2026: win n=178 Brier 0.21091 against 0.21125, log loss 0.61053 against 0.61101; cover n=172 Brier 0.24871 against 0.24974, log loss 0.6905 against 0.69262.\nweather_wind is rejected. 2025: win n=180 Brier 0.20942 against 0.20888, log loss 0.60312 against 0.60192; total n=180 Brier 0.25122 against 0.25012, log loss 0.69564 against 0.69339. 2026: win n=121 Brier 0.20493 against 0.2053, log loss 0.59215 against 0.59299; total n=122 Brier 0.2462 against 0.25025, log loss 0.68548 against 0.69364.\nweather_temp is rejected. 2025: win n=180 Brier 0.2113 against 0.20888, log loss 0.60834 against 0.60192; total n=180 Brier 0.25193 against 0.25012, log loss 0.69701 against 0.69339. 2026: win n=121 Brier 0.20577 against 0.2053, log loss 0.59439 against 0.59299; total n=122 Brier 0.25054 against 0.25025, log loss 0.69422 against 0.69364.\nweather_precip is rejected. 2025: win n=180 Brier 0.21044 against 0.20888, log loss 0.60561 against 0.60192; total n=180 Brier 0.25323 against 0.25012, log loss 0.70109 against 0.69339. 2026: win n=121 Brier 0.20612 against 0.2053, log loss 0.5954 against 0.59299; total n=122 Brier 0.24977 against 0.25025, log loss 0.6927 against 0.69364.\nrush_yac_diff is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_diff is rejected. 2025 unavailable. 2026 unavailable.\nqb_epa_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_anya_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrush_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrecv_ypt_prop is rejected. 2025: prop unavailable. 2026: prop n=193 Brier 0.25023 against 0.25009, log loss 0.69361 against 0.69332.\nrecv_target_share_prop is rejected. 2025: prop unavailable. 2026: prop n=189 Brier 0.24952 against 0.24993, log loss 0.6922 against 0.693.\nrush_yac_prop is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_prop is rejected. 2025 unavailable. 2026 unavailable.\n2025 required inputs: 272 played games, injury available 272, injury unavailable 0, rest available 272, rest unavailable 0, weather available 180, weather neutral 92, weather unavailable 0, uncertainty flagged 0.\n2026 required inputs: 180 played games, injury available 180, injury unavailable 0, rest available 179, rest unavailable 1, weather available 122, weather neutral 57, weather unavailable 1, uncertainty flagged 1. rest unavailable 2026_11_MIN_SF; weather unavailable 2026_11_MIN_SF.",
+  "plainLanguage": "This is a comparison, not a pick.\nA feature is promoted only when its Brier score and its log loss are both lower than the closing price in 2025 and in 2026.\nClosing-line value is unavailable, so nothing is a betting signal.\nPromoted against the closing chance: travel_zones. That weight is not added on top of Coach's Line, so the card number is unchanged.\nqb_epa_diff is rejected. 2025: win n=270 Brier 0.21633 against 0.21286, log loss 0.61948 against 0.61109; cover n=270 Brier 0.25009 against 0.24959, log loss 0.69332 against 0.69232. 2026: win n=190 Brier 0.21371 against 0.21315, log loss 0.61617 against 0.61508; cover n=184 Brier 0.24978 against 0.24946, log loss 0.6927 against 0.69206.\nqb_anya_diff is rejected. 2025: win n=270 Brier 0.21627 against 0.21286, log loss 0.61956 against 0.61109; cover n=270 Brier 0.25015 against 0.24959, log loss 0.69345 against 0.69232. 2026: win n=190 Brier 0.2139 against 0.21315, log loss 0.61666 against 0.61508; cover n=184 Brier 0.24955 against 0.24946, log loss 0.69224 against 0.69206.\nqb_success_diff is rejected. 2025: win n=270 Brier 0.21696 against 0.21286, log loss 0.6208 against 0.61109; cover n=270 Brier 0.2502 against 0.24959, log loss 0.69355 against 0.69232. 2026: win n=190 Brier 0.21389 against 0.21315, log loss 0.61654 against 0.61508; cover n=184 Brier 0.24972 against 0.24946, log loss 0.69258 against 0.69206.\nrush_success_diff is rejected. 2025: win n=271 Brier 0.21256 against 0.21214, log loss 0.61032 against 0.60938; cover n=271 Brier 0.24961 against 0.24959, log loss 0.69238 against 0.69232. 2026: win n=192 Brier 0.21131 against 0.2119, log loss 0.61119 against 0.61239; cover n=186 Brier 0.24951 against 0.24933, log loss 0.69216 against 0.6918.\nrecv_ypt_diff is rejected. 2025: win n=271 Brier 0.21193 against 0.21214, log loss 0.60862 against 0.60938; cover n=271 Brier 0.25061 against 0.24959, log loss 0.69438 against 0.69232. 2026: win n=192 Brier 0.21079 against 0.2119, log loss 0.60987 against 0.61239; cover n=186 Brier 0.25026 against 0.24933, log loss 0.69367 against 0.6918.\nrecv_target_share_diff is rejected. 2025: win n=271 Brier 0.2119 against 0.21214, log loss 0.60869 against 0.60938; cover n=271 Brier 0.24999 against 0.24959, log loss 0.69313 against 0.69232. 2026: win n=192 Brier 0.21202 against 0.2119, log loss 0.61283 against 0.61239; cover n=186 Brier 0.24948 against 0.24933, log loss 0.69211 against 0.6918.\ninjury_points_diff is rejected. 2025: win n=271 Brier 0.21182 against 0.21214, log loss 0.60846 against 0.60938; cover n=271 Brier 0.24983 against 0.24959, log loss 0.6928 against 0.69232. 2026: win n=192 Brier 0.2107 against 0.2119, log loss 0.60923 against 0.61239; cover n=186 Brier 0.24942 against 0.24933, log loss 0.69198 against 0.6918.\nqb_out_diff is rejected. 2025: win n=271 Brier 0.21477 against 0.21214, log loss 0.61524 against 0.60938; cover n=271 Brier 0.25012 against 0.24959, log loss 0.69338 against 0.69232. 2026: win n=192 Brier 0.21248 against 0.2119, log loss 0.61389 against 0.61239; cover n=186 Brier 0.24953 against 0.24933, log loss 0.69221 against 0.6918.\nrest_days_diff is rejected. 2025: win n=271 Brier 0.21277 against 0.21214, log loss 0.61076 against 0.60938; cover n=271 Brier 0.24991 against 0.24959, log loss 0.69297 against 0.69232. 2026: win n=192 Brier 0.21113 against 0.2119, log loss 0.61058 against 0.61239; cover n=186 Brier 0.24945 against 0.24933, log loss 0.69204 against 0.6918.\nshort_week_diff is rejected. 2025: win n=271 Brier 0.21223 against 0.21214, log loss 0.60969 against 0.60938; cover n=271 Brier 0.24981 against 0.24959, log loss 0.69277 against 0.69232. 2026: win n=192 Brier 0.21215 against 0.2119, log loss 0.61297 against 0.61239; cover n=186 Brier 0.24938 against 0.24933, log loss 0.69191 against 0.6918.\nbye_diff is rejected. 2025: win n=271 Brier 0.21278 against 0.21214, log loss 0.61077 against 0.60938; cover n=271 Brier 0.25017 against 0.24959, log loss 0.6935 against 0.69232. 2026: win n=192 Brier 0.21131 against 0.2119, log loss 0.61097 against 0.61239; cover n=186 Brier 0.24984 against 0.24933, log loss 0.69283 against 0.6918.\ntravel_zones is promoted. 2025: win n=271 Brier 0.21208 against 0.21214, log loss 0.60923 against 0.60938; cover n=271 Brier 0.24925 against 0.24959, log loss 0.69164 against 0.69232. 2026: win n=191 Brier 0.21186 against 0.21235, log loss 0.61245 against 0.61329; cover n=185 Brier 0.24786 against 0.24925, log loss 0.6888 against 0.69164.\nweather_wind is rejected. 2025: win unavailable; total unavailable. 2026: win unavailable; total unavailable.\nweather_temp is rejected. 2025: win unavailable; total unavailable. 2026: win unavailable; total unavailable.\nweather_precip is rejected. 2025: win unavailable; total unavailable. 2026: win unavailable; total unavailable.\nrush_yac_diff is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_diff is rejected. 2025 unavailable. 2026 unavailable.\nqb_epa_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_anya_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrush_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrecv_ypt_prop is rejected. 2025: prop unavailable. 2026: prop n=193 Brier 0.25023 against 0.25009, log loss 0.69361 against 0.69332.\nrecv_target_share_prop is rejected. 2025: prop unavailable. 2026: prop n=189 Brier 0.24952 against 0.24993, log loss 0.6922 against 0.693.\nrush_yac_prop is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_prop is rejected. 2025 unavailable. 2026 unavailable.\n2025 required inputs: 272 played games, injury available 272, injury unavailable 0, rest available 272, rest unavailable 0, weather available 0, weather neutral 92, weather unavailable 180, uncertainty flagged 180. weather unavailable 2025_01_DAL_PHI, 2025_01_CIN_CLE, 2025_01_CAR_JAX, 2025_01_LV_NE, 2025_01_PIT_NYJ, 2025_01_NYG_WAS, 2025_01_TEN_DEN, 2025_01_SF_SEA, 2025_01_DET_GB, 2025_01_BAL_BUF, 2025_01_MIN_CHI, 2025_02_WAS_GB, 2025_02_CLE_BAL, 2025_02_JAX_CIN, 2025_02_NE_MIA, 2025_02_BUF_NYJ, 2025_02_SEA_PIT, 2025_02_LA_TEN, 2025_02_PHI_KC, 2025_03_MIA_BUF, 2025_03_ATL_CAR, 2025_03_GB_CLE, 2025_03_HOU_JAX, 2025_03_PIT_NE, 2025_03_LA_PHI, 2025_03_NYJ_TB, 2025_03_IND_TEN, 2025_03_LV_WAS, 2025_03_NO_SEA, 2025_03_DAL_CHI, 2025_03_ARI_SF, 2025_03_KC_NYG, 2025_03_DET_BAL, 2025_04_MIN_PIT, 2025_04_NO_BUF, 2025_04_CAR_NE, 2025_04_LAC_NYG, 2025_04_PHI_TB, 2025_04_JAX_SF, 2025_04_BAL_KC, 2025_04_NYJ_MIA, 2025_04_CIN_DEN, 2025_05_MIN_CLE, 2025_05_HOU_BAL, 2025_05_MIA_CAR, 2025_05_DAL_NYJ, 2025_05_DEN_PHI, 2025_05_TB_SEA, 2025_05_DET_CIN, 2025_05_NE_BUF, 2025_05_KC_JAX, 2025_06_PHI_NYG, 2025_06_DEN_NYJ, 2025_06_LA_BAL, 2025_06_DAL_CAR, 2025_06_SEA_JAX, 2025_06_LAC_MIA, 2025_06_CLE_PIT, 2025_06_CIN_GB, 2025_06_SF_TB, 2025_06_DET_KC, 2025_06_CHI_WAS, 2025_07_PIT_CIN, 2025_07_LA_JAX, 2025_07_NO_CHI, 2025_07_MIA_CLE, 2025_07_LV_KC, 2025_07_CAR_NYJ, 2025_07_NE_TEN, 2025_07_NYG_DEN, 2025_07_ATL_SF, 2025_07_HOU_SEA, 2025_08_CHI_BAL, 2025_08_BUF_CAR, 2025_08_NYJ_CIN, 2025_08_CLE_NE, 2025_08_NYG_PHI, 2025_08_DAL_DEN, 2025_08_GB_PIT, 2025_08_WAS_KC, 2025_09_BAL_MIA, 2025_09_CHI_CIN, 2025_09_CAR_GB, 2025_09_ATL_NE, 2025_09_SF_NYG, 2025_09_IND_PIT, 2025_09_LAC_TEN, 2025_09_KC_BUF, 2025_09_SEA_WAS, 2025_10_LV_DEN, 2025_10_NO_CAR, 2025_10_NYG_CHI, 2025_10_BUF_MIA, 2025_10_CLE_NYJ, 2025_10_NE_TB, 2025_10_ARI_SEA, 2025_10_LA_SF, 2025_10_DET_WAS, 2025_10_PHI_GB, 2025_11_NYJ_NE, 2025_11_WAS_MIA, 2025_11_TB_BUF, 2025_11_LAC_JAX, 2025_11_GB_NYG, 2025_11_CIN_PIT, 2025_11_HOU_TEN, 2025_11_BAL_CLE, 2025_11_KC_DEN, 2025_11_DET_PHI, 2025_12_NYJ_BAL, 2025_12_PIT_CHI, 2025_12_NE_CIN, 2025_12_MIN_GB, 2025_12_IND_KC, 2025_12_SEA_TEN, 2025_12_CAR_SF, 2025_13_CIN_BAL, 2025_13_CHI_PHI, 2025_13_LA_CAR, 2025_13_SF_CLE, 2025_13_NO_MIA, 2025_13_ATL_NYJ, 2025_13_ARI_TB, 2025_13_JAX_TEN, 2025_13_MIN_SEA, 2025_13_BUF_PIT, 2025_13_DEN_WAS, 2025_13_NYG_NE, 2025_14_PIT_BAL, 2025_14_CIN_BUF, 2025_14_TEN_CLE, 2025_14_IND_JAX, 2025_14_MIA_NYJ, 2025_14_NO_TB, 2025_14_CHI_GB, 2025_14_HOU_KC, 2025_15_ATL_TB, 2025_15_CLE_CHI, 2025_15_BAL_CIN, 2025_15_NYJ_JAX, 2025_15_LAC_KC, 2025_15_BUF_NE, 2025_15_WAS_NYG, 2025_15_LV_PHI, 2025_15_GB_DEN, 2025_15_IND_SEA, 2025_15_TEN_SF, 2025_15_MIA_PIT, 2025_16_LA_SEA, 2025_16_PHI_WAS, 2025_16_GB_CHI, 2025_16_TB_CAR, 2025_16_BUF_CLE, 2025_16_CIN_MIA, 2025_16_MIN_NYG, 2025_16_KC_TEN, 2025_16_JAX_DEN, 2025_16_NE_BAL, 2025_17_DAL_WAS, 2025_17_DEN_KC, 2025_17_BAL_GB, 2025_17_SEA_CAR, 2025_17_ARI_CIN, 2025_17_PIT_CLE, 2025_17_TB_MIA, 2025_17_NE_NYJ, 2025_17_NO_TEN, 2025_17_PHI_BUF, 2025_17_CHI_SF, 2025_18_CAR_TB, 2025_18_SEA_SF, 2025_18_CLE_CIN, 2025_18_TEN_JAX, 2025_18_DAL_NYG, 2025_18_NYJ_BUF, 2025_18_DET_CHI, 2025_18_LAC_DEN, 2025_18_MIA_NE, 2025_18_WAS_PHI, 2025_18_BAL_PIT.\n2026 required inputs: 193 played games, injury available 193, injury unavailable 0, rest available 192, rest unavailable 1, weather available 0, weather neutral 60, weather unavailable 133, uncertainty flagged 133. rest unavailable 2026_11_MIN_SF; weather unavailable 2026_01_NE_SEA, 2026_01_CHI_CAR, 2026_01_TB_CIN, 2026_01_CLE_JAX, 2026_01_ATL_PIT, 2026_01_NYJ_TEN, 2026_01_WAS_PHI, 2026_01_DAL_NYG, 2026_01_DEN_KC, 2026_02_DET_BUF, 2026_02_NO_BAL, 2026_02_MIN_CHI, 2026_02_PIT_NE, 2026_02_GB_NYJ, 2026_02_CLE_TB, 2026_02_PHI_TEN, 2026_02_JAX_DEN, 2026_02_MIA_SF, 2026_02_IND_KC, 2026_03_ATL_GB, 2026_03_LAC_BUF, 2026_03_CAR_CLE, 2026_03_HOU_IND, 2026_03_NE_JAX, 2026_03_KC_MIA, 2026_03_TEN_NYG, 2026_03_CIN_PIT, 2026_03_SEA_WAS, 2026_03_ARI_SF, 2026_03_MIN_TB, 2026_03_BAL_DAL, 2026_03_LA_DEN, 2026_03_PHI_CHI, 2026_04_PIT_CLE, 2026_04_IND_WAS, 2026_04_TEN_BAL, 2026_04_NE_BUF, 2026_04_NYJ_CHI, 2026_04_JAX_CIN, 2026_04_ARI_NYG, 2026_04_LA_PHI, 2026_04_GB_TB, 2026_04_LAC_SEA, 2026_04_DEN_SF, 2026_04_DET_CAR, 2026_05_PHI_JAX, 2026_05_CHI_GB, 2026_05_CIN_MIA, 2026_05_LV_NE, 2026_05_CLE_NYJ, 2026_05_IND_PIT, 2026_05_HOU_TEN, 2026_05_NYG_WAS, 2026_05_SF_SEA, 2026_05_BAL_ATL, 2026_06_SEA_DEN, 2026_06_HOU_JAX, 2026_06_BAL_CLE, 2026_06_TEN_IND, 2026_06_NYJ_NE, 2026_06_NO_NYG, 2026_06_CAR_PHI, 2026_06_PIT_TB, 2026_06_LAC_KC, 2026_06_DAL_GB, 2026_06_WAS_SF, 2026_07_NE_CHI, 2026_07_SF_ATL, 2026_07_CIN_BAL, 2026_07_TB_CAR, 2026_07_MIA_NYJ, 2026_07_CLE_TEN, 2026_07_KC_SEA, 2026_07_DAL_PHI, 2026_08_CAR_GB, 2026_08_BAL_BUF, 2026_08_TEN_CIN, 2026_08_IND_JAX, 2026_08_LV_NYJ, 2026_08_CLE_PIT, 2026_08_ATL_TB, 2026_08_KC_DEN, 2026_08_NE_MIA, 2026_08_PHI_WAS, 2026_08_CHI_SEA, 2026_09_JAX_BAL, 2026_09_DEN_CAR, 2026_09_DAL_IND, 2026_09_NYJ_KC, 2026_09_DET_MIA, 2026_09_NYG_PHI, 2026_09_LA_WAS, 2026_09_GB_NE, 2026_09_ARI_SEA, 2026_09_LV_SF, 2026_09_TB_CHI, 2026_10_WAS_NYG, 2026_10_HOU_CLE, 2026_10_MIN_GB, 2026_10_BUF_NYJ, 2026_10_JAX_TEN, 2026_10_LA_ARI, 2026_10_PIT_CIN, 2026_10_LAC_BAL, 2026_11_IND_HOU, 2026_11_MIA_BUF, 2026_11_BAL_CAR, 2026_11_NO_CHI, 2026_11_ARI_KC, 2026_11_PIT_PHI, 2026_11_LV_DEN, 2026_11_JAX_NYG, 2026_11_MIN_SF, 2026_11_CIN_WAS, 2026_12_KC_BUF, 2026_12_DEN_PIT, 2026_12_NO_CIN, 2026_12_TEN_JAX, 2026_12_NYJ_MIA, 2026_12_WAS_ARI, 2026_12_SEA_SF, 2026_12_LV_CLE, 2026_12_CAR_TB, 2026_13_JAX_CHI, 2026_13_CIN_CLE, 2026_13_SF_NYG, 2026_13_LAC_TB, 2026_13_WAS_TEN, 2026_13_PHI_ARI, 2026_13_MIA_DEN, 2026_13_BUF_NE, 2026_13_HOU_PIT, 2026_13_DAL_SEA.",
   "signalsPlainLanguage": "prop-pricing is rejected: 0 scored comparisons.",
   "research": {
     "marketAnchor": {
