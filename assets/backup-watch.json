@@ -4642,7 +4642,7 @@
    "actual": 2
   }
  ],
- "checkedAt": "2026-12-09T04:22:51.179707Z",
+ "checkedAt": "2026-12-09T18:15:56.865508Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -4656,8 +4656,8 @@
    "out": [
     {
      "player": "Michael Penix Jr.",
-     "status": "Out",
-     "reportedAt": "2026-12-07T17:50Z",
+     "status": "Injured Reserve",
+     "reportedAt": "2026-12-09T16:40Z",
      "rating": 54
     }
    ],
@@ -4669,6 +4669,29 @@
     "player_pass_yds": 330.4,
     "player_pass_attempts": 49.7,
     "player_pass_completions": 31.7
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "HOU",
+   "group": "RB",
+   "out": [
+    {
+     "player": "David Montgomery",
+     "status": "Injured Reserve",
+     "reportedAt": "2026-12-09T16:55Z",
+     "rating": 68
+    }
+   ],
+   "backup": "Woody Marks",
+   "backupId": "00-0040583",
+   "backupRating": 75,
+   "backupRecentSnaps": 0.47,
+   "projection": {
+    "player_rush_yds": 70.2,
+    "player_reception_yds": 28.4,
+    "player_receptions": 3.6
    },
    "prices": [],
    "eventId": null

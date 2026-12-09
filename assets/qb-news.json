@@ -350,7 +350,7 @@
    "group": "RB",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-07T19:39Z",
+   "reportedAt": "2026-12-09T16:34Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -370,7 +370,17 @@
    "group": "RB",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-07T18:04Z",
+   "reportedAt": "2026-12-09T17:42Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.31
+  },
+  {
+   "team": "CLE",
+   "player": "Quinshon Judkins",
+   "group": "RB",
+   "rating": 86,
+   "status": "Questionable",
+   "reportedAt": "2026-12-09T17:17Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -383,6 +393,16 @@
    "reportedAt": "2026-12-08T12:17Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
+  },
+  {
+   "team": "HOU",
+   "player": "Aireontae Ersery",
+   "group": "OL",
+   "rating": 64,
+   "status": "Doubtful",
+   "reportedAt": "2026-12-09T16:48Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
   },
   {
    "team": "DET",
@@ -505,12 +525,42 @@
    "expectedLineMovePoints": 0.13
   },
   {
+   "team": "GB",
+   "player": "Matthew Golden",
+   "group": "WR",
+   "rating": 93,
+   "status": "Questionable",
+   "reportedAt": "2026-12-09T17:52Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
    "team": "NE",
    "player": "DeMario Douglas",
    "group": "WR",
    "rating": 76,
    "status": "Questionable",
    "reportedAt": "2026-12-09T00:23Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "TB",
+   "player": "Chris Godwin Jr.",
+   "group": "WR",
+   "rating": 77,
+   "status": "Questionable",
+   "reportedAt": "2026-12-09T17:35Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "CLE",
+   "player": "Denzel Boston",
+   "group": "WR",
+   "rating": 83,
+   "status": "Questionable",
+   "reportedAt": "2026-12-09T17:36Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -571,16 +621,6 @@
    "rating": 78,
    "status": "Questionable",
    "reportedAt": "2026-12-08T12:17Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "HOU",
-   "player": "Aireontae Ersery",
-   "group": "OL",
-   "rating": 64,
-   "status": "Questionable",
-   "reportedAt": "2026-12-08T19:54Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -785,6 +825,16 @@
    "expectedLineMovePoints": 0.03
   },
   {
+   "team": "CLE",
+   "player": "Harold Fannin Jr.",
+   "group": "TE",
+   "rating": 97,
+   "status": "Questionable",
+   "reportedAt": "2026-12-09T17:29Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.02
+  },
+  {
    "team": "PHI",
    "player": "Dallas Goedert",
    "group": "TE",
@@ -817,23 +867,23 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-09T04:22:50.305483Z"
+  "checkedAt": "2026-12-09T18:15:56.388247Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-09T04:22:50.305483Z",
+   "loggedAt": "2026-12-09T18:15:56.388247Z",
    "team": "ATL",
    "starter": "Michael Penix Jr.",
-   "status": "Out",
-   "reportedAt": "2026-12-07T17:50Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-09T16:40Z",
    "backup": "Cooper Rush",
    "starterRating": 54,
    "backupRating": 41,
    "away": "ATL",
    "home": "CLE",
    "kickoff": "2026-12-13T18:00:00Z",
-   "homeSpreadBeforeReport": -4.0,
+   "homeSpreadBeforeReport": -4.5,
    "homeSpreadNow": -4.5,
    "priceAt": "2026-12-07T22:43:06.141453Z",
    "bet": {
