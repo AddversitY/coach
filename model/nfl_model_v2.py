@@ -20,6 +20,7 @@ from typing import Sequence
 
 import numpy as np
 
+from gate_math import TEST_SEASONS, beats_main_each_season
 from nfl_model import (
     BREAK_EVEN_RATE,
     SPREAD_EDGE_POINTS,
@@ -404,6 +405,12 @@ class V2Result:
     total_platt: tuple[float, float]
     predictions: list[V2Prediction] = field(default_factory=list)
     folds: list[tuple[int, int, tuple[int, int]]] = field(default_factory=list)
+    # Per test season: [Brier sum, scored covers, log-loss sum].
+    season_scores: dict[int, list[float]] = field(default_factory=dict)
+    # The scales and recalibration each test week was scored with. Every one
+    # was fit only on weeks before ``trainedThrough``'s next week. The last
+    # entry is the published fit, trained through the newest finished week.
+    fold_params: list[dict] = field(default_factory=list)
 
     @property
     def brier(self) -> float | None:
@@ -542,8 +549,17 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
     cover_y: list[int] = []
     total_raw: list[float] = []
     total_y: list[int] = []
+    season_scores: dict[int, list[float]] = {}
+    fold_params: list[dict] = []
+    # Playoff weeks are not scored, but a fit is still written for them so a
+    # playoff game is graded with the newest fit from before its own week.
+    every_week = sorted(
+        {(row.season, row.week) for row in ordered if row.market_margin is not None and row.margin is not None}
+        | set(weeks)
+    )
+    test_weeks = set(weeks)
 
-    for season, week in weeks:
+    for season, week in every_week:
         train = [
             row
             for row in ordered
@@ -552,6 +568,20 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
             and row.market_margin is not None
         ]
         if len(train) < min_train:
+            continue
+        if (season, week) not in test_weeks:
+            last_train = max((row.season, row.week) for row in train)
+            entry = _params_entry(
+                season,
+                week,
+                last_train,
+                len(train),
+                _fit_scales(train),
+                fit_platt(cover_raw, cover_y) or (0.0, 1.0),
+                fit_platt(total_raw, total_y) or (0.0, 1.0),
+            )
+            entry["scored"] = False
+            fold_params.append(entry)
             continue
         test = [
             row
@@ -572,6 +602,9 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
         cover_fit = fit_platt(cover_raw, cover_y) or (0.0, 1.0)
         total_fit = fit_platt(total_raw, total_y) or (0.0, 1.0)
         seasons.add(season)
+        fold_params.append(
+            _params_entry(season, week, last_train, len(train), scales, cover_fit, total_fit)
+        )
         for row in test:
             assert row.margin is not None and row.market_margin is not None
             projected = project_margin(row, scales)
@@ -595,6 +628,10 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
                 brier_count += 1
                 log_loss_sum += bernoulli_log_loss(probability, outcome)
                 log_loss_count += 1
+                bucket = season_scores.setdefault(season, [0.0, 0, 0.0])
+                bucket[0] += (probability - outcome) ** 2
+                bucket[1] += 1
+                bucket[2] += bernoulli_log_loss(probability, outcome)
                 calibration_rows.append((probability, 1 if covered else 0))
                 cover_raw.append(raw)
                 cover_y.append(1 if covered else 0)
@@ -643,6 +680,14 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
             )
 
     final_rows = [row for row in ordered if row.margin is not None and row.market_margin is not None]
+    final_scales = _fit_scales(final_rows)
+    final_cover = fit_platt(cover_raw, cover_y) or (0.0, 1.0)
+    final_total = fit_platt(total_raw, total_y) or (0.0, 1.0)
+    if final_rows:
+        last_final = max((row.season, row.week) for row in final_rows)
+        fold_params.append(
+            _params_entry(None, None, last_final, len(final_rows), final_scales, final_cover, final_total)
+        )
     return V2Result(
         primary=primary,
         flagged=flagged,
@@ -657,12 +702,35 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
         model_error_sum=model_error_sum,
         market_error_sum=market_error_sum,
         seasons=sorted(seasons),
-        scales=_fit_scales(final_rows),
-        cover_platt=fit_platt(cover_raw, cover_y) or (0.0, 1.0),
-        total_platt=fit_platt(total_raw, total_y) or (0.0, 1.0),
+        scales=final_scales,
+        cover_platt=final_cover,
+        total_platt=final_total,
         predictions=predictions,
         folds=folds,
+        season_scores=season_scores,
+        fold_params=fold_params,
     )
+
+
+def _params_entry(season, week, trained_through, train_games, scales, cover, total) -> dict:
+    """One set of published weights and the last week they were allowed to see."""
+    return {
+        "season": season,
+        "week": week,
+        "trainedThrough": [int(trained_through[0]), int(trained_through[1])],
+        "trainGames": int(train_games),
+        "scales": {
+            "qb": float(scales.qb),
+            "injury": float(scales.injury),
+            "rest": float(scales.rest),
+            "travel": float(scales.travel),
+            "weather": float(scales.weather),
+            "injuryTotal": float(scales.injury_total),
+            "qbTotal": float(scales.qb_total),
+        },
+        "coverCalibration": {"intercept": float(cover[0]), "slope": float(cover[1])},
+        "totalCalibration": {"intercept": float(total[0]), "slope": float(total[1])},
+    }
 
 
 def differs_helped(flagged: ScoreLine, min_decided: int = DIFFERS_MIN_DECIDED) -> bool:
@@ -688,14 +756,32 @@ def adopt_v2(
     v2_brier: float | None,
     v2_log_loss: float | None,
     games: int,
+    v1_seasons: dict | None = None,
+    v2_seasons: dict | None = None,
+    seasons=TEST_SEASONS,
     min_games: int = ADOPTION_MIN_GAMES,
+    incumbent_v2: bool = False,
 ) -> bool:
-    """Version 2 goes on the game cards only when both scores are strictly lower."""
+    """Which version is on the game cards. A switch needs a win in each test season.
+
+    Switching to version 2 (``incumbent_v2`` False): the pooled walk-forward
+    has to cover ``min_games`` games with both pooled scores lower, and in
+    every season in ``seasons`` on its own version 2's Brier and log loss both
+    have to be strictly lower than version 1's. Missing per-season scores fail.
+
+    Switching back (``incumbent_v2`` True) is a model change too, so version 2
+    stays unless version 1 beats it the same way in each season on its own.
+    """
+    if incumbent_v2:
+        return not beats_main_each_season(v1_seasons, v2_seasons, seasons)
     if games < min_games:
         return False
     if None in (v1_brier, v1_log_loss, v2_brier, v2_log_loss):
         return False
-    return float(v2_brier) < float(v1_brier) and float(v2_log_loss) < float(v1_log_loss)
+    pooled = float(v2_brier) < float(v1_brier) and float(v2_log_loss) < float(v1_log_loss)
+    if not pooled:
+        return False
+    return beats_main_each_season(v2_seasons, v1_seasons, seasons)
 
 
 def norm_name(name: str) -> str:
@@ -1078,7 +1164,7 @@ def v2_plain(result: V2Result, adopted: bool, helped: bool) -> str:
             "so the games do not say it differs from the books. "
         )
     if adopted:
-        text += "Version 2 is the number on the game cards because its chances were closer to what happened than version 1. "
+        text += "Version 2 is the number on the game cards because its chances were closer to what happened than version 1, in 2025 and in 2026 each on its own. "
     else:
         text += "Version 2 was not adopted. The game cards still use version 1. "
     if result.overs.hit_rate is not None and result.overs.roi is not None:
