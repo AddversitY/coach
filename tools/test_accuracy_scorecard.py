@@ -62,7 +62,23 @@ def model():
             'coverCalibration': {'intercept': 0, 'slope': 1},
             'totalCalibration': {'intercept': 0, 'slope': 1},
             'teams': {'BUF': {'homeLon': -78.8}, 'KC': {'homeLon': -94.5}},
+            'walkForward': {'folds': [fold((2026, 9))]},
         }
+    }
+
+
+def fold(through, intercept=0, slope=1, season=None, week=None):
+    return {
+        'season': season,
+        'week': week,
+        'trainedThrough': list(through),
+        'trainGames': 500,
+        'scales': {
+            'qb': 0, 'injury': 0, 'rest': 0, 'travel': 0,
+            'weather': 0, 'injuryTotal': 0, 'qbTotal': 0,
+        },
+        'coverCalibration': {'intercept': intercept, 'slope': slope},
+        'totalCalibration': {'intercept': intercept, 'slope': slope},
     }
 
 
@@ -87,18 +103,33 @@ class AccuracyScorecardTests(unittest.TestCase):
                 saved['rows'][1]['line'] = good_line
                 self.assertEqual(_saved_agreed(saved, kickoff, market, fresh_only=True)['line'], line)
 
-    def test_close_disclosure_uses_the_model_as_of_date(self):
-        for model_file, date in [({'asOf': '2026-12-03'}, '2026-12-03'), ({}, 'an unknown date')]:
-            with self.subTest(date=date), patch('accuracy_scorecard.load_json', side_effect=lambda path: model_file if path == 'model' else {}):
-                card = build_from_files(
-                    history_path='history', results_path='results', model_path='model',
-                    props_path='props', chances_path='chances', output_path=None,
-                    now=NOW, schedule=[], fetch=False,
-                )
-                self.assertIn(
-                    f'(as of {date}), so treat game weeks up to that date as in-sample',
-                    card['closeSourceNote'],
-                )
+    def test_close_disclosure_says_game_lines_are_out_of_sample(self):
+        with patch('accuracy_scorecard.load_json', side_effect=lambda path: {'asOf': '2026-12-03'} if path == 'model' else {}):
+            card = build_from_files(
+                history_path='history', results_path='results', model_path='model',
+                props_path='props', chances_path='chances', output_path=None,
+                now=NOW, schedule=[], fetch=False,
+            )
+        # No walk-forward block in this model file: say in-sample plainly.
+        self.assertIn('treat them as in-sample', card['closeSourceNote'])
+        self.assertIn('(as of 2026-12-03)', card['closeSourceNote'])
+        self.assertEqual(card['sampleStatus'], 'in-sample-pending-refit')
+        self.assertIn('not a pick', card['notice'])
+        with patch('accuracy_scorecard.load_json', side_effect=lambda path: model() if path == 'model' else {}):
+            card = build_from_files(
+                history_path='history', results_path='results', model_path='model',
+                props_path='props', chances_path='chances', output_path=None,
+                now=NOW, schedule=[], fetch=False,
+            )
+        self.assertIn('out of sample', card['closeSourceNote'])
+        self.assertIn('saw only earlier weeks', card['closeSourceNote'])
+        self.assertIn('rest and travel only', card['closeSourceNote'])
+        self.assertNotIn('in-sample', card['closeSourceNote'])
+        self.assertIn('walk-forward backtest', card['notice'])
+        self.assertIn('not a pick', card['notice'])
+        self.assertEqual(card['sampleStatus'], 'out-of-sample')
+        self.assertEqual(card['sample']['spreads'], 'out-of-sample: weights fit only on earlier weeks')
+        self.assertEqual(card['sample']['props'], 'served before kickoff')
 
     def test_zero_residual_leaves_the_market_before_calibration(self):
         self.assertAlmostEqual(shifted_probability(0.62, 0, 13), 0.62)
@@ -461,6 +492,263 @@ class CloseSourceTests(unittest.TestCase):
         )
         self.assertEqual(games[0]['home'], 'LAR')
         self.assertEqual(games[0]['kickoff'].isoformat(), '2026-12-04T01:15:00+00:00')
+
+
+def week10_closes():
+    return [
+        close('spreads', 'Kansas City Chiefs', 1.91, -3.5),
+        close('spreads', 'Buffalo Bills', 1.91, 3.5),
+        close('totals', 'Over', 1.91, 44.5),
+        close('totals', 'Under', 1.91, 44.5),
+    ]
+
+
+def model_with(folds):
+    built = model()
+    built['v2']['walkForward'] = {'folds': folds}
+    return built
+
+
+class OutOfSampleTests(unittest.TestCase):
+    def card(self, folds, previous=None):
+        return build_scorecard(
+            closes=week10_closes(), schedule=[game(24, 17)], model=model_with(folds),
+            props=[], chances=[], previous=previous, now=NOW, season=2026,
+        )
+
+    def test_a_game_line_records_the_fit_that_graded_it(self):
+        card = self.card([fold((2026, 9))])
+        spread = next(row for row in card['lines'] if row['family'] == 'spreads')
+        self.assertTrue(spread['outOfSample'])
+        self.assertEqual(spread['source'], 'walk-forward-v2')
+        self.assertEqual(spread['trainedThrough'], [2026, 9])
+
+    def test_a_fit_that_saw_the_week_never_grades_it(self):
+        # Only fits trained through Week 10 or later: Week 10 stays ungraded.
+        card = self.card([fold((2026, 10)), fold((2026, 11))])
+        self.assertEqual(card['lines'], [])
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        self.assertEqual(week['status'], 'unavailable')
+        self.assertEqual(week['reason'], 'no-fit')
+        self.assertIn('no fit from earlier weeks', week['sentence'])
+        self.assertIsNone(week['coachBrier'])
+
+    def test_an_empty_walk_forward_block_grades_nothing(self):
+        card = self.card([])
+        self.assertEqual(card['lines'], [])
+        self.assertEqual(card['seasonToDate']['reason'], 'no-fit')
+        self.assertEqual(card['sampleStatus'], 'out-of-sample')
+
+    def test_the_newest_fit_before_the_week_is_used(self):
+        # Through Week 8 pulls the chance down; through Week 9 leaves it alone;
+        # through Week 10 would lean hard and must not be used.
+        folds = [fold((2026, 8), intercept=-1.0), fold((2026, 9)), fold((2026, 10), intercept=2.0)]
+        spread = next(row for row in self.card(folds)['lines'] if row['family'] == 'spreads')
+        self.assertAlmostEqual(spread['coach'], 0.5, places=4)
+        self.assertEqual(spread['trainedThrough'], [2026, 9])
+
+    def test_fits_are_ordered_by_week_not_by_file_order(self):
+        folds = [fold((2026, 9)), fold((2025, 22), intercept=-1.0), fold((2026, 8), intercept=1.0)]
+        spread = next(row for row in self.card(folds)['lines'] if row['family'] == 'spreads')
+        self.assertEqual(spread['trainedThrough'], [2026, 9])
+
+    def test_a_prior_season_fit_grades_week_one(self):
+        schedule = [{**game(24, 17), 'week': 1}]
+        closes = [{**row, 'week': 1, 'eventId': 'nflverse:2026_01_BUF_KC'} for row in week10_closes()]
+        card = build_scorecard(
+            closes=closes, schedule=schedule, model=model_with([fold((2025, 22)), fold((2026, 1))]),
+            props=[], chances=[], previous=None, now=NOW, season=2026,
+        )
+        self.assertTrue(card['lines'])
+        self.assertTrue(all(row['trainedThrough'] == [2025, 22] for row in card['lines']))
+
+    def test_an_old_in_sample_row_is_graded_again(self):
+        stored = self.card([fold((2026, 9))])
+        stored = json.loads(json.dumps(stored))
+        for row in stored['lines']:
+            row['source'] = 'served-v2'
+            row.pop('outOfSample', None)
+            row['coach'] = 0.99
+        fresh = self.card([fold((2026, 9))], previous=stored)
+        self.assertTrue(all(row['coach'] != 0.99 for row in fresh['lines']))
+        self.assertTrue(all(row['outOfSample'] for row in fresh['lines']))
+
+    def test_an_old_in_sample_row_is_not_kept_when_no_fit_exists(self):
+        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
+        for row in stored['lines']:
+            row['source'] = 'served-v2'
+        fresh = self.card([fold((2026, 10))], previous=stored)
+        self.assertEqual(fresh['lines'], [])
+
+    def test_an_out_of_sample_row_stays_frozen(self):
+        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
+        stored['lines'][0]['coach'] = 0.42
+        fresh = self.card([fold((2026, 9), intercept=1.0)], previous=stored)
+        self.assertEqual(fresh['lines'][0]['coach'], 0.42)
+
+    def test_a_malformed_or_non_finite_fit_is_skipped(self):
+        bad_cut = fold((2026, 9))
+        bad_cut['trainedThrough'] = '2026-9'
+        nan = fold((2026, 9), intercept=float('nan'))
+        card = self.card([bad_cut, nan])
+        self.assertEqual(card['lines'], [])
+        good = self.card([fold((2026, 8)), nan])
+        self.assertTrue(all(row['trainedThrough'] == [2026, 8] for row in good['lines']))
+
+    def test_a_newer_earlier_weeks_fit_regrades_a_stored_line(self):
+        stored = json.loads(json.dumps(self.card([fold((2026, 8), intercept=-1.0)])))
+        fresh = self.card([fold((2026, 8), intercept=-1.0), fold((2026, 9))], previous=stored)
+        self.assertTrue(all(row['trainedThrough'] == [2026, 9] for row in fresh['lines']))
+        spread = next(row for row in fresh['lines'] if row['family'] == 'spreads')
+        self.assertAlmostEqual(spread['coach'], 0.5, places=4)
+
+    def test_no_fit_needs_a_usable_close(self):
+        # Only a stale saved snapshot (days before kickoff): that is not a close.
+        stale = [{**row, 'at': '2026-11-12T16:00:00Z'} for row in week10_closes()]
+        card = build_scorecard(
+            closes=stale, schedule=[game(24, 17)], model=model_with([]),
+            props=[], chances=[], previous=None, now=NOW, season=2026,
+        )
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        self.assertNotEqual(week.get('reason'), 'no-fit')
+
+    def test_a_mixed_week_says_why_game_markets_were_skipped(self):
+        card = build_scorecard(
+            closes=week10_closes(), schedule=[game(24, 17)], model=model_with([]),
+            props=[{
+                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
+                'line': 208.5, 'actual': 187, 'prior': 0.50,
+            }],
+            chances=[{
+                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
+                'line': 208.5, 'coach': 0.60,
+            }],
+            previous=None, now=NOW, season=2026,
+        )
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        self.assertEqual(week['status'], 'scored')
+        self.assertEqual(week['families']['spreads'].get('reason'), 'no-fit')
+        self.assertEqual(week['families']['totals'].get('reason'), 'no-fit')
+        self.assertNotIn('reason', week['families']['props'])
+
+    def test_a_non_finite_sigma_grades_nothing(self):
+        bad = model_with([fold((2026, 9))])
+        bad['v2']['sigma'] = float('nan')
+        card = build_scorecard(
+            closes=week10_closes(), schedule=[game(24, 17)], model=bad,
+            props=[], chances=[], previous=None, now=NOW, season=2026,
+        )
+        self.assertEqual(card['lines'], [])
+
+    def test_a_stored_close_without_a_line_is_not_a_close(self):
+        document = {'fallbackCloses': [{
+            'season': 2026, 'week': 10, 'away': 'BUF', 'home': 'KC', 'market': 'spreads',
+            'line': None, 'chance': 0.5, 'home_score': 24, 'away_score': 17,
+        }], 'games': []}
+        for folds in ([fold((2026, 9))], []):
+            with self.subTest(folds=len(folds)):
+                card = build_scorecard(
+                    closes=[], schedule=[game(24, 17)], model=model_with(folds),
+                    props=[], chances=[], previous=None, now=NOW, season=2026, official=document,
+                )
+                self.assertEqual([row for row in card['lines'] if row['family'] == 'spreads'], [])
+                week = next(row for row in card['weeks'] if row['week'] == 10)
+                self.assertNotEqual(week.get('reason'), 'no-fit')
+
+    def test_a_kept_legacy_line_is_labelled_in_sample(self):
+        legacy = model()
+        legacy['v2'].pop('walkForward')
+        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
+        for row in stored['lines']:
+            row['source'] = 'served-v2'
+            row.pop('outOfSample', None)
+        card = build_scorecard(
+            closes=week10_closes(), schedule=[game(24, 17)], model=legacy,
+            props=[], chances=[], previous=stored, now=NOW, season=2026,
+        )
+        self.assertTrue(card['lines'])
+        self.assertTrue(all(row['outOfSample'] is False for row in card['lines']))
+
+    def test_a_mixed_week_sentence_names_the_ungraded_markets(self):
+        card = build_scorecard(
+            closes=week10_closes(), schedule=[game(24, 17)], model=model_with([]),
+            props=[{
+                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
+                'line': 208.5, 'actual': 187, 'prior': 0.50,
+            }],
+            chances=[{
+                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
+                'line': 208.5, 'coach': 0.60,
+            }],
+            previous=None, now=NOW, season=2026,
+        )
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        self.assertIn('Spreads and totals are not graded yet: no fit from earlier weeks', week['sentence'])
+
+    def test_lean_record_counts_the_side_coach_leaned_to(self):
+        # Home -3.5 wins by 7 and the total of 41 stays under 44.5.
+        card = self.card([fold((2026, 9), intercept=0.4)])
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        spreads = week['families']['spreads']
+        totals = week['families']['totals']
+        self.assertEqual((spreads['leanHits'], spreads['leanMisses']), (1, 0))
+        self.assertEqual((totals['leanHits'], totals['leanMisses']), (0, 1))
+        self.assertAlmostEqual(spreads['leanHitRate'], 1.0)
+        # Never blended across families, and never for moneylines or props.
+        self.assertNotIn('leanHitRate', week)
+        self.assertNotIn('leanHits', card['seasonToDate'])
+        self.assertNotIn('leanHits', week['families']['h2h'])
+        self.assertNotIn('leanHits', week['families']['props'])
+        self.assertIn('not a betting record', card['leanNote'])
+
+    def test_a_coin_flip_chance_has_no_lean(self):
+        card = self.card([fold((2026, 9))])
+        week = next(row for row in card['weeks'] if row['week'] == 10)
+        spreads = week['families']['spreads']
+        self.assertEqual(spreads['leanHits'] + spreads['leanMisses'], 0)
+        self.assertIsNone(spreads['leanHitRate'])
+
+    def test_a_thursday_refit_does_not_grade_the_rest_of_its_week(self):
+        # Friday's refit: the newest fit saw Thursday of Week 10, and the Week 10
+        # fold saw only Week 9. Sunday of Week 10 uses the Week 10 fold.
+        folds = [fold((2026, 9), season=2026, week=10), fold((2026, 10), intercept=2.0)]
+        card = self.card(folds)
+        self.assertTrue(card['lines'])
+        self.assertTrue(all(row['trainedThrough'] == [2026, 9] for row in card['lines']))
+
+    def test_a_playoff_week_uses_its_own_unscored_fold(self):
+        schedule = [{**game(24, 17), 'week': 19}]
+        closes = [{**row, 'week': 19, 'eventId': 'nflverse:2026_19_BUF_KC'} for row in week10_closes()]
+        folds = [fold((2026, 17)), fold((2026, 18)), fold((2026, 19), intercept=2.0)]
+        card = build_scorecard(
+            closes=closes, schedule=schedule, model=model_with(folds),
+            props=[], chances=[], previous=None, now=NOW, season=2026,
+        )
+        self.assertTrue(card['lines'])
+        self.assertTrue(all(row['trainedThrough'] == [2026, 18] for row in card['lines']))
+
+    def test_an_older_model_file_keeps_in_sample_lines_labelled(self):
+        legacy = model()
+        legacy['v2'].pop('walkForward')
+        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
+        for row in stored['lines']:
+            row['source'] = 'served-v2'
+            row['outOfSample'] = False
+            row['coach'] = 0.41
+        card = build_scorecard(
+            closes=week10_closes(), schedule=[game(24, 17)], model=legacy,
+            props=[], chances=[], previous=stored, now=NOW, season=2026,
+        )
+        self.assertTrue(card['lines'])
+        self.assertTrue(all(row['coach'] == 0.41 for row in card['lines']))
+        self.assertEqual(card['sampleStatus'], 'in-sample-pending-refit')
+        self.assertIn('in-sample', card['notice'])
+        fresh = build_scorecard(
+            closes=week10_closes(), schedule=[game(24, 17)], model=legacy,
+            props=[], chances=[], previous=None, now=NOW, season=2026,
+        )
+        self.assertTrue(all(row['outOfSample'] is False for row in fresh['lines']))
+        self.assertTrue(all(row['source'] == 'served-v2' for row in fresh['lines']))
 
 
 if __name__ == '__main__':

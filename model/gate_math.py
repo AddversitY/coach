@@ -215,6 +215,56 @@ def season_beats(block: dict | None, min_season: int = MIN_SEASON) -> bool:
     )
 
 
+def season_scores_json(raw: dict | None) -> dict[str, dict]:
+    """``{season: [brier sum, scored, log-loss sum]}`` as one plain block per season."""
+    out: dict[str, dict] = {}
+    for season, bucket in sorted((raw or {}).items()):
+        try:
+            total_brier, count, total_log = float(bucket[0]), int(bucket[1]), float(bucket[2])
+        except (IndexError, TypeError, ValueError):
+            continue
+        if count <= 0:
+            continue
+        out[str(int(season))] = {
+            "n": count,
+            "brier": total_brier / count,
+            "logLoss": total_log / count,
+        }
+    return out
+
+
+def beats_main_each_season(
+    candidate: dict | None,
+    main: dict | None,
+    seasons=TEST_SEASONS,
+    min_n: int = MIN_SEASON,
+) -> bool:
+    """True only when the candidate beats main in every test season on its own.
+
+    In each season both the Brier score and the log loss have to be strictly
+    lower than main's, on at least ``min_n`` scored games each. A missing
+    season, a missing score, or a tie fails. A pooled win across seasons never
+    counts: one good season cannot carry a bad one.
+    """
+    if not candidate or not main or not seasons:
+        return False
+    for season in seasons:
+        mine = candidate.get(str(season)) or candidate.get(season)
+        theirs = main.get(str(season)) or main.get(season)
+        if not mine or not theirs:
+            return False
+        try:
+            n_mine, n_theirs = int(mine.get("n") or 0), int(theirs.get("n") or 0)
+            values = [float(mine["brier"]), float(mine["logLoss"]), float(theirs["brier"]), float(theirs["logLoss"])]
+        except (KeyError, TypeError, ValueError):
+            return False
+        if n_mine < min_n or n_theirs < min_n or not all(math.isfinite(v) for v in values):
+            return False
+        if not (values[0] < values[2] and values[1] < values[3]):
+            return False
+    return True
+
+
 def decide_model(markets: dict, required: tuple[str, ...], seasons=TEST_SEASONS) -> str:
     """``promoted`` only when every required market wins in every test season.
 
