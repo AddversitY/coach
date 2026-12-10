@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-09T19:22:25.147198Z",
+  "updatedAt": "2026-12-10T08:32:30.570431Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -74,8 +74,8 @@
       "high": 0.0276
     },
     "beatClose": 0.7703,
-    "logged": 103,
-    "waiting": 29,
+    "logged": 104,
+    "waiting": 30,
     "byGroup": {
       "game lines": {
         "n": 1,
@@ -1917,6 +1917,23 @@
         "pairedWith": "2026-12-07T22:43:06.141453Z",
         "source": "logged-out",
         "clv": -0.0507
+      },
+      {
+        "at": "2026-12-10T00:59:25Z",
+        "kickoff": "2026-12-11T01:15:00Z",
+        "away": "MIN",
+        "home": "NE",
+        "market": "player_pass_tds",
+        "player": "tommy devito",
+        "side": "under",
+        "outcome": "Under",
+        "line": 0.5,
+        "book": "draftkings",
+        "decimal": 2.94,
+        "fairChance": 0.3489,
+        "edge": 0.0259,
+        "pairedWith": "2026-12-10T00:59:25Z",
+        "source": "logged-out"
       }
     ]
   },
@@ -2023,7 +2040,7 @@
   },
   "flags": [
     {
-      "at": "2026-12-07T22:43:06.141453Z",
+      "at": "2026-12-10T08:31:51.977713Z",
       "kickoff": "2026-12-13T18:00:00Z",
       "away": "TEN",
       "home": "DET",
@@ -2033,24 +2050,39 @@
       "outcome": "Tennessee Titans",
       "line": null,
       "book": "fanduel",
-      "decimal": 4.85,
-      "fairChance": 0.2214,
-      "edge": 0.0739
+      "decimal": 5.2,
+      "fairChance": 0.2085,
+      "edge": 0.0844
     },
     {
-      "at": "2026-12-07T22:43:06.141453Z",
-      "kickoff": "2026-12-13T18:00:00Z",
-      "away": "HOU",
-      "home": "WAS",
-      "market": "spreads",
+      "at": "2026-12-10T08:31:51.977713Z",
+      "kickoff": "2026-12-13T21:25:00Z",
+      "away": "LAR",
+      "home": "SF",
+      "market": "h2h",
       "player": "",
-      "side": "home",
-      "outcome": "Washington Commanders",
-      "line": 3.0,
-      "book": "espnbet",
-      "decimal": 1.95,
-      "fairChance": 0.5282,
-      "edge": 0.03
+      "side": "away",
+      "outcome": "Los Angeles Rams",
+      "line": null,
+      "book": "ballybet",
+      "decimal": 3.3,
+      "fairChance": 0.3126,
+      "edge": 0.0317
+    },
+    {
+      "at": "2026-12-10T08:31:51.977713Z",
+      "kickoff": "2026-12-13T18:00:00Z",
+      "away": "ATL",
+      "home": "CLE",
+      "market": "h2h",
+      "player": "",
+      "side": "away",
+      "outcome": "Atlanta Falcons",
+      "line": null,
+      "book": "fanduel",
+      "decimal": 2.6,
+      "fairChance": 0.3931,
+      "edge": 0.0221
     }
   ]
 }

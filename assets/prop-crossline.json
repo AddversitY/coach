@@ -296,8 +296,52 @@
       },
       "clv": 0.2292,
       "clvReference": "pinnacle"
+    },
+    {
+      "away": "MIN",
+      "home": "NE",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "player": "Mack Hollins",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 21.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-10T08:32:32.911722Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 21.5,
+        "book": "bovada",
+        "decimal": 2.75,
+        "priceAt": "2026-12-10T00:56:39.949Z",
+        "player": "Mack Hollins",
+        "fairChance": 0.376,
+        "books": 5,
+        "edge": 0.0339,
+        "source": "cross-line"
+      }
     }
   ],
-  "current": [],
-  "checkedAt": "2026-12-09T19:22:26.692160Z"
+  "current": [
+    {
+      "book": "bovada",
+      "player": "Mack Hollins",
+      "market": "player_reception_yds",
+      "outcome": "Under",
+      "line": 21.5,
+      "decimal": 2.75,
+      "fairChance": 0.376,
+      "books": 5,
+      "source": "cross-line",
+      "at": "2026-12-10T00:56:39.949Z",
+      "away": "MIN",
+      "home": "NE",
+      "kickoff": "2026-12-11T01:15:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-10T08:32:32.911722Z"
 }

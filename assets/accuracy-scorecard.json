@@ -1,9 +1,18 @@
 {
   "schema": "coach-accuracy-scorecard-v1",
-  "updatedAt": "2026-12-09T19:22:23.572922Z",
+  "updatedAt": "2026-12-10T08:32:28.432167Z",
   "season": 2026,
-  "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. A week with no saved close is unavailable. This is not a pick.",
-  "closeSourceNote": "Each game line says where its close came from: nflverse (the official closing line and prices) or a saved pre-kickoff snapshot of the books, used only when that snapshot was taken within 180 minutes of kickoff. Game chances are Coach's Line version 2 worked out from the close after the game. The published nudge weights and calibration are refit on every completed game in the model file (as of 2026-12-07), so treat game weeks up to that date as in-sample, not as a forecast test.",
+  "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. Game lines are still graded with the published weights, which already saw those games, so past weeks are in-sample until the model is refit. A week with no saved close, or no fit from earlier weeks, is unavailable. This is a comparison, not a pick.",
+  "sampleStatus": "in-sample-pending-refit",
+  "modelAsOf": "2026-12-07",
+  "sample": {
+    "spreads": "in-sample: published weights refit on every finished game",
+    "totals": "in-sample: published weights refit on every finished game",
+    "h2h": "in-sample: published weights refit on every finished game",
+    "props": "served before kickoff"
+  },
+  "leanNote": "Spreads and totals only: the side Coach's chance put above 50%, graded at the closing line. On a spread the no-vig close is usually near 50%, so this is mostly the small nudges and the calibration. It is not a betting record (a -110 price needs about 52.4% to break even). This is a comparison, not a pick.",
+  "closeSourceNote": "Each game line says where its close came from: nflverse (the official closing line and prices) or a saved pre-kickoff snapshot of the books, used only when that snapshot was taken within 180 minutes of kickoff. Game chances are Coach's Line version 2 worked out from the close after the game, with rest and travel only (quarterback, injury and weather nudges are zero because those pre-kickoff inputs were not saved). The model file has no walk-forward fits yet, so these use the published weights (as of 2026-12-07), refit on every completed game: treat them as in-sample.",
   "lines": [
     {
       "id": "game:2026:1:ARI:LAC:h2h:ml",
@@ -16,7 +25,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:ARI:LAC:spreads:-8.5",
@@ -29,7 +39,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:ARI:LAC:totals:47.5",
@@ -42,7 +53,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:ATL:PIT:h2h:ml",
@@ -55,7 +67,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:ATL:PIT:spreads:-6.5",
@@ -68,7 +81,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:ATL:PIT:totals:40.5",
@@ -81,7 +95,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:BAL:IND:h2h:ml",
@@ -94,7 +109,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:BAL:IND:spreads:3.0",
@@ -107,7 +123,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:BAL:IND:totals:48.5",
@@ -120,7 +137,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:BUF:HOU:h2h:ml",
@@ -133,7 +151,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:BUF:HOU:spreads:1.5",
@@ -146,7 +165,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:BUF:HOU:totals:44.5",
@@ -159,7 +179,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:CHI:CAR:h2h:ml",
@@ -172,7 +193,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:CHI:CAR:spreads:3.0",
@@ -185,7 +207,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:CHI:CAR:totals:47.5",
@@ -198,7 +221,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:CLE:JAX:h2h:ml",
@@ -211,7 +235,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:CLE:JAX:spreads:-8.5",
@@ -224,7 +249,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:CLE:JAX:totals:40.5",
@@ -237,7 +263,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:DAL:NYG:h2h:ml",
@@ -250,7 +277,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:DAL:NYG:spreads:3.0",
@@ -263,7 +291,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:DAL:NYG:totals:47.5",
@@ -276,7 +305,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:DEN:KC:h2h:ml",
@@ -289,7 +319,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:DEN:KC:spreads:-2.5",
@@ -302,7 +333,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:DEN:KC:totals:42.5",
@@ -315,7 +347,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:GB:MIN:h2h:ml",
@@ -328,7 +361,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:GB:MIN:spreads:-1.5",
@@ -341,7 +375,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:GB:MIN:totals:46.5",
@@ -354,7 +389,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:MIA:LV:h2h:ml",
@@ -367,7 +403,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:MIA:LV:spreads:-3.0",
@@ -380,7 +417,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:MIA:LV:totals:40.5",
@@ -393,7 +431,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NE:SEA:h2h:ml",
@@ -406,7 +445,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NE:SEA:spreads:-3.0",
@@ -419,7 +459,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NE:SEA:totals:44.5",
@@ -432,7 +473,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NO:DET:h2h:ml",
@@ -445,7 +487,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NO:DET:spreads:-7.0",
@@ -458,7 +501,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NO:DET:totals:49.5",
@@ -471,7 +515,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NYJ:TEN:h2h:ml",
@@ -484,7 +529,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NYJ:TEN:spreads:-1.5",
@@ -497,7 +543,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:NYJ:TEN:totals:39.5",
@@ -510,7 +557,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:SF:LAR:h2h:ml",
@@ -523,7 +571,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:SF:LAR:spreads:-3.5",
@@ -536,7 +585,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:SF:LAR:totals:47.5",
@@ -549,7 +599,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:TB:CIN:h2h:ml",
@@ -562,7 +613,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:TB:CIN:spreads:-3.5",
@@ -575,7 +627,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:TB:CIN:totals:50.5",
@@ -588,7 +641,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:WAS:PHI:h2h:ml",
@@ -601,7 +655,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:WAS:PHI:spreads:-6.0",
@@ -614,7 +669,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:1:WAS:PHI:totals:43.5",
@@ -627,7 +683,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CAR:ATL:h2h:ml",
@@ -640,7 +697,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CAR:ATL:spreads:2.5",
@@ -653,7 +711,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CAR:ATL:totals:43.5",
@@ -666,7 +725,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CIN:HOU:h2h:ml",
@@ -679,7 +739,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CIN:HOU:spreads:-3.0",
@@ -692,7 +753,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CIN:HOU:totals:45.5",
@@ -705,7 +767,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CLE:TB:h2h:ml",
@@ -718,7 +781,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CLE:TB:spreads:-8.5",
@@ -731,7 +795,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:CLE:TB:totals:41.5",
@@ -744,7 +809,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:DET:BUF:h2h:ml",
@@ -757,7 +823,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:DET:BUF:spreads:-5.5",
@@ -770,7 +837,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:DET:BUF:totals:54.5",
@@ -783,7 +851,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:GB:NYJ:h2h:ml",
@@ -796,7 +865,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:GB:NYJ:spreads:3.5",
@@ -809,7 +879,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:GB:NYJ:totals:44.5",
@@ -822,7 +893,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:IND:KC:h2h:ml",
@@ -835,7 +907,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:IND:KC:spreads:-6.0",
@@ -848,7 +921,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:IND:KC:totals:46.5",
@@ -861,7 +935,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:JAX:DEN:h2h:ml",
@@ -874,7 +949,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:JAX:DEN:spreads:-2.5",
@@ -887,7 +963,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:JAX:DEN:totals:45.5",
@@ -900,7 +977,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:LV:LAC:h2h:ml",
@@ -913,7 +991,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:LV:LAC:spreads:-6.5",
@@ -926,7 +1005,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:LV:LAC:totals:43.5",
@@ -939,7 +1019,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:MIA:SF:h2h:ml",
@@ -952,7 +1033,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:MIA:SF:spreads:-12.5",
@@ -965,7 +1047,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:MIA:SF:totals:44.5",
@@ -978,7 +1061,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:MIN:CHI:h2h:ml",
@@ -991,7 +1075,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:MIN:CHI:spreads:-4.5",
@@ -1004,7 +1089,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:MIN:CHI:totals:46.5",
@@ -1017,7 +1103,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:NO:BAL:h2h:ml",
@@ -1030,7 +1117,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:NO:BAL:spreads:-8.5",
@@ -1043,7 +1131,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:NO:BAL:totals:45.5",
@@ -1056,7 +1145,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:NYG:LAR:h2h:ml",
@@ -1069,7 +1159,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:NYG:LAR:spreads:-6.5",
@@ -1082,7 +1173,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:NYG:LAR:totals:47.5",
@@ -1095,7 +1187,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:PHI:TEN:h2h:ml",
@@ -1108,7 +1201,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:PHI:TEN:spreads:7.0",
@@ -1121,7 +1215,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:PHI:TEN:totals:39.5",
@@ -1134,7 +1229,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:PIT:NE:h2h:ml",
@@ -1147,7 +1243,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:PIT:NE:spreads:-4.5",
@@ -1160,7 +1257,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:PIT:NE:totals:41.5",
@@ -1173,7 +1271,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:SEA:ARI:h2h:ml",
@@ -1186,7 +1285,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:SEA:ARI:spreads:3.5",
@@ -1199,7 +1299,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:SEA:ARI:totals:40.5",
@@ -1212,7 +1313,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:WAS:DAL:h2h:ml",
@@ -1225,7 +1327,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:WAS:DAL:spreads:-3.5",
@@ -1238,7 +1341,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:2:WAS:DAL:totals:51.5",
@@ -1251,7 +1355,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "prop:2026:2:00-0023459:passing_yards:208.5",
@@ -6424,7 +6529,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:ARI:SF:spreads:-7.5",
@@ -6437,7 +6543,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:ARI:SF:totals:48.5",
@@ -6450,7 +6557,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:ATL:GB:h2h:ml",
@@ -6463,7 +6571,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:ATL:GB:spreads:-4.5",
@@ -6476,7 +6585,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:ATL:GB:totals:43.5",
@@ -6489,7 +6599,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:BAL:DAL:h2h:ml",
@@ -6502,7 +6613,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:BAL:DAL:spreads:3.0",
@@ -6515,7 +6627,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:BAL:DAL:totals:53.5",
@@ -6528,7 +6641,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:CAR:CLE:h2h:ml",
@@ -6541,7 +6655,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:CAR:CLE:spreads:2.5",
@@ -6554,7 +6669,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:CAR:CLE:totals:41.5",
@@ -6567,7 +6683,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:CIN:PIT:h2h:ml",
@@ -6580,7 +6697,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:CIN:PIT:spreads:3.5",
@@ -6593,7 +6711,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:CIN:PIT:totals:42.5",
@@ -6606,7 +6725,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:HOU:IND:h2h:ml",
@@ -6619,7 +6739,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:HOU:IND:spreads:1.5",
@@ -6632,7 +6753,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:HOU:IND:totals:41.5",
@@ -6645,7 +6767,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:KC:MIA:h2h:ml",
@@ -6658,7 +6781,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:KC:MIA:spreads:10.0",
@@ -6671,7 +6795,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:KC:MIA:totals:45.5",
@@ -6684,7 +6809,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LAC:BUF:h2h:ml",
@@ -6697,7 +6823,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LAC:BUF:spreads:-7.0",
@@ -6710,7 +6837,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LAC:BUF:totals:50.5",
@@ -6723,7 +6851,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LAR:DEN:h2h:ml",
@@ -6736,7 +6865,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LAR:DEN:spreads:-1.5",
@@ -6749,7 +6879,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LAR:DEN:totals:43.5",
@@ -6762,7 +6893,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LV:NO:h2h:ml",
@@ -6775,7 +6907,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LV:NO:spreads:-3.5",
@@ -6788,7 +6921,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:LV:NO:totals:43.5",
@@ -6801,7 +6935,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:MIN:TB:h2h:ml",
@@ -6814,7 +6949,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:MIN:TB:spreads:1.5",
@@ -6827,7 +6963,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:MIN:TB:totals:42.5",
@@ -6840,7 +6977,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:NE:JAX:h2h:ml",
@@ -6853,7 +6991,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:NE:JAX:spreads:-3.0",
@@ -6866,7 +7005,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:NE:JAX:totals:46.5",
@@ -6879,7 +7019,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:NYJ:DET:h2h:ml",
@@ -6892,7 +7033,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:NYJ:DET:spreads:-7.0",
@@ -6905,7 +7047,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:NYJ:DET:totals:49.5",
@@ -6918,7 +7061,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:PHI:CHI:h2h:ml",
@@ -6931,7 +7075,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:PHI:CHI:spreads:3.5",
@@ -6944,7 +7089,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:PHI:CHI:totals:42.5",
@@ -6957,7 +7103,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:SEA:WAS:h2h:ml",
@@ -6970,7 +7117,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:SEA:WAS:spreads:8.5",
@@ -6983,7 +7131,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:SEA:WAS:totals:40.5",
@@ -6996,7 +7145,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:TEN:NYG:h2h:ml",
@@ -7009,7 +7159,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:TEN:NYG:spreads:-2.5",
@@ -7022,7 +7173,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:3:TEN:NYG:totals:37.5",
@@ -7035,7 +7187,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "prop:2026:3:00-0023459:passing_yards:224.5",
@@ -12436,7 +12589,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:ARI:NYG:spreads:2.5",
@@ -12449,7 +12603,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:ARI:NYG:totals:44.5",
@@ -12462,7 +12617,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:ATL:NO:h2h:ml",
@@ -12475,7 +12631,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:ATL:NO:spreads:-1.5",
@@ -12488,7 +12645,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:ATL:NO:totals:47.5",
@@ -12501,7 +12659,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DAL:HOU:h2h:ml",
@@ -12514,7 +12673,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DAL:HOU:spreads:-3.0",
@@ -12527,7 +12687,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DAL:HOU:totals:48.5",
@@ -12540,7 +12701,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DEN:SF:h2h:ml",
@@ -12553,7 +12715,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DEN:SF:spreads:-3.0",
@@ -12566,7 +12729,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DEN:SF:totals:48.5",
@@ -12579,7 +12743,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DET:CAR:h2h:ml",
@@ -12592,7 +12757,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DET:CAR:spreads:4.5",
@@ -12605,7 +12771,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:DET:CAR:totals:52.5",
@@ -12618,7 +12785,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:GB:TB:h2h:ml",
@@ -12631,7 +12799,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:GB:TB:spreads:3.0",
@@ -12644,7 +12813,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:GB:TB:totals:38.5",
@@ -12657,7 +12827,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:IND:WAS:h2h:ml",
@@ -12670,7 +12841,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:IND:WAS:spreads:4.5",
@@ -12683,7 +12855,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:IND:WAS:totals:46.5",
@@ -12696,7 +12869,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:JAX:CIN:h2h:ml",
@@ -12709,7 +12883,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:JAX:CIN:spreads:-2.5",
@@ -12722,7 +12897,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:JAX:CIN:totals:51.5",
@@ -12735,7 +12911,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:KC:LV:h2h:ml",
@@ -12748,7 +12925,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:KC:LV:spreads:4.5",
@@ -12761,7 +12939,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:KC:LV:totals:47.5",
@@ -12774,7 +12953,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:LAC:SEA:h2h:ml",
@@ -12787,7 +12967,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:LAC:SEA:spreads:-7.0",
@@ -12800,7 +12981,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:LAC:SEA:totals:42.5",
@@ -12813,7 +12995,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:LAR:PHI:h2h:ml",
@@ -12826,7 +13009,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:LAR:PHI:spreads:3.5",
@@ -12839,7 +13023,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:LAR:PHI:totals:42.5",
@@ -12852,7 +13037,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:MIA:MIN:h2h:ml",
@@ -12865,7 +13051,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:MIA:MIN:spreads:-10.0",
@@ -12878,7 +13065,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:MIA:MIN:totals:38.5",
@@ -12891,7 +13079,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:NE:BUF:h2h:ml",
@@ -12904,7 +13093,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:NE:BUF:spreads:-7.0",
@@ -12917,7 +13107,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:NE:BUF:totals:49.5",
@@ -12930,7 +13121,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:NYJ:CHI:h2h:ml",
@@ -12943,7 +13135,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:NYJ:CHI:spreads:-3.5",
@@ -12956,7 +13149,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:NYJ:CHI:totals:43.5",
@@ -12969,7 +13163,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:PIT:CLE:h2h:ml",
@@ -12982,7 +13177,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:PIT:CLE:spreads:2.5",
@@ -12995,7 +13191,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:PIT:CLE:totals:38.5",
@@ -13008,7 +13205,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:TEN:BAL:h2h:ml",
@@ -13021,7 +13219,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:TEN:BAL:spreads:-11.5",
@@ -13034,7 +13233,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:4:TEN:BAL:totals:42.5",
@@ -13047,7 +13247,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:BAL:ATL:h2h:ml",
@@ -13060,7 +13261,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:BAL:ATL:spreads:-3.5",
@@ -13073,7 +13275,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:BAL:ATL:totals:44.5",
@@ -13086,7 +13289,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:BUF:LAR:h2h:ml",
@@ -13099,7 +13303,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:BUF:LAR:spreads:-3.5",
@@ -13112,7 +13317,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:BUF:LAR:totals:55.5",
@@ -13125,7 +13331,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CHI:GB:h2h:ml",
@@ -13138,7 +13345,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CHI:GB:spreads:1.5",
@@ -13151,7 +13359,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CHI:GB:totals:46.5",
@@ -13164,7 +13373,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CIN:MIA:h2h:ml",
@@ -13177,7 +13387,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CIN:MIA:spreads:7.0",
@@ -13190,7 +13401,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CIN:MIA:totals:44.5",
@@ -13203,7 +13415,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CLE:NYJ:h2h:ml",
@@ -13216,7 +13429,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CLE:NYJ:spreads:-2.5",
@@ -13229,7 +13443,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:CLE:NYJ:totals:38.5",
@@ -13242,7 +13457,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:DEN:LAC:h2h:ml",
@@ -13255,7 +13471,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:DEN:LAC:spreads:3.5",
@@ -13268,7 +13485,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:DEN:LAC:totals:42.5",
@@ -13281,7 +13499,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:DET:ARI:h2h:ml",
@@ -13294,7 +13513,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:DET:ARI:spreads:5.5",
@@ -13307,7 +13527,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:DET:ARI:totals:55.5",
@@ -13320,7 +13541,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:HOU:TEN:h2h:ml",
@@ -13333,7 +13555,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:HOU:TEN:spreads:6.5",
@@ -13346,7 +13569,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:HOU:TEN:totals:37.5",
@@ -13359,7 +13583,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:IND:PIT:h2h:ml",
@@ -13372,7 +13597,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:IND:PIT:spreads:-3.0",
@@ -13385,7 +13611,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:IND:PIT:totals:41.5",
@@ -13398,7 +13625,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:LV:NE:h2h:ml",
@@ -13411,7 +13639,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:LV:NE:spreads:-3.5",
@@ -13424,7 +13653,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:LV:NE:totals:45.5",
@@ -13437,7 +13667,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:MIN:NO:h2h:ml",
@@ -13450,7 +13681,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:MIN:NO:spreads:2.5",
@@ -13463,7 +13695,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:MIN:NO:totals:41.5",
@@ -13476,7 +13709,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:NYG:WAS:h2h:ml",
@@ -13489,7 +13723,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:NYG:WAS:spreads:-3.5",
@@ -13502,7 +13737,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:NYG:WAS:totals:41.5",
@@ -13515,7 +13751,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:PHI:JAX:h2h:ml",
@@ -13528,7 +13765,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:PHI:JAX:spreads:-7.5",
@@ -13541,7 +13779,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:PHI:JAX:totals:41.5",
@@ -13554,7 +13793,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:SF:SEA:h2h:ml",
@@ -13567,7 +13807,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:SF:SEA:spreads:-3.0",
@@ -13580,7 +13821,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:SF:SEA:totals:46.5",
@@ -13593,7 +13835,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:TB:DAL:h2h:ml",
@@ -13606,7 +13849,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:TB:DAL:spreads:-9.5",
@@ -13619,7 +13863,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:5:TB:DAL:totals:49.5",
@@ -13632,7 +13877,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:ARI:LAR:h2h:ml",
@@ -13645,7 +13891,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:ARI:LAR:spreads:-12.5",
@@ -13658,7 +13905,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:ARI:LAR:totals:51.5",
@@ -13671,7 +13919,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:BAL:CLE:h2h:ml",
@@ -13684,7 +13933,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:BAL:CLE:spreads:3.0",
@@ -13697,7 +13947,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:BAL:CLE:totals:39.5",
@@ -13710,7 +13961,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:BUF:LV:h2h:ml",
@@ -13723,7 +13975,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:BUF:LV:spreads:5.5",
@@ -13736,7 +13989,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:BUF:LV:totals:53.5",
@@ -13749,7 +14003,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:CAR:PHI:h2h:ml",
@@ -13762,7 +14017,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:CAR:PHI:spreads:3.0",
@@ -13775,7 +14031,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:CAR:PHI:totals:39.5",
@@ -13788,7 +14045,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:CHI:ATL:h2h:ml",
@@ -13801,7 +14059,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:CHI:ATL:spreads:1.5",
@@ -13814,7 +14073,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:CHI:ATL:totals:51.5",
@@ -13827,7 +14087,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:DAL:GB:h2h:ml",
@@ -13840,7 +14101,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:DAL:GB:spreads:1.5",
@@ -13853,7 +14115,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:DAL:GB:totals:53.5",
@@ -13866,7 +14129,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:HOU:JAX:h2h:ml",
@@ -13879,7 +14143,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:HOU:JAX:spreads:-2.5",
@@ -13892,7 +14157,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:HOU:JAX:totals:42.5",
@@ -13905,7 +14171,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:LAC:KC:h2h:ml",
@@ -13918,7 +14185,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:LAC:KC:spreads:-7.5",
@@ -13931,7 +14199,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:LAC:KC:totals:41.5",
@@ -13944,7 +14213,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:NO:NYG:h2h:ml",
@@ -13957,7 +14227,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:NO:NYG:spreads:1.5",
@@ -13970,7 +14241,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:NO:NYG:totals:46.5",
@@ -13983,7 +14255,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:NYJ:NE:h2h:ml",
@@ -13996,7 +14269,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:NYJ:NE:spreads:-7.5",
@@ -14009,7 +14283,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:NYJ:NE:totals:43.5",
@@ -14022,7 +14297,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:PIT:TB:h2h:ml",
@@ -14035,7 +14311,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:PIT:TB:spreads:2.5",
@@ -14048,7 +14325,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:PIT:TB:totals:38.5",
@@ -14061,7 +14339,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:SEA:DEN:h2h:ml",
@@ -14074,7 +14353,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:SEA:DEN:spreads:2.5",
@@ -14087,7 +14367,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:SEA:DEN:totals:40.5",
@@ -14100,7 +14381,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:TEN:IND:h2h:ml",
@@ -14113,7 +14395,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:TEN:IND:spreads:-6.5",
@@ -14126,7 +14409,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:TEN:IND:totals:43.5",
@@ -14139,7 +14423,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:WAS:SF:h2h:ml",
@@ -14152,7 +14437,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:WAS:SF:spreads:-7.5",
@@ -14165,7 +14451,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:6:WAS:SF:totals:51.5",
@@ -14178,7 +14465,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:CIN:BAL:h2h:ml",
@@ -14191,7 +14479,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:CIN:BAL:spreads:3.0",
@@ -14204,7 +14493,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:CIN:BAL:totals:46.5",
@@ -14217,7 +14507,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:CLE:TEN:h2h:ml",
@@ -14230,7 +14521,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:CLE:TEN:spreads:1.5",
@@ -14243,7 +14535,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:CLE:TEN:totals:36.5",
@@ -14256,7 +14549,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:DAL:PHI:h2h:ml",
@@ -14269,7 +14563,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:DAL:PHI:spreads:4.5",
@@ -14282,7 +14577,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:DAL:PHI:totals:43.5",
@@ -14295,7 +14591,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:DEN:ARI:h2h:ml",
@@ -14308,7 +14605,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:DEN:ARI:spreads:4.5",
@@ -14321,7 +14619,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:DEN:ARI:totals:44.5",
@@ -14334,7 +14633,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:GB:DET:h2h:ml",
@@ -14347,7 +14647,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:GB:DET:spreads:-3.5",
@@ -14360,7 +14661,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:GB:DET:totals:55.5",
@@ -14373,7 +14675,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:IND:MIN:h2h:ml",
@@ -14386,7 +14689,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:IND:MIN:spreads:-6.5",
@@ -14399,7 +14703,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:IND:MIN:totals:41.5",
@@ -14412,7 +14717,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:KC:SEA:h2h:ml",
@@ -14425,7 +14731,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:KC:SEA:spreads:-3.0",
@@ -14438,7 +14745,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:KC:SEA:totals:43.5",
@@ -14451,7 +14759,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:LAR:LV:h2h:ml",
@@ -14464,7 +14773,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:LAR:LV:spreads:3.5",
@@ -14477,7 +14787,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:LAR:LV:totals:49.5",
@@ -14490,7 +14801,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:MIA:NYJ:h2h:ml",
@@ -14503,7 +14815,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:MIA:NYJ:spreads:-3.5",
@@ -14516,7 +14829,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:MIA:NYJ:totals:39.5",
@@ -14529,7 +14843,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:NE:CHI:h2h:ml",
@@ -14542,7 +14857,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:NE:CHI:spreads:-3.0",
@@ -14555,7 +14871,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:NE:CHI:totals:50.5",
@@ -14568,7 +14885,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:NYG:HOU:h2h:ml",
@@ -14581,7 +14899,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:NYG:HOU:spreads:-10.0",
@@ -14594,7 +14913,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:NYG:HOU:totals:42.5",
@@ -14607,7 +14927,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:PIT:NO:h2h:ml",
@@ -14620,7 +14941,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:PIT:NO:spreads:3.0",
@@ -14633,7 +14955,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:PIT:NO:totals:43.5",
@@ -14646,7 +14969,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:SF:ATL:h2h:ml",
@@ -14659,7 +14983,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:SF:ATL:spreads:2.5",
@@ -14672,7 +14997,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:SF:ATL:totals:49.5",
@@ -14685,7 +15011,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:TB:CAR:h2h:ml",
@@ -14698,7 +15025,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:TB:CAR:spreads:-3.0",
@@ -14711,7 +15039,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:7:TB:CAR:totals:44.5",
@@ -14724,7 +15053,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:ARI:DAL:h2h:ml",
@@ -14737,7 +15067,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:ARI:DAL:spreads:-7.0",
@@ -14750,7 +15081,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:ARI:DAL:totals:54.5",
@@ -14763,7 +15095,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:ATL:TB:h2h:ml",
@@ -14776,7 +15109,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:ATL:TB:spreads:-2.5",
@@ -14789,7 +15123,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:ATL:TB:totals:42.5",
@@ -14802,7 +15137,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:BAL:BUF:h2h:ml",
@@ -14815,7 +15151,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:BAL:BUF:spreads:-3.0",
@@ -14828,7 +15165,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:BAL:BUF:totals:54.5",
@@ -14841,7 +15179,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CAR:GB:h2h:ml",
@@ -14854,7 +15193,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CAR:GB:spreads:-3.5",
@@ -14867,7 +15207,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CAR:GB:totals:47.5",
@@ -14880,7 +15221,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CHI:SEA:h2h:ml",
@@ -14893,7 +15235,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CHI:SEA:spreads:-3.0",
@@ -14906,7 +15249,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CHI:SEA:totals:46.5",
@@ -14919,7 +15263,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CLE:PIT:h2h:ml",
@@ -14932,7 +15277,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CLE:PIT:spreads:-3.5",
@@ -14945,7 +15291,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:CLE:PIT:totals:38.5",
@@ -14958,7 +15305,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:IND:JAX:h2h:ml",
@@ -14971,7 +15319,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:IND:JAX:spreads:-10.0",
@@ -14984,7 +15333,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:IND:JAX:totals:45.5",
@@ -14997,7 +15347,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:KC:DEN:h2h:ml",
@@ -15010,7 +15361,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:KC:DEN:spreads:-1.5",
@@ -15023,7 +15375,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:KC:DEN:totals:41.5",
@@ -15036,7 +15389,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:LAC:LAR:h2h:ml",
@@ -15049,7 +15403,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:LAC:LAR:spreads:-6.5",
@@ -15062,7 +15417,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:LAC:LAR:totals:46.5",
@@ -15075,7 +15431,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:LV:NYJ:h2h:ml",
@@ -15088,7 +15445,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:LV:NYJ:spreads:-1.5",
@@ -15101,7 +15459,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:LV:NYJ:totals:46.5",
@@ -15114,7 +15473,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:MIN:DET:h2h:ml",
@@ -15127,7 +15487,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:MIN:DET:spreads:-3.0",
@@ -15140,7 +15501,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:MIN:DET:totals:46.5",
@@ -15153,7 +15515,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:NE:MIA:h2h:ml",
@@ -15166,7 +15529,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:NE:MIA:spreads:7.0",
@@ -15179,7 +15543,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:NE:MIA:totals:41.5",
@@ -15192,7 +15557,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:PHI:WAS:h2h:ml",
@@ -15205,7 +15571,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:PHI:WAS:spreads:-6.0",
@@ -15218,7 +15585,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:PHI:WAS:totals:40.5",
@@ -15231,7 +15599,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:TEN:CIN:h2h:ml",
@@ -15244,7 +15613,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:TEN:CIN:spreads:-13.5",
@@ -15257,7 +15627,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:8:TEN:CIN:totals:45.5",
@@ -15270,7 +15641,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:ARI:SEA:h2h:ml",
@@ -15283,7 +15655,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:ARI:SEA:spreads:-8.5",
@@ -15296,7 +15669,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:ARI:SEA:totals:39.5",
@@ -15309,7 +15683,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:BUF:MIN:h2h:ml",
@@ -15322,7 +15697,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:BUF:MIN:spreads:3.0",
@@ -15335,7 +15711,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:BUF:MIN:totals:45.5",
@@ -15348,7 +15725,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:CIN:ATL:h2h:ml",
@@ -15361,7 +15739,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:CIN:ATL:spreads:3.0",
@@ -15374,7 +15753,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:CIN:ATL:totals:52.5",
@@ -15387,7 +15767,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:CLE:NO:h2h:ml",
@@ -15400,7 +15781,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:CLE:NO:spreads:-4.5",
@@ -15413,7 +15795,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:CLE:NO:totals:43.5",
@@ -15426,7 +15809,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DAL:IND:h2h:ml",
@@ -15439,7 +15823,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DAL:IND:spreads:4.5",
@@ -15452,7 +15837,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DAL:IND:totals:51.5",
@@ -15465,7 +15851,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DEN:CAR:h2h:ml",
@@ -15478,7 +15865,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DEN:CAR:spreads:3.0",
@@ -15491,7 +15879,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DEN:CAR:totals:44.5",
@@ -15504,7 +15893,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DET:MIA:h2h:ml",
@@ -15517,7 +15907,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DET:MIA:spreads:6.5",
@@ -15530,7 +15921,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:DET:MIA:totals:49.5",
@@ -15543,7 +15935,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:GB:NE:h2h:ml",
@@ -15556,7 +15949,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:GB:NE:spreads:-3.0",
@@ -15569,7 +15963,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:GB:NE:totals:44.5",
@@ -15582,7 +15977,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:HOU:LAC:h2h:ml",
@@ -15595,7 +15991,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:HOU:LAC:spreads:5.5",
@@ -15608,7 +16005,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:HOU:LAC:totals:40.5",
@@ -15621,7 +16019,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:JAX:BAL:h2h:ml",
@@ -15634,7 +16033,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:JAX:BAL:spreads:8.5",
@@ -15647,7 +16047,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:JAX:BAL:totals:40.5",
@@ -15660,7 +16061,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:LAR:WAS:h2h:ml",
@@ -15673,7 +16075,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:LAR:WAS:spreads:4.5",
@@ -15686,7 +16089,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:LAR:WAS:totals:48.5",
@@ -15699,7 +16103,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:LV:SF:h2h:ml",
@@ -15712,7 +16117,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:LV:SF:spreads:-8.5",
@@ -15725,7 +16131,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:LV:SF:totals:51.5",
@@ -15738,7 +16145,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:NYG:PHI:h2h:ml",
@@ -15751,7 +16159,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:NYG:PHI:spreads:3.0",
@@ -15764,7 +16173,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:NYG:PHI:totals:38.5",
@@ -15777,7 +16187,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:NYJ:KC:h2h:ml",
@@ -15790,7 +16201,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:NYJ:KC:spreads:-9.5",
@@ -15803,7 +16215,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:NYJ:KC:totals:47.5",
@@ -15816,7 +16229,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:TB:CHI:h2h:ml",
@@ -15829,7 +16243,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:TB:CHI:spreads:-6.5",
@@ -15842,7 +16257,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:9:TB:CHI:totals:47.5",
@@ -15855,7 +16271,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:BUF:NYJ:h2h:ml",
@@ -15868,7 +16285,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:BUF:NYJ:spreads:8.5",
@@ -15881,7 +16299,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:BUF:NYJ:totals:50.5",
@@ -15894,7 +16313,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:CAR:NO:h2h:ml",
@@ -15907,7 +16327,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:CAR:NO:spreads:-1.5",
@@ -15920,7 +16341,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:CAR:NO:totals:48.5",
@@ -15933,7 +16355,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:HOU:CLE:h2h:ml",
@@ -15946,7 +16369,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:HOU:CLE:spreads:4.5",
@@ -15959,7 +16383,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:HOU:CLE:totals:40.5",
@@ -15972,7 +16397,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:JAX:TEN:h2h:ml",
@@ -15985,7 +16411,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:JAX:TEN:spreads:10.5",
@@ -15998,7 +16425,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:JAX:TEN:totals:45.5",
@@ -16011,7 +16439,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:KC:ATL:h2h:ml",
@@ -16024,7 +16453,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:KC:ATL:spreads:3.0",
@@ -16037,7 +16467,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:KC:ATL:totals:47.5",
@@ -16050,7 +16481,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:LAC:BAL:h2h:ml",
@@ -16063,7 +16495,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:LAC:BAL:spreads:-4.5",
@@ -16076,7 +16509,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:LAC:BAL:totals:39.5",
@@ -16089,7 +16523,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:LAR:ARI:h2h:ml",
@@ -16102,7 +16537,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:LAR:ARI:spreads:10.0",
@@ -16115,7 +16551,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:LAR:ARI:totals:38.5",
@@ -16128,7 +16565,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:MIA:IND:h2h:ml",
@@ -16141,7 +16579,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:MIA:IND:spreads:-4.5",
@@ -16154,7 +16593,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:MIA:IND:totals:37.5",
@@ -16167,7 +16607,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:MIN:GB:h2h:ml",
@@ -16180,7 +16621,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:MIN:GB:spreads:-2.5",
@@ -16193,7 +16635,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:MIN:GB:totals:42.5",
@@ -16206,7 +16649,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:NE:DET:h2h:ml",
@@ -16219,7 +16663,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:NE:DET:spreads:-2.5",
@@ -16232,7 +16677,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:NE:DET:totals:50.5",
@@ -16245,7 +16691,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:PIT:CIN:h2h:ml",
@@ -16258,7 +16705,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:PIT:CIN:spreads:-4.5",
@@ -16271,7 +16719,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:PIT:CIN:totals:49.5",
@@ -16284,7 +16733,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:SEA:LV:h2h:ml",
@@ -16297,7 +16747,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:SEA:LV:spreads:6.5",
@@ -16310,7 +16761,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:SEA:LV:totals:40.5",
@@ -16323,7 +16775,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:SF:DAL:h2h:ml",
@@ -16336,7 +16789,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:SF:DAL:spreads:3.5",
@@ -16349,7 +16803,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:SF:DAL:totals:55.5",
@@ -16362,7 +16817,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:WAS:NYG:h2h:ml",
@@ -16375,7 +16831,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:WAS:NYG:spreads:-1.5",
@@ -16388,7 +16845,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:10:WAS:NYG:totals:40.5",
@@ -16401,7 +16859,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:ARI:KC:h2h:ml",
@@ -16414,7 +16873,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:ARI:KC:spreads:-15.5",
@@ -16427,7 +16887,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:ARI:KC:totals:40.5",
@@ -16440,7 +16901,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:BAL:CAR:h2h:ml",
@@ -16453,7 +16915,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:BAL:CAR:spreads:-2.5",
@@ -16466,7 +16929,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:BAL:CAR:totals:44.5",
@@ -16479,7 +16943,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:CIN:WAS:h2h:ml",
@@ -16492,7 +16957,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:CIN:WAS:spreads:6.0",
@@ -16505,7 +16971,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:CIN:WAS:totals:54.5",
@@ -16518,7 +16985,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:IND:HOU:h2h:ml",
@@ -16531,7 +16999,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:IND:HOU:spreads:-12.5",
@@ -16544,7 +17013,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:IND:HOU:totals:44.5",
@@ -16557,7 +17027,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:JAX:NYG:h2h:ml",
@@ -16570,7 +17041,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:JAX:NYG:spreads:6.0",
@@ -16583,7 +17055,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:JAX:NYG:totals:45.5",
@@ -16596,7 +17069,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:LV:DEN:h2h:ml",
@@ -16609,7 +17083,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:LV:DEN:spreads:-11.5",
@@ -16622,7 +17097,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:LV:DEN:totals:41.5",
@@ -16635,7 +17111,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:MIA:BUF:h2h:ml",
@@ -16648,7 +17125,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:MIA:BUF:spreads:-16.5",
@@ -16661,7 +17139,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:MIA:BUF:totals:45.5",
@@ -16674,7 +17153,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:MIN:SF:h2h:ml",
@@ -16687,7 +17167,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:MIN:SF:spreads:-4.5",
@@ -16700,7 +17181,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:MIN:SF:totals:44.5",
@@ -16713,7 +17195,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:NO:CHI:h2h:ml",
@@ -16726,7 +17209,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:NO:CHI:spreads:-11.5",
@@ -16739,7 +17223,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:NO:CHI:totals:47.5",
@@ -16752,7 +17237,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:NYJ:LAC:h2h:ml",
@@ -16765,7 +17251,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:NYJ:LAC:spreads:-3.0",
@@ -16778,7 +17265,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:NYJ:LAC:totals:43.5",
@@ -16791,7 +17279,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:PIT:PHI:h2h:ml",
@@ -16804,7 +17293,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:PIT:PHI:spreads:3.5",
@@ -16817,7 +17307,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:PIT:PHI:totals:37.5",
@@ -16830,7 +17321,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:TB:DET:h2h:ml",
@@ -16843,7 +17335,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:TB:DET:spreads:-3.5",
@@ -16856,7 +17349,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:TB:DET:totals:48.5",
@@ -16869,7 +17363,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:TEN:DAL:h2h:ml",
@@ -16882,7 +17377,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:TEN:DAL:spreads:-7.5",
@@ -16895,7 +17391,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:11:TEN:DAL:totals:55.5",
@@ -16908,7 +17405,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:ATL:MIN:h2h:ml",
@@ -16921,7 +17419,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:ATL:MIN:spreads:-6.5",
@@ -16934,7 +17433,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:ATL:MIN:totals:41.5",
@@ -16947,7 +17447,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:BAL:HOU:h2h:ml",
@@ -16960,7 +17461,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:BAL:HOU:spreads:-6.5",
@@ -16973,7 +17475,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:BAL:HOU:totals:47.5",
@@ -16986,7 +17489,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:CAR:TB:h2h:ml",
@@ -16999,7 +17503,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:CAR:TB:spreads:-3.5",
@@ -17012,7 +17517,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:CAR:TB:totals:43.5",
@@ -17025,7 +17531,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:CHI:DET:h2h:ml",
@@ -17038,7 +17545,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:CHI:DET:spreads:1.5",
@@ -17051,7 +17559,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:CHI:DET:totals:56.5",
@@ -17064,7 +17573,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:DEN:PIT:h2h:ml",
@@ -17077,7 +17587,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:DEN:PIT:spreads:4.5",
@@ -17090,7 +17601,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:DEN:PIT:totals:36.5",
@@ -17103,7 +17615,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:GB:LAR:h2h:ml",
@@ -17116,7 +17629,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:GB:LAR:spreads:-2.5",
@@ -17129,7 +17643,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:GB:LAR:totals:43.5",
@@ -17142,7 +17657,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:KC:BUF:h2h:ml",
@@ -17155,7 +17671,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:KC:BUF:spreads:-3.0",
@@ -17168,7 +17685,8 @@
       "result": "push",
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:KC:BUF:totals:46.5",
@@ -17181,7 +17699,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:LV:CLE:h2h:ml",
@@ -17194,7 +17713,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:LV:CLE:spreads:-6.5",
@@ -17207,7 +17727,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:LV:CLE:totals:37.5",
@@ -17220,7 +17741,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NE:LAC:h2h:ml",
@@ -17233,7 +17755,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NE:LAC:spreads:3.0",
@@ -17246,7 +17769,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NE:LAC:totals:36.5",
@@ -17259,7 +17783,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NO:CIN:h2h:ml",
@@ -17272,7 +17797,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NO:CIN:spreads:-9.5",
@@ -17285,7 +17811,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NO:CIN:totals:47.5",
@@ -17298,7 +17825,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NYG:IND:h2h:ml",
@@ -17311,7 +17839,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NYG:IND:spreads:4.5",
@@ -17324,7 +17853,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NYG:IND:totals:41.5",
@@ -17337,7 +17867,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NYJ:MIA:h2h:ml",
@@ -17350,7 +17881,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NYJ:MIA:spreads:6.5",
@@ -17363,7 +17895,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:NYJ:MIA:totals:39.5",
@@ -17376,7 +17909,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:PHI:DAL:h2h:ml",
@@ -17389,7 +17923,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:PHI:DAL:spreads:-8.5",
@@ -17402,7 +17937,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:PHI:DAL:totals:49.5",
@@ -17415,7 +17951,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:SEA:SF:h2h:ml",
@@ -17428,7 +17965,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:SEA:SF:spreads:1.5",
@@ -17441,7 +17979,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:SEA:SF:totals:40.5",
@@ -17454,7 +17993,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:TEN:JAX:h2h:ml",
@@ -17467,7 +18007,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:TEN:JAX:spreads:-13.5",
@@ -17480,7 +18021,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:TEN:JAX:totals:47.5",
@@ -17493,7 +18035,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:WAS:ARI:h2h:ml",
@@ -17506,7 +18049,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:WAS:ARI:spreads:6.0",
@@ -17519,7 +18063,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:12:WAS:ARI:totals:41.5",
@@ -17532,7 +18077,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:BUF:NE:h2h:ml",
@@ -17545,7 +18091,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:BUF:NE:spreads:8.5",
@@ -17558,7 +18105,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:BUF:NE:totals:44.5",
@@ -17571,7 +18119,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:CAR:MIN:h2h:ml",
@@ -17584,7 +18133,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:CAR:MIN:spreads:-6.5",
@@ -17597,7 +18147,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:CAR:MIN:totals:44.5",
@@ -17610,7 +18161,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:CIN:CLE:h2h:ml",
@@ -17623,7 +18175,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:CIN:CLE:spreads:7.0",
@@ -17636,7 +18189,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:CIN:CLE:totals:39.5",
@@ -17649,7 +18203,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:DAL:SEA:h2h:ml",
@@ -17662,7 +18217,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:DAL:SEA:spreads:-5.5",
@@ -17675,7 +18231,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:DAL:SEA:totals:50.5",
@@ -17688,7 +18245,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:DET:ATL:h2h:ml",
@@ -17701,7 +18259,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:DET:ATL:spreads:6.5",
@@ -17714,7 +18273,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:DET:ATL:totals:54.5",
@@ -17727,7 +18287,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:GB:NO:h2h:ml",
@@ -17740,7 +18301,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:GB:NO:spreads:6.5",
@@ -17753,7 +18315,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:GB:NO:totals:44.5",
@@ -17766,7 +18329,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:HOU:PIT:h2h:ml",
@@ -17779,7 +18343,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:HOU:PIT:spreads:2.5",
@@ -17792,7 +18357,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:HOU:PIT:totals:36.5",
@@ -17805,7 +18371,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:JAX:CHI:h2h:ml",
@@ -17818,7 +18385,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:JAX:CHI:spreads:-3.0",
@@ -17831,7 +18399,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:JAX:CHI:totals:42.5",
@@ -17844,7 +18413,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:KC:LAR:h2h:ml",
@@ -17857,7 +18427,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:KC:LAR:spreads:-1.5",
@@ -17870,7 +18441,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:KC:LAR:totals:43.5",
@@ -17883,7 +18455,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:LAC:TB:h2h:ml",
@@ -17896,7 +18469,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:LAC:TB:spreads:-6.0",
@@ -17909,7 +18483,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:LAC:TB:totals:41.5",
@@ -17922,7 +18497,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:MIA:DEN:h2h:ml",
@@ -17935,7 +18511,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:MIA:DEN:spreads:-16.5",
@@ -17948,7 +18525,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:MIA:DEN:totals:37.5",
@@ -17961,7 +18539,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:PHI:ARI:h2h:ml",
@@ -17974,7 +18553,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:PHI:ARI:spreads:3.5",
@@ -17987,7 +18567,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:PHI:ARI:totals:38.5",
@@ -18000,7 +18581,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:SF:NYG:h2h:ml",
@@ -18013,7 +18595,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:SF:NYG:spreads:7.0",
@@ -18026,7 +18609,8 @@
       "result": 0,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:SF:NYG:totals:47.5",
@@ -18039,7 +18623,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:WAS:TEN:h2h:ml",
@@ -18052,7 +18637,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:WAS:TEN:spreads:3.5",
@@ -18065,7 +18651,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     },
     {
       "id": "game:2026:13:WAS:TEN:totals:41.5",
@@ -18078,7 +18665,8 @@
       "result": 1,
       "frozen": true,
       "source": "served-v2",
-      "closeSource": "nflverse"
+      "closeSource": "nflverse",
+      "outOfSample": false
     }
   ],
   "weeks": [
@@ -18105,6 +18693,9 @@
           "bookBrier": 0.249652,
           "coachLogLoss": 0.691607,
           "bookLogLoss": 0.692451,
+          "leanHits": 8,
+          "leanMisses": 7,
+          "leanHitRate": 0.533333,
           "status": "scored"
         },
         "totals": {
@@ -18118,6 +18709,9 @@
           "bookBrier": 0.25188,
           "coachLogLoss": 0.699017,
           "bookLogLoss": 0.696908,
+          "leanHits": 9,
+          "leanMisses": 7,
+          "leanHitRate": 0.5625,
           "status": "scored"
         },
         "h2h": {
@@ -18179,6 +18773,9 @@
           "bookBrier": 0.243306,
           "coachLogLoss": 0.691516,
           "bookLogLoss": 0.679754,
+          "leanHits": 8,
+          "leanMisses": 8,
+          "leanHitRate": 0.5,
           "status": "scored"
         },
         "totals": {
@@ -18192,6 +18789,9 @@
           "bookBrier": 0.250084,
           "coachLogLoss": 0.689854,
           "bookLogLoss": 0.693315,
+          "leanHits": 10,
+          "leanMisses": 6,
+          "leanHitRate": 0.625,
           "status": "scored"
         },
         "h2h": {
@@ -18253,6 +18853,9 @@
           "bookBrier": 0.25229,
           "coachLogLoss": 0.701538,
           "bookLogLoss": 0.697732,
+          "leanHits": 5,
+          "leanMisses": 9,
+          "leanHitRate": 0.357143,
           "status": "scored"
         },
         "totals": {
@@ -18266,6 +18869,9 @@
           "bookBrier": 0.248075,
           "coachLogLoss": 0.689192,
           "bookLogLoss": 0.689296,
+          "leanHits": 9,
+          "leanMisses": 7,
+          "leanHitRate": 0.5625,
           "status": "scored"
         },
         "h2h": {
@@ -18327,6 +18933,9 @@
           "bookBrier": 0.248664,
           "coachLogLoss": 0.688919,
           "bookLogLoss": 0.690475,
+          "leanHits": 8,
+          "leanMisses": 6,
+          "leanHitRate": 0.571429,
           "status": "scored"
         },
         "totals": {
@@ -18340,6 +18949,9 @@
           "bookBrier": 0.248881,
           "coachLogLoss": 0.692762,
           "bookLogLoss": 0.690908,
+          "leanHits": 8,
+          "leanMisses": 8,
+          "leanHitRate": 0.5,
           "status": "scored"
         },
         "h2h": {
@@ -18401,6 +19013,9 @@
           "bookBrier": 0.247851,
           "coachLogLoss": 0.678757,
           "bookLogLoss": 0.688844,
+          "leanHits": 10,
+          "leanMisses": 4,
+          "leanHitRate": 0.714286,
           "status": "scored"
         },
         "totals": {
@@ -18414,6 +19029,9 @@
           "bookBrier": 0.252568,
           "coachLogLoss": 0.699614,
           "bookLogLoss": 0.698286,
+          "leanHits": 7,
+          "leanMisses": 8,
+          "leanHitRate": 0.466667,
           "status": "scored"
         },
         "h2h": {
@@ -18475,6 +19093,9 @@
           "bookBrier": 0.252423,
           "coachLogLoss": 0.686217,
           "bookLogLoss": 0.698001,
+          "leanHits": 9,
+          "leanMisses": 5,
+          "leanHitRate": 0.642857,
           "status": "scored"
         },
         "totals": {
@@ -18488,6 +19109,9 @@
           "bookBrier": 0.255345,
           "coachLogLoss": 0.704365,
           "bookLogLoss": 0.703839,
+          "leanHits": 5,
+          "leanMisses": 9,
+          "leanHitRate": 0.357143,
           "status": "scored"
         },
         "h2h": {
@@ -18549,6 +19173,9 @@
           "bookBrier": 0.257755,
           "coachLogLoss": 0.681223,
           "bookLogLoss": 0.708665,
+          "leanHits": 11,
+          "leanMisses": 3,
+          "leanHitRate": 0.785714,
           "status": "scored"
         },
         "totals": {
@@ -18562,6 +19189,9 @@
           "bookBrier": 0.247055,
           "coachLogLoss": 0.69129,
           "bookLogLoss": 0.687253,
+          "leanHits": 7,
+          "leanMisses": 7,
+          "leanHitRate": 0.5,
           "status": "scored"
         },
         "h2h": {
@@ -18623,6 +19253,9 @@
           "bookBrier": 0.252659,
           "coachLogLoss": 0.706571,
           "bookLogLoss": 0.698469,
+          "leanHits": 4,
+          "leanMisses": 10,
+          "leanHitRate": 0.285714,
           "status": "scored"
         },
         "totals": {
@@ -18636,6 +19269,9 @@
           "bookBrier": 0.250106,
           "coachLogLoss": 0.693495,
           "bookLogLoss": 0.693359,
+          "leanHits": 5,
+          "leanMisses": 9,
+          "leanHitRate": 0.357143,
           "status": "scored"
         },
         "h2h": {
@@ -18697,6 +19333,9 @@
           "bookBrier": 0.248604,
           "coachLogLoss": 0.680326,
           "bookLogLoss": 0.69035,
+          "leanHits": 11,
+          "leanMisses": 4,
+          "leanHitRate": 0.733333,
           "status": "scored"
         },
         "totals": {
@@ -18710,6 +19349,9 @@
           "bookBrier": 0.250047,
           "coachLogLoss": 0.692439,
           "bookLogLoss": 0.693243,
+          "leanHits": 8,
+          "leanMisses": 7,
+          "leanHitRate": 0.533333,
           "status": "scored"
         },
         "h2h": {
@@ -18771,6 +19413,9 @@
           "bookBrier": 0.245412,
           "coachLogLoss": 0.676496,
           "bookLogLoss": 0.683962,
+          "leanHits": 11,
+          "leanMisses": 3,
+          "leanHitRate": 0.785714,
           "status": "scored"
         },
         "totals": {
@@ -18784,6 +19429,9 @@
           "bookBrier": 0.250103,
           "coachLogLoss": 0.697428,
           "bookLogLoss": 0.693353,
+          "leanHits": 5,
+          "leanMisses": 9,
+          "leanHitRate": 0.357143,
           "status": "scored"
         },
         "h2h": {
@@ -18845,6 +19493,9 @@
           "bookBrier": 0.255161,
           "coachLogLoss": 0.71069,
           "bookLogLoss": 0.703472,
+          "leanHits": 3,
+          "leanMisses": 10,
+          "leanHitRate": 0.230769,
           "status": "scored"
         },
         "totals": {
@@ -18858,6 +19509,9 @@
           "bookBrier": 0.250681,
           "coachLogLoss": 0.695889,
           "bookLogLoss": 0.69451,
+          "leanHits": 6,
+          "leanMisses": 7,
+          "leanHitRate": 0.461538,
           "status": "scored"
         },
         "h2h": {
@@ -18919,6 +19573,9 @@
           "bookBrier": 0.246851,
           "coachLogLoss": 0.689616,
           "bookLogLoss": 0.686848,
+          "leanHits": 8,
+          "leanMisses": 7,
+          "leanHitRate": 0.533333,
           "status": "scored"
         },
         "totals": {
@@ -18932,6 +19589,9 @@
           "bookBrier": 0.248004,
           "coachLogLoss": 0.690899,
           "bookLogLoss": 0.689154,
+          "leanHits": 12,
+          "leanMisses": 4,
+          "leanHitRate": 0.75,
           "status": "scored"
         },
         "h2h": {
@@ -18993,6 +19653,9 @@
           "bookBrier": 0.242112,
           "coachLogLoss": 0.702571,
           "bookLogLoss": 0.677365,
+          "leanHits": 4,
+          "leanMisses": 10,
+          "leanHitRate": 0.285714,
           "status": "scored"
         },
         "totals": {
@@ -19006,6 +19669,9 @@
           "bookBrier": 0.249125,
           "coachLogLoss": 0.691362,
           "bookLogLoss": 0.691398,
+          "leanHits": 8,
+          "leanMisses": 6,
+          "leanHitRate": 0.571429,
           "status": "scored"
         },
         "h2h": {
@@ -19067,6 +19733,9 @@
           "bookBrier": null,
           "coachLogLoss": null,
           "bookLogLoss": null,
+          "leanHits": 0,
+          "leanMisses": 0,
+          "leanHitRate": null,
           "status": "pending"
         },
         "totals": {
@@ -19080,6 +19749,9 @@
           "bookBrier": null,
           "coachLogLoss": null,
           "bookLogLoss": null,
+          "leanHits": 0,
+          "leanMisses": 0,
+          "leanHitRate": null,
           "status": "pending"
         },
         "h2h": {
@@ -19115,6 +19787,84 @@
       "week": 14,
       "reason": "no-result",
       "closeSources": {}
+    },
+    {
+      "picks": 0,
+      "pushes": 0,
+      "coachCloser": 0,
+      "bookCloser": 0,
+      "same": 0,
+      "waiting": 0,
+      "coachBrier": null,
+      "bookBrier": null,
+      "coachLogLoss": null,
+      "bookLogLoss": null,
+      "families": {
+        "spreads": {
+          "picks": 0,
+          "pushes": 0,
+          "coachCloser": 0,
+          "bookCloser": 0,
+          "same": 0,
+          "waiting": 0,
+          "coachBrier": null,
+          "bookBrier": null,
+          "coachLogLoss": null,
+          "bookLogLoss": null,
+          "leanHits": 0,
+          "leanMisses": 0,
+          "leanHitRate": null,
+          "status": "pending"
+        },
+        "totals": {
+          "picks": 0,
+          "pushes": 0,
+          "coachCloser": 0,
+          "bookCloser": 0,
+          "same": 0,
+          "waiting": 0,
+          "coachBrier": null,
+          "bookBrier": null,
+          "coachLogLoss": null,
+          "bookLogLoss": null,
+          "leanHits": 0,
+          "leanMisses": 0,
+          "leanHitRate": null,
+          "status": "pending"
+        },
+        "h2h": {
+          "picks": 0,
+          "pushes": 0,
+          "coachCloser": 0,
+          "bookCloser": 0,
+          "same": 0,
+          "waiting": 0,
+          "coachBrier": null,
+          "bookBrier": null,
+          "coachLogLoss": null,
+          "bookLogLoss": null,
+          "status": "pending"
+        },
+        "props": {
+          "picks": 0,
+          "pushes": 0,
+          "coachCloser": 0,
+          "bookCloser": 0,
+          "same": 0,
+          "waiting": 0,
+          "coachBrier": null,
+          "bookBrier": null,
+          "coachLogLoss": null,
+          "bookLogLoss": null,
+          "status": "unavailable"
+        }
+      },
+      "status": "pending",
+      "sentence": "Week 15 is unavailable until those games finish. Closing prices are saved, and no final result is in yet.",
+      "season": 2026,
+      "week": 15,
+      "reason": "no-result",
+      "closeSources": {}
     }
   ],
   "seasonToDate": {
@@ -19140,6 +19890,9 @@
         "bookBrier": 0.249327,
         "coachLogLoss": 0.691068,
         "bookLogLoss": 0.691802,
+        "leanHits": 100,
+        "leanMisses": 86,
+        "leanHitRate": 0.537634,
         "status": "scored"
       },
       "totals": {
@@ -19153,6 +19906,9 @@
         "bookBrier": 0.25012,
         "coachLogLoss": 0.694332,
         "bookLogLoss": 0.693387,
+        "leanHits": 99,
+        "leanMisses": 94,
+        "leanHitRate": 0.512953,
         "status": "scored"
       },
       "h2h": {
