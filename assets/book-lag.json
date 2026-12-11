@@ -2122,7 +2122,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "T.J. Hockenson"
-   }
+   },
+   "clv": -0.1656,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIN",
@@ -2144,7 +2146,9 @@
     "decimal": 1.92,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "T.J. Hockenson"
-   }
+   },
+   "clv": -0.1433,
+   "clvReference": "book consensus"
   }
  ],
  "backtest": {
@@ -3072,6 +3076,13 @@
  "live": [
   {
    "book": "ballybet",
+   "market": "player_reception_yds",
+   "moves": 5,
+   "medianHoursToMatch": null,
+   "neverMatched": 5
+  },
+  {
+   "book": "ballybet",
    "market": "spreads",
    "moves": 27,
    "medianHoursToMatch": 20.42,
@@ -3083,6 +3094,13 @@
    "moves": 38,
    "medianHoursToMatch": 17.03,
    "neverMatched": 14
+  },
+  {
+   "book": "betmgm",
+   "market": "player_reception_yds",
+   "moves": 2,
+   "medianHoursToMatch": null,
+   "neverMatched": 2
   },
   {
    "book": "betmgm",
@@ -3100,6 +3118,13 @@
   },
   {
    "book": "betrivers",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": 3.02,
+   "neverMatched": 0
+  },
+  {
+   "book": "betrivers",
    "market": "spreads",
    "moves": 22,
    "medianHoursToMatch": 36.82,
@@ -3111,6 +3136,13 @@
    "moves": 37,
    "medianHoursToMatch": 16.16,
    "neverMatched": 15
+  },
+  {
+   "book": "draftkings",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
   },
   {
    "book": "draftkings",
@@ -3184,6 +3216,13 @@
   },
   {
    "book": "hardrockbet",
+   "market": "player_reception_yds",
+   "moves": 3,
+   "medianHoursToMatch": null,
+   "neverMatched": 3
+  },
+  {
+   "book": "hardrockbet",
    "market": "spreads",
    "moves": 27,
    "medianHoursToMatch": 17.7,
@@ -3223,7 +3262,7 @@
     "betrivers",
     "draftkings"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -3246,7 +3285,7 @@
     "betrivers",
     "draftkings"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -3268,7 +3307,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "totals",
     "side": "over",
@@ -3290,7 +3329,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "totals",
     "side": "over",
@@ -3312,7 +3351,7 @@
     "betmgm",
     "espnbet"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -3335,7 +3374,7 @@
     "fanduel",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -3358,7 +3397,7 @@
     "fanduel",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -3383,7 +3422,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -3408,7 +3447,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
+   "checkedAt": "2026-12-11T03:27:18.394671Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -3419,62 +3458,28 @@
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": ""
    }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "angle": "slow book (player_reception_yds)",
-   "staleBook": "betmgm",
-   "movedBooks": [
-    "betrivers",
-    "bovada"
-   ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 44.5,
-    "book": "betmgm",
-    "decimal": 1.87,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "T.J. Hockenson"
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "angle": "slow book (player_reception_yds)",
-   "staleBook": "draftkings",
-   "movedBooks": [
-    "betrivers",
-    "bovada"
-   ],
-   "checkedAt": "2026-12-10T09:36:55.799322Z",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 44.5,
-    "book": "draftkings",
-    "decimal": 1.92,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "T.J. Hockenson"
-   }
   }
  ],
  "summary": {
   "clv": {
-   "n": 42,
-   "mean": -0.0396,
-   "low": -0.0504,
-   "high": -0.0291
+   "n": 44,
+   "mean": -0.0448,
+   "low": -0.0566,
+   "high": -0.0336
   },
   "passes": false,
-  "reason": "only 42 scored bets; 200 are needed",
+  "reason": "only 44 scored bets; 200 are needed",
   "byAngle": {
+   "slow book (player_reception_yds)": {
+    "clv": {
+     "n": 2,
+     "mean": -0.1545,
+     "low": -0.1656,
+     "high": -0.1433
+    },
+    "passes": false,
+    "reason": "only 2 scored bets; 200 are needed"
+   },
    "slow book (spreads)": {
     "clv": {
      "n": 27,
