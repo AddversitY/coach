@@ -248,7 +248,8 @@
     "line": -6.5,
     "book": "draftkings",
     "decimal": 1.94
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-12-05T20:09:14.081723Z",
@@ -510,7 +511,7 @@
    "group": "DL",
    "rating": 79,
    "status": "Questionable",
-   "reportedAt": "2026-12-10T02:11Z",
+   "reportedAt": "2026-12-11T01:48Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -520,7 +521,7 @@
    "group": "DL",
    "rating": 44,
    "status": "Questionable",
-   "reportedAt": "2026-12-10T00:44Z",
+   "reportedAt": "2026-12-11T01:14Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -800,7 +801,7 @@
    "group": "OL",
    "rating": 67,
    "status": "Questionable",
-   "reportedAt": "2026-12-11T00:00Z",
+   "reportedAt": "2026-12-11T15:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -885,12 +886,22 @@
    "expectedLineMovePoints": 0.06
   },
   {
+   "team": "NE",
+   "player": "Marcus Jones",
+   "group": "CB",
+   "rating": 94,
+   "status": "Questionable",
+   "reportedAt": "2026-12-11T04:53Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.06
+  },
+  {
    "team": "WAS",
    "player": "Amik Robertson",
    "group": "CB",
    "rating": 89,
    "status": "Questionable",
-   "reportedAt": "2026-12-10T01:12Z",
+   "reportedAt": "2026-12-11T01:18Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1070,7 +1081,7 @@
    "group": "S",
    "rating": 86,
    "status": "Questionable",
-   "reportedAt": "2026-12-10T22:35Z",
+   "reportedAt": "2026-12-11T01:21Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1090,19 +1101,19 @@
    "group": "S",
    "rating": 59,
    "status": "Questionable",
-   "reportedAt": "2026-12-08T12:17Z",
+   "reportedAt": "2026-12-11T01:16Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-11T00:45:30.458153Z"
+  "checkedAt": "2026-12-11T15:52:16.794629Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-11T00:45:30.458153Z",
+   "loggedAt": "2026-12-11T15:52:16.794629Z",
    "team": "ATL",
    "starter": "Michael Penix Jr.",
    "status": "Injured Reserve",
