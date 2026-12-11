@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 4,
-      "mean": 0.1677,
-      "low": -0.0439,
-      "high": 0.3874
+      "n": 8,
+      "mean": 0.0287,
+      "low": -0.0916,
+      "high": 0.1744
     },
     "passes": false,
-    "reason": "only 4 scored bets; 200 are needed",
+    "reason": "only 8 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 4,
-          "mean": 0.1677,
-          "low": -0.0024,
-          "high": 0.4169
+          "n": 8,
+          "mean": 0.0287,
+          "low": -0.0913,
+          "high": 0.1773
         },
         "passes": false,
-        "reason": "only 4 scored bets; 200 are needed"
+        "reason": "only 8 scored bets; 200 are needed"
       }
     }
   },
@@ -323,25 +323,147 @@
         "books": 5,
         "edge": 0.0339,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.1176,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "MIN",
+      "home": "NE",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "player": "Justin Jefferson",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 67.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-11T02:30:34.886660Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 67.5,
+        "book": "bovada",
+        "decimal": 3.25,
+        "priceAt": "2026-12-11T00:58:40.445Z",
+        "player": "Justin Jefferson",
+        "fairChance": 0.3281,
+        "books": 6,
+        "edge": 0.0662,
+        "source": "cross-line"
+      },
+      "clv": -0.06,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "MIN",
+      "home": "NE",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "player": "Mack Hollins",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 20.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-11T02:30:34.886660Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 20.5,
+        "book": "bovada",
+        "decimal": 3,
+        "priceAt": "2026-12-11T00:58:40.445Z",
+        "player": "Mack Hollins",
+        "fairChance": 0.3503,
+        "books": 6,
+        "edge": 0.0508,
+        "source": "cross-line"
+      },
+      "clv": -0.0625,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "MIN",
+      "home": "NE",
+      "kickoff": "2026-12-11T01:15:00Z",
+      "player": "Tai Felton",
+      "market": "player_receptions",
+      "side": "under",
+      "line": 1.5,
+      "book": "pinnacle",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-11T02:30:34.886660Z",
+      "bet": {
+        "market": "player_receptions",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "pinnacle",
+        "decimal": 1.411523,
+        "priceAt": "2026-12-10T22:01:23Z",
+        "player": "Tai Felton",
+        "fairChance": 0.7442,
+        "books": 5,
+        "edge": 0.0505,
+        "source": "cross-line"
+      },
+      "clv": -0.2007,
+      "clvReference": "book consensus"
     }
   ],
   "current": [
     {
       "book": "bovada",
+      "player": "Justin Jefferson",
+      "market": "player_reception_yds",
+      "outcome": "Under",
+      "line": 67.5,
+      "decimal": 3.25,
+      "fairChance": 0.3281,
+      "books": 6,
+      "source": "cross-line",
+      "at": "2026-12-11T00:58:40.445Z",
+      "away": "MIN",
+      "home": "NE",
+      "kickoff": "2026-12-11T01:15:00Z"
+    },
+    {
+      "book": "bovada",
       "player": "Mack Hollins",
       "market": "player_reception_yds",
       "outcome": "Under",
-      "line": 21.5,
-      "decimal": 2.75,
-      "fairChance": 0.376,
+      "line": 20.5,
+      "decimal": 3,
+      "fairChance": 0.3503,
+      "books": 6,
+      "source": "cross-line",
+      "at": "2026-12-11T00:58:40.445Z",
+      "away": "MIN",
+      "home": "NE",
+      "kickoff": "2026-12-11T01:15:00Z"
+    },
+    {
+      "book": "pinnacle",
+      "player": "Tai Felton",
+      "market": "player_receptions",
+      "outcome": "Under",
+      "line": 1.5,
+      "decimal": 1.411523,
+      "fairChance": 0.7442,
       "books": 5,
       "source": "cross-line",
-      "at": "2026-12-10T00:56:39.949Z",
+      "at": "2026-12-10T22:01:23Z",
       "away": "MIN",
       "home": "NE",
       "kickoff": "2026-12-11T01:15:00Z"
     }
   ],
-  "checkedAt": "2026-12-10T08:32:32.911722Z"
+  "checkedAt": "2026-12-11T02:30:34.886660Z"
 }

@@ -145,1691 +145,89 @@
   "nflverse:2026_14_MIN_NE": {
    "kickoff": "2026-12-11T01:15:00Z",
    "away": "MIN",
-   "home": "NE"
+   "home": "NE",
+   "snapshot": {
+    "cutoff": "2026-12-11T00:15:00Z",
+    "takenAt": "2026-12-11T02:30:35.280927Z",
+    "props": 57,
+    "pricedLines": 101,
+    "logged": 3
+   },
+   "finalizedAt": "2026-12-11T02:30:35.280927Z"
   }
  },
- "alerts": [],
- "closes": {
-  "nflverse:2026_14_MIN_NE": {
-   "nflverse:2026_14_MIN_NE|player_pass_tds|Kirk Cousins": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       1.5,
-       0.415584
-      ]
-     ],
-     "bovada": [
-      [
-       1.5,
-       0.44591
-      ]
-     ],
-     "draftkings": [
-      [
-       1.5,
-       0.449438
-      ]
-     ],
-     "fanduel": [
-      [
-       1.5,
-       0.445168
-      ]
-     ],
-     "pinnacle": [
-      [
-       1.5,
-       0.433934
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_pass_tds|Tommy DeVito": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       0.5,
-       0.653753
-      ]
-     ],
-     "bovada": [
-      [
-       0.5,
-       0.67684
-      ]
-     ],
-     "draftkings": [
-      [
-       0.5,
-       0.677915
-      ]
-     ],
-     "fanduel": [
-      [
-       0.5,
-       0.646355
-      ]
-     ],
-     "pinnacle": [
-      [
-       0.5,
-       0.651053
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_pass_yds|Kirk Cousins": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       230.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       205.5,
-       0.670588
-      ],
-      [
-       215.5,
-       0.616148
-      ],
-      [
-       225.5,
-       0.55409
-      ],
-      [
-       235.5,
-       0.5
-      ],
-      [
-       245.5,
-       0.44591
-      ],
-      [
-       255.5,
-       0.390947
-      ],
-      [
-       265.5,
-       0.347003
-      ]
-     ],
-     "draftkings": [
-      [
-       235.5,
-       0.497894
-      ]
-     ],
-     "fanduel": [
-      [
-       238.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       239.5,
-       0.5
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_pass_yds|Tommy DeVito": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       175.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       146.5,
-       0.67684
-      ],
-      [
-       156.5,
-       0.616148
-      ],
-      [
-       166.5,
-       0.55409
-      ],
-      [
-       176.5,
-       0.5
-      ],
-      [
-       186.5,
-       0.44591
-      ],
-      [
-       196.5,
-       0.390947
-      ],
-      [
-       206.5,
-       0.34
-      ]
-     ],
-     "draftkings": [
-      [
-       176.5,
-       0.5
-      ]
-     ],
-     "fanduel": [
-      [
-       174.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       179.5,
-       0.485229
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Aaron Jones": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       9.5,
-       0.481283
-      ],
-      [
-       47.5,
-       0.497326
-      ]
-     ],
-     "bovada": [
-      [
-       9.5,
-       0.510122
-      ],
-      [
-       48.5,
-       0.489878
-      ]
-     ],
-     "draftkings": [
-      [
-       9.5,
-       0.508429
-      ]
-     ],
-     "fanduel": [
-      [
-       10.5,
-       0.5
-      ],
-      [
-       51.5,
-       0.49795
-      ]
-     ],
-     "pinnacle": [
-      [
-       10.5,
-       0.508429
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|DeMario Douglas": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       30.5,
-       0.502674
-      ]
-     ],
-     "bovada": [
-      [
-       28.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       28.5,
-       0.497894
-      ]
-     ],
-     "fanduel": [
-      [
-       28.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       29.5,
-       0.4616
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Eli Raridon": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       19.5,
-       0.508021
-      ]
-     ],
-     "bovada": [
-      [
-       18.5,
-       0.510122
-      ]
-     ],
-     "draftkings": [
-      [
-       18.5,
-       0.50523
-      ]
-     ],
-     "fanduel": [
-      [
-       19.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       22.5,
-       0.463632
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Hunter Henry": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       24.5,
-       0.505348
-      ]
-     ],
-     "bovada": [
-      [
-       23.5,
-       0.510122
-      ]
-     ],
-     "draftkings": [
-      [
-       23.5,
-       0.508429
-      ]
-     ],
-     "fanduel": [
-      [
-       22.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       23.5,
-       0.47156
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Jordan Addison": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       38.5,
-       0.502674
-      ]
-     ],
-     "bovada": [
-      [
-       29.5,
-       0.639588
-      ],
-      [
-       34.5,
-       0.563319
-      ],
-      [
-       39.5,
-       0.5
-      ],
-      [
-       44.5,
-       0.436681
-      ],
-      [
-       49.5,
-       0.383852
-      ]
-     ],
-     "draftkings": [
-      [
-       39.5,
-       0.5
-      ]
-     ],
-     "fanduel": [
-      [
-       39.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       39.5,
-       0.483108
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Jordan Mason": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       1.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       1.5,
-       0.5
-      ]
-     ],
-     "fanduel": [
-      [
-       1.5,
-       0.47353
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Justin Jefferson": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       84.5,
-       0.497326
-      ]
-     ],
-     "bovada": [
-      [
-       64.5,
-       0.6875
-      ],
-      [
-       74.5,
-       0.591528
-      ],
-      [
-       84.5,
-       0.5
-      ],
-      [
-       94.5,
-       0.416503
-      ],
-      [
-       104.5,
-       0.34
-      ]
-     ],
-     "draftkings": [
-      [
-       84.5,
-       0.502106
-      ]
-     ],
-     "fanduel": [
-      [
-       84.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       87.5,
-       0.491571
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Mack Hollins": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       27.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       21.5,
-       0.66
-      ],
-      [
-       26.5,
-       0.575163
-      ],
-      [
-       31.5,
-       0.5
-      ],
-      [
-       36.5,
-       0.436681
-      ],
-      [
-       41.5,
-       0.366647
-      ]
-     ],
-     "draftkings": [
-      [
-       31.5,
-       0.5
-      ]
-     ],
-     "fanduel": [
-      [
-       29.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       28.5,
-       0.508429
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Rhamondre Stevenson": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       18.5,
-       0.497326
-      ],
-      [
-       76.5,
-       0.505348
-      ]
-     ],
-     "bovada": [
-      [
-       20.5,
-       0.5
-      ],
-      [
-       77.5,
-       0.510122
-      ]
-     ],
-     "draftkings": [
-      [
-       20.5,
-       0.495788
-      ]
-     ],
-     "fanduel": [
-      [
-       19.5,
-       0.5
-      ],
-      [
-       78.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       20.5,
-       0.5
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|Romeo Doubs": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       21.5,
-       0.494652
-      ]
-     ],
-     "bovada": [
-      [
-       22.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       22.5,
-       0.495788
-      ]
-     ],
-     "fanduel": [
-      [
-       21.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       21.5,
-       0.504212
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_reception_yds|T.J. Hockenson": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       44.5,
-       0.494652
-      ]
-     ],
-     "bovada": [
-      [
-       34.5,
-       0.633353
-      ],
-      [
-       39.5,
-       0.563319
-      ],
-      [
-       44.5,
-       0.5
-      ],
-      [
-       49.5,
-       0.44591
-      ],
-      [
-       54.5,
-       0.390947
-      ]
-     ],
-     "draftkings": [
-      [
-       44.5,
-       0.502106
-      ]
-     ],
-     "fanduel": [
-      [
-       45.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       47.5,
-       0.4616
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Aaron Jones": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       1.5,
-       0.540754
-      ]
-     ],
-     "draftkings": [
-      [
-       1.5,
-       0.537992
-      ]
-     ],
-     "fanduel": [
-      [
-       1.5,
-       0.55853
-      ]
-     ],
-     "pinnacle": [
-      [
-       1.5,
-       0.542415
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|DeMario Douglas": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       2.5,
-       0.591528
-      ]
-     ],
-     "draftkings": [
-      [
-       2.5,
-       0.587773
-      ]
-     ],
-     "fanduel": [
-      [
-       3.5,
-       0.424837
-      ]
-     ],
-     "pinnacle": [
-      [
-       3.5,
-       0.392742
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Eli Raridon": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       2.5,
-       0.398293
-      ]
-     ],
-     "draftkings": [
-      [
-       2.5,
-       0.395212
-      ]
-     ],
-     "fanduel": [
-      [
-       2.5,
-       0.406408
-      ]
-     ],
-     "pinnacle": [
-      [
-       2.5,
-       0.400716
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Hunter Henry": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       2.5,
-       0.583497
-      ]
-     ],
-     "draftkings": [
-      [
-       2.5,
-       0.584525
-      ]
-     ],
-     "fanduel": [
-      [
-       2.5,
-       0.571742
-      ]
-     ],
-     "pinnacle": [
-      [
-       3.5,
-       0.400716
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Jordan Addison": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       3.5,
-       0.436681
-      ]
-     ],
-     "draftkings": [
-      [
-       3.5,
-       0.434405
-      ]
-     ],
-     "fanduel": [
-      [
-       3.5,
-       0.424837
-      ]
-     ],
-     "pinnacle": [
-      [
-       3.5,
-       0.411172
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Justin Jefferson": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       7.5,
-       0.436681
-      ]
-     ],
-     "draftkings": [
-      [
-       7.5,
-       0.442358
-      ]
-     ],
-     "fanduel": [
-      [
-       7.5,
-       0.44147
-      ]
-     ],
-     "pinnacle": [
-      [
-       7.5,
-       0.4346
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Mack Hollins": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       3.5,
-       0.424837
-      ]
-     ],
-     "draftkings": [
-      [
-       3.5,
-       0.422715
-      ]
-     ],
-     "fanduel": [
-      [
-       2.5,
-       0.571742
-      ]
-     ],
-     "pinnacle": [
-      [
-       2.5,
-       0.586085
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Rhamondre Stevenson": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       3.5,
-       0.436681
-      ]
-     ],
-     "draftkings": [
-      [
-       3.5,
-       0.436866
-      ]
-     ],
-     "fanduel": [
-      [
-       3.5,
-       0.40954
-      ]
-     ],
-     "pinnacle": [
-      [
-       3.5,
-       0.41662
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Romeo Doubs": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       2.5,
-       0.416503
-      ]
-     ],
-     "draftkings": [
-      [
-       2.5,
-       0.416045
-      ]
-     ],
-     "fanduel": [
-      [
-       2.5,
-       0.417033
-      ]
-     ],
-     "pinnacle": [
-      [
-       2.5,
-       0.41662
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|T.J. Hockenson": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       4.5,
-       0.489878
-      ]
-     ],
-     "draftkings": [
-      [
-       4.5,
-       0.491685
-      ]
-     ],
-     "fanduel": [
-      [
-       4.5,
-       0.485816
-      ]
-     ],
-     "pinnacle": [
-      [
-       4.5,
-       0.482168
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_yds|Aaron Jones": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       35.5,
-       0.497326
-      ]
-     ],
-     "bovada": [
-      [
-       23.5,
-       0.692058
-      ],
-      [
-       28.5,
-       0.601707
-      ],
-      [
-       33.5,
-       0.510122
-      ],
-      [
-       38.5,
-       0.424837
-      ],
-      [
-       43.5,
-       0.354374
-      ]
-     ],
-     "draftkings": [
-      [
-       33.5,
-       0.50632
-      ]
-     ],
-     "fanduel": [
-      [
-       36.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       34.5,
-       0.5
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_yds|Corey Kiner": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       21.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       20.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       20.5,
-       0.495788
-      ]
-     ],
-     "fanduel": [
-      [
-       19.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       19.5,
-       0.465681
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_yds|Jordan Mason": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       46.5,
-       0.505348
-      ]
-     ],
-     "bovada": [
-      [
-       38.5,
-       0.66
-      ],
-      [
-       43.5,
-       0.583497
-      ],
-      [
-       48.5,
-       0.510122
-      ],
-      [
-       53.5,
-       0.44591
-      ],
-      [
-       58.5,
-       0.375
-      ]
-     ],
-     "draftkings": [
-      [
-       48.5,
-       0.50632
-      ]
-     ],
-     "fanduel": [
-      [
-       49.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       47.5,
-       0.5
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_yds|Kirk Cousins": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "bovada": [
-      [
-       0.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       0.5,
-       0.497894
-      ]
-     ],
-     "fanduel": [
-      [
-       0.5,
-       0.530612
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_yds|Rhamondre Stevenson": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       54.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       42.5,
-       0.639588
-      ],
-      [
-       47.5,
-       0.575163
-      ],
-      [
-       52.5,
-       0.5
-      ],
-      [
-       57.5,
-       0.436681
-      ],
-      [
-       62.5,
-       0.375
-      ]
-     ],
-     "draftkings": [
-      [
-       52.5,
-       0.5
-      ]
-     ],
-     "fanduel": [
-      [
-       54.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       52.5,
-       0.529309
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_yds|Tommy DeVito": {
-    "at": "2026-12-10T01:04:41.405000Z",
-    "books": {
-     "betrivers": [
-      [
-       17.5,
-       0.497326
-      ]
-     ],
-     "bovada": [
-      [
-       15.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       15.5,
-       0.497894
-      ]
-     ],
-     "fanduel": [
-      [
-       15.5,
-       0.5
-      ]
-     ],
-     "pinnacle": [
-      [
-       15.5,
-       0.5
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Aaron Jones": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       7.5,
-       0.474667
-      ]
-     ],
-     "bovada": [
-      [
-       7.5,
-       0.520305
-      ]
-     ],
-     "draftkings": [
-      [
-       7.5,
-       0.517355
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|DeMario Douglas": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       15.5,
-       0.474667
-      ]
-     ],
-     "bovada": [
-      [
-       13.5,
-       0.520305
-      ]
-     ],
-     "draftkings": [
-      [
-       13.5,
-       0.520579
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Eli Raridon": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       13.5,
-       0.486631
-      ]
-     ],
-     "bovada": [
-      [
-       12.5,
-       0.489878
-      ]
-     ],
-     "draftkings": [
-      [
-       12.5,
-       0.485625
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Hunter Henry": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       13.5,
-       0.474667
-      ]
-     ],
-     "bovada": [
-      [
-       11.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       11.5,
-       0.5041
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Jordan Addison": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       18.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       20.5,
-       0.489878
-      ]
-     ],
-     "draftkings": [
-      [
-       20.5,
-       0.491797
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Justin Jefferson": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       24.5,
-       0.513369
-      ]
-     ],
-     "bovada": [
-      [
-       25.5,
-       0.489878
-      ]
-     ],
-     "draftkings": [
-      [
-       25.5,
-       0.490707
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Mack Hollins": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       14.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       16.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       16.5,
-       0.49795
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Rhamondre Stevenson": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       9.5,
-       0.513369
-      ]
-     ],
-     "bovada": [
-      [
-       9.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       9.5,
-       0.50205
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|Romeo Doubs": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       13.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       13.5,
-       0.489878
-      ]
-     ],
-     "draftkings": [
-      [
-       13.5,
-       0.491797
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_reception|T.J. Hockenson": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       18.5,
-       0.491979
-      ]
-     ],
-     "bovada": [
-      [
-       17.5,
-       0.510122
-      ]
-     ],
-     "draftkings": [
-      [
-       17.5,
-       0.509293
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_rush|Aaron Jones": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       10.5,
-       0.491979
-      ]
-     ],
-     "bovada": [
-      [
-       9.5,
-       0.530612
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_rush|Jordan Mason": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       12.5,
-       0.508021
-      ]
-     ],
-     "bovada": [
-      [
-       12.5,
-       0.510122
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_rush|Rhamondre Stevenson": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       12.5,
-       0.5
-      ]
-     ],
-     "bovada": [
-      [
-       12.5,
-       0.510122
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_longest_rush|Tommy DeVito": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       9.5,
-       0.458886
-      ]
-     ],
-     "bovada": [
-      [
-       7.5,
-       0.530612
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_pass_attempts|Kirk Cousins": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       33.5,
-       0.486631
-      ]
-     ],
-     "bovada": [
-      [
-       32.5,
-       0.520305
-      ]
-     ],
-     "draftkings": [
-      [
-       32.5,
-       0.517591
-      ]
-     ],
-     "pinnacle": [
-      [
-       33.5,
-       0.515723
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_pass_attempts|Tommy DeVito": {
-    "at": "2026-12-10T01:00:43.541000Z",
-    "books": {
-     "betrivers": [
-      [
-       28.5,
-       0.526596
-      ]
-     ],
-     "bovada": [
-      [
-       28.5,
-       0.5
-      ]
-     ],
-     "draftkings": [
-      [
-       28.5,
-       0.502077
-      ]
-     ],
-     "pinnacle": [
-      [
-       29.5,
-       0.475814
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_field_goals|Andres Borregales": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "draftkings": [
-      [
-       1.5,
-       0.432624
-      ]
-     ],
-     "pinnacle": [
-      [
-       1.5,
-       0.446362
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_field_goals|Will Reichard": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "draftkings": [
-      [
-       1.5,
-       0.566724
-      ]
-     ],
-     "pinnacle": [
-      [
-       1.5,
-       0.582798
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_receptions|Jordan Mason": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "bovada": [
-      [
-       0.5,
-       0.575163
-      ]
-     ],
-     "draftkings": [
-      [
-       0.5,
-       0.577285
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_pass_completions|Kirk Cousins": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "bovada": [
-      [
-       20.5,
-       0.540754
-      ]
-     ],
-     "pinnacle": [
-      [
-       21.5,
-       0.468596
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_pass_completions|Tommy DeVito": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "bovada": [
-      [
-       18.5,
-       0.510122
-      ]
-     ],
-     "pinnacle": [
-      [
-       17.5,
-       0.50632
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_attempts|Aaron Jones": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "bovada": [
-      [
-       9.5,
-       0.479695
-      ]
-     ],
-     "pinnacle": [
-      [
-       9.5,
-       0.4616
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_attempts|Jordan Mason": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "bovada": [
-      [
-       12.5,
-       0.469388
-      ]
-     ],
-     "pinnacle": [
-      [
-       12.5,
-       0.47156
-      ]
-     ]
-    }
-   },
-   "nflverse:2026_14_MIN_NE|player_rush_attempts|Rhamondre Stevenson": {
-    "at": "2026-12-10T00:59:25Z",
-    "books": {
-     "bovada": [
-      [
-       14.5,
-       0.479695
-      ]
-     ],
-     "pinnacle": [
-      [
-       14.5,
-       0.485229
-      ]
-     ]
-    }
-   }
+ "alerts": [
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "away": "MIN",
+   "home": "NE",
+   "kickoff": "2026-12-11T01:15:00Z",
+   "player": "Jordan Mason",
+   "playerId": "00-0037525",
+   "market": "player_reception_yds",
+   "side": "over",
+   "outcome": "Over",
+   "line": 1.5,
+   "book": "pinnacle",
+   "decimal": 2,
+   "priceAt": "2026-12-10T22:01:23Z",
+   "fairChance": 0.5002,
+   "books": 3,
+   "otherLine": false,
+   "paysAboveFair": 0.0004,
+   "closeChance": 0.4881,
+   "closeBooks": 2,
+   "clv": -0.0239,
+   "clvStatus": "scored"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "away": "MIN",
+   "home": "NE",
+   "kickoff": "2026-12-11T01:15:00Z",
+   "player": "Cody White",
+   "playerId": "00-0035891",
+   "market": "player_receptions",
+   "side": "over",
+   "outcome": "Over",
+   "line": 1.5,
+   "book": "draftkings",
+   "decimal": 2.66,
+   "priceAt": "2026-12-10T22:01:23Z",
+   "fairChance": 0.3765,
+   "books": 2,
+   "otherLine": false,
+   "paysAboveFair": 0.0014,
+   "closeChance": 0.374,
+   "closeBooks": 2,
+   "clv": -0.0053,
+   "clvStatus": "scored"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "away": "MIN",
+   "home": "NE",
+   "kickoff": "2026-12-11T01:15:00Z",
+   "player": "Tai Felton",
+   "playerId": "00-0040154",
+   "market": "player_receptions",
+   "side": "under",
+   "outcome": "Under",
+   "line": 1.5,
+   "book": "pinnacle",
+   "decimal": 1.411523,
+   "priceAt": "2026-12-10T22:01:23Z",
+   "fairChance": 0.7307,
+   "books": 3,
+   "otherLine": true,
+   "paysAboveFair": 0.0314,
+   "closeChance": 0.7646,
+   "closeBooks": 2,
+   "clv": 0.0793,
+   "clvStatus": "scored"
   }
- },
+ ],
+ "closes": {},
  "scorecardRows": [
   {
    "eventId": "nflverse:2026_13_BUF_NE",
@@ -1864,11 +262,708 @@
    "closeBooks": 5,
    "actual": null,
    "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Andres Borregales",
+   "playerId": "",
+   "market": "player_field_goals",
+   "line": 1.5,
+   "coach": 0.438658,
+   "coachBooks": 3,
+   "prior": null,
+   "closeBooks": null,
+   "actual": null,
+   "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Will Reichard",
+   "playerId": "",
+   "market": "player_field_goals",
+   "line": 1.5,
+   "coach": 0.569865,
+   "coachBooks": 3,
+   "prior": null,
+   "closeBooks": null,
+   "actual": null,
+   "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Will Reichard",
+   "playerId": "",
+   "market": "player_kicking_points",
+   "line": 7.5,
+   "coach": 0.508532,
+   "coachBooks": 2,
+   "prior": null,
+   "closeBooks": null,
+   "actual": null,
+   "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Kirk Cousins",
+   "playerId": "00-0029604",
+   "market": "player_pass_attempts",
+   "line": 32.5,
+   "coach": 0.515883,
+   "coachBooks": 2,
+   "prior": null,
+   "closeBooks": null,
+   "actual": null,
+   "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Tommy DeVito",
+   "playerId": "00-0038476",
+   "market": "player_pass_attempts",
+   "line": 27.5,
+   "coach": 0.502295,
+   "coachBooks": 2,
+   "prior": 0.510153,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Kirk Cousins",
+   "playerId": "00-0029604",
+   "market": "player_pass_completions",
+   "line": 21.5,
+   "coach": 0.468766,
+   "coachBooks": 2,
+   "prior": 0.465593,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Kirk Cousins",
+   "playerId": "00-0029604",
+   "market": "player_pass_tds",
+   "line": 1.5,
+   "coach": 0.465188,
+   "coachBooks": 3,
+   "prior": 0.452004,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Tommy DeVito",
+   "playerId": "00-0038476",
+   "market": "player_pass_tds",
+   "line": 0.5,
+   "coach": 0.640078,
+   "coachBooks": 3,
+   "prior": 0.652553,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Aaron Jones",
+   "playerId": "00-0033293",
+   "market": "player_reception_yds",
+   "line": 11.5,
+   "coach": 0.505245,
+   "coachBooks": 2,
+   "prior": 0.501337,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Cody White",
+   "playerId": "00-0035891",
+   "market": "player_reception_yds",
+   "line": 10.5,
+   "coach": 0.51,
+   "coachBooks": 2,
+   "prior": 0.50401,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "DeMario Douglas",
+   "playerId": "00-0038621",
+   "market": "player_reception_yds",
+   "line": 24.5,
+   "coach": 0.492408,
+   "coachBooks": 2,
+   "prior": null,
+   "closeBooks": null,
+   "actual": null,
+   "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Eli Raridon",
+   "playerId": "00-0041395",
+   "market": "player_reception_yds",
+   "line": 18.5,
+   "coach": 0.5,
+   "coachBooks": 2,
+   "prior": null,
+   "closeBooks": null,
+   "actual": null,
+   "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Jordan Mason",
+   "playerId": "00-0037525",
+   "market": "player_reception_yds",
+   "line": 1.5,
+   "coach": 0.500224,
+   "coachBooks": 3,
+   "prior": 0.48807,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Justin Jefferson",
+   "playerId": "00-0036322",
+   "market": "player_reception_yds",
+   "line": 86.5,
+   "coach": 0.502106,
+   "coachBooks": 2,
+   "prior": 0.515448,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Mack Hollins",
+   "playerId": "00-0033555",
+   "market": "player_reception_yds",
+   "line": 30.5,
+   "coach": 0.495786,
+   "coachBooks": 2,
+   "prior": 0.495444,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Rhamondre Stevenson",
+   "playerId": "00-0036875",
+   "market": "player_reception_yds",
+   "line": 19.5,
+   "coach": 0.490334,
+   "coachBooks": 3,
+   "prior": 0.511537,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Romeo Doubs",
+   "playerId": "00-0037816",
+   "market": "player_reception_yds",
+   "line": 21.5,
+   "coach": 0.502165,
+   "coachBooks": 2,
+   "prior": null,
+   "closeBooks": null,
+   "actual": null,
+   "resultStatus": "unavailable"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "T.J. Hockenson",
+   "playerId": "00-0035229",
+   "market": "player_reception_yds",
+   "line": 41.5,
+   "coach": 0.497835,
+   "coachBooks": 2,
+   "prior": 0.492123,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Tai Felton",
+   "playerId": "00-0040154",
+   "market": "player_reception_yds",
+   "line": 6.5,
+   "coach": 0.494241,
+   "coachBooks": 2,
+   "prior": 0.472337,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Aaron Jones",
+   "playerId": "00-0033293",
+   "market": "player_receptions",
+   "line": 1.5,
+   "coach": 0.617123,
+   "coachBooks": 3,
+   "prior": 0.580974,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Cody White",
+   "playerId": "00-0035891",
+   "market": "player_receptions",
+   "line": 1.5,
+   "coach": 0.376473,
+   "coachBooks": 2,
+   "prior": 0.373965,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "DeMario Douglas",
+   "playerId": "00-0038621",
+   "market": "player_receptions",
+   "line": 2.5,
+   "coach": 0.53624,
+   "coachBooks": 3,
+   "prior": 0.55878,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Eli Raridon",
+   "playerId": "00-0041395",
+   "market": "player_receptions",
+   "line": 1.5,
+   "coach": 0.588532,
+   "coachBooks": 3,
+   "prior": 0.590994,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Gavin Bartholomew",
+   "playerId": "00-0040215",
+   "market": "player_receptions",
+   "line": 0.5,
+   "coach": 0.593108,
+   "coachBooks": 2,
+   "prior": 0.590994,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Hunter Henry",
+   "playerId": "00-0033090",
+   "market": "player_receptions",
+   "line": 2.5,
+   "coach": 0.526201,
+   "coachBooks": 3,
+   "prior": 0.541319,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Jordan Addison",
+   "playerId": "00-0038994",
+   "market": "player_receptions",
+   "line": 3.5,
+   "coach": 0.436867,
+   "coachBooks": 3,
+   "prior": 0.439442,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Jordan Mason",
+   "playerId": "00-0037525",
+   "market": "player_receptions",
+   "line": 0.5,
+   "coach": 0.598699,
+   "coachBooks": 2,
+   "prior": 0.596309,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Justin Jefferson",
+   "playerId": "00-0036322",
+   "market": "player_receptions",
+   "line": 7.5,
+   "coach": 0.454177,
+   "coachBooks": 3,
+   "prior": 0.453977,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Mack Hollins",
+   "playerId": "00-0033555",
+   "market": "player_receptions",
+   "line": 2.5,
+   "coach": 0.58308,
+   "coachBooks": 3,
+   "prior": 0.56753,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Rhamondre Stevenson",
+   "playerId": "00-0036875",
+   "market": "player_receptions",
+   "line": 3.5,
+   "coach": 0.412387,
+   "coachBooks": 3,
+   "prior": 0.410586,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Romeo Doubs",
+   "playerId": "00-0037816",
+   "market": "player_receptions",
+   "line": 1.5,
+   "coach": 0.622127,
+   "coachBooks": 3,
+   "prior": 0.675416,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "T.J. Hockenson",
+   "playerId": "00-0035229",
+   "market": "player_receptions",
+   "line": 4.5,
+   "coach": 0.44458,
+   "coachBooks": 3,
+   "prior": 0.426548,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Tai Felton",
+   "playerId": "00-0040154",
+   "market": "player_receptions",
+   "line": 0.5,
+   "coach": 0.633709,
+   "coachBooks": 3,
+   "prior": 0.606048,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Aaron Jones",
+   "playerId": "00-0033293",
+   "market": "player_rush_attempts",
+   "line": 9.5,
+   "coach": 0.487268,
+   "coachBooks": 2,
+   "prior": 0.498281,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Corey Kiner",
+   "playerId": "00-0040556",
+   "market": "player_rush_attempts",
+   "line": 5.5,
+   "coach": 0.522742,
+   "coachBooks": 2,
+   "prior": 0.515161,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Jordan Mason",
+   "playerId": "00-0037525",
+   "market": "player_rush_attempts",
+   "line": 12.5,
+   "coach": 0.476048,
+   "coachBooks": 2,
+   "prior": 0.480658,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Rhamondre Stevenson",
+   "playerId": "00-0036875",
+   "market": "player_rush_attempts",
+   "line": 14.5,
+   "coach": 0.517898,
+   "coachBooks": 2,
+   "prior": 0.511932,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Aaron Jones",
+   "playerId": "00-0033293",
+   "market": "player_rush_yds",
+   "line": 36.5,
+   "coach": 0.498947,
+   "coachBooks": 2,
+   "prior": 0.499699,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Corey Kiner",
+   "playerId": "00-0040556",
+   "market": "player_rush_yds",
+   "line": 19.5,
+   "coach": 0.512346,
+   "coachBooks": 2,
+   "prior": 0.495293,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Kirk Cousins",
+   "playerId": "00-0029604",
+   "market": "player_rush_yds",
+   "line": 0.5,
+   "coach": 0.518112,
+   "coachBooks": 2,
+   "prior": 0.531851,
+   "closeBooks": 2,
+   "actual": null,
+   "resultStatus": "waiting"
+  },
+  {
+   "eventId": "nflverse:2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "away": "MIN",
+   "home": "NE",
+   "player": "Rhamondre Stevenson",
+   "playerId": "00-0036875",
+   "market": "player_rush_yds",
+   "line": 55.5,
+   "coach": 0.488661,
+   "coachBooks": 2,
+   "prior": 0.469828,
+   "closeBooks": 3,
+   "actual": null,
+   "resultStatus": "waiting"
   }
  ],
  "schema": "coach-prop-pricing-v1",
  "signal": "prop-pricing",
- "checkedAt": "2026-12-10T08:32:33.526927Z",
+ "checkedAt": "2026-12-11T02:30:35.280927Z",
  "notice": "A comparison of saved prop prices with the no-vig consensus of at least 2 books, taken one hour before kickoff. A book on another line is moved onto the line with a fitted curve, or left out. Not a pick. Listed when a price pays more than a fair payout at that chance.",
  "rule": {
   "minBooks": 2,
@@ -1888,20 +983,895 @@
  "passes": false,
  "summary": {
   "clv": {
-   "n": 0,
-   "mean": null,
-   "low": null,
-   "high": null
+   "n": 3,
+   "mean": 0.0167,
+   "low": -0.0177,
+   "high": 0.0511
   },
-  "beatClose": 0,
+  "beatClose": 1,
   "passes": false,
-  "reason": "only 0 scored bets; 200 are needed"
+  "reason": "only 3 scored bets; 200 are needed"
  },
- "byMarket": {},
+ "byMarket": {
+  "player_reception_yds": {
+   "clv": {
+    "n": 1,
+    "mean": -0.0239,
+    "low": -0.0239,
+    "high": -0.0239
+   },
+   "beatClose": 0,
+   "passes": false,
+   "reason": "only 1 scored bets; 200 are needed"
+  },
+  "player_receptions": {
+   "clv": {
+    "n": 2,
+    "mean": 0.037,
+    "low": -0.0053,
+    "high": 0.0793
+   },
+   "beatClose": 1,
+   "passes": false,
+   "reason": "only 2 scored bets; 200 are needed"
+  }
+ },
  "current": [],
  "scorecard": {
   "note": "Coach is the no-vig consensus of at least 2 books one hour before kickoff. Book is the closing consensus at the same line. A missing result or close is not scored.",
-  "closes": [],
-  "chances": []
+  "closes": [
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038476",
+    "metric": "pass_attempts",
+    "line": 27.5,
+    "actual": null,
+    "prior": 0.510153,
+    "consensus": 0.510153,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Tommy DeVito",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0029604",
+    "metric": "pass_completions",
+    "line": 21.5,
+    "actual": null,
+    "prior": 0.465593,
+    "consensus": 0.465593,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Kirk Cousins",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0029604",
+    "metric": "passing_tds",
+    "line": 1.5,
+    "actual": null,
+    "prior": 0.452004,
+    "consensus": 0.452004,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Kirk Cousins",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038476",
+    "metric": "passing_tds",
+    "line": 0.5,
+    "actual": null,
+    "prior": 0.652553,
+    "consensus": 0.652553,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Tommy DeVito",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "receiving_yards",
+    "line": 11.5,
+    "actual": null,
+    "prior": 0.501337,
+    "consensus": 0.501337,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Aaron Jones",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035891",
+    "metric": "receiving_yards",
+    "line": 10.5,
+    "actual": null,
+    "prior": 0.50401,
+    "consensus": 0.50401,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Cody White",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037525",
+    "metric": "receiving_yards",
+    "line": 1.5,
+    "actual": null,
+    "prior": 0.48807,
+    "consensus": 0.48807,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Jordan Mason",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036322",
+    "metric": "receiving_yards",
+    "line": 86.5,
+    "actual": null,
+    "prior": 0.515448,
+    "consensus": 0.515448,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Justin Jefferson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033555",
+    "metric": "receiving_yards",
+    "line": 30.5,
+    "actual": null,
+    "prior": 0.495444,
+    "consensus": 0.495444,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Mack Hollins",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "receiving_yards",
+    "line": 19.5,
+    "actual": null,
+    "prior": 0.511537,
+    "consensus": 0.511537,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Rhamondre Stevenson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035229",
+    "metric": "receiving_yards",
+    "line": 41.5,
+    "actual": null,
+    "prior": 0.492123,
+    "consensus": 0.492123,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "T.J. Hockenson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040154",
+    "metric": "receiving_yards",
+    "line": 6.5,
+    "actual": null,
+    "prior": 0.472337,
+    "consensus": 0.472337,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Tai Felton",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "receptions",
+    "line": 1.5,
+    "actual": null,
+    "prior": 0.580974,
+    "consensus": 0.580974,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Aaron Jones",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035891",
+    "metric": "receptions",
+    "line": 1.5,
+    "actual": null,
+    "prior": 0.373965,
+    "consensus": 0.373965,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Cody White",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038621",
+    "metric": "receptions",
+    "line": 2.5,
+    "actual": null,
+    "prior": 0.55878,
+    "consensus": 0.55878,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "DeMario Douglas",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0041395",
+    "metric": "receptions",
+    "line": 1.5,
+    "actual": null,
+    "prior": 0.590994,
+    "consensus": 0.590994,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Eli Raridon",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040215",
+    "metric": "receptions",
+    "line": 0.5,
+    "actual": null,
+    "prior": 0.590994,
+    "consensus": 0.590994,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Gavin Bartholomew",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033090",
+    "metric": "receptions",
+    "line": 2.5,
+    "actual": null,
+    "prior": 0.541319,
+    "consensus": 0.541319,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Hunter Henry",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038994",
+    "metric": "receptions",
+    "line": 3.5,
+    "actual": null,
+    "prior": 0.439442,
+    "consensus": 0.439442,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Jordan Addison",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037525",
+    "metric": "receptions",
+    "line": 0.5,
+    "actual": null,
+    "prior": 0.596309,
+    "consensus": 0.596309,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Jordan Mason",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036322",
+    "metric": "receptions",
+    "line": 7.5,
+    "actual": null,
+    "prior": 0.453977,
+    "consensus": 0.453977,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Justin Jefferson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033555",
+    "metric": "receptions",
+    "line": 2.5,
+    "actual": null,
+    "prior": 0.56753,
+    "consensus": 0.56753,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Mack Hollins",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "receptions",
+    "line": 3.5,
+    "actual": null,
+    "prior": 0.410586,
+    "consensus": 0.410586,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Rhamondre Stevenson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037816",
+    "metric": "receptions",
+    "line": 1.5,
+    "actual": null,
+    "prior": 0.675416,
+    "consensus": 0.675416,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Romeo Doubs",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035229",
+    "metric": "receptions",
+    "line": 4.5,
+    "actual": null,
+    "prior": 0.426548,
+    "consensus": 0.426548,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "T.J. Hockenson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040154",
+    "metric": "receptions",
+    "line": 0.5,
+    "actual": null,
+    "prior": 0.606048,
+    "consensus": 0.606048,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Tai Felton",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "rush_attempts",
+    "line": 9.5,
+    "actual": null,
+    "prior": 0.498281,
+    "consensus": 0.498281,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Aaron Jones",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040556",
+    "metric": "rush_attempts",
+    "line": 5.5,
+    "actual": null,
+    "prior": 0.515161,
+    "consensus": 0.515161,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Corey Kiner",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037525",
+    "metric": "rush_attempts",
+    "line": 12.5,
+    "actual": null,
+    "prior": 0.480658,
+    "consensus": 0.480658,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Jordan Mason",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "rush_attempts",
+    "line": 14.5,
+    "actual": null,
+    "prior": 0.511932,
+    "consensus": 0.511932,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Rhamondre Stevenson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "rushing_yards",
+    "line": 36.5,
+    "actual": null,
+    "prior": 0.499699,
+    "consensus": 0.499699,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Aaron Jones",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040556",
+    "metric": "rushing_yards",
+    "line": 19.5,
+    "actual": null,
+    "prior": 0.495293,
+    "consensus": 0.495293,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Corey Kiner",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0029604",
+    "metric": "rushing_yards",
+    "line": 0.5,
+    "actual": null,
+    "prior": 0.531851,
+    "consensus": 0.531851,
+    "pinnacle": null,
+    "books": 2,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Kirk Cousins",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "rushing_yards",
+    "line": 55.5,
+    "actual": null,
+    "prior": 0.469828,
+    "consensus": 0.469828,
+    "pinnacle": null,
+    "books": 3,
+    "stale": 0,
+    "source": "prop-pricing",
+    "player": "Rhamondre Stevenson",
+    "eventId": "nflverse:2026_14_MIN_NE"
+   }
+  ],
+  "chances": [
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038476",
+    "metric": "pass_attempts",
+    "line": 27.5,
+    "coach": 0.502295,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0029604",
+    "metric": "pass_completions",
+    "line": 21.5,
+    "coach": 0.468766,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0029604",
+    "metric": "passing_tds",
+    "line": 1.5,
+    "coach": 0.465188,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038476",
+    "metric": "passing_tds",
+    "line": 0.5,
+    "coach": 0.640078,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "receiving_yards",
+    "line": 11.5,
+    "coach": 0.505245,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035891",
+    "metric": "receiving_yards",
+    "line": 10.5,
+    "coach": 0.51,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037525",
+    "metric": "receiving_yards",
+    "line": 1.5,
+    "coach": 0.500224,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036322",
+    "metric": "receiving_yards",
+    "line": 86.5,
+    "coach": 0.502106,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033555",
+    "metric": "receiving_yards",
+    "line": 30.5,
+    "coach": 0.495786,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "receiving_yards",
+    "line": 19.5,
+    "coach": 0.490334,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035229",
+    "metric": "receiving_yards",
+    "line": 41.5,
+    "coach": 0.497835,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040154",
+    "metric": "receiving_yards",
+    "line": 6.5,
+    "coach": 0.494241,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "receptions",
+    "line": 1.5,
+    "coach": 0.617123,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035891",
+    "metric": "receptions",
+    "line": 1.5,
+    "coach": 0.376473,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038621",
+    "metric": "receptions",
+    "line": 2.5,
+    "coach": 0.53624,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0041395",
+    "metric": "receptions",
+    "line": 1.5,
+    "coach": 0.588532,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040215",
+    "metric": "receptions",
+    "line": 0.5,
+    "coach": 0.593108,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033090",
+    "metric": "receptions",
+    "line": 2.5,
+    "coach": 0.526201,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0038994",
+    "metric": "receptions",
+    "line": 3.5,
+    "coach": 0.436867,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037525",
+    "metric": "receptions",
+    "line": 0.5,
+    "coach": 0.598699,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036322",
+    "metric": "receptions",
+    "line": 7.5,
+    "coach": 0.454177,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033555",
+    "metric": "receptions",
+    "line": 2.5,
+    "coach": 0.58308,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "receptions",
+    "line": 3.5,
+    "coach": 0.412387,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037816",
+    "metric": "receptions",
+    "line": 1.5,
+    "coach": 0.622127,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0035229",
+    "metric": "receptions",
+    "line": 4.5,
+    "coach": 0.44458,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040154",
+    "metric": "receptions",
+    "line": 0.5,
+    "coach": 0.633709,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "rush_attempts",
+    "line": 9.5,
+    "coach": 0.487268,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040556",
+    "metric": "rush_attempts",
+    "line": 5.5,
+    "coach": 0.522742,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0037525",
+    "metric": "rush_attempts",
+    "line": 12.5,
+    "coach": 0.476048,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "rush_attempts",
+    "line": 14.5,
+    "coach": 0.517898,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0033293",
+    "metric": "rushing_yards",
+    "line": 36.5,
+    "coach": 0.498947,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0040556",
+    "metric": "rushing_yards",
+    "line": 19.5,
+    "coach": 0.512346,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0029604",
+    "metric": "rushing_yards",
+    "line": 0.5,
+    "coach": 0.518112,
+    "source": "prop-pricing"
+   },
+   {
+    "season": 2026,
+    "week": 14,
+    "playerId": "00-0036875",
+    "metric": "rushing_yards",
+    "line": 55.5,
+    "coach": 0.488661,
+    "source": "prop-pricing"
+   }
+  ]
  }
 }

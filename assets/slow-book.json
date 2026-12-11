@@ -5802,7 +5802,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "Aaron Jones"
-   }
+   },
+   "clv": -0.0419,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIN",
@@ -5825,7 +5827,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "Aaron Jones"
-   }
+   },
+   "clv": -0.0624,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIN",
@@ -5848,7 +5852,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "Eli Raridon"
-   }
+   },
+   "clv": -0.0736,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIN",
@@ -5871,7 +5877,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "Hunter Henry"
-   }
+   },
+   "clv": -0.1042,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIN",
@@ -5894,7 +5902,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "Justin Jefferson"
-   }
+   },
+   "clv": -0.0496,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIN",
@@ -5917,7 +5927,9 @@
     "decimal": 1.88,
     "priceAt": "2026-12-10T08:31:51.977713Z",
     "player": "Justin Jefferson"
-   }
+   },
+   "clv": -0.0236,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIN",
@@ -6503,9 +6515,17 @@
    "book": "ballybet",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 1,
+   "moves": 3,
    "medianHours": null,
-   "stillOpen": 1
+   "stillOpen": 3
+  },
+  {
+   "book": "ballybet",
+   "market": "player_reception_yds",
+   "reference": "pinnacle",
+   "moves": 2,
+   "medianHours": null,
+   "stillOpen": 2
   },
   {
    "book": "ballybet",
@@ -6543,9 +6563,17 @@
    "book": "betmgm",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 3,
+   "moves": 4,
    "medianHours": null,
-   "stillOpen": 3
+   "stillOpen": 4
+  },
+  {
+   "book": "betmgm",
+   "market": "player_reception_yds",
+   "reference": "pinnacle",
+   "moves": 2,
+   "medianHours": null,
+   "stillOpen": 2
   },
   {
    "book": "betmgm",
@@ -6581,6 +6609,22 @@
   },
   {
    "book": "betrivers",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": 3.02,
+   "stillOpen": 0
+  },
+  {
+   "book": "betrivers",
+   "market": "player_reception_yds",
+   "reference": "pinnacle",
+   "moves": 2,
+   "medianHours": 3.02,
+   "stillOpen": 0
+  },
+  {
+   "book": "betrivers",
    "market": "spreads",
    "reference": "consensus",
    "moves": 22,
@@ -6610,6 +6654,14 @@
    "moves": 6,
    "medianHours": 17.41,
    "stillOpen": 3
+  },
+  {
+   "book": "draftkings",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
   },
   {
    "book": "draftkings",
@@ -6647,6 +6699,14 @@
    "book": "espnbet",
    "market": "player_reception_yds",
    "reference": "consensus",
+   "moves": 3,
+   "medianHours": null,
+   "stillOpen": 3
+  },
+  {
+   "book": "espnbet",
+   "market": "player_reception_yds",
+   "reference": "pinnacle",
    "moves": 1,
    "medianHours": null,
    "stillOpen": 1
@@ -6687,6 +6747,14 @@
    "book": "fanduel",
    "market": "player_reception_yds",
    "reference": "consensus",
+   "moves": 3,
+   "medianHours": null,
+   "stillOpen": 3
+  },
+  {
+   "book": "fanduel",
+   "market": "player_reception_yds",
+   "reference": "pinnacle",
    "moves": 1,
    "medianHours": null,
    "stillOpen": 1
@@ -6757,6 +6825,22 @@
   },
   {
    "book": "hardrockbet",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 3,
+   "medianHours": null,
+   "stillOpen": 3
+  },
+  {
+   "book": "hardrockbet",
+   "market": "player_reception_yds",
+   "reference": "pinnacle",
+   "moves": 3,
+   "medianHours": null,
+   "stillOpen": 3
+  },
+  {
+   "book": "hardrockbet",
    "market": "spreads",
    "reference": "consensus",
    "moves": 16,
@@ -6789,259 +6873,6 @@
   }
  ],
  "current": [
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Aaron Jones",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 9.5,
-   "new": 10.0,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 9.5,
-    "book": "ballybet",
-    "decimal": 1.87,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "Aaron Jones"
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Aaron Jones",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": 9.5,
-   "new": 10.0,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 9.5,
-    "book": "betmgm",
-    "decimal": 1.83,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "Aaron Jones"
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Eli Raridon",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": 18.5,
-   "new": 19.5,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 18.5,
-    "book": "betmgm",
-    "decimal": 1.87,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "Eli Raridon"
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Hunter Henry",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": 23.5,
-   "new": 22.5,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 23.5,
-    "book": "betmgm",
-    "decimal": 1.87,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "Hunter Henry"
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Justin Jefferson",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 84.5,
-   "new": 85.5,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 84.5,
-    "book": "espnbet",
-    "decimal": 1.83,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "Justin Jefferson"
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Justin Jefferson",
-   "book": "fanduel",
-   "reference": "consensus",
-   "old": 84.5,
-   "new": 85.5,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 84.5,
-    "book": "fanduel",
-    "decimal": 1.88,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": "Justin Jefferson"
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "ballybet",
-   "reference": "pinnacle",
-   "old": 5.0,
-   "new": 4.5,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "New England Patriots",
-    "line": 5.0,
-    "book": "ballybet",
-    "decimal": 1.91,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "betrivers",
-   "reference": "pinnacle",
-   "old": 5.0,
-   "new": 4.5,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "New England Patriots",
-    "line": 5.0,
-    "book": "betrivers",
-    "decimal": 1.91,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "draftkings",
-   "reference": "consensus",
-   "old": 39.5,
-   "new": 40.0,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "over",
-    "outcome": "Over",
-    "line": 39.5,
-    "book": "draftkings",
-    "decimal": 1.87,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 39.5,
-   "new": 40.0,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "over",
-    "outcome": "Over",
-    "line": 39.5,
-    "book": "espnbet",
-    "decimal": 1.83,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "MIN",
-   "home": "NE",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "fanduel",
-   "reference": "consensus",
-   "old": 39.5,
-   "new": 40.0,
-   "movedAt": "2026-12-10T08:31:51.977713Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "over",
-    "outcome": "Over",
-    "line": 39.5,
-    "book": "fanduel",
-    "decimal": 1.91,
-    "priceAt": "2026-12-10T08:31:51.977713Z",
-    "player": ""
-   }
-  },
   {
    "away": "ATL",
    "home": "CLE",
@@ -7551,23 +7382,23 @@
  ],
  "summary": {
   "clv": {
-   "n": 130,
-   "mean": -0.0501,
-   "low": -0.056,
-   "high": -0.0441
+   "n": 136,
+   "mean": -0.0505,
+   "low": -0.0562,
+   "high": -0.0447
   },
   "passes": false,
-  "reason": "only 130 scored bets; 200 are needed",
+  "reason": "only 136 scored bets; 200 are needed",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 130,
-     "mean": -0.0501,
-     "low": -0.0561,
+     "n": 136,
+     "mean": -0.0505,
+     "low": -0.0569,
      "high": -0.0441
     },
     "passes": false,
-    "reason": "only 130 scored bets; 200 are needed"
+    "reason": "only 136 scored bets; 200 are needed"
    }
   }
  },

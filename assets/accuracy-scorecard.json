@@ -1,6 +1,6 @@
 {
   "schema": "coach-accuracy-scorecard-v1",
-  "updatedAt": "2026-12-10T08:32:28.432167Z",
+  "updatedAt": "2026-12-11T02:30:32.062028Z",
   "season": 2026,
   "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. Game lines are still graded with the published weights, which already saw those games, so past weeks are in-sample until the model is refit. A week with no saved close, or no fit from earlier weeks, is unavailable. This is a comparison, not a pick.",
   "sampleStatus": "in-sample-pending-refit",
