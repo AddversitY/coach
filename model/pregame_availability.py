@@ -16,8 +16,8 @@ import json
 import sys
 from collections import Counter, defaultdict, deque
 from contextlib import redirect_stdout
-from dataclasses import dataclass
-from datetime import datetime, timezone
+from dataclasses import dataclass, replace
+from datetime import date, datetime, time, timedelta, timezone
 from math import isfinite
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -36,6 +36,9 @@ GAME_STATUSES = QB_ABSENCE_STATUSES | {"questionable", "probable", "available", 
 POSTSEASON_ROUNDS = {"WC", "DIV", "CON", "SB"}
 GAME_TYPES = {"REG", "POST"} | POSTSEASON_ROUNDS
 NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v", "vi"}
+# Fixtures with the same home and away teams are at least six days apart, so a
+# saved event within half a week of two of them cannot be assigned to either.
+ARCHIVE_MATCH_WINDOW = timedelta(hours=84)
 
 
 def _game_phase(game_type: str) -> str:
@@ -54,10 +57,22 @@ def _timestamp(value: str) -> datetime | None:
     return stamp.astimezone(timezone.utc) if stamp.tzinfo is not None else None
 
 
+def _nfl_season(stamp: datetime) -> int:
+    """NFL regular and postseason games in January and February belong to the prior season."""
+    day = stamp.astimezone(EASTERN).date()
+    return day.year - (day.month <= 2)
+
+
 def _qb_name(name: str | None) -> str:
+    """Normalize, dropping a suffix and joining leading initials ("C.J. Stroud" -> "cj stroud")."""
     parts = norm_name(name or "").split()
     if len(parts) > 2 and parts[-1] in NAME_SUFFIXES:
         parts.pop()
+    initials = 0
+    while initials < len(parts) - 1 and len(parts[initials]) == 1:
+        initials += 1
+    if initials > 1:
+        parts[:initials] = ["".join(parts[:initials])]
     return " ".join(parts)
 
 
@@ -73,6 +88,17 @@ def _qb_names_match(left: str | None, right: str | None) -> bool:
             and (len(first_a) == 1 or len(first_b) == 1))
 
 
+def _same_qb(name: str, injury: dict, history: dict) -> bool:
+    """A same-name injury row is this quarterback only with matching IDs or, without them, a QB position."""
+    if not _qb_names_match(name, injury["player"]):
+        return False
+    known = {pid for pid, (other, *_) in history.items() if _qb_names_match(name, other)}
+    player_id = injury.get("playerId")
+    if player_id and (known or player_id in history):
+        return player_id in known
+    return injury["position"] in QB_POSITIONS
+
+
 @dataclass(frozen=True)
 class Fixture:
     game_id: str
@@ -82,25 +108,36 @@ class Fixture:
     home: str
     away: str
     scheduled_kickoff: datetime | None
+    gameday_end: datetime | None = None
     kickoff_conflict_until: datetime | None = None
+    # Latest time this game could have started, or None if the schedule gives no date.
+    latest_kickoff: datetime | None = None
 
     @classmethod
-    def from_schedule(cls, row: dict, archived_kickoffs) -> Fixture:
-        game_id = row["game_id"]
+    def from_schedule(cls, row: dict) -> Fixture:
         home, away = canon_team(row["home_team"]), canon_team(row["away_team"])
+        try:
+            day = date.fromisoformat((row.get("gameday") or "").strip())
+        except ValueError:
+            day = None
+        gameday_end = None if day is None else (
+            datetime.combine(day + timedelta(days=1), time(), EASTERN).astimezone(timezone.utc))
         try:
             kickoff = datetime.strptime(f"{row['gameday']} {row['gametime']}", "%Y-%m-%d %H:%M")
             kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
         except (KeyError, ValueError):
             kickoff = None
-        conflict_until = None
-        saved = archived_kickoffs.get((f"nflverse:{game_id}", home, away))
-        if kickoff is not None and saved and saved != {kickoff}:
-            # Require agreement. Keep the latest candidate only as a bound for
-            # rejecting stale reports carried over to the next fixture.
-            conflict_until = max(kickoff, max(saved))
-        return cls(game_id, int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
-                   home, away, kickoff, conflict_until)
+        return cls(row["game_id"], int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
+                   home, away, kickoff, gameday_end, latest_kickoff=kickoff or gameday_end)
+
+    def could_start_near(self, stamps) -> bool:
+        if self.scheduled_kickoff is not None:
+            earliest = latest = self.scheduled_kickoff
+        elif self.gameday_end is not None:
+            earliest, latest = self.gameday_end - timedelta(days=1), self.gameday_end
+        else:
+            return any(_nfl_season(stamp) == self.season for stamp in stamps)
+        return any(earliest - ARCHIVE_MATCH_WINDOW <= stamp <= latest + ARCHIVE_MATCH_WINDOW for stamp in stamps)
 
     @property
     def kickoff(self) -> datetime | None:
@@ -108,6 +145,44 @@ class Fixture:
 
     def missing_kickoff_reason(self) -> str:
         return "conflicting_kickoff" if self.kickoff_conflict_until is not None else "missing_kickoff"
+
+
+def _with_archived_kickoffs(fixtures: list[Fixture], observations) -> list[Fixture]:
+    """Check each schedule kickoff against saved price events for the same fixture."""
+    events = defaultdict(set)
+    for row in observations:
+        stamp = _timestamp(row.get("kickoff") or "")
+        if stamp is not None:
+            key = str(row.get("eventId") or ""), canon_team(row.get("home") or ""), canon_team(row.get("away") or "")
+            events[key].add(stamp)
+    by_id = {game.game_id: game for game in fixtures}
+    by_teams = defaultdict(list)
+    for game in fixtures:
+        by_teams[game.home, game.away].append(game)
+    saved, ambiguous = defaultdict(set), set()
+    for (event_id, home, away), stamps in events.items():
+        if event_id.startswith("nflverse:"):
+            game = by_id.get(event_id.removeprefix("nflverse:"))
+            games = [game] if game is not None and (game.home, game.away) == (home, away) else []
+        else:
+            # Other feeds use their own IDs. Match by teams and time.
+            games = [game for game in by_teams[home, away] if game.could_start_near(stamps)]
+        for game in games:
+            saved[game.game_id] |= stamps
+        if len(games) > 1:
+            ambiguous.update(game.game_id for game in games)
+    checked = []
+    for game in fixtures:
+        stamps = saved.get(game.game_id, set())
+        kickoff = game.scheduled_kickoff
+        conflict_until = None
+        if kickoff is not None and (game.game_id in ambiguous or stamps - {kickoff}):
+            # Require agreement. Keep the latest candidate only as a bound for
+            # rejecting stale reports carried over to the next fixture.
+            conflict_until = max([kickoff, *stamps])
+        latest = game.latest_kickoff and max([game.latest_kickoff, *stamps])
+        checked.append(replace(game, kickoff_conflict_until=conflict_until, latest_kickoff=latest))
+    return checked
 
 
 def _time_rejection(game: Fixture, *stamps: datetime | None) -> str | None:
@@ -122,15 +197,15 @@ def _time_rejection(game: Fixture, *stamps: datetime | None) -> str | None:
 
 def _qb_reports(fixtures, alerts, injuries, audit):
     match = defaultdict(list)
-    last_kickoff = {}
-    previous_kickoff = {}
-    timed_fixtures = (game for game in fixtures if game.scheduled_kickoff is not None)
-    for game in sorted(timed_fixtures, key=lambda game: game.scheduled_kickoff):
+    last_game = {}
+    previous_game = {}
+    # A team plays at most once a week, so week order holds even without kickoff times.
+    for game in sorted(fixtures, key=lambda game: (game.season, game.week)):
         if game.kickoff is not None:
             match[game.home, game.away, game.kickoff].append(game)
         for team in (game.home, game.away):
-            previous_kickoff[game.game_id, team] = last_kickoff.get(team)
-            last_kickoff[team] = game.kickoff_conflict_until or game.scheduled_kickoff
+            previous_game[game.game_id, team] = last_game.get(team)
+            last_game[team] = game
     reports = defaultdict(list)
     for alert in alerts:
         kickoff = _timestamp(alert.get("kickoff") or "")
@@ -140,9 +215,7 @@ def _qb_reports(fixtures, alerts, injuries, audit):
         home, away, team = (canon_team(alert.get(key) or "") for key in ("home", "away", "team"))
         games = match.get((home, away, kickoff), [])
         if len(games) != 1 or team not in (home, away) or alert.get("game_id") not in (None, games[0].game_id):
-            # NFL regular and postseason games in January and February belong to the prior season.
-            day = kickoff.astimezone(EASTERN).date()
-            audit[day.year - (day.month <= 2)]["qb-news"]["wrong_or_ambiguous_game"] += 1
+            audit[_nfl_season(kickoff)]["qb-news"]["wrong_or_ambiguous_game"] += 1
             continue
         game = games[0]
         logged = _timestamp(alert.get("loggedAt") or "")
@@ -163,19 +236,22 @@ def _qb_reports(fixtures, alerts, injuries, audit):
             "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
             "source": "qb-news",
         }
-        previous = previous_kickoff[key]
-        if previous is not None and reported <= previous:
+        previous = previous_game[key]
+        previous_kickoff = previous and previous.latest_kickoff
+        if previous is not None and (previous_kickoff is None or reported <= previous_kickoff):
             # The collector can attach one team-level status to several price fixtures.
             # Only a newer injury report for this game can corroborate that carryover.
-            corroborated = max((injury for injury in injuries.get(key, {}).values()
-                                if injury["status"] in QB_ABSENCE_STATUSES
-                                and injury["reportedAt"] > previous.isoformat()
-                                and _qb_names_match(starter, injury["player"])),
-                               key=lambda injury: injury["reportedAt"], default=None)
-            if corroborated is None:
+            # If the previous game has no date, no report can be shown to be newer.
+            candidates = [] if previous_kickoff is None else [
+                injury for injury in injuries.get(key, {}).values()
+                if injury["status"] in QB_ABSENCE_STATUSES
+                and injury["reportedAt"] > previous_kickoff.isoformat()
+                and _qb_names_match(starter, injury["player"])]
+            if not candidates:
                 audit[game.season]["qb-news"]["stale_qb_report"] += 1
                 continue
-            report.update(corroboratedAt=corroborated["reportedAt"], corroboratedStatus=corroborated["status"])
+            # Identity is checked against prior QB history when the game is built.
+            report["_corroboration"] = candidates
         reports[key].append(report)
     return reports
 
@@ -210,18 +286,21 @@ def _injury_reports(fixtures, rows, bundled_outs, audit):
             audit[season]["nflverse"][reason] += 1
             continue
         position = (row.get("position") or "").strip().upper()
-        by_player[season, game.game_id, team, norm_name(name)].append((stamp, status, position, name))
+        player_id = (row.get("gsis_id") or "").strip()
+        by_player[season, game.game_id, team, norm_name(name)].append((stamp, status, position, name, player_id))
 
     reports = defaultdict(dict)
     for (season, game_id, team, key), entries in by_player.items():
         stamp = max(row[0] for row in entries)
-        latest = {row[1:] for row in entries if row[0] == stamp}
+        latest = {row[1:4] for row in entries if row[0] == stamp}
         status, position, name = min(latest)
         if len({(status, position) for status, position, _ in latest}) != 1:
             audit[season]["nflverse"]["conflicting_player_status"] += 1
             status = None  # Keep unresolved evidence for the quarterback checks.
+        player_ids = {row[4] for row in entries if row[4]}
         reports[game_id, team][key] = {
             "player": name, "position": position, "status": status,
+            "playerId": player_ids.pop() if len(player_ids) == 1 else None,
             "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
         }
 
@@ -286,14 +365,10 @@ def build_pregame_availability(
 ) -> dict:
     """Build by schedule identity and kickoff, advancing participation one week at a time."""
     weeks = defaultdict(list)
-    archived_kickoffs = defaultdict(set)
-    for row in price_observations:
-        stamp = _timestamp(row.get("kickoff") or "")
-        if stamp is not None:
-            key = row.get("eventId"), canon_team(row.get("home")), canon_team(row.get("away"))
-            archived_kickoffs[key].add(stamp)
-    fixtures = [Fixture.from_schedule(row, archived_kickoffs) for row in schedule
-                if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES]
+    fixtures = _with_archived_kickoffs(
+        [Fixture.from_schedule(row) for row in schedule
+         if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES],
+        price_observations)
     for game in fixtures:
         weeks[game.season, game.week].append(game)
 
@@ -328,8 +403,19 @@ def build_pregame_availability(
                 summary["teamGames"] += 1
                 reports = injuries.get((game.game_id, team), {})
                 outs = [row for row in reports.values() if row["status"] == "out"]
-                qb_alerts = alerts.get((game.game_id, team), [])
                 history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
+                qb_alerts = []
+                for alert in alerts.get((game.game_id, team), []):
+                    alert = dict(alert)
+                    candidates = alert.pop("_corroboration", None)
+                    if candidates is not None:
+                        credible = [row for row in candidates if _same_qb(alert["reportedStarter"], row, history)]
+                        if not credible:
+                            audit[game.season]["qb-news"]["stale_qb_report"] += 1
+                            continue
+                        latest = max(credible, key=lambda row: row["reportedAt"])
+                        alert.update(corroboratedAt=latest["reportedAt"], corroboratedStatus=latest["status"])
+                    qb_alerts.append(alert)
                 qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
                 qb_names = [name for row in qb_alerts for name in (row["reportedStarter"], row["projectedBackup"]) if name]
                 non_qb = []
@@ -337,7 +423,7 @@ def build_pregame_availability(
                     key = norm_name(row["player"])
                     prior = snap_history.get((team, key), ())
                     if (row["position"] in QB_POSITIONS or any(pos in QB_POSITIONS for _, pos in prior)
-                            or any(_qb_names_match(row["player"], name) for name in qb_names)):
+                            or any(_same_qb(name, row, history) for name in qb_names)):
                         continue
                     share = sum(value for value, _ in prior) / len(prior) if prior else None
                     position = row["position"] or next((pos for _, pos in reversed(prior) if pos), "")
