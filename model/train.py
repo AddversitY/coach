@@ -65,8 +65,8 @@ from nfl_model_v2 import (
     v2_plain,
     walk_forward_v2,
 )
-from gate_math import TEST_SEASONS, season_scores_json
-from paired_scores import paired_report, release_evidence, report_json
+from gate_math import MIN_SEASON, TEST_SEASONS, season_scores_json
+from paired_scores import distinct_pairs, paired_report, release_evidence, report_json
 from weather import historical_weather
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -690,8 +690,12 @@ def _qb_out(live, team: str, outs, season: int, week: int, names_match) -> float
     return 1.0 if any(names_match(usual.name, name) for name in listed) else 0.0
 
 
-def version_two(schedule, games, v1) -> dict:
-    """Fit version 2 on the same completed games and describe the next week."""
+def version_two(schedule, games, v1, incumbent_v2: bool) -> dict:
+    """Fit version 2 on the same completed games and describe the next week.
+
+    ``incumbent_v2`` is what the published report serves now, from
+    ``incumbent_version``. It has to be read, never assumed.
+    """
     print("Building version 2 features...", flush=True)
     seasons = list(range(FIRST_SEASON, int(schedule["season"].max()) + 1))
     snaps = acquire_snaps(seasons)
@@ -713,7 +717,7 @@ def version_two(schedule, games, v1) -> dict:
         )
     v1_seasons = season_scores_json(v1.season_scores)
     v2_seasons = season_scores_json(result.season_scores)
-    adopted, paired, release = choose_version(v1, result, incumbent_v2=published_v2_adopted())
+    adopted, paired, release = choose_version(v1, result, incumbent_v2=incumbent_v2)
     print_paired(paired, release)
     helped = differs_helped(result.flagged)
     edge = has_betting_edge(result.primary)
@@ -762,7 +766,7 @@ def version_two(schedule, games, v1) -> dict:
     forecasts = upcoming_forecasts(extra, CACHE / "weather")
     required = _required_slate(schedule, forecasts, snaps, detailed_outs, live)
     scales = result.scales
-    summary = v2_plain(result, adopted, helped) + PAIRED_LABEL
+    summary = v2_plain(result, adopted, release)
     block = {
         "adopted": adopted,
         "hasEdge": edge,
@@ -877,22 +881,39 @@ def version_two(schedule, games, v1) -> dict:
     return block
 
 
-def published_v2_adopted(path: Path = OUTPUT) -> bool:
-    """Whether the committed report already serves version 2 (the incumbent)."""
+def published_v2_adopted(path: Path = OUTPUT) -> bool | None:
+    """Whether the committed report serves version 2 (the incumbent).
+
+    True or False only when the report says so with a real boolean at
+    ``v2.adopted``. A missing, unreadable or malformed report gives None:
+    the incumbent is unknown, and it is never assumed to be version 1.
+    """
     try:
         document = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return False
-    return bool(((document or {}).get("v2") or {}).get("adopted") is True)
+        return None
+    if not isinstance(document, dict):
+        return None
+    block = document.get("v2")
+    if not isinstance(block, dict):
+        return None
+    adopted = block.get("adopted")
+    return adopted if isinstance(adopted, bool) else None
 
 
-# Added to the version 2 summary so the paired numbers are not read as a release pass.
-PAIRED_LABEL = (
-    " The game-by-game comparison of version 1 and version 2 is retrospective, "
-    "not release evidence: release evidence is unavailable until a replay checks "
-    "that each game's inputs were known before kickoff, so the game cards keep the "
-    "version already on them."
-)
+def incumbent_version(path: Path = OUTPUT) -> bool:
+    """The published version, or stop before anything is built or written.
+
+    Defaulting to version 1 here could replace a published version 2 while the
+    report says no switch happened, so an unknown incumbent blocks publication.
+    """
+    incumbent = published_v2_adopted(path)
+    if incumbent is None:
+        raise SystemExit(
+            f"Cannot read which version {path} serves on the game cards "
+            "(missing, unreadable, or no true/false v2.adopted). Keeping the published report."
+        )
+    return incumbent
 
 
 def choose_version(v1, v2, incumbent_v2: bool) -> tuple[bool, dict, dict]:
@@ -903,10 +924,12 @@ def choose_version(v1, v2, incumbent_v2: bool) -> tuple[bool, dict, dict]:
     evidence is unavailable while the paired scores are retrospective, so the
     incumbent stays and the paired numbers are reported alongside.
     """
+    if not isinstance(incumbent_v2, bool):
+        raise TypeError("incumbent_v2 must be read from the published report as True or False")
     paired = paired_report(v1.game_predictions, v2.game_predictions)
     release = release_evidence(paired, incumbent_v2)
     switch = release["passes"] is True
-    adopted = (not incumbent_v2) if switch else bool(incumbent_v2)
+    adopted = (not incumbent_v2) if switch else incumbent_v2
     return adopted, paired, {**release, "switched": switch}
 
 
@@ -936,14 +959,14 @@ def print_paired(report: dict, release: dict | None = None) -> None:
     print(
         "Paired unmatched",
         len(report["unmatched"]),
-        "excluded",
-        len(report["excluded"]),
+        "excluded pairs",
+        distinct_pairs(report["excluded"]),
         "pushes",
         report["pushes"],
     )
     if release is not None:
         markets = ", ".join(
-            f"{market} {_better_text(info['challengerBetter'])}"
+            f"{market} {_better_text(info)}"
             for market, info in ((release.get("retrospective") or {}).get("markets") or {}).items()
         )
         print(
@@ -956,9 +979,11 @@ def print_paired(report: dict, release: dict | None = None) -> None:
         )
 
 
-def _better_text(value) -> str:
+def _better_text(info: dict) -> str:
+    value = info.get("challengerBetter")
     if value is None:
-        return "unavailable"
+        reason = info.get("reason")
+        return f"unavailable ({reason})" if reason else "unavailable"
     return "better in each season" if value else "not better in each season"
 
 
@@ -1012,8 +1037,9 @@ def walk_forward_block(
         "adoptionRule": (
             "A switch between version 1 and version 2 on the game cards needs the new one's "
             "Brier score and log loss to be strictly lower than the current one's in each of "
-            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count. "
-            "The switch is decided on identical decided games only, paired game by game, "
+            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own, on at least {MIN_SEASON} paired "
+            "decided games each; a smaller season makes the verdict unavailable, not a loss. "
+            "A pooled win does not count. The switch is decided on identical decided games only, paired game by game, "
             "for both the spread and the total, and needs a replay that checks each game's "
             "inputs were known before kickoff. That replay does not exist yet, so the paired "
             "scores are a retrospective comparison, release evidence is unavailable, and the "
@@ -1057,6 +1083,9 @@ def write_document(document: dict, output: Path = OUTPUT) -> None:
 
 
 def main() -> None:
+    # Read the published version first: if it is unknown, stop before any
+    # download, and the published report is left as it is.
+    incumbent_v2 = incumbent_version(OUTPUT)
     schedule = load_schedule()
     latest = int(schedule["season"].max())
     seasons = list(range(FIRST_SEASON, latest + 1))
@@ -1069,9 +1098,9 @@ def main() -> None:
     print(f"Rated games: {len(rated)}. Walking forward...", flush=True)
     result = walk_forward(rated)
     document = build_document(team_games, schedule, outs, result, date.today())
-    document["v2"] = version_two(schedule, games, result)
+    document["v2"] = version_two(schedule, games, result, incumbent_v2)
     document["version"] = 2
-    write_document(document)
+    write_document(document, OUTPUT)
     backtest = document["backtest"]
     print("Wrote", OUTPUT)
     print("Seasons", backtest["seasons"])
