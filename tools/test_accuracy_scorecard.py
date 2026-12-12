@@ -1,4 +1,5 @@
 import json
+import math
 import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
@@ -280,6 +281,68 @@ class AccuracyScorecardTests(unittest.TestCase):
         self.assertEqual(week['coachCloser'], 0)
         self.assertAlmostEqual(week['bookBrier'], 0.25)
         self.assertAlmostEqual(week['coachBrier'], 0.64)
+        scores = card['propScoresBySeason']
+        self.assertEqual(scores['2025'], {'status': 'unavailable', 'sampleCount': 0, 'markets': {}})
+        self.assertEqual(scores['2026']['sampleCount'], 1)
+        [served] = scores['2026']['markets']['passing_yards']
+        self.assertEqual(served['source'], 'served-prop')
+        self.assertEqual(served['closeSource'], 'propline')
+        self.assertEqual(served['sampleCount'], 1)
+        self.assertAlmostEqual(served['brier'], 0.64)
+        self.assertAlmostEqual(served['logLoss'], -math.log(0.20), places=6)
+        self.assertAlmostEqual(served['closeBrier'], 0.25)
+        self.assertAlmostEqual(served['closeLogLoss'], -math.log(0.50), places=6)
+
+    def test_saved_forecast_takes_precedence_over_consensus_on_the_same_line(self):
+        base = {'season': 2026, 'week': 14, 'playerId': '00-1', 'metric': 'passing_yards', 'line': 208.5}
+        live_close = {**base, 'actual': 240, 'prior': 0.55, 'source': 'prop-pricing'}
+        consensus = {**base, 'coach': 0.53, 'source': 'prop-pricing'}
+        saved = {**base, 'coach': 0.62}
+        params = dict(closes=[], schedule=[], model={}, props=[live_close], now=NOW, season=2026)
+        first = build_scorecard(**params, chances=[consensus], previous=None)
+        [line] = first['lines']
+        self.assertEqual(line['source'], 'one-hour-consensus')
+        self.assertEqual(line['probability'], 0.53)
+        self.assertNotIn('coach', line)
+
+        legacy = {**line, 'source': 'prop-pricing', 'coach': line['probability']}
+        del legacy['closeSource'], legacy['probability']
+        for previous in (None, first, {'lines': [legacy]}):
+            with self.subTest(previous=previous):
+                card = build_scorecard(**params, chances=[saved, consensus], previous=previous)
+                [line] = card['lines']
+                self.assertEqual(line['coach'], 0.62)
+                self.assertEqual(line['source'], 'served-prop')
+                self.assertEqual(line['closeSource'], 'prop-pricing')
+                self.assertEqual(line['book'], 0.55)
+                [served] = card['propScoresBySeason']['2026']['markets']['passing_yards']
+                self.assertEqual(served['sampleCount'], 1)
+                self.assertEqual(served['source'], 'served-prop')
+        rebuilt = build_scorecard(**params, chances=[consensus], previous=card)
+        self.assertEqual(rebuilt['lines'], card['lines'])
+
+    def test_prop_scores_exclude_missing_results_and_pushes(self):
+        base = {'season': 2026, 'week': 14, 'metric': 'receptions', 'line': 5, 'prior': 0.55}
+        served = {**base, 'playerId': '00-1', 'actual': 7, 'coach': 0.60}
+        live = [
+            {**base, 'playerId': player, 'actual': actual, 'coach': 0.40, 'source': 'prop-pricing'}
+            for player, actual in [('00-2', None), ('00-3', 5), ('00-4', 6)]
+        ]
+        rows = [served, *live]
+        card = build_scorecard(
+            closes=[], schedule=[], model={}, props=rows, chances=rows,
+            previous=None, now=NOW, season=2026,
+        )
+        self.assertEqual(len(card['lines']), 3)
+        self.assertEqual(card['seasonToDate']['picks'], 1)
+        season = card['propScoresBySeason']['2026']
+        self.assertEqual(season['sampleCount'], 2)
+        scores = {group['source']: group for group in season['markets']['receptions']}
+        self.assertEqual(scores['served-prop']['sampleCount'], 1)
+        self.assertEqual(scores['one-hour-consensus']['sampleCount'], 1)
+        self.assertEqual(scores['one-hour-consensus']['pushes'], 1)
+        self.assertEqual(scores['one-hour-consensus']['brier'], 0.36)
+        self.assertAlmostEqual(scores['one-hour-consensus']['logLoss'], -math.log(0.40), places=6)
 
     def test_two_closes_for_one_prop_count_once(self):
         base = {
