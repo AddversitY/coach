@@ -31,8 +31,13 @@ from nfl_model_v2 import (
 ROOT = Path(__file__).resolve().parents[1]
 EASTERN = ZoneInfo("America/New_York")
 QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "physically unable to perform"}
-GAME_STATUSES = {"out", "doubtful", "questionable", "probable", "available", "active"}
-GAME_TYPES = {"REG", "WC", "DIV", "CON", "SB", "POST"}
+GAME_STATUSES = QB_ABSENCE_STATUSES | {"questionable", "probable", "available", "active"}
+POSTSEASON_ROUNDS = {"WC", "DIV", "CON", "SB"}
+GAME_TYPES = {"REG", "POST"} | POSTSEASON_ROUNDS
+
+
+def _game_phase(game_type: str) -> str:
+    return "POST" if game_type in POSTSEASON_ROUNDS else game_type
 
 
 def _timestamp(value: str) -> datetime | None:
@@ -52,7 +57,7 @@ class Fixture:
     game_id: str
     season: int
     week: int
-    phase: str
+    game_type: str
     home: str
     away: str
     kickoff: datetime | None
@@ -64,8 +69,7 @@ class Fixture:
             kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
         except (KeyError, ValueError):
             kickoff = None
-        return cls(row["game_id"], int(row["season"]), int(row["week"]),
-                   "REG" if row["game_type"] == "REG" else "POST",
+        return cls(row["game_id"], int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
                    canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
 
 
@@ -79,10 +83,16 @@ def _time_rejection(kickoff: datetime | None, *stamps: datetime | None) -> str |
     return None
 
 
-def _qb_reports(fixtures, alerts, audit):
+def _qb_reports(fixtures, alerts, injuries, audit):
     match = defaultdict(list)
-    for game in fixtures:
+    last_kickoff = {}
+    previous_kickoff = {}
+    timed_fixtures = sorted((game for game in fixtures if game.kickoff is not None), key=lambda game: game.kickoff)
+    for game in timed_fixtures:
         match[game.home, game.away, game.kickoff].append(game)
+        for team in (game.home, game.away):
+            previous_kickoff[game.game_id, team] = last_kickoff.get(team)
+            last_kickoff[team] = game.kickoff
     reports = defaultdict(list)
     for alert in alerts:
         kickoff = _timestamp(alert.get("kickoff") or "")
@@ -109,11 +119,26 @@ def _qb_reports(fixtures, alerts, audit):
         if reason:
             audit[game.season]["qb-news"][reason] += 1
             continue
-        reports[game.game_id, team].append({
+        key = game.game_id, team
+        report = {
             "reportedStarter": starter, "projectedBackup": (alert.get("backup") or "").strip() or None,
             "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
             "source": "qb-news",
-        })
+        }
+        previous = previous_kickoff[key]
+        if previous is not None and reported <= previous:
+            # The collector can attach one team-level status to several price fixtures.
+            # Only a newer injury report for this game can corroborate that carryover.
+            corroborated = max((injury for injury in injuries.get(key, {}).values()
+                                if injury["status"] in QB_ABSENCE_STATUSES
+                                and injury["reportedAt"] > previous.isoformat()
+                                and names_match(starter, injury["player"])),
+                               key=lambda injury: injury["reportedAt"], default=None)
+            if corroborated is None:
+                audit[game.season]["qb-news"]["stale_qb_report"] += 1
+                continue
+            report.update(corroboratedAt=corroborated["reportedAt"], corroboratedStatus=corroborated["status"])
+        reports[key].append(report)
     return reports
 
 
@@ -121,17 +146,17 @@ def _injury_reports(fixtures, rows, bundled_outs, audit):
     by_week = defaultdict(list)
     for game in fixtures:
         for team in (game.home, game.away):
-            by_week[game.season, game.week, team, game.phase].append(game)
+            by_week[game.season, game.week, team, _game_phase(game.game_type)].append(game)
 
     by_player = defaultdict(list)
     for row in rows:
         season, week = int(row["season"]), int(row["week"])
         team = canon_team(row["team"])
-        phase = row.get("season_type") or row.get("game_type")
-        games = by_week.get((season, week, team, phase), [])
+        game_type = (row.get("season_type") or row.get("game_type") or "").strip().upper()
+        games = by_week.get((season, week, team, _game_phase(game_type)), [])
         game_id = row.get("game_id")
-        if game_id:
-            games = [game for game in games if game.game_id == game_id]
+        games = [game for game in games if (not game_id or game.game_id == game_id)
+                 and (game_type == game.game_type or "POST" in (game_type, game.game_type))]
         if len(games) != 1:
             audit[season]["nflverse"]["wrong_or_ambiguous_game"] += 1
             continue
@@ -153,10 +178,10 @@ def _injury_reports(fixtures, rows, bundled_outs, audit):
     for (season, game_id, team, key), entries in by_player.items():
         stamp = max(row[0] for row in entries)
         latest = {row[1:] for row in entries if row[0] == stamp}
+        status, position, name = min(latest)
         if len({(status, position) for status, position, _ in latest}) != 1:
             audit[season]["nflverse"]["conflicting_player_status"] += 1
-            continue
-        status, position, name = min(latest)
+            status = None  # Keep unresolved evidence for the quarterback checks.
         reports[game_id, team][key] = {
             "player": name, "position": position, "status": status,
             "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
@@ -186,15 +211,21 @@ def _quarterback(reports, injuries, history, league):
     backups = {norm_name(row["projectedBackup"]) for row in paired}
     if len(starters) != 1 or len(backups) > 1 or starters & backups:
         return None, "ambiguous_starter"
-    if not paired:
-        return reports[0], "missing_projected_backup"
-    report = min(paired, key=lambda row: row["observedAt"])
+    report = min(paired or reports, key=lambda row: max(row["observedAt"], row.get("corroboratedAt", "")))
+    starter_reported_at = report.get("corroboratedAt", report["reportedAt"])
     for injury in injuries:
-        if injury["status"] == "out" and names_match(report["projectedBackup"], injury["player"]):
-            return None, "projected_backup_out"
-        if (injury["status"] not in QB_ABSENCE_STATUSES and injury["reportedAt"] >= report["reportedAt"]
-                and names_match(report["reportedStarter"], injury["player"])):
+        status = injury["status"]
+        if names_match(report["projectedBackup"], injury["player"]):
+            if status is None:
+                return None, "conflicting_backup_status"
+            if status in QB_ABSENCE_STATUSES:
+                return None, "projected_backup_out"
+        if (names_match(report["reportedStarter"], injury["player"])
+                and (status is None or (status not in QB_ABSENCE_STATUSES
+                                        and injury["reportedAt"] >= starter_reported_at))):
             return None, "conflicting_starter_status"
+    if not paired:
+        return report, "missing_projected_backup"
     candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
                   for field in ("reportedStarter", "projectedBackup")]
     if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
@@ -215,16 +246,16 @@ def build_pregame_availability(
     """Build by schedule identity and kickoff, advancing participation one week at a time."""
     weeks = defaultdict(list)
     fixtures = [Fixture.from_schedule(row) for row in schedule
-                if int(row["season"]) in seasons and row["game_type"] in GAME_TYPES]
+                if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES]
     for game in fixtures:
         weeks[game.season, game.week].append(game)
 
     audit = defaultdict(lambda: defaultdict(Counter))
     # The other QB-news sections are current snapshots. Only the archived
     # alerts identify a fixture and preserve an observation time per entry.
-    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), audit)
     injuries = _injury_reports(fixtures, (row for row in injury_rows if int(row["season"]) in seasons),
                                (row for row in nfl_outs.get("outs", []) if row[0] in seasons), audit)
+    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), injuries, audit)
 
     qb_weeks, snap_weeks = defaultdict(list), defaultdict(list)
     for row in quarterbacks:
@@ -253,8 +284,7 @@ def build_pregame_availability(
                 qb_alerts = alerts.get((game.game_id, team), [])
                 history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
                 qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
-                qb_names = list(qb_history[team].values()) + [name for row in qb_alerts for name in
-                           (row["reportedStarter"], row["projectedBackup"]) if name]
+                qb_names = [name for row in qb_alerts for name in (row["reportedStarter"], row["projectedBackup"]) if name]
                 non_qb = []
                 for row in sorted(outs, key=lambda row: norm_name(row["player"])):
                     key = norm_name(row["player"])
@@ -270,7 +300,8 @@ def build_pregame_availability(
                     summary["absencesWithSnapHistory"] += share is not None
                     if share is None:
                         summary["missing"]["missing_prior_snap_history"] += 1
-                injury_reason = None if reports else "no_timely_injury_report"
+                has_injury_report = any(row["status"] is not None for row in reports.values())
+                injury_reason = None if has_injury_report else "no_timely_injury_report"
                 if game.kickoff is None:
                     reason = injury_reason = "missing_kickoff"
                 summary["qbProjected"] += bool(qb and qb["projectedBackup"])
@@ -279,7 +310,7 @@ def build_pregame_availability(
                 for field, missing in (("qb", reason), ("injuries", injury_reason)):
                     if missing:
                         summary["missing"][f"{field}.{missing}"] += 1
-                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if reports else None,
+                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if has_injury_report else None,
                                "injuryReason": injury_reason}
             output.append({"gameId": game.game_id, "season": game.season, "week": game.week,
                            "kickoff": game.kickoff.isoformat() if game.kickoff else None, "teams": teams})
