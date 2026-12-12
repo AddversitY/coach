@@ -1,7 +1,8 @@
 """Build offline NFL availability inputs and coverage from saved reports.
 
 Run `python model/pregame_availability.py --cache model/.cache` for 2025 and
-2026. The cache can contain nflverse injuries, play-by-play and snap counts.
+2026. The cache can contain the nflverse schedule, injuries, play-by-play and
+snap counts. Saved prices are used only to check kickoff timestamps.
 JSON null means unavailable. Injury lists contain the observed non-QB Out
 reports and may be incomplete. Coverage counts team-games, with separate
 counts for rejected report rows and missing player history.
@@ -25,7 +26,7 @@ from build_features import FIRST_SEASON, load_quarterbacks, load_snaps
 from nfl_model import canon_team
 from nfl_model_v2 import (
     QB_POSITIONS, QbAppearance, SnapAppearance, _shrunk_epa, injury_points,
-    names_match, norm_name, qb_swap_points,
+    norm_name, qb_swap_points,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +35,7 @@ QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "phys
 GAME_STATUSES = QB_ABSENCE_STATUSES | {"questionable", "probable", "available", "active"}
 POSTSEASON_ROUNDS = {"WC", "DIV", "CON", "SB"}
 GAME_TYPES = {"REG", "POST"} | POSTSEASON_ROUNDS
+NAME_SUFFIXES = {"jr", "sr", "ii", "iii", "iv", "v", "vi"}
 
 
 def _game_phase(game_type: str) -> str:
@@ -52,6 +54,25 @@ def _timestamp(value: str) -> datetime | None:
     return stamp.astimezone(timezone.utc) if stamp.tzinfo is not None else None
 
 
+def _qb_name(name: str | None) -> str:
+    parts = norm_name(name or "").split()
+    if len(parts) > 2 and parts[-1] in NAME_SUFFIXES:
+        parts.pop()
+    return " ".join(parts)
+
+
+def _qb_names_match(left: str | None, right: str | None) -> bool:
+    a, b = _qb_name(left), _qb_name(right)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    first_a, _, surname_a = a.partition(" ")
+    first_b, _, surname_b = b.partition(" ")
+    return (bool(surname_a) and surname_a == surname_b and first_a[0] == first_b[0]
+            and (len(first_a) == 1 or len(first_b) == 1))
+
+
 @dataclass(frozen=True)
 class Fixture:
     game_id: str
@@ -60,25 +81,41 @@ class Fixture:
     game_type: str
     home: str
     away: str
-    kickoff: datetime | None
+    scheduled_kickoff: datetime | None
+    kickoff_conflict_until: datetime | None = None
 
     @classmethod
-    def from_schedule(cls, row: dict) -> Fixture:
+    def from_schedule(cls, row: dict, archived_kickoffs) -> Fixture:
+        game_id = row["game_id"]
+        home, away = canon_team(row["home_team"]), canon_team(row["away_team"])
         try:
             kickoff = datetime.strptime(f"{row['gameday']} {row['gametime']}", "%Y-%m-%d %H:%M")
             kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
         except (KeyError, ValueError):
             kickoff = None
-        return cls(row["game_id"], int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
-                   canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
+        conflict_until = None
+        saved = archived_kickoffs.get((f"nflverse:{game_id}", home, away))
+        if kickoff is not None and saved and saved != {kickoff}:
+            # Require agreement. Keep the latest candidate only as a bound for
+            # rejecting stale reports carried over to the next fixture.
+            conflict_until = max(kickoff, max(saved))
+        return cls(game_id, int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
+                   home, away, kickoff, conflict_until)
+
+    @property
+    def kickoff(self) -> datetime | None:
+        return self.scheduled_kickoff if self.kickoff_conflict_until is None else None
+
+    def missing_kickoff_reason(self) -> str:
+        return "conflicting_kickoff" if self.kickoff_conflict_until is not None else "missing_kickoff"
 
 
-def _time_rejection(kickoff: datetime | None, *stamps: datetime | None) -> str | None:
-    if kickoff is None:
-        return "missing_kickoff"
+def _time_rejection(game: Fixture, *stamps: datetime | None) -> str | None:
+    if game.kickoff is None:
+        return game.missing_kickoff_reason()
     if any(stamp is None for stamp in stamps):
         return "unverified_timestamp"
-    if any(stamp >= kickoff for stamp in stamps):
+    if any(stamp >= game.kickoff for stamp in stamps):
         return "at_or_after_kickoff"
     return None
 
@@ -87,12 +124,13 @@ def _qb_reports(fixtures, alerts, injuries, audit):
     match = defaultdict(list)
     last_kickoff = {}
     previous_kickoff = {}
-    timed_fixtures = sorted((game for game in fixtures if game.kickoff is not None), key=lambda game: game.kickoff)
-    for game in timed_fixtures:
-        match[game.home, game.away, game.kickoff].append(game)
+    timed_fixtures = (game for game in fixtures if game.scheduled_kickoff is not None)
+    for game in sorted(timed_fixtures, key=lambda game: game.scheduled_kickoff):
+        if game.kickoff is not None:
+            match[game.home, game.away, game.kickoff].append(game)
         for team in (game.home, game.away):
             previous_kickoff[game.game_id, team] = last_kickoff.get(team)
-            last_kickoff[team] = game.kickoff
+            last_kickoff[team] = game.kickoff_conflict_until or game.scheduled_kickoff
     reports = defaultdict(list)
     for alert in alerts:
         kickoff = _timestamp(alert.get("kickoff") or "")
@@ -109,7 +147,7 @@ def _qb_reports(fixtures, alerts, injuries, audit):
         game = games[0]
         logged = _timestamp(alert.get("loggedAt") or "")
         reported = _timestamp(alert.get("reportedAt") or "")
-        reason = _time_rejection(game.kickoff, logged, reported)
+        reason = _time_rejection(game, logged, reported)
         if reason is None and reported > logged:
             reason = "report_after_observation"
         starter = (alert.get("starter") or "").strip()
@@ -132,7 +170,7 @@ def _qb_reports(fixtures, alerts, injuries, audit):
             corroborated = max((injury for injury in injuries.get(key, {}).values()
                                 if injury["status"] in QB_ABSENCE_STATUSES
                                 and injury["reportedAt"] > previous.isoformat()
-                                and names_match(starter, injury["player"])),
+                                and _qb_names_match(starter, injury["player"])),
                                key=lambda injury: injury["reportedAt"], default=None)
             if corroborated is None:
                 audit[game.season]["qb-news"]["stale_qb_report"] += 1
@@ -163,7 +201,7 @@ def _injury_reports(fixtures, rows, bundled_outs, audit):
         game = games[0]
         # nflverse date_modified is the source's update time for this report.
         stamp = _timestamp(row.get("date_modified") or "")
-        reason = _time_rejection(game.kickoff, stamp)
+        reason = _time_rejection(game, stamp)
         name = (row.get("full_name") or "").strip()
         status = (row.get("report_status") or "").strip().lower()
         if reason is None and (not name or status not in GAME_STATUSES):
@@ -206,33 +244,36 @@ def _injury_reports(fixtures, rows, bundled_outs, audit):
 def _quarterback(reports, injuries, history, league):
     if not reports:
         return None, "no_timely_qb_alert"
-    starters = {norm_name(row["reportedStarter"]) for row in reports}
+    starters = {_qb_name(row["reportedStarter"]) for row in reports}
     paired = [row for row in reports if row["projectedBackup"]]
-    backups = {norm_name(row["projectedBackup"]) for row in paired}
-    if len(starters) != 1 or len(backups) > 1 or starters & backups:
+    backups = {_qb_name(row["projectedBackup"]) for row in paired}
+    if len(starters) != 1 or len(backups) > 1 or "" in starters or "" in backups:
         return None, "ambiguous_starter"
     report = min(paired or reports, key=lambda row: max(row["observedAt"], row.get("corroboratedAt", "")))
+    starter_name, backup_name = report["reportedStarter"], report["projectedBackup"]
+    if _qb_names_match(starter_name, backup_name):
+        return None, "ambiguous_starter"
+    starter_ids = {pid for pid, (name, _, _) in history.items() if _qb_names_match(starter_name, name)}
+    backup_ids = {pid for pid, (name, _, _) in history.items() if _qb_names_match(backup_name, name)}
+    if len(starter_ids) > 1 or len(backup_ids) > 1 or starter_ids & backup_ids:
+        return None, "ambiguous_starter"
     starter_reported_at = report.get("corroboratedAt", report["reportedAt"])
     for injury in injuries:
         status = injury["status"]
-        if names_match(report["projectedBackup"], injury["player"]):
+        if _qb_names_match(backup_name, injury["player"]):
             if status is None:
                 return None, "conflicting_backup_status"
             if status in QB_ABSENCE_STATUSES:
                 return None, "projected_backup_out"
-        if (names_match(report["reportedStarter"], injury["player"])
+        if (_qb_names_match(starter_name, injury["player"])
                 and (status is None or (status not in QB_ABSENCE_STATUSES
                                         and injury["reportedAt"] >= starter_reported_at))):
             return None, "conflicting_starter_status"
     if not paired:
         return report, "missing_projected_backup"
-    candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
-                  for field in ("reportedStarter", "projectedBackup")]
-    if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
-        return None, "ambiguous_starter"
-    if not all(candidates):
+    if not starter_ids or not backup_ids:
         return report, "missing_prior_qb_history"
-    (starter,), (backup,) = candidates
+    (starter,), (backup,) = starter_ids, backup_ids
     starter_epa = _shrunk_epa(*history[starter][1:], *league)
     backup_epa = _shrunk_epa(*history[backup][1:], *league)
     return dict(report, starterEpa=starter_epa, backupEpa=backup_epa,
@@ -241,11 +282,17 @@ def _quarterback(reports, injuries, history, league):
 
 def build_pregame_availability(
     schedule, *, seasons, qb_news: dict, nfl_outs: dict, injury_rows,
-    quarterbacks: list[QbAppearance], snaps: list[SnapAppearance],
+    quarterbacks: list[QbAppearance], snaps: list[SnapAppearance], price_observations=(),
 ) -> dict:
     """Build by schedule identity and kickoff, advancing participation one week at a time."""
     weeks = defaultdict(list)
-    fixtures = [Fixture.from_schedule(row) for row in schedule
+    archived_kickoffs = defaultdict(set)
+    for row in price_observations:
+        stamp = _timestamp(row.get("kickoff") or "")
+        if stamp is not None:
+            key = row.get("eventId"), canon_team(row.get("home")), canon_team(row.get("away"))
+            archived_kickoffs[key].add(stamp)
+    fixtures = [Fixture.from_schedule(row, archived_kickoffs) for row in schedule
                 if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES]
     for game in fixtures:
         weeks[game.season, game.week].append(game)
@@ -290,7 +337,7 @@ def build_pregame_availability(
                     key = norm_name(row["player"])
                     prior = snap_history.get((team, key), ())
                     if (row["position"] in QB_POSITIONS or any(pos in QB_POSITIONS for _, pos in prior)
-                            or any(names_match(row["player"], name) for name in qb_names)):
+                            or any(_qb_names_match(row["player"], name) for name in qb_names)):
                         continue
                     share = sum(value for value, _ in prior) / len(prior) if prior else None
                     position = row["position"] or next((pos for _, pos in reversed(prior) if pos), "")
@@ -303,7 +350,7 @@ def build_pregame_availability(
                 has_injury_report = any(row["status"] is not None for row in reports.values())
                 injury_reason = None if has_injury_report else "no_timely_injury_report"
                 if game.kickoff is None:
-                    reason = injury_reason = "missing_kickoff"
+                    reason = injury_reason = game.missing_kickoff_reason()
                 summary["qbProjected"] += bool(qb and qb["projectedBackup"])
                 summary["qbRated"] += reason is None
                 summary["injuryReports"] += injury_reason is None
@@ -336,21 +383,25 @@ def _csv(path: Path):
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--schedule", type=Path, default=ROOT / "tools" / "nfl-games-source.csv")
+    parser.add_argument("--schedule", type=Path, help="Override the cached or bundled nflverse schedule")
     parser.add_argument("--cache", type=Path, default=ROOT / "model" / ".cache")
     parser.add_argument("--seasons", type=int, nargs="+", default=[2025, 2026])
     args = parser.parse_args()
+    cached_schedule = args.cache / "games.csv"
+    default_schedule = cached_schedule if cached_schedule.is_file() else ROOT / "tools" / "nfl-games-source.csv"
+    price_history = json.loads((ROOT / "assets" / "price-history.json").read_text(encoding="utf-8"))
     injury_paths = [args.cache / f"injuries_{year}.csv" for year in sorted(set(args.seasons))]
     history_seasons = list(range(FIRST_SEASON, max(args.seasons) + 1))
     with redirect_stdout(sys.stderr):
         quarterbacks = load_quarterbacks(args.cache, history_seasons)
         snaps = load_snaps(args.cache, history_seasons)
     result = build_pregame_availability(
-        _csv(args.schedule), seasons=set(args.seasons),
+        _csv(args.schedule or default_schedule), seasons=set(args.seasons),
         qb_news=json.loads((ROOT / "assets" / "qb-news.json").read_text(encoding="utf-8")),
         nfl_outs=json.loads((ROOT / "assets" / "nfl-outs.json").read_text(encoding="utf-8")),
         injury_rows=(row for path in injury_paths if path.exists() for row in _csv(path)),
         quarterbacks=quarterbacks, snaps=snaps,
+        price_observations=price_history["observations"],
     )
     print(json.dumps(result, indent=2, allow_nan=False))
 
