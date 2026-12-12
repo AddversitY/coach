@@ -85,6 +85,9 @@ void main() {
         'playerId': id,
         'metric': metric,
         'line': line.toDouble(),
+        'prior': close,
+        'team': row['team'],
+        'opponent': row['opponent'],
         'coach': double.parse(chance.toStringAsFixed(6)),
       });
     }

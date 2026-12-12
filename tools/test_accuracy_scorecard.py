@@ -347,24 +347,79 @@ class AccuracyScorecardTests(unittest.TestCase):
     def test_two_closes_for_one_prop_count_once(self):
         base = {
             'season': 2026, 'week': 2, 'playerId': '00-1', 'metric': 'passing_yards',
-            'line': 208.5, 'actual': 187,
+            'line': 208.5,
         }
-        card = build_scorecard(
-            closes=[],
-            schedule=[],
-            model=model(),
-            props=[
-                {**base, 'prior': 0.70, 'pinnacle': None, 'books': 4, 'stale': 0},
-                {**base, 'prior': 0.50, 'pinnacle': 0.49, 'books': 2, 'stale': 0},
-            ],
-            chances=[{**base, 'coach': 0.80}],
-            previous=None,
-            now=NOW,
-            season=2026,
+        props = [
+            {**base, 'actual': 187, 'prior': 0.50, 'pinnacle': 0.49, 'books': 2, 'stale': 0},
+            {**base, 'actual': 187, 'prior': 0.70, 'pinnacle': None, 'books': 4, 'stale': 0},
+        ]
+        legacy = {
+            'id': 'prop:2026:2:00-1:passing_yards:208.5', 'season': 2026, 'week': 2,
+            'family': 'props', 'market': 'passing_yards', 'result': 0, 'frozen': True,
+            'source': 'served-prop', 'closeSource': 'propline', 'coach': 0.80, 'book': 0.50,
+        }
+        params = dict(
+            closes=[], schedule=[], model=model(), props=props, now=NOW, season=2026,
         )
-        self.assertEqual(len(card['lines']), 1)
-        self.assertAlmostEqual(card['lines'][0]['book'], 0.50)
-        self.assertEqual(card['seasonToDate']['picks'], 1)
+        for chances in (
+            [{**base, 'coach': 0.40}, {**base, 'coach': 0.80}],
+            [{**base, 'coach': 0.80, 'prior': 0.70}, {**base, 'coach': 0.40, 'prior': 0.50}],
+            [{**base, 'coach': 0.40, 'prior': 0.50}],
+        ):
+            with self.subTest(chances=chances):
+                card = build_scorecard(**params, chances=chances, previous={'lines': [legacy]})
+                [row] = card['lines']
+                self.assertEqual(row['coach'], 0.40)
+                self.assertEqual(row['book'], 0.50)
+                self.assertEqual(card['seasonToDate']['picks'], 1)
+                [score] = card['propScoresBySeason']['2026']['markets']['passing_yards']
+                self.assertEqual(score['brier'], 0.16)
+                self.assertAlmostEqual(score['logLoss'], -math.log(0.60), places=6)
+                self.assertEqual(
+                    build_scorecard(**params, chances=[], previous=card)['lines'], card['lines'],
+                )
+        unavailable = build_scorecard(
+            **params, chances=[{**base, 'coach': 0.40}], previous={'lines': [legacy]},
+        )
+        self.assertEqual(unavailable['lines'], [])
+        self.assertEqual(unavailable['propScoresBySeason']['2026']['status'], 'unavailable')
+
+    def test_legacy_close_labels_rebuild_overlapping_forecast_provenance(self):
+        base = {'season': 2026, 'week': 14, 'playerId': '00-1', 'metric': 'passing_yards', 'line': 208.5}
+        propline = {**base, 'actual': 240, 'prior': 0.61, 'pinnacle': 0.60}
+        live_close = {**base, 'actual': 240, 'prior': 0.55, 'source': 'prop-pricing'}
+        consensus = {**base, 'coach': 0.53, 'source': 'prop-pricing'}
+        saved = {**base, 'coach': 0.62, 'prior': 0.61}
+        missing = {
+            'id': 'prop:2026:14:00-2:passing_yards:208.5', 'season': 2026, 'week': 14,
+            'family': 'props', 'market': 'passing_yards', 'result': 1, 'frozen': True,
+            'coach': 0.58, 'book': 0.59,
+        }
+        params = dict(
+            closes=[], schedule=[], model={}, props=[propline, live_close], now=NOW, season=2026,
+        )
+        for label, book in (('served-prop', 0.61), ('prop-pricing', 0.55)):
+            with self.subTest(label=label):
+                previous = {'lines': [
+                    {**missing, 'id': 'prop:2026:14:00-1:passing_yards:208.5',
+                     'source': label, 'book': book, 'coach': 0.53},
+                    {**missing, 'source': label},
+                ]}
+                card = build_scorecard(**params, chances=[consensus], previous=previous)
+                [row] = card['lines']
+                self.assertEqual(row['source'], 'one-hour-consensus')
+                self.assertEqual(row['closeSource'], 'prop-pricing')
+                self.assertNotIn('coach', row)
+                self.assertEqual((row['probability'], row['book']), (0.53, 0.55))
+                self.assertEqual(card['seasonToDate']['status'], 'unavailable')
+                self.assertEqual(card['propScoresBySeason']['2026']['sampleCount'], 1)
+
+                card = build_scorecard(**params, chances=[consensus, saved], previous=previous)
+                [row] = card['lines']
+                self.assertEqual(row['source'], 'served-prop')
+                self.assertEqual(row['closeSource'], 'propline')
+                self.assertEqual((row['coach'], row['book']), (0.62, 0.61))
+                self.assertEqual(card['seasonToDate']['picks'], 1)
 
     def test_a_frozen_chance_is_not_replaced(self):
         first = build_scorecard(

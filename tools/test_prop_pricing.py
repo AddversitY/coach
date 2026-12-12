@@ -173,6 +173,8 @@ class ScorecardTests(unittest.TestCase):
         export = log['scorecard']
         self.assertEqual(len(export['closes']), 1)
         self.assertIsNone(export['closes'][0]['actual'])
+        for field in ('prior', 'player', 'eventId'):
+            self.assertEqual(export['chances'][0][field], export['closes'][0][field])
         props, chances = accuracy_scorecard.add_live_props([], [], log)
         card = accuracy_scorecard.build_scorecard(
             closes=[], schedule=[], model={}, props=props, chances=chances, previous=None,

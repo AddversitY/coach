@@ -74,6 +74,7 @@ CLOSE_PROPLINE = 'propline'
 CLOSE_PROP_PRICING = 'prop-pricing'
 PROP_SOURCE = 'served-prop'
 CONSENSUS_SOURCE = 'one-hour-consensus'
+PROP_PAIRING_VERSION = 1
 FAMILIES = ('spreads', 'totals', 'h2h', 'props')
 FAMILY_LABELS = {
     'spreads': 'spreads',
@@ -1160,65 +1161,98 @@ def fallback_closes(closes, schedule, season, official=None, now=None):
 
 def _prop_key(row):
     try:
+        line = float(row['line'])
+        if not math.isfinite(line):
+            return None
         return (
             int(row['season']),
             int(row['week']),
             str(row['playerId']),
             str(row['metric']),
-            _half(row['line']),
+            line,
         )
     except (KeyError, TypeError, ValueError, OverflowError):
         return None
 
 
+def _prop_groups(rows):
+    groups = defaultdict(list)
+    for row in rows or []:
+        key = _prop_key(row)
+        if key is not None and key[3] != 'anytime_td':
+            live = row.get('source') == CLOSE_PROP_PRICING
+            groups[key, live].append(row)
+    return groups
+
+
+def _prop_pairs(closes, forecasts):
+    """Match saved references or recover the order from a complete legacy group."""
+    fields = ('prior', 'eventId', 'team', 'opponent', 'player')
+    references = [
+        {field: forecast[field] for field in fields if forecast.get(field) is not None}
+        for forecast in forecasts
+    ]
+    if not any(references):
+        # Both legacy exporters write forecasts in close order. A partial
+        # group cannot identify which duplicate close a forecast used.
+        if len(closes) == len(forecasts):
+            yield from zip(closes, forecasts)
+        return
+    for forecast, reference in zip(forecasts, references):
+        if reference:
+            matches = [
+                close for close in closes
+                if all(close.get(field) == value for field, value in reference.items())
+            ]
+            if len(matches) == 1:
+                yield matches[0], forecast
+
+
 def prop_lines(props, chances):
-    forecasts = {PROP_SOURCE: {}, CONSENSUS_SOURCE: {}}
-    for row in chances or []:
-        key = _prop_key(row)
-        chance = _num(row.get('coach'))
-        if key is not None and chance is not None and 0 < chance < 1:
-            source = CONSENSUS_SOURCE if row.get('source') == CLOSE_PROP_PRICING else PROP_SOURCE
-            forecasts[source][key] = chance
+    closes_by_key = _prop_groups(props)
     chosen = {}
-    for row in props or []:
-        key = _prop_key(row)
-        if key is None or key[3] == 'anytime_td':
-            continue
-        source = PROP_SOURCE if key in forecasts[PROP_SOURCE] else CONSENSUS_SOURCE
-        probability = forecasts[source].get(key)
-        book = _num(row.get('prior'))
-        actual = _num(row.get('actual'))
-        line = _num(row.get('line'))
-        if probability is None or book is None or not 0 < book < 1 or actual is None or line is None:
-            continue
-        if abs(actual - line) <= 1e-9:
-            result = 'push'
-        else:
-            result = 1 if actual > line else 0
-        built = {
-            'id': f'prop:{key[0]}:{key[1]}:{key[2]}:{key[3]}:{key[4]:.1f}',
-            'season': key[0],
-            'week': key[1],
-            'family': 'props',
-            'market': key[3],
-            ('coach' if source == PROP_SOURCE else 'probability'): _round(probability),
-            'book': _round(book),
-            'result': result,
-            'frozen': True,
-            'source': source,
-            'closeSource': row.get('source') or CLOSE_PROPLINE,
-        }
-        # One result is one line. A second saved close for that line, often
-        # from another event id, would double-count it. Prefer the close
-        # that includes Pinnacle, then the quote with more books.
-        rank = (
-            0 if row.get('pinnacle') is None else 1,
-            _count(row.get('books')),
-            -_count(row.get('stale')),
-        )
-        current = chosen.get(key)
-        if current is None or rank >= current[0]:
-            chosen[key] = (rank, built)
+    for (key, live), forecasts in _prop_groups(chances).items():
+        closes = closes_by_key.get((key, live), [])
+        if not live and not closes:
+            # A standalone Coach chance can be scored against the only
+            # available close on its exact line.
+            live_closes = closes_by_key.get((key, True), [])
+            if len(live_closes) == 1:
+                closes = live_closes
+        season, week, player, metric, line = key
+        row_id = f'prop:{season}:{week}:{player}:{metric}:{_half(line):.1f}'
+        for close, forecast in _prop_pairs(closes, forecasts):
+            probability = _num(forecast.get('coach'))
+            book = _num(close.get('prior'))
+            actual = _num(close.get('actual'))
+            if probability is None or not 0 < probability < 1 or book is None or not 0 < book < 1:
+                continue
+            if actual is None or not math.isfinite(actual):
+                continue
+            result = 'push' if abs(actual - line) <= 1e-9 else int(actual > line)
+            # Each line counts once. Prefer a paired Coach forecast, then
+            # a close with Pinnacle, more books, and fewer stale quotes.
+            rank = (
+                not live,
+                close.get('pinnacle') is not None,
+                _count(close.get('books')),
+                -_count(close.get('stale')),
+            )
+            current = chosen.get(row_id)
+            if current is None or rank >= current[0]:
+                chosen[row_id] = (rank, {
+                    'id': row_id,
+                    'season': season,
+                    'week': week,
+                    'family': 'props',
+                    'market': metric,
+                    ('probability' if live else 'coach'): _round(probability),
+                    'book': _round(book),
+                    'result': result,
+                    'frozen': True,
+                    'source': CONSENSUS_SOURCE if live else PROP_SOURCE,
+                    'closeSource': close.get('source') or CLOSE_PROPLINE,
+                })
     return [built for _, built in chosen.values()]
 
 
@@ -1278,21 +1312,20 @@ def _freeze(previous, fresh, *, regrade_in_sample=True):
     """A stored chance stays. A corrected result may replace a missing one.
 
     Once walk-forward fits exist, a stored in-sample game line is graded again.
+    Old prop rows are rebuilt from the saved forecast and close inputs.
     """
+    previous = previous or {}
+    rebuild_props = previous.get('propPairingVersion') != PROP_PAIRING_VERSION
     stored = {}
-    for row in (previous or {}).get('lines') or []:
+    for row in previous.get('lines') or []:
         if _unsourced_game_row(row):
             # Written before closeSource existed. Those closes were whatever
             # was saved last, sometimes days before kickoff. Grade them again.
             continue
         if regrade_in_sample and _in_sample_game_row(row):
             continue
-        if row.get('family') == 'props' and not row.get('closeSource'):
-            if row.get('source') == CLOSE_PROP_PRICING:
-                # The old label described the close. Rebuild from the inputs
-                # to tell which probability was used.
-                continue
-            row = {**row, 'source': PROP_SOURCE, 'closeSource': CLOSE_PROPLINE}
+        if row.get('family') == 'props' and (rebuild_props or not row.get('closeSource')):
+            continue
         key = _logic_id(row)
         if key and row.get('probability', row.get('coach')) is not None and row.get('book') is not None:
             stored[key] = row
@@ -1465,6 +1498,7 @@ def build_scorecard(
             )
     return {
         'schema': SCHEMA,
+        'propPairingVersion': PROP_PAIRING_VERSION,
         'updatedAt': now.astimezone(timezone.utc).isoformat().replace('+00:00', 'Z'),
         'season': season,
         'notice': (
