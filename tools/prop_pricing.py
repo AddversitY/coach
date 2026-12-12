@@ -399,11 +399,13 @@ def scorecard_export(log):
         chances.append({
             'season': row['season'], 'week': row['week'], 'playerId': player_id, 'metric': metric,
             'line': row['line'], 'coach': row['coach'], 'source': SIGNAL,
+            'prior': row['prior'], 'player': row.get('player'), 'eventId': row.get('eventId'),
         })
     return {
         'note': (
-            'Coach is the no-vig consensus of at least 2 books one hour before kickoff. '
-            'Book is the closing consensus at the same line. A missing result or close is not scored.'
+            'Forecast is the no-vig consensus of at least 2 books as of one hour before kickoff. '
+            'The comparison uses the closing consensus at the same line. A missing result or close '
+            'is unavailable. This is a comparison, not a pick.'
         ),
         'closes': closes,
         'chances': chances,

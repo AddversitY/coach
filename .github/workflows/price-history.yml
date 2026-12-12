@@ -55,16 +55,6 @@ jobs:
           python tools/closing_lines.py \
             --history assets/price-history.json \
             --output assets/closing-lines.json || echo "Closing lines not refreshed; the saved file stays."
-      - name: Score settled chances against closes
-        run: |
-          python tools/accuracy_scorecard.py \
-            --history assets/price-history.json \
-            --history-results assets/nfl-history.json \
-            --model assets/nfl-model.json \
-            --props assets/prop-closes.json \
-            --prop-chances assets/prop-served-chances.json \
-            --closing-lines assets/closing-lines.json \
-            --output assets/accuracy-scorecard.json
       - name: Read the logged-out prop store (home collector and Worker cron)
         run: |
           curl -fsSL --max-time 60 -o "$RUNNER_TEMP/book-prices.json" https://coach-research.dds-dge.workers.dev/v1/book-prices \
@@ -93,6 +83,17 @@ jobs:
             python tools/prop_pricing.py --log assets/prop-pricing.json || echo "Prop pricing skipped."
             python tools/slow_book.py --history assets/price-history.json --output assets/slow-book.json || echo "Slow book skipped."
           fi
+      - name: Score settled chances against closes
+        run: |
+          python tools/accuracy_scorecard.py \
+            --history assets/price-history.json \
+            --history-results assets/nfl-history.json \
+            --model assets/nfl-model.json \
+            --props assets/prop-closes.json \
+            --prop-chances assets/prop-served-chances.json \
+            --live-props assets/prop-pricing.json \
+            --closing-lines assets/closing-lines.json \
+            --output assets/accuracy-scorecard.json
       - name: Record the prop-pricing closing-line gate in the feature registry
         run: |
           python -m pip install --quiet numpy && python tools/feature_gate.py --signals || echo "Signal registry skipped."
