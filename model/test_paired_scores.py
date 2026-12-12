@@ -158,7 +158,10 @@ class PairingTest(unittest.TestCase):
             )
             report = paired_report(main, candidate)
             self.assertEqual(report["pushes"], 0)
-            self.assertEqual(report["markets"]["spread"]["seasons"]["2025"]["excluded"], 2)
+            # Two entries (the reason and partner_excluded), one game-market pair.
+            self.assertEqual(len(report["excluded"]), 2)
+            self.assertEqual(report["markets"]["spread"]["seasons"]["2025"]["excluded"], 1)
+            self.assertEqual(report["excludedPairs"], 1)
         # An explicit None is still a push.
         self.assertEqual(len(pair_predictions([_p("P", outcome=None)], [_p("P", outcome=None)])["pushes"]), 1)
 
@@ -206,6 +209,56 @@ class PairingTest(unittest.TestCase):
         json.dumps(report_json(report), allow_nan=False)
         # A whole-number float is the same week.
         self.assertEqual(len(pair_predictions([_p("G", week=3.0)], [_p("G", week=3)])["pairs"]), 1)
+
+
+class ExcludedCountTest(unittest.TestCase):
+    def test_each_excluded_game_market_pair_counts_once(self):
+        main = [
+            _p("bad_main", float("nan")),  # one bad side: two entries
+            _p("bad_both", 1.5),  # both sides bad: two entries
+            _p("dup", 0.6),
+            _p("dup", 0.6),  # duplicate on one side: two entries
+            _p("line", 0.6, line=-3.0),  # line mismatch: one entry
+            _p("bad_total", float("nan"), market="total", line=44.5),  # same game, other market
+            _p("ok", 0.6),
+        ]
+        candidate = [
+            _p("bad_main", 0.6),
+            _p("bad_both", -0.1),
+            _p("dup", 0.6),
+            _p("line", 0.6, line=-3.5),
+            _p("bad_total", 0.6, market="total", line=44.5),
+            _p("bad_main", 0.6, market="total", line=44.5, week=2),  # a different pair, unmatched
+            _p("ok", 0.6),
+        ]
+        report = paired_report(main, candidate)
+        # Every side keeps its own reason in the list.
+        reasons = sorted((r["gameId"], r["market"], r["side"], r["reason"]) for r in report["excluded"])
+        self.assertEqual(
+            reasons,
+            [
+                ("bad_both", "spread", "candidate", "bad_probability"),
+                ("bad_both", "spread", "main", "bad_probability"),
+                ("bad_main", "spread", "candidate", "partner_excluded"),
+                ("bad_main", "spread", "main", "bad_probability"),
+                ("bad_total", "total", "candidate", "partner_excluded"),
+                ("bad_total", "total", "main", "bad_probability"),
+                ("dup", "spread", "candidate", "partner_excluded"),
+                ("dup", "spread", "main", "duplicate"),
+                ("line", "spread", "both", "line_mismatch"),
+            ],
+        )
+        # The counts are pairs: bad_main, bad_both, dup and line for the spread,
+        # bad_total for the total.
+        self.assertEqual(report["excludedPairs"], 5)
+        spread = report["markets"]["spread"]["seasons"]["2025"]
+        total = report["markets"]["total"]["seasons"]["2025"]
+        self.assertEqual((spread["excluded"], spread["n"]), (4, 1))
+        self.assertEqual((total["excluded"], total["unmatched"]), (1, 1))
+        published = report_json(report)
+        self.assertEqual(published["excludedBySeason"], {"2025": 5})
+        self.assertEqual(published["excludedPairs"], 5)
+        self.assertEqual(len(published["excluded"]), 9)
 
 
 class ScoreTest(unittest.TestCase):
@@ -373,6 +426,47 @@ class ReleaseEvidenceTest(unittest.TestCase):
         self.assertIsNone(markets["spread"]["challengerBetter"])
         self.assertEqual(markets["spread"]["unavailableSeasons"], [2026])
         self.assertIsNone(paired_comparison(None, False)["markets"]["total"]["challengerBetter"])
+
+    def test_too_few_paired_games_is_unavailable_not_worse(self):
+        # The challenger has a lower Brier score and log loss in both seasons
+        # and both markets, but 2026 has only 40 paired decided games.
+        v1 = _both_markets(2025, 1) + [r for r in _both_markets(2026, 2) if r.week <= 4]
+        sharp = _both_markets(2025, 1, sharp=True) + [
+            r for r in _both_markets(2026, 2, sharp=True) if r.week <= 4
+        ]
+        for incumbent_v2, main, candidate in ((False, v1, sharp), (True, sharp, v1)):
+            report = paired_report(main, candidate)
+            comparison = paired_comparison(report, incumbent_v2)
+            for market in ("spread", "total"):
+                info = comparison["markets"][market]
+                with self.subTest(incumbent_v2=incumbent_v2, market=market):
+                    self.assertIsNone(info["challengerBetter"])
+                    self.assertEqual(info["verdict"], "unavailable")
+                    self.assertEqual((info["unavailableSeasons"], info["tooFewGames"]), ([2026], [2026]))
+                    self.assertEqual(
+                        info["reason"],
+                        "Unavailable: 2026 has 40 paired decided games, fewer than the 80 a season needs.",
+                    )
+                    self.assertNotIn("not", info["verdict"])
+                    # The measured scores stay visible, and both seasons did improve.
+                    block = report["markets"][market]["seasons"]["2026"]
+                    shown = info["seasons"]["2026"]
+                    challenger = comparison["challenger"]
+                    incumbent = comparison["incumbent"]
+                    self.assertEqual((shown["status"], shown["n"]), ("scored", 40))
+                    for season in ("2025", "2026"):
+                        scores = info["seasons"][season]
+                        self.assertLess(scores[challenger]["brier"], scores[incumbent]["brier"])
+                        self.assertLess(scores[challenger]["logLoss"], scores[incumbent]["logLoss"])
+                    # The report always holds v1 as main and v2 as candidate.
+                    self.assertEqual((shown["v1"], shown["v2"]), (block["main"], block["candidate"]))
+            release = release_evidence(report, incumbent_v2)
+            self.assertEqual((release["status"], release["passes"]), ("unavailable", False))
+        # The same games with enough of them give a real verdict.
+        full = paired_comparison(paired_report(self.v1, self.sharp), False)["markets"]["spread"]
+        self.assertEqual((full["challengerBetter"], full["verdict"], full["tooFewGames"]), (True, "better", []))
+        with self.assertRaises(TypeError):
+            paired_comparison(report, None)
 
     def test_unmatched_games_that_reverse_the_aggregate_are_ignored(self):
         # On the shared games v2 is better in each season and market. Version 1

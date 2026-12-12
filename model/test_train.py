@@ -9,11 +9,13 @@ import unittest
 from unittest.mock import patch
 from datetime import date
 
-from nfl_model import GamePrediction
+import train
+from nfl_model import GamePrediction, ScoreLine
+from nfl_model_v2 import v2_plain
 from train import (
-    PAIRED_LABEL,
     acquire_snaps,
     choose_version,
+    incumbent_version,
     load_offense,
     load_schedule,
     print_paired,
@@ -117,17 +119,74 @@ def _fold(season, week, through):
     }
 
 
+# Ways the published report can fail to say which version it serves.
+UNREADABLE = (
+    None,  # file missing
+    "not json",
+    '{"v2": {"adopted": tru',  # cut off mid-write
+    json.dumps({"v2": {"adopted": "yes"}}),
+    json.dumps({"v2": {"adopted": 1}}),
+    json.dumps({"v2": {}}),
+    json.dumps({"v2": None}),
+    json.dumps({"version": 2}),
+    json.dumps([{"v2": {"adopted": True}}]),
+)
+
+
 class IncumbentTest(unittest.TestCase):
     def test_reads_whether_the_committed_report_serves_version_two(self):
         with TemporaryDirectory() as directory:
             path = Path(directory) / "nfl-model.json"
-            self.assertFalse(published_v2_adopted(path))
             path.write_text(json.dumps({"v2": {"adopted": True}}), encoding="utf-8")
-            self.assertTrue(published_v2_adopted(path))
-            path.write_text(json.dumps({"v2": {"adopted": "yes"}}), encoding="utf-8")
-            self.assertFalse(published_v2_adopted(path))
-            path.write_text("not json", encoding="utf-8")
-            self.assertFalse(published_v2_adopted(path))
+            self.assertIs(published_v2_adopted(path), True)
+            self.assertIs(incumbent_version(path), True)
+            path.write_text(json.dumps({"v2": {"adopted": False}}), encoding="utf-8")
+            self.assertIs(published_v2_adopted(path), False)
+            self.assertIs(incumbent_version(path), False)
+
+    def test_an_unknown_incumbent_is_never_read_as_version_one(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "nfl-model.json"
+            for text in UNREADABLE:
+                with self.subTest(text=text):
+                    path.unlink(missing_ok=True)
+                    if text is not None:
+                        path.write_text(text, encoding="utf-8")
+                    self.assertIsNone(published_v2_adopted(path))
+                    with self.assertRaises(SystemExit):
+                        incumbent_version(path)
+
+    def test_a_published_version_two_is_not_replaced_when_the_report_is_unreadable(self):
+        # Start from a published report that serves version 2.
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "nfl-model.json"
+            path.write_text(json.dumps({"v2": {"adopted": True}, "version": 2}), encoding="utf-8")
+            self.assertIs(incumbent_version(path), True)
+            # With version 2 readable as the incumbent, a retrospective paired
+            # win for version 1 still keeps version 2 on the cards.
+            adopted, _, release = choose_version(_Run("g", sharp=True), _Run("g"), incumbent_v2=True)
+            self.assertEqual((adopted, release["incumbent"], release["switched"]), (True, "v2", False))
+
+            def must_not_run(*args, **kwargs):
+                raise AssertionError("publication went ahead with an unknown incumbent")
+
+            for text in UNREADABLE:
+                with self.subTest(text=text):
+                    path.unlink(missing_ok=True)
+                    if text is not None:
+                        path.write_text(text, encoding="utf-8")
+                    before = path.read_bytes() if path.exists() else None
+                    with patch.object(train, "OUTPUT", path), patch.object(
+                        train, "load_schedule", must_not_run
+                    ), patch.object(train, "write_document", must_not_run):
+                        with self.assertRaises(SystemExit) as stopped:
+                            train.main()
+                    self.assertIn("Keeping the published report", str(stopped.exception.code))
+                    self.assertEqual(path.read_bytes() if path.exists() else None, before)
+            # The old default: an unknown incumbent is refused, not taken as version 1.
+            for unknown in (None, "yes", 1):
+                with self.assertRaises(TypeError):
+                    choose_version(_Run("g"), _Run("g", sharp=True), incumbent_v2=unknown)
 
 
 class _Run:
@@ -179,7 +238,10 @@ class ChooseVersionTest(unittest.TestCase):
         text = log.getvalue()
         self.assertIn("Retrospective comparison, not release evidence.", text)
         self.assertIn("Paired spread 2026: unavailable", text)
-        self.assertIn("not a release pass): spread unavailable, total unavailable", text)
+        self.assertIn(
+            "not a release pass): spread unavailable (Unavailable: no paired decided game in 2025, 2026.)",
+            text,
+        )
         self.assertIn("Release evidence: unavailable", text)
         block = walk_forward_block(type("R", (), {"fold_params": []})(), {}, {}, paired=paired, release=release)
         self.assertEqual(block["pairedScores"]["kind"], "retrospective")
@@ -187,9 +249,91 @@ class ChooseVersionTest(unittest.TestCase):
         self.assertEqual(block["releaseEvidence"]["status"], "unavailable")
         json.dumps(block, allow_nan=False)
 
-    def test_summary_label_says_retrospective(self):
-        self.assertIn("retrospective", PAIRED_LABEL)
-        self.assertIn("release evidence is unavailable", PAIRED_LABEL)
+
+
+class _V2Result:
+    """The fields v2_plain reads, with made-up but fixed values."""
+
+    def __init__(self):
+        self.primary = ScoreLine(wins=1450, losses=1417, pushes=76)
+        self.seasons = [2015, 2026]
+        self.brier = 0.25012
+        self.log_loss = 0.69361
+        self.clv_beat_rate = 0.469
+        self.mean_model_error = 9.84
+        self.mean_market_error = 9.81
+
+
+STAKING_WORDS = ("-110", "stake", "profit", "return", "hit ", "wins", "edge", "break even", "break-even", "bet")
+
+
+class V2SummaryTest(unittest.TestCase):
+    def test_kept_version_two_is_a_comparison_not_a_claim_it_won(self):
+        # Version 2 is the incumbent and version 1 does better on the paired
+        # games: the summary must not say version 2 earned its place.
+        adopted, _, release = choose_version(_Run("g", sharp=True), _Run("g"), incumbent_v2=True)
+        text = v2_plain(_V2Result(), adopted, release)
+        self.assertEqual(
+            text,
+            "This is a comparison of two forecasts, not a pick. "
+            "Version 2 was tested on 2943 regular-season games from 2015–2026, one week at a time. "
+            "Its chance starts at the closing line. Only earlier weeks can move it, and only for a "
+            "quarterback change, outs weighted by snaps, weather on an open roof, and rest or travel. "
+            "Over those games its cover chances scored Brier 0.2501 and log loss 0.6936. "
+            "Its margin was closer to the final margin than the closing line's in 46.9% of these games "
+            "(average miss 9.8 points, the closing line 9.8). "
+            "On identical decided games, paired game by game: "
+            "spread covers 2025, 600 games: Brier 0.0400 for version 1 and 0.2500 for version 2, "
+            "log loss 0.2231 and 0.6931. "
+            "spread covers 2026, 600 games: Brier 0.0400 for version 1 and 0.2500 for version 2, "
+            "log loss 0.2231 and 0.6931. "
+            "Spread covers verdict: v1 had a strictly lower Brier score and log loss than v2 in each season. "
+            "totals 2025, 600 games: Brier 0.0400 for version 1 and 0.2500 for version 2, "
+            "log loss 0.2231 and 0.6931. "
+            "totals 2026, 600 games: Brier 0.0400 for version 1 and 0.2500 for version 2, "
+            "log loss 0.2231 and 0.6931. "
+            "Totals verdict: v1 had a strictly lower Brier score and log loss than v2 in each season. "
+            "These scores are retrospective, not release evidence. Version 2's past games use "
+            "the quarterbacks who ended up starting, with no pregame timestamp; archived weather that "
+            "includes hours after kickoff; injury reports whose publication time is not checked against "
+            "kickoff. A game card made before kickoff would not have had all of that. "
+            "The game cards show version 2 because it was already the published version. "
+            "This run kept it and did not test it again for release: release evidence is unavailable "
+            "until a replay checks that each game's inputs were known before kickoff.",
+        )
+        lowered = text.lower()
+        for word in STAKING_WORDS:
+            self.assertNotIn(word, lowered)
+        self.assertNotIn("closer to what happened than version 1", text)
+
+    def test_too_few_games_and_version_one_kept(self):
+        adopted, _, release = choose_version(
+            _Run("g", per_season=50), _Run("g", sharp=True, per_season=50), incumbent_v2=False
+        )
+        self.assertFalse(adopted)
+        text = v2_plain(_V2Result(), adopted, release)
+        self.assertIn(
+            "spread covers 2025, 50 games: Brier 0.2500 for version 1 and 0.0400 for version 2, "
+            "log loss 0.6931 and 0.2231. ",
+            text,
+        )
+        self.assertIn(
+            "Spread covers verdict: Unavailable: 2025 has 50, 2026 has 50 paired decided games, "
+            "fewer than the 80 a season needs.",
+            text,
+        )
+        self.assertTrue(text.endswith(
+            "The game cards show version 1 because it was already the published version. "
+            "This run kept it and did not test it again for release: release evidence is unavailable "
+            "until a replay checks that each game's inputs were known before kickoff."
+        ))
+        for word in STAKING_WORDS:
+            self.assertNotIn(word, text.lower())
+        empty = _V2Result()
+        empty.brier = empty.log_loss = empty.clv_beat_rate = None
+        text = v2_plain(empty, True, None)
+        self.assertIn("Its Brier score and log loss are unavailable.", text)
+        self.assertIn("The game-by-game comparison of version 1 and version 2 is unavailable.", text)
 
 
 class WalkForwardBlockTest(unittest.TestCase):

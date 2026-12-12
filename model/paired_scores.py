@@ -8,7 +8,9 @@ same result. Everything else is reported, not dropped silently:
 * unmatched: a forecast only one version made;
 * excluded: a duplicate key, a blank or broken row (including a season or
   week that is not a whole number in range), or a line or result that differs
-  between the two versions;
+  between the two versions. Each side keeps its own reason in the list, but a
+  game and market counts once in the excluded totals however many sides or
+  reasons it has;
 * pushes: matched games with no cover or over result. They carry no Brier or
   log-loss score.
 
@@ -40,7 +42,7 @@ from typing import Iterable
 
 import numpy as np
 
-from gate_math import TEST_SEASONS, beats_main_each_season
+from gate_math import MIN_SEASON, TEST_SEASONS, beats_main_each_season
 from nfl_model import bernoulli_log_loss
 
 MARKETS = ("spread", "total")
@@ -265,8 +267,22 @@ def _season_block(rows: list[dict], pushes: int, draws: int, seed) -> dict:
     }
 
 
+def _pair_key(row: dict) -> tuple:
+    return (row.get("season"), row.get("week"), row.get("gameId"), row.get("market"))
+
+
+def distinct_pairs(rows: list[dict]) -> int:
+    """How many game-market pairs ``rows`` cover.
+
+    One broken forecast leaves two entries, its own reason and the partner's
+    ``partner_excluded``, and a pair can carry several reasons. Each pair
+    counts once.
+    """
+    return len({_pair_key(row) for row in rows})
+
+
 def _count(rows: list[dict], market: str, season: int) -> int:
-    return sum(1 for row in rows if row.get("market") == market and row.get("season") == season)
+    return distinct_pairs([row for row in rows if row.get("market") == market and row.get("season") == season])
 
 
 def paired_report(
@@ -327,6 +343,7 @@ def paired_report(
         "pushes": len(paired["pushes"]),
         "unmatched": paired["unmatched"],
         "excluded": paired["excluded"],
+        "excludedPairs": distinct_pairs(paired["excluded"]),
     }
 
 
@@ -346,7 +363,16 @@ def gate_blocks(report: dict, market: str = "spread") -> tuple[dict, dict]:
     return candidate, main
 
 
-def paired_comparison(report: dict | None, incumbent_v2: bool, seasons=TEST_SEASONS) -> dict:
+def _side_scores(block: dict) -> dict:
+    return {"brier": block["brier"], "logLoss": block["logLoss"]}
+
+
+def paired_comparison(
+    report: dict | None,
+    incumbent_v2: bool,
+    seasons=TEST_SEASONS,
+    min_games: int = MIN_SEASON,
+) -> dict:
     """What the paired games say, market by market. Retrospective, not a release pass.
 
     ``report`` has version 1 as main and version 2 as candidate. The
@@ -354,31 +380,86 @@ def paired_comparison(report: dict | None, incumbent_v2: bool, seasons=TEST_SEAS
     ``challengerBetter`` is True when gate_math.beats_main_each_season says the
     challenger beat the incumbent in every season in ``seasons``, on the
     unrounded scores of identical decided games only; False when it did not;
-    None when a season has no paired decided game. Season scores built from
+    None (``verdict`` ``unavailable``) when a season has no paired decided game
+    or fewer than ``min_games`` of them. A season that is too small cannot be
+    read as a loss either, so the scores that were measured are kept under
+    ``seasons`` and the verdict stays unavailable. Season scores built from
     different games are never read here.
     """
+    if not isinstance(incumbent_v2, bool):
+        raise TypeError("incumbent_v2 must be True or False")
+    incumbent, challenger = ("v2", "v1") if incumbent_v2 else ("v1", "v2")
     markets: dict[str, dict] = {}
     for market in MARKETS:
         blocks = ((report or {}).get("markets") or {}).get(market, {}).get("seasons", {})
-        unavailable = [
-            int(season)
-            for season in seasons
-            if (blocks.get(str(season)) or {}).get("status") != "scored"
-        ]
+        unavailable: list[int] = []
+        too_small: list[int] = []
+        shown: dict[str, dict] = {}
+        for season in seasons:
+            block = blocks.get(str(season)) or {}
+            if block.get("status") != "scored":
+                unavailable.append(int(season))
+                shown[str(int(season))] = {"status": "unavailable", "n": 0}
+                continue
+            n = int(block.get("n") or 0)
+            if n < min_games:
+                unavailable.append(int(season))
+                too_small.append(int(season))
+            v1, v2 = _side_scores(block["main"]), _side_scores(block["candidate"])
+            shown[str(int(season))] = {
+                "status": "scored",
+                "n": n,
+                incumbent: v2 if incumbent_v2 else v1,
+                challenger: v1 if incumbent_v2 else v2,
+            }
         if unavailable:
             better = None
         else:
             v2_blocks, v1_blocks = gate_blocks(report, market)
             if incumbent_v2:
-                better = beats_main_each_season(v1_blocks, v2_blocks, seasons)
+                better = beats_main_each_season(v1_blocks, v2_blocks, seasons, min_games)
             else:
-                better = beats_main_each_season(v2_blocks, v1_blocks, seasons)
-        markets[market] = {"challengerBetter": better, "unavailableSeasons": unavailable}
+                better = beats_main_each_season(v2_blocks, v1_blocks, seasons, min_games)
+        if better is None:
+            verdict = "unavailable"
+            parts = []
+            missing = [s for s in unavailable if s not in too_small]
+            if missing:
+                parts.append(
+                    "no paired decided game in " + ", ".join(str(s) for s in missing)
+                )
+            if too_small:
+                parts.append(
+                    ", ".join(f"{s} has {shown[str(s)]['n']}" for s in too_small)
+                    + f" paired decided games, fewer than the {min_games} a season needs"
+                )
+            reason = "Unavailable: " + "; ".join(parts) + "."
+        elif better:
+            verdict = "better"
+            reason = (
+                f"{challenger} had a strictly lower Brier score and log loss than "
+                f"{incumbent} in each season."
+            )
+        else:
+            verdict = "notBetter"
+            reason = (
+                f"{challenger} did not have a strictly lower Brier score and log loss "
+                f"than {incumbent} in every season."
+            )
+        markets[market] = {
+            "challengerBetter": better,
+            "verdict": verdict,
+            "reason": reason,
+            "unavailableSeasons": unavailable,
+            "tooFewGames": too_small,
+            "minGames": int(min_games),
+            "seasons": shown,
+        }
     return {
         "kind": "retrospective",
         "label": RETROSPECTIVE,
-        "incumbent": "v2" if incumbent_v2 else "v1",
-        "challenger": "v1" if incumbent_v2 else "v2",
+        "incumbent": incumbent,
+        "challenger": challenger,
         "seasons": [int(season) for season in seasons],
         "markets": markets,
     }
@@ -419,8 +500,8 @@ def release_evidence(report: dict | None, incumbent_v2: bool, seasons=TEST_SEASO
 def report_json(report: dict, seasons=TEST_SEASONS, places: int = 6) -> dict:
     """A compact, strict-JSON copy for the published report.
 
-    Season scores are kept for every season. Unmatched and excluded games are
-    counted for every season and listed only for ``seasons``.
+    Season scores are kept for every season. Unmatched games and excluded game-market
+    pairs are counted for every season and listed only for ``seasons``.
     """
 
     def rounded(value):
@@ -431,6 +512,9 @@ def report_json(report: dict, seasons=TEST_SEASONS, places: int = 6) -> dict:
         return value
 
     shown = {int(season) for season in seasons}
+
+    def _distinct_rows(rows: list[dict]) -> list[dict]:
+        return list({_pair_key(row): row for row in rows}.values())
 
     def counted(rows: list[dict]) -> dict:
         counts: dict[str, int] = {}
@@ -448,7 +532,9 @@ def report_json(report: dict, seasons=TEST_SEASONS, places: int = 6) -> dict:
         "markets": rounded(report["markets"]),
         "pushes": report["pushes"],
         "unmatchedBySeason": counted(report["unmatched"]),
-        "excludedBySeason": counted(report["excluded"]),
+        # Game-market pairs, each counted once; the list below keeps every side's reason.
+        "excludedBySeason": counted(_distinct_rows(report["excluded"])),
+        "excludedPairs": distinct_pairs(report["excluded"]),
         "unmatched": [row for row in report["unmatched"] if row.get("season") in shown],
         "excluded": [row for row in report["excluded"] if row.get("season") in shown],
     }
