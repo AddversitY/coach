@@ -180,19 +180,39 @@ class ScorecardTests(unittest.TestCase):
         )
         week = [w for w in card['weeks'] if w['week'] == 13][0]
         self.assertEqual(week['families']['props']['status'], 'pending')
+        self.assertEqual(card['propScoresBySeason']['2026']['status'], 'unavailable')
         prop_pricing.update_log(log, [], now=KICK + timedelta(days=2), stats=self.stats(260))
         props, chances = accuracy_scorecard.add_live_props([], [], log)
         card = accuracy_scorecard.build_scorecard(
-            closes=[], schedule=[], model={}, props=props, chances=chances, previous=None,
+            closes=[], schedule=[], model={}, props=props, chances=chances, previous=card,
             now=KICK + timedelta(days=2), season=2026,
         )
         week = [w for w in card['weeks'] if w['week'] == 13][0]
-        self.assertEqual(week['families']['props']['status'], 'scored')
-        self.assertEqual(week['families']['props']['picks'], 1)
-        line = [l for l in card['lines'] if l['family'] == 'props'][0]
-        self.assertEqual(line['source'], 'prop-pricing')
+        self.assertEqual(week['families']['props']['status'], 'unavailable')
+        [line] = card['lines']
+        self.assertEqual(line['source'], 'one-hour-consensus')
+        self.assertEqual(line['closeSource'], 'prop-pricing')
         self.assertEqual(line['result'], 1)
         self.assertEqual(line['market'], 'passing_yards')
+        self.assertEqual(card['propScoresBySeason']['2026']['sampleCount'], 1)
+
+    def test_processing_the_same_settlement_twice_counts_it_once(self):
+        log = self.logged()
+        now = KICK + timedelta(days=2)
+        previous = None
+        for _ in range(2):
+            prop_pricing.update_log(log, two_books(), now=now, stats=self.stats(260))
+            self.assertEqual(len(log['scorecard']['closes']), 1)
+            props, chances = accuracy_scorecard.add_live_props([], [], log)
+            card = accuracy_scorecard.build_scorecard(
+                closes=[], schedule=[], model={}, props=props, chances=chances,
+                previous=previous, now=now, season=2026,
+            )
+            self.assertEqual(len(card['lines']), 1)
+            self.assertEqual(card['propScoresBySeason']['2026']['sampleCount'], 1)
+            if previous is not None:
+                self.assertEqual(card, previous)
+            previous = card
 
     def test_partial_week_stats_only_settle_games_with_box_scores(self):
         stats = self.stats(260)

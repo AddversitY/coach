@@ -1,11 +1,11 @@
 """Weekly accuracy scorecard.
 
-After a game finishes, each saved line is scored twice: Coach's chance and
-the sportsbook's no-vig closing chance, on that same line. The scores are
-Brier and log loss. A lower number is closer to what happened.
+After a game finishes, the forecast and the sportsbook's no-vig closing
+chance are scored on the same line. A lower Brier score or log loss is closer
+to what happened.
 
-Where the book's close comes from, best first. Every line says which one it
-used in `closeSource`:
+Where game closes come from, best first. Each line records the provider in
+`closeSource`:
 
 1. ``nflverse``: the official nflverse closing line and prices
    (assets/closing-lines.json, refreshed by tools/closing_lines.py).
@@ -25,8 +25,9 @@ game's week (assets/nfl-model.json ``v2.walkForward``), which saw only weeks
 before it. A game with no such fit is not graded. Each game line records
 ``trainedThrough``, the last week its weights were allowed to see. A usual quarterback, no weighted
 outs, and no saved weather forecast add zero, which is what version 2
-already does on an ordinary week. Priced props use the served chance written
-beside the close. A prop close with no served chance is not scored.
+already does on an ordinary week. Props use Coach's saved chance when available.
+The one-hour sportsbook consensus is reported under its own source. Prop
+closes come from the PropLine sample or the prop-pricing log.
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ import io
 import json
 import math
 import urllib.request
+from collections import defaultdict
 from datetime import date, datetime, time, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -68,6 +70,10 @@ LEAN_NOTE = (
     '(a -110 price needs about 52.4% to break even). This is a comparison, not a pick.'
 )
 CLOSE_SAVED = 'saved-pre-kickoff-snapshot'
+CLOSE_PROPLINE = 'propline'
+CLOSE_PROP_PRICING = 'prop-pricing'
+PROP_SOURCE = 'served-prop'
+CONSENSUS_SOURCE = 'one-hour-consensus'
 FAMILIES = ('spreads', 'totals', 'h2h', 'props')
 FAMILY_LABELS = {
     'spreads': 'spreads',
@@ -258,24 +264,24 @@ def add_line(tally, line):
     if result not in (0, 1):
         tally['waiting'] += 1
         return
-    coach = line.get('coach')
+    probability = line.get('probability', line.get('coach'))
     book = line.get('book')
-    if coach is None or book is None:
+    if probability is None or book is None:
         return
     tally['picks'] += 1
-    tally['coachBrier'] += (coach - result) ** 2
+    tally['coachBrier'] += (probability - result) ** 2
     tally['bookBrier'] += (book - result) ** 2
-    tally['coachLogLoss'] += log_loss(coach, result)
+    tally['coachLogLoss'] += log_loss(probability, result)
     tally['bookLogLoss'] += log_loss(book, result)
-    if coach > 0.5:
+    if probability > 0.5:
         tally['leanHits' if result == 1 else 'leanMisses'] += 1
-    elif coach < 0.5:
+    elif probability < 0.5:
         tally['leanHits' if result == 0 else 'leanMisses'] += 1
-    coach_error = abs(coach - result)
+    forecast_error = abs(probability - result)
     book_error = abs(book - result)
-    if abs(coach_error - book_error) <= 1e-12:
+    if abs(forecast_error - book_error) <= 1e-12:
         tally['same'] += 1
-    elif coach_error < book_error:
+    elif forecast_error < book_error:
         tally['coachCloser'] += 1
     else:
         tally['bookCloser'] += 1
@@ -1152,41 +1158,38 @@ def fallback_closes(closes, schedule, season, official=None, now=None):
     return rows
 
 
-def prop_lines(props, chances):
-    lookup = {}
-    for row in chances or []:
-        key = (
+def _prop_key(row):
+    try:
+        return (
             int(row['season']),
             int(row['week']),
             str(row['playerId']),
             str(row['metric']),
             _half(row['line']),
         )
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+
+
+def prop_lines(props, chances):
+    forecasts = {PROP_SOURCE: {}, CONSENSUS_SOURCE: {}}
+    for row in chances or []:
+        key = _prop_key(row)
         chance = _num(row.get('coach'))
-        if chance is None or not 0 < chance < 1:
-            continue
-        lookup[key] = chance
+        if key is not None and chance is not None and 0 < chance < 1:
+            source = CONSENSUS_SOURCE if row.get('source') == CLOSE_PROP_PRICING else PROP_SOURCE
+            forecasts[source][key] = chance
     chosen = {}
-    order = []
     for row in props or []:
-        metric = str(row.get('metric') or '')
-        if metric == 'anytime_td':
+        key = _prop_key(row)
+        if key is None or key[3] == 'anytime_td':
             continue
-        try:
-            key = (
-                int(row['season']),
-                int(row['week']),
-                str(row['playerId']),
-                metric,
-                _half(row['line']),
-            )
-        except (KeyError, TypeError, ValueError):
-            continue
-        coach = lookup.get(key)
+        source = PROP_SOURCE if key in forecasts[PROP_SOURCE] else CONSENSUS_SOURCE
+        probability = forecasts[source].get(key)
         book = _num(row.get('prior'))
         actual = _num(row.get('actual'))
         line = _num(row.get('line'))
-        if coach is None or book is None or not 0 < book < 1 or actual is None or line is None:
+        if probability is None or book is None or not 0 < book < 1 or actual is None or line is None:
             continue
         if abs(actual - line) <= 1e-9:
             result = 'push'
@@ -1197,12 +1200,13 @@ def prop_lines(props, chances):
             'season': key[0],
             'week': key[1],
             'family': 'props',
-            'market': metric,
-            'coach': _round(coach),
+            'market': key[3],
+            ('coach' if source == PROP_SOURCE else 'probability'): _round(probability),
             'book': _round(book),
             'result': result,
             'frozen': True,
-            'source': row.get('source') or 'served-prop',
+            'source': source,
+            'closeSource': row.get('source') or CLOSE_PROPLINE,
         }
         # One result is one line. A second saved close for that line, often
         # from another event id, would double-count it. Prefer the close
@@ -1214,10 +1218,8 @@ def prop_lines(props, chances):
         )
         current = chosen.get(key)
         if current is None or rank >= current[0]:
-            if current is None:
-                order.append(key)
             chosen[key] = (rank, built)
-    return [chosen[key][1] for key in order]
+    return [built for _, built in chosen.values()]
 
 
 def _saved_weeks(closes, props, schedule=None):
@@ -1285,16 +1287,24 @@ def _freeze(previous, fresh, *, regrade_in_sample=True):
             continue
         if regrade_in_sample and _in_sample_game_row(row):
             continue
-        if row.get('coach') is not None and row.get('book') is not None and _logic_id(row):
-            stored[_logic_id(row)] = row
+        if row.get('family') == 'props' and not row.get('closeSource'):
+            if row.get('source') == CLOSE_PROP_PRICING:
+                # The old label described the close. Rebuild from the inputs
+                # to tell which probability was used.
+                continue
+            row = {**row, 'source': PROP_SOURCE, 'closeSource': CLOSE_PROPLINE}
+        key = _logic_id(row)
+        if key and row.get('probability', row.get('coach')) is not None and row.get('book') is not None:
+            stored[key] = row
     kept = []
     seen = set()
     for row in fresh:
         key = _logic_id(row)
         prior = stored.get(key)
-        if prior is not None and _newer_fit(row, prior):
-            prior = None
-        if prior is not None:
+        if prior is not None and not (
+            _newer_fit(row, prior)
+            or (row.get('source') == PROP_SOURCE and prior.get('source') == CONSENSUS_SOURCE)
+        ):
             merged = dict(prior)
             merged['frozen'] = True
             if str(merged.get('id') or '').startswith('game:') and merged.get('source') != GAME_SOURCE:
@@ -1341,7 +1351,7 @@ def build_scorecard(
     for row in props or []:
         if row.get('actual') is None:
             # A live priced prop with a saved close waits for its box score.
-            if row.get('source') == 'prop-pricing':
+            if row.get('source') == CLOSE_PROP_PRICING:
                 try:
                     open_families.setdefault((int(row['season']), int(row['week'])), set()).add('props')
                 except (KeyError, TypeError, ValueError):
@@ -1349,14 +1359,17 @@ def build_scorecard(
             continue
         try:
             settled_props.add((int(row['season']), int(row['week'])))
-            open_families.setdefault((int(row['season']), int(row['week'])), set()).add('props')
         except (KeyError, TypeError, ValueError):
             continue
     seasons = {row[0] for row in saved}
     seasons.update(row['season'] for row in lines)
     if season is None:
         season = max(seasons) if seasons else None
-    season_lines = [row for row in lines if season is None or row['season'] == season]
+    # The weekly and season-to-date sentences describe Coach's accuracy.
+    season_lines = [
+        row for row in lines
+        if (season is None or row['season'] == season) and row.get('source') != CONSENSUS_SOURCE
+    ]
     weeks_present = {row[1] for row in saved if row[0] == season}
     weeks_present.update(row['week'] for row in season_lines)
     no_fit_weeks = {}
@@ -1467,7 +1480,8 @@ def build_scorecard(
                 'model is refit. '
             )
             + 'A week with no saved close, or no fit from earlier weeks, is '
-            'unavailable. This is a comparison, not a pick.'
+            'unavailable. Prop scores by season list Coach forecasts and one-hour '
+            'sportsbook consensus separately. This is a comparison, not a pick.'
         ),
         'sampleStatus': 'out-of-sample' if out_of_sample else 'in-sample-pending-refit',
         'modelAsOf': (model or {}).get('asOf'),
@@ -1502,7 +1516,40 @@ def build_scorecard(
         'lines': lines,
         'weeks': week_rows,
         'seasonToDate': season_row,
+        'propScoresBySeason': _prop_scores_by_season(lines),
     }
+
+
+def _prop_scores_by_season(lines):
+    tallies = defaultdict(blank_tally)
+    for row in lines:
+        if row.get('family') == 'props':
+            key = (row['season'], row['market'], row['source'], row['closeSource'])
+            add_line(tallies[key], row)
+
+    seasons = {2025, 2026} | {key[0] for key in tallies}
+    scores = {
+        str(season): {'status': 'unavailable', 'sampleCount': 0, 'markets': {}}
+        for season in sorted(seasons)
+    }
+    for (season, market, source, close_source), tally in sorted(tallies.items()):
+        count = tally['picks']
+        summary = scores[str(season)]
+        if count:
+            summary['status'] = 'scored'
+            summary['sampleCount'] += count
+        summary['markets'].setdefault(market, []).append({
+            'source': source,
+            'closeSource': close_source,
+            'status': 'scored' if count else 'unavailable',
+            'sampleCount': count,
+            'pushes': tally['pushes'],
+            'brier': _round(tally['coachBrier'] / count) if count else None,
+            'logLoss': _round(tally['coachLogLoss'] / count) if count else None,
+            'closeBrier': _round(tally['bookBrier'] / count) if count else None,
+            'closeLogLoss': _round(tally['bookLogLoss'] / count) if count else None,
+        })
+    return scores
 
 
 def _close_sources(lines):
@@ -1531,8 +1578,7 @@ def _week_row(lines, *, status, season, week, open_families=()):
         families[key].pop('sentence', None)
         families[key].pop('families', None)
         if key not in LEAN_FAMILIES:
-            # A moneyline "lean" is just the favourite, and a prop's is the
-            # market's own consensus. Neither says anything about Coach.
+            # Lean counts are reported only for spreads and totals.
             for lean in LEAN_KEYS:
                 families[key].pop(lean, None)
     tally = blank_tally()
@@ -1555,9 +1601,8 @@ def _week_row(lines, *, status, season, week, open_families=()):
 def add_live_props(props, chances, live):
     """Add the priced props logged by tools/prop_pricing.py.
 
-    Coach's chance there is the no-vig consensus one hour before kickoff, and
-    the book's is the closing consensus at that line. A served chance for the
-    same line, when one exists, is used instead.
+    The export includes the one-hour no-vig consensus and the closing
+    consensus at that line. Coach's saved chance takes precedence when present.
     """
     scorecard = (live or {}).get('scorecard') if isinstance(live, dict) else None
     if not isinstance(scorecard, dict):
