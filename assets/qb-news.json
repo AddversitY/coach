@@ -322,6 +322,30 @@
     "book": "fanduel",
     "decimal": 1.83
    }
+  },
+  {
+   "loggedAt": "2026-12-12T23:59:44.100887Z",
+   "team": "ATL",
+   "starter": "Michael Penix Jr.",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-10T20:49Z",
+   "backup": "Cooper Rush",
+   "starterRating": 54,
+   "backupRating": 41,
+   "away": "ATL",
+   "home": "WAS",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "homeSpreadBeforeReport": -5.5,
+   "homeSpreadNow": -5.5,
+   "priceAt": "2026-12-10T08:31:51.977713Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Washington Commanders",
+    "line": -5.5,
+    "book": "draftkings",
+    "decimal": 1.91
+   }
   }
  ],
  "starters": [
@@ -421,7 +445,7 @@
    "group": "RB",
    "rating": 78,
    "status": "Questionable",
-   "reportedAt": "2026-12-11T21:08Z",
+   "reportedAt": "2026-12-12T20:56Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -490,8 +514,8 @@
    "player": "Penei Sewell",
    "group": "OL",
    "rating": 95,
-   "status": "Out",
-   "reportedAt": "2026-12-07T19:25Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-12T23:12Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -544,16 +568,6 @@
    "reportedAt": "2026-12-08T02:36Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "JAX",
-   "player": "Jakobi Meyers",
-   "group": "WR",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-11T21:54Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
   },
   {
    "team": "DAL",
@@ -734,26 +748,16 @@
    "reportedAt": "2026-12-11T22:40Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
-  },
-  {
-   "team": "JAX",
-   "player": "Antonio Johnson",
-   "group": "S",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-11T01:21Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": -0.01
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-12T08:03:16.041990Z"
+  "checkedAt": "2026-12-12T23:59:44.100887Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-12T08:03:16.041990Z",
+   "loggedAt": "2026-12-12T23:59:44.100887Z",
    "team": "ATL",
    "starter": "Michael Penix Jr.",
    "status": "Injured Reserve",
@@ -774,6 +778,30 @@
     "line": -3.0,
     "book": "espnbet",
     "decimal": 1.87
+   }
+  },
+  {
+   "loggedAt": "2026-12-12T23:59:44.100887Z",
+   "team": "ATL",
+   "starter": "Michael Penix Jr.",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-10T20:49Z",
+   "backup": "Cooper Rush",
+   "starterRating": 54,
+   "backupRating": 41,
+   "away": "ATL",
+   "home": "WAS",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "homeSpreadBeforeReport": -5.5,
+   "homeSpreadNow": -5.5,
+   "priceAt": "2026-12-10T08:31:51.977713Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Washington Commanders",
+    "line": -5.5,
+    "book": "draftkings",
+    "decimal": 1.91
    }
   }
  ],
