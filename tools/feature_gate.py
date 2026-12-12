@@ -263,6 +263,16 @@ def _share(value) -> float:
     return number
 
 
+def _neutral(location) -> bool | None:
+    """nflverse ``location``: True for Neutral, False for Home, None otherwise."""
+    text = str(location or "").strip().lower()
+    if text == "neutral":
+        return True
+    if text == "home":
+        return False
+    return None
+
+
 def load_schedule(path: Path) -> list[dict]:
     from nfl_model import canon_team
 
@@ -306,6 +316,8 @@ def load_schedule(path: Path) -> list[dict]:
                     "under_odds": _finite(row.get("under_odds")),
                     "roof": row.get("roof") or "",
                     "stadium": row.get("stadium") or "",
+                    "stadium_id": row.get("stadium_id") or "",
+                    "neutral": _neutral(row.get("location")),
                     "gametime": row.get("gametime") or "",
                 }
             )
@@ -583,11 +595,24 @@ def _prices(game: dict) -> dict:
     return result
 
 
-def build_rows(games, plays, snaps, reports, forecasts):
+def build_rows(games, plays, snaps, reports, forecasts, travel="main", bases=None, travel_log=None):
+    """Feature rows and the closure that projects one game.
+
+    ``travel`` is ``main`` (the away team's unwrapped trip from the last
+    stadium it hosted at) or ``corrected``, the research candidate: the away
+    trip minus the home trip, wrapped across the date line, from dated home
+    bases in ``bases`` (a ``required_inputs.HomeBases`` that ``walk_games``
+    updates after each week), at the scheduled venue.
+    """
     from player_efficiency import difference, side_rates
     from player_efficiency import EfficiencyBook
-    from required_inputs import record_game, rest_days, travel_zones
-    from weather import STADIUMS, open_roof
+    from required_inputs import corrected_travel, record_game, rest_days, travel_zones
+    from weather import STADIUMS, open_roof, scheduled_venue
+
+    if travel not in ("main", "corrected"):
+        raise ValueError(f"unknown travel mode {travel!r}")
+    if travel == "corrected" and bases is None:
+        raise ValueError("corrected travel needs dated home bases")
 
     book = EfficiencyBook()
     last_date = {}
@@ -612,9 +637,19 @@ def build_rows(games, plays, snaps, reports, forecasts):
         away = side_rates(book, game["away"], away_outs)
         home_days = rest_days(game["home_rest"], last_date.get(game["home"]), game["date"])
         away_days = rest_days(game["away_rest"], last_date.get(game["away"]), game["date"])
-        stadium = STADIUMS.get(game["stadium"])
-        game_lon = None if stadium is None else stadium[1]
-        zones = travel_zones(game_lon, home_lon.get(game["away"]))
+        if travel == "main":
+            stadium = STADIUMS.get(game["stadium"])
+            game_lon = None if stadium is None else stadium[1]
+            zones = travel_zones(game_lon, home_lon.get(game["away"]))
+        else:
+            zones, reason = corrected_travel(
+                scheduled_venue(game["stadium"], game.get("stadium_id")),
+                game.get("neutral"),
+                bases.base(game["away"], game["date"]),
+                bases.base(game["home"], game["date"]),
+            )
+            if travel_log is not None:
+                travel_log[game["game_id"]] = {"zones": zones, "reason": reason}
         forecast = forecasts.get(game["game_id"], {})
         roof = wind_forecast.forecast_roof(game, forecast)
         if not open_roof(roof):
@@ -710,11 +745,19 @@ def _flag_diff(home_days, away_days, test):
     return home_flag - away_flag
 
 
-def walk_games(games, plays, snaps, reports, forecasts, props):
-    from weather import STADIUMS
+def walk_games(games, plays, snaps, reports, forecasts, props, travel="main", travel_log=None):
+    """Walk the weeks in order. Every state update happens after its week.
 
+    ``travel="corrected"`` builds the research candidate's travel column from
+    dated home bases; see ``build_rows``. ``travel_log`` collects each
+    game's corrected zones and reason.
+    """
+    from required_inputs import HomeBases
+    from weather import STADIUMS, scheduled_venue
+
+    bases = HomeBases() if travel == "corrected" else None
     book, by_week, order, rows, _unused, coverage, slate, project, last_date, home_lon = build_rows(
-        games, plays, snaps, reports, forecasts
+        games, plays, snaps, reports, forecasts, travel=travel, bases=bases, travel_log=travel_log
     )
     del _unused
     props_by_week = {}
@@ -763,6 +806,13 @@ def walk_games(games, plays, snaps, reports, forecasts, props):
             point = STADIUMS.get(game["stadium"])
             if point is not None:
                 home_lon[game["home"]] = point[1]
+            if bases is not None:
+                bases.observe(
+                    game["home"],
+                    scheduled_venue(game["stadium"], game.get("stadium_id")),
+                    game["date"],
+                    game.get("neutral"),
+                )
     if upcoming:
         soonest = min(item[0] * 100 + item[1] for item in upcoming)
         slate = [record for season, week, record in upcoming if season * 100 + week == soonest]

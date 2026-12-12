@@ -6,6 +6,7 @@ No Odds API call. Weather comes from model/weather.py.
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from nfl_model_v2 import (
     SnapAppearance,
     no_vig_probability,
 )
-from weather import forecast_games, historical_weather, open_roof
+from weather import forecast_games, historical_weather, open_roof, scheduled_venue
 
 FIRST_SEASON = 2014
 
@@ -161,6 +162,21 @@ def load_outs(cache: Path, seasons: list[int]) -> list[OutAppearance]:
     return rows
 
 
+def _neutral(location) -> bool | None:
+    """True for a neutral site, False for a home game, None when not recorded."""
+    try:
+        if location is None or pd.isna(location):
+            return None
+    except (TypeError, ValueError):
+        return None
+    text = str(location).strip().lower()
+    if text == "neutral":
+        return True
+    if text == "home":
+        return False
+    return None
+
+
 def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
     extra = {}
     for row in schedule.itertuples(index=False):
@@ -185,6 +201,9 @@ def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
             "away_qb_name": "" if pd.isna(getattr(row, "away_qb_name", None)) else str(row.away_qb_name),
             "roof": "" if pd.isna(getattr(row, "roof", None)) else str(row.roof),
             "stadium": "" if pd.isna(getattr(row, "stadium", None)) else str(row.stadium),
+            "stadium_id": "" if pd.isna(getattr(row, "stadium_id", None)) else str(row.stadium_id),
+            # nflverse "Home" or "Neutral". Anything else, or a blank, is unknown.
+            "neutral": _neutral(getattr(row, "location", None)),
             "temp": _finite(getattr(row, "temp", None)),
             "wind": _finite(getattr(row, "wind", None)),
             "date": played,
@@ -245,6 +264,9 @@ def contexts_for(schedule_games, extra: dict[str, dict], weather: dict) -> list[
                 temp_f=temp,
                 precip=precip,
                 game_lon=None,
+                played_on=info["date"],
+                neutral=info.get("neutral"),
+                venue=scheduled_venue(info.get("stadium"), info.get("stadium_id")),
             )
         )
     return rows
@@ -264,33 +286,7 @@ def attach_longitudes(contexts: list[GameContext], extra: dict[str, dict], cache
     for game in contexts:
         info = extra.get(game.game_id) or {}
         lon = points.get(info.get("stadium") or "")
-        updated.append(
-            GameContext(
-                season=game.season,
-                week=game.week,
-                game_id=game.game_id,
-                home=game.home,
-                away=game.away,
-                regular=game.regular,
-                margin=game.margin,
-                total_points=game.total_points,
-                market_margin=game.market_margin,
-                market_total=game.market_total,
-                market_cover=game.market_cover,
-                market_over=game.market_over,
-                home_qb_id=game.home_qb_id,
-                away_qb_id=game.away_qb_id,
-                home_qb_name=game.home_qb_name,
-                away_qb_name=game.away_qb_name,
-                home_rest=game.home_rest,
-                away_rest=game.away_rest,
-                open_roof=game.open_roof,
-                wind=game.wind,
-                temp_f=game.temp_f,
-                precip=game.precip,
-                game_lon=lon,
-            )
-        )
+        updated.append(replace(game, game_lon=lon))
     return updated
 
 

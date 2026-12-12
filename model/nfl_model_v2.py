@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Sequence
 
 import numpy as np
@@ -181,17 +182,38 @@ def rest_side_points(days: float) -> float:
     return 0.0
 
 
+# Travel shape: a trip under TRAVEL_MIN_ZONES is zero, then TRAVEL_POINTS_PER_ZONE
+# points per zone, capped at TRAVEL_CAP either way. Set before the backtest.
+TRAVEL_MIN_ZONES = 1.5
+TRAVEL_POINTS_PER_ZONE = 0.35
+TRAVEL_CAP = 1.0
+# Which travel input assemble_v2 builds. "main" is the served calculation.
+# "corrected" (wrapped longitudes, both teams' trips, dated home bases) and
+# "none" are research candidates. The served model stays on "main" until the
+# corrected one passes the verified gate in both test seasons.
+TRAVEL_MODES = ("main", "corrected", "none")
+TRAVEL_CANDIDATE = None
+
+
+def points_from_zones(zones: float | None) -> float:
+    """Home-margin points for a signed trip in time zones. Positive means east."""
+    if zones is None or not math.isfinite(float(zones)):
+        return 0.0
+    if abs(float(zones)) < TRAVEL_MIN_ZONES:
+        return 0.0
+    return float(max(-TRAVEL_CAP, min(TRAVEL_CAP, TRAVEL_POINTS_PER_ZONE * float(zones))))
+
+
 def travel_margin_points(away_home_lon: float | None, game_lon: float | None) -> float:
     """Points added to the home margin when the away team crossed time zones.
 
     Positive means the away team traveled east. A trip under 1.5 zones is zero.
+    This is main's calculation: the longitude difference is not wrapped and
+    the home team's own trip is not counted.
     """
     if away_home_lon is None or game_lon is None:
         return 0.0
-    zones = (float(game_lon) - float(away_home_lon)) / 15.0
-    if abs(zones) < 1.5:
-        return 0.0
-    return float(max(-1.0, min(1.0, 0.35 * zones)))
+    return points_from_zones((float(game_lon) - float(away_home_lon)) / 15.0)
 
 
 def weather_total_points(
@@ -844,6 +866,10 @@ class GameContext:
     temp_f: float | None
     precip: float | None
     game_lon: float | None
+    # Read only by the corrected-travel candidate. None means unknown.
+    played_on: date | None = None
+    neutral: bool | None = None
+    venue: tuple[float, float] | None = None
 
 
 @dataclass(frozen=True)
@@ -906,6 +932,31 @@ class LiveState:
     known_qbs: dict[str, LiveQb]
 
 
+def travel_points_for(
+    game: GameContext,
+    travel: str,
+    team_lon: dict[str, float],
+    bases=None,
+    travel_log: dict | None = None,
+) -> float:
+    """The travel input for one game under ``travel`` (see ``assemble_v2``)."""
+    if travel == "main":
+        return travel_margin_points(team_lon.get(game.away), game.game_lon)
+    if travel == "none":
+        return 0.0
+    from required_inputs import corrected_travel
+
+    zones, reason = corrected_travel(
+        game.venue,
+        game.neutral,
+        bases.base(game.away, game.played_on),
+        bases.base(game.home, game.played_on),
+    )
+    if travel_log is not None:
+        travel_log[game.game_id] = {"zones": zones, "reason": reason}
+    return points_from_zones(zones)
+
+
 def _shrunk_epa(dropbacks: float, epa_sum: float, league_drop: float, league_epa: float) -> float:
     prior = (league_epa / league_drop) if league_drop >= 100 else 0.0
     return (epa_sum + prior * PRIOR_DROPBACKS) / (dropbacks + PRIOR_DROPBACKS)
@@ -916,8 +967,31 @@ def assemble_v2(
     quarterbacks: Sequence[QbAppearance],
     snaps: Sequence[SnapAppearance],
     outs: Sequence[OutAppearance],
+    travel: str = "main",
+    travel_log: dict | None = None,
 ) -> tuple[list[V2Game], LiveState]:
-    """Build one row per game. Ratings, snaps, and quarterback EPA use only earlier weeks."""
+    """Build one row per game. Ratings, snaps, and quarterback EPA use only earlier weeks.
+
+    ``travel`` picks the travel input and changes nothing else:
+
+    * ``main``: the served calculation. The away team's unwrapped trip from
+      the last venue its home games were played at, neutral sites included.
+    * ``corrected``: research candidate. Each team's signed trip from its
+      dated home base (``required_inputs.HomeBases``), wrapped across the
+      date line, at the scheduled venue; the away trip minus the home trip.
+      Unavailable travel adds zero and is counted in ``travel_log``.
+    * ``none``: research diagnostic with travel removed.
+
+    ``travel_log``, when given, receives ``{game_id: {"zones", "reason"}}``
+    for the corrected candidate.
+    """
+    if travel not in TRAVEL_MODES:
+        raise ValueError(f"unknown travel mode {travel!r}")
+    bases = None
+    if travel == "corrected":
+        from required_inputs import HomeBases
+
+        bases = HomeBases()
     qb_by_week: dict[tuple[int, int], list[QbAppearance]] = {}
     for row in quarterbacks:
         qb_by_week.setdefault((row.season, row.week), []).append(row)
@@ -1003,7 +1077,7 @@ def assemble_v2(
                     qb_margin=home_qb - away_qb,
                     injury_margin=away_inj - home_inj,
                     rest_margin=rest_side_points(game.home_rest) - rest_side_points(game.away_rest),
-                    travel_margin=travel_margin_points(team_lon.get(game.away), game.game_lon),
+                    travel_margin=travel_points_for(game, travel, team_lon, bases, travel_log),
                     weather_total=weather_total_points(
                         game.wind, game.temp_f, game.precip, game.open_roof
                     ),
@@ -1028,6 +1102,9 @@ def assemble_v2(
                 last_starter[game.away] = game.away_qb_id
             if game.game_lon is not None:
                 team_lon[game.home] = game.game_lon
+            # Only a game that was played confirms a home venue.
+            if bases is not None and game.margin is not None:
+                bases.observe(game.home, game.venue, game.played_on, game.neutral)
         for row in snap_by_week.get((season, week), []):
             key_name = norm_name(row.name)
             if not key_name or row.snap_share <= 0:
@@ -1041,6 +1118,7 @@ def assemble_v2(
 
     teams: dict[str, LiveTeam] = {}
     seen_teams = set(last_starter) | set(team_lon)
+    latest_day = max((game.played_on for game in games if game.played_on is not None), default=None)
     by_team_qbs: dict[str, list[LiveQb]] = {}
     for player_id, team in player_team.items():
         dropbacks = player_drop.get(player_id, 0.0)
@@ -1069,7 +1147,7 @@ def assemble_v2(
             )
         replacements = [qb for qb in pool if qb.player_id != usual_id][:3]
         teams[team] = LiveTeam(
-            home_lon=team_lon.get(team),
+            home_lon=team_lon.get(team) if bases is None else bases.base(team, latest_day),
             usual=usual,
             replacements=replacements,
         )

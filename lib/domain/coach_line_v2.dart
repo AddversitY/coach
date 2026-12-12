@@ -95,11 +95,60 @@ double restSidePoints(double days) {
   return 0;
 }
 
-double travelMarginPoints(double? awayHomeLon, double? gameLon) {
-  if (awayHomeLon == null || gameLon == null) return 0;
-  final zones = (gameLon - awayHomeLon) / 15;
+/// Research candidate from ideas/CONSENSUS.md IDEA 2, disabled. When true,
+/// travel is each team's wrapped trip from its home base to the scheduled
+/// venue, away minus home. It stays false until the corrected model passes
+/// the verified gate in both test seasons. Mirrors model/nfl_model_v2.py.
+const bool correctedTravelCandidate = false;
+
+/// Home-margin points for a signed trip in time zones. Positive means east.
+/// A trip under 1.5 zones is zero, then 0.35 points a zone, capped at 1.
+double pointsFromZones(double? zones) {
+  if (zones == null || !zones.isFinite) return 0;
   if (zones.abs() < 1.5) return 0;
   return (0.35 * zones).clamp(-1.0, 1.0).toDouble();
+}
+
+/// Main's travel: the away team's unwrapped trip. Unchanged.
+double travelMarginPoints(double? awayHomeLon, double? gameLon) {
+  if (awayHomeLon == null || gameLon == null) return 0;
+  return pointsFromZones((gameLon - awayHomeLon) / 15);
+}
+
+/// Signed zones from [base] to [site] longitude the short way round, so a
+/// trip across the International Date Line is not counted the long way.
+double? wrappedZones(double? site, double? base) {
+  if (site == null || base == null || !site.isFinite || !base.isFinite) {
+    return null;
+  }
+  final degrees = site - base + 180;
+  // Dart's % is never negative for a positive divisor, like Python's.
+  return (degrees % 360 - 180) / 15;
+}
+
+/// Away team's trip minus the home team's, in zones. Null when unknown.
+double? relativeTravel(double? gameLon, double? awayBase, double? homeBase) {
+  final away = wrappedZones(gameLon, awayBase);
+  final home = wrappedZones(gameLon, homeBase);
+  if (away == null || home == null) return null;
+  return away - home;
+}
+
+/// Candidate travel in zones for one scheduled game, or null when it is
+/// unavailable: no venue, no neutral-site flag, no base for either team, or
+/// a game flagged neutral at the home team's own base (a conflict).
+double? correctedTravelZones({
+  required double? venueLon,
+  required bool? neutralSite,
+  required double? awayBase,
+  required double? homeBase,
+}) {
+  if (venueLon == null || !venueLon.isFinite || neutralSite == null) {
+    return null;
+  }
+  if (awayBase == null || homeBase == null) return null;
+  if (neutralSite && (venueLon - homeBase).abs() < 0.01) return null;
+  return relativeTravel(venueLon, awayBase, homeBase);
 }
 
 double weatherTotalPoints({
@@ -487,6 +536,9 @@ LineBreakdown projectVersion2({
   required int? homeRest,
   required int? awayRest,
   InjuryReport? injuries,
+  double? venueLongitude,
+  bool? neutralSite,
+  bool correctedTravel = correctedTravelCandidate,
 }) {
   final homeTeam = teams[home];
   final awayTeam = teams[away];
@@ -514,7 +566,16 @@ LineBreakdown projectVersion2({
       awayInjury - homeInjury,
       (homeRest == null ? 0 : restSidePoints(homeRest.toDouble())) -
           (awayRest == null ? 0 : restSidePoints(awayRest.toDouble())),
-      travelMarginPoints(awayTeam?.homeLon, gameLon),
+      correctedTravel
+          ? pointsFromZones(
+              correctedTravelZones(
+                venueLon: venueLongitude,
+                neutralSite: neutralSite,
+                awayBase: awayTeam?.homeLon,
+                homeBase: homeTeam?.homeLon,
+              ),
+            )
+          : travelMarginPoints(awayTeam?.homeLon, gameLon),
     ],
     scales.margin,
     marginCap,

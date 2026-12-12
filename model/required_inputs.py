@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import math
+from datetime import date
 from pathlib import Path
 
 from nfl_model_v2 import INJURY_TEAM_CAP, injury_points, norm_name
@@ -67,6 +68,143 @@ def travel_zones(game_longitude, away_home_longitude) -> float | None:
     if game is None or home is None:
         return None
     return (game - home) / 15.0
+
+
+def wrapped_zones(site, base) -> float | None:
+    """Signed time zones from ``base`` to ``site`` longitude, the short way round.
+
+    Positive means east. The difference is wrapped into [-180, 180) degrees
+    first, so a trip across the International Date Line is not counted as
+    going nearly all the way round the world. Missing coordinates give None.
+    """
+    site_lon = _finite(site)
+    base_lon = _finite(base)
+    if site_lon is None or base_lon is None:
+        return None
+    return ((site_lon - base_lon + 180.0) % 360.0 - 180.0) / 15.0
+
+
+def relative_travel(game_lon, away_base, home_base) -> float | None:
+    """Away team's signed trip minus the home team's, in time zones.
+
+    At the home team's own stadium the home trip is zero, so this is the away
+    team's trip. At a neutral site both teams travel and only the difference
+    counts. Unavailable (None) when any coordinate is missing.
+    """
+    away_trip = wrapped_zones(game_lon, away_base)
+    home_trip = wrapped_zones(game_lon, home_base)
+    if away_trip is None or home_trip is None:
+        return None
+    return away_trip - home_trip
+
+
+# A home base moves on the day a relocation took effect, not when the team
+# first happens to play a home game in the new city. Dates are the league's
+# public approval or announcement dates; each stadium is the club's first
+# home venue in its new market, read from weather.STADIUMS.
+RELOCATIONS: tuple[tuple[str, date, str], ...] = (
+    ("LAR", date(2016, 1, 12), "Los Angeles Memorial Coliseum"),  # owners approved the Rams' move
+    ("LAC", date(2017, 1, 12), "StubHub Center"),  # Chargers announced the move
+    ("LV", date(2020, 1, 22), "Allegiant Stadium"),  # Raiders became Las Vegas
+)
+
+# Continental United States, roughly. A venue outside it is international
+# and never becomes a team's home base, whatever the schedule's flag says.
+_US_LAT = (24.0, 50.0)
+_US_LON = (-125.0, -66.0)
+
+
+def is_international(point) -> bool | None:
+    """True outside the continental United States, None without a point."""
+    if point is None:
+        return None
+    lat, lon = _finite(point[0]), _finite(point[1])
+    if lat is None or lon is None:
+        return None
+    return not (_US_LAT[0] <= lat <= _US_LAT[1] and _US_LON[0] <= lon <= _US_LON[1])
+
+
+class HomeBases:
+    """Dated home longitudes, built only from what was known earlier.
+
+    A team's base is the longitude of its latest confirmed home venue: a game
+    the schedule lists as a home game (not neutral), at a domestic stadium
+    with known coordinates. A neutral-site or international appearance never
+    replaces it. A relocation takes effect from its known date. The caller
+    feeds games in with ``observe`` only after the week they were played, so
+    a week's predictions read the state frozen before that week.
+    """
+
+    def __init__(self, relocations=RELOCATIONS, points: dict | None = None):
+        self._history: dict[str, list[tuple[date, int, float]]] = {}
+        self._order = 0
+        if points is None:
+            from weather import STADIUMS
+
+            points = STADIUMS
+        for team, effective, stadium in relocations:
+            point = points.get(stadium)
+            if point is not None:
+                self._add(team, effective, float(point[1]))
+
+    def _add(self, team: str, effective: date, lon: float) -> None:
+        self._order += 1
+        self._history.setdefault(team, []).append((effective, self._order, lon))
+
+    def base(self, team: str, on: date | None) -> float | None:
+        """Longitude in effect for ``team`` on day ``on``, or None when unknown.
+
+        Only entries dated on or before ``on`` count. Without a date nothing
+        can be shown to be earlier, so the answer is None.
+        """
+        if on is None:
+            return None
+        known = [entry for entry in self._history.get(team, []) if entry[0] <= on]
+        if not known:
+            return None
+        return max(known, key=lambda entry: (entry[0], entry[1]))[2]
+
+    def observe(self, team: str, point, played_on: date | None, neutral) -> bool:
+        """Record a finished game at ``team``'s venue. True when it set the base.
+
+        A neutral site, an unknown neutral flag, an international venue, a
+        missing date or missing coordinates leave the base alone.
+        """
+        if neutral is not False or played_on is None:
+            return False
+        if is_international(point) is not False:
+            return False
+        self._add(team, played_on, float(point[1]))
+        return True
+
+    def snapshot(self, on: date | None) -> dict[str, float]:
+        """Every team's base on day ``on``."""
+        out = {}
+        for team in self._history:
+            value = self.base(team, on)
+            if value is not None:
+                out[team] = value
+        return out
+
+
+def corrected_travel(venue, neutral, away_base, home_base) -> tuple[float | None, str]:
+    """Relative travel in zones and a reason, for one scheduled game.
+
+    ``venue`` is the scheduled venue's (lat, lon). The reason is ``ok``,
+    ``venue_unknown``, ``neutral_unknown``, ``base_unknown`` or
+    ``venue_conflict``: a game flagged neutral whose recorded venue is the
+    home team's own base cannot both be true, so its travel is unavailable.
+    """
+    if venue is None or _finite(venue[1]) is None:
+        return None, "venue_unknown"
+    if neutral is None:
+        return None, "neutral_unknown"
+    if away_base is None or home_base is None:
+        return None, "base_unknown"
+    lon = float(venue[1])
+    if neutral and abs(lon - float(home_base)) < 0.01:
+        return None, "venue_conflict"
+    return relative_travel(lon, away_base, home_base), "ok"
 
 
 def rest_record(home_days, away_days, zones) -> dict:

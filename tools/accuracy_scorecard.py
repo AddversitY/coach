@@ -182,13 +182,69 @@ def rest_points(days):
     return 0.0
 
 
-def travel_points(away_lon, game_lon):
-    if away_lon is None or game_lon is None:
+# Research candidate from ideas/CONSENSUS.md IDEA 2, disabled. When True,
+# game lines would grade travel from dated home bases at the scheduled venue
+# (corrected_travel_points) instead of the published final team map. It stays
+# False until the corrected model passes the verified gate in both seasons.
+TRAVEL_CANDIDATE = False
+
+
+def points_from_zones(zones):
+    """Same shape as model/nfl_model_v2.points_from_zones."""
+    if zones is None or not math.isfinite(float(zones)):
         return 0.0
-    zones = (game_lon - away_lon) / 15.0
     if abs(zones) < 1.5:
         return 0.0
     return max(-1.0, min(1.0, 0.35 * zones))
+
+
+def travel_points(away_lon, game_lon):
+    """Main's travel: the away team's unwrapped trip. Unchanged."""
+    if away_lon is None or game_lon is None:
+        return 0.0
+    return points_from_zones((game_lon - away_lon) / 15.0)
+
+
+def corrected_travel_points(schedule, away, home, kickoff_day, game=None):
+    """Candidate travel points for one game, or (0.0, reason) when unavailable.
+
+    Home bases come only from schedule rows played before ``kickoff_day``:
+    finished, non-neutral home games at a domestic venue, plus relocations
+    from their known dates (model/required_inputs.HomeBases). The venue is the
+    game's own scheduled stadium. The published final team map is not read.
+    Returns (points, reason).
+    """
+    import sys as _sys
+
+    model_dir = str(Path(__file__).resolve().parents[1] / 'model')
+    if model_dir not in _sys.path:
+        _sys.path.insert(0, model_dir)
+    from required_inputs import HomeBases, corrected_travel
+    from weather import scheduled_venue
+
+    if kickoff_day is None or game is None:
+        return 0.0, 'venue_unknown'
+    bases = HomeBases()
+    earlier = sorted(
+        (row for row in schedule if row.get('date') is not None and row['date'] < kickoff_day),
+        key=lambda row: row['date'],
+    )
+    for row in earlier:
+        if row.get('home_score') is None or row.get('away_score') is None:
+            continue
+        bases.observe(
+            row['home'],
+            scheduled_venue(row.get('stadium'), row.get('stadium_id')),
+            row['date'],
+            row.get('neutral'),
+        )
+    zones, reason = corrected_travel(
+        scheduled_venue(game.get('stadium'), game.get('stadium_id')),
+        game.get('neutral'),
+        bases.base(away, kickoff_day),
+        bases.base(home, kickoff_day),
+    )
+    return points_from_zones(zones), reason
 
 
 def log_loss(probability, outcome):
@@ -518,6 +574,11 @@ def schedule_from_csv(text):
             clock=row.get('gametime'),
         )
         if played:
+            # Venue and neutral-site flag, read only by the travel candidate.
+            played['stadium'] = row.get('stadium') or None
+            played['stadium_id'] = row.get('stadium_id') or None
+            location = str(row.get('location') or '').strip().lower()
+            played['neutral'] = True if location == 'neutral' else False if location == 'home' else None
             games.append(played)
     return games
 
@@ -659,16 +720,23 @@ def has_walk_forward(model):
     return isinstance(block, dict)
 
 
-def _fold_bits(model):
+def _fold_bits(model, travel_candidate=False):
     """Walk-forward weights, oldest first, as ``[(trainedThrough, bits)]``.
 
     Each entry is one fit from model/nfl_model_v2.walk_forward_v2. It saw
     only games up to and including ``trainedThrough``. An entry that cannot
     be read is skipped, never guessed.
+
+    With ``travel_candidate`` the published final team longitudes are left
+    out (``lon`` is empty): they were fit after every graded week, so the
+    candidate rebuilds each week's home bases from the schedule instead.
     """
     base = _model_bits(model)
     if base is None:
         return []
+    if travel_candidate:
+        base = dict(base)
+        base['lon'] = {}
     block = ((model or {}).get('v2') or {}).get('walkForward') or {}
     folds = []
     for entry in block.get('folds') or []:
@@ -830,10 +898,15 @@ def _consensus(pairs):
     return {'line': best, 'chance': chance, 'source': 'books'}
 
 
-def _margin_residual(bits, schedule, away, home, kickoff_day):
+def _margin_residual(bits, schedule, away, home, kickoff_day, travel_game=None):
+    """Margin and total residuals. ``travel_game`` (the scheduled game row)
+    switches travel to the corrected candidate; None keeps main's travel."""
     home_rest = rest_points(_rest_days(schedule, home, kickoff_day))
     away_rest = rest_points(_rest_days(schedule, away, kickoff_day))
-    travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
+    if travel_game is None:
+        travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
+    else:
+        travel, _reason = corrected_travel_points(schedule, away, home, kickoff_day, travel_game)
     # Quarterback and injuries stay zero: those snapshots were not saved.
     # Weather stays zero: no pre-kickoff forecast was saved for the total.
     parts = scale_and_cap(
@@ -1011,7 +1084,10 @@ def _close_for(verified, stored, saved, kickoff, market):
     return None, None
 
 
-def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None):
+def game_lines(
+    closes, schedule, model, now, official=None, season=None, no_fit=None,
+    travel_candidate=TRAVEL_CANDIDATE,
+):
     """Graded game lines and the weeks still waiting on a result.
 
     ``no_fit``, when given, collects (season, week, market) for finished
@@ -1020,7 +1096,7 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
     left ungraded rather than graded by a fit that already saw them.
     """
     legacy = not has_walk_forward(model)
-    folds = _fold_bits(model)
+    folds = _fold_bits(model, travel_candidate=travel_candidate)
     published = _model_bits(model) if legacy else None
     results = _result_index(schedule)
     saved_games = _saved_games(closes, schedule)
@@ -1062,7 +1138,10 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
             ('h2h', NAMES[home], NAMES[away], False),
         )
         day = final.get('date') or (eastern_day(kickoff) if kickoff else None)
-        residual, total_residual = _margin_residual(bits, schedule, away, home, day)
+        residual, total_residual = _margin_residual(
+            bits, schedule, away, home, day,
+            travel_game=(final or {'neutral': None}) if travel_candidate and not legacy else None,
+        )
         for market, _left, _right, _lined in specs:
             if not finished:
                 if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):

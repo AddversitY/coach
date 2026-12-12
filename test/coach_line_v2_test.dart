@@ -258,4 +258,114 @@ void main() {
     expect(line.total.first.points, lessThan(0));
     expect(line.finalTotal, lessThan(41.5));
   });
+
+  // IDEA 2 travel candidate. Same numbers as model/test_travel_candidate.py.
+  const levis = -121.9698;
+  const sofi = -118.3390;
+  const mcg = 144.9834;
+  const metlife = -74.0745;
+
+  test('the travel candidate is off', () {
+    expect(correctedTravelCandidate, isFalse);
+  });
+
+  test('wrapped zones take the short way across the date line', () {
+    expect((mcg - levis) / 15, closeTo(17.79688, 1e-5));
+    expect(wrappedZones(mcg, levis), closeTo(-6.203120, 1e-5));
+    expect(wrappedZones(mcg, sofi), closeTo(-6.445173, 1e-5));
+    expect(wrappedZones(metlife, levis), closeTo((metlife - levis) / 15, 1e-12));
+    expect(wrappedZones(180, 0), closeTo(-12, 1e-12));
+    expect(wrappedZones(-179, 179), closeTo(2 / 15, 1e-12));
+    expect(wrappedZones(null, 1), isNull);
+  });
+
+  test('relative travel counts both teams at a neutral site', () {
+    expect(relativeTravel(mcg, levis, sofi), closeTo(0.242053, 1e-5));
+    expect(pointsFromZones(relativeTravel(mcg, levis, sofi)), 0);
+    expect(travelMarginPoints(levis, mcg), closeTo(1, 1e-12));
+    expect(relativeTravel(metlife, levis, metlife), closeTo((metlife - levis) / 15, 1e-12));
+    expect(relativeTravel(metlife, null, metlife), isNull);
+    expect(pointsFromZones(-2), closeTo(-0.7, 1e-12));
+    expect(pointsFromZones(1.49), 0);
+    expect(pointsFromZones(null), 0);
+  });
+
+  test('corrected zones are unavailable on a conflict or a missing input', () {
+    expect(
+      correctedTravelZones(venueLon: sofi, neutralSite: true, awayBase: -94.48, homeBase: sofi),
+      isNull,
+    );
+    expect(
+      correctedTravelZones(venueLon: mcg, neutralSite: null, awayBase: levis, homeBase: sofi),
+      isNull,
+    );
+    expect(
+      correctedTravelZones(venueLon: null, neutralSite: true, awayBase: levis, homeBase: sofi),
+      isNull,
+    );
+    expect(
+      correctedTravelZones(venueLon: mcg, neutralSite: true, awayBase: levis, homeBase: sofi),
+      closeTo(0.242053, 1e-5),
+    );
+  });
+
+  test('the corrected branch changes only the travel nudge', () {
+    LineBreakdown melbourne({required bool corrected}) => projectVersion2(
+          scales: const V2Scales(
+            qb: 1,
+            injury: 1,
+            rest: 1,
+            travel: 1,
+            weather: 1,
+            injuryTotal: 1,
+            qbTotal: 1,
+          ),
+          cover: const PlattFit(intercept: 0, slope: 1),
+          totalFit: const PlattFit(intercept: 0, slope: 1),
+          sigma: 13,
+          totalSigma: 13,
+          marginCap: 4,
+          totalCap: 6,
+          teams: const {
+            'LAR': V2TeamContext(homeLon: sofi, usual: null, planned: null, replacements: []),
+            'SF': V2TeamContext(homeLon: levis, usual: null, planned: null, replacements: []),
+          },
+          players: const [],
+          forecasts: const [
+            GameForecast(
+              home: 'LAR',
+              away: 'SF',
+              stadium: 'Melbourne Cricket Ground',
+              openRoof: false,
+              windMph: null,
+              tempF: null,
+              precipMm: null,
+              source: 'test',
+              at: '2026-09-11T09:35:00Z',
+              longitude: mcg,
+            ),
+          ],
+          home: 'LAR',
+          away: 'SF',
+          marketMargin: 1.5,
+          marketTotal: 47.5,
+          marketCover: 0.5,
+          marketOver: 0.5,
+          marketSource: 'test',
+          homeRest: 7,
+          awayRest: 7,
+          venueLongitude: mcg,
+          neutralSite: true,
+          correctedTravel: corrected,
+        );
+    // Main counts SF's trip the long way round (17.8 zones) and hits the cap.
+    expect(melbourne(corrected: false).spread[3].points, closeTo(1, 1e-9));
+    // Corrected: 0.24 zones once both trips are wrapped, under the threshold.
+    final corrected = melbourne(corrected: true);
+    expect(corrected.spread[3].points, 0);
+    expect(corrected.finalMargin, closeTo(1.5, 1e-9));
+    for (var i = 0; i < 3; i++) {
+      expect(corrected.spread[i].points, melbourne(corrected: false).spread[i].points);
+    }
+  });
 }

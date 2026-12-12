@@ -102,6 +102,37 @@ STADIUMS: dict[str, tuple[float, float]] = {
 }
 
 
+# Renamed venues that map onto a STADIUMS entry only after a check. A name is
+# mapped when the schedule's stadium ID is the one the old name's games carry,
+# so a new stadium that merely shares a city is not mistaken for the old one.
+# Estadio Banorte is Azteca Stadium renamed: nflverse lists both as MEX00.
+# This is read by the corrected-travel candidate only. STADIUMS is unchanged,
+# so main's weather and travel inputs do not move.
+VENUE_ALIASES: dict[str, tuple[str, str]] = {
+    "Estadio Banorte": ("Azteca Stadium", "MEX00"),
+}
+
+
+def scheduled_venue(name, stadium_id=None) -> tuple[float, float] | None:
+    """(lat, lon) of the scheduled venue from STADIUMS only. No lookup, no download.
+
+    An alias counts only when ``stadium_id`` matches the ID it was verified
+    against. Anything else is unavailable (None).
+    """
+    text = str(name or "").strip()
+    if not text:
+        return None
+    if text in STADIUMS:
+        return STADIUMS[text]
+    alias = VENUE_ALIASES.get(text)
+    if alias is None:
+        return None
+    target, verified_id = alias
+    if str(stadium_id or "").strip() != verified_id:
+        return None
+    return STADIUMS.get(target)
+
+
 @dataclass(frozen=True)
 class WeatherObs:
     wind: float | None
