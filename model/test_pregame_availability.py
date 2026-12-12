@@ -1,7 +1,14 @@
+import csv
+import json
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from nfl_model_v2 import QbAppearance, SnapAppearance, _shrunk_epa, injury_points, qb_swap_points
-from pregame_availability import build_pregame_availability
+from pregame_availability import build_pregame_availability, main
 
 
 GAME = {"game_id": "2025_02_BUF_KC", "season": 2025, "week": 2, "game_type": "REG",
@@ -23,10 +30,11 @@ SNAPS = [SnapAppearance(2024, 18, "KC", "Will Receiver", "WR", 0.6),
          SnapAppearance(2025, 1, "KC", "Will Receiver", "WR", 0.8)]
 
 
-def build(*, schedule=(GAME,), alerts=(ALERT,), injuries=(INJURY,), outs=(OUT,), qbs=QBS, snaps=SNAPS):
+def build(*, schedule=(GAME,), alerts=(ALERT,), injuries=(INJURY,), outs=(OUT,), qbs=QBS, snaps=SNAPS,
+          price_observations=()):
     return build_pregame_availability(
         schedule, seasons={2025, 2026}, qb_news={"alerts": alerts}, nfl_outs={"outs": outs},
-        injury_rows=injuries, quarterbacks=qbs, snaps=snaps,
+        injury_rows=injuries, quarterbacks=qbs, snaps=snaps, price_observations=price_observations,
     )
 
 
@@ -66,6 +74,73 @@ class PregameAvailabilityTest(unittest.TestCase):
                                               "unverified_timestamp": 1})
         self.assertEqual(rejected["nflverse"], {"at_or_after_kickoff": 2, "unverified_timestamp": 2})
         self.assertEqual(rejected["nfl-outs"], {"unverified_timestamp": 1})
+
+    def test_cli_prefers_cached_kickoff_and_rejects_unresolved_conflicts(self):
+        game = dict(GAME, game_id="2026_12_NE_LAC", season=2026, week=12, home_team="LAC", away_team="NE",
+                    gameday="2026-11-29", gametime="20:20")
+        kickoff = "2026-11-29T21:05:00Z"
+        price = {"eventId": "nflverse:2026_12_NE_LAC", "home": "LAC", "away": "NE", "kickoff": kickoff}
+        alerts = [dict(ALERT, team=team, home="LAC", away="NE", kickoff=kickoff, starter=starter, backup=None,
+                       reportedAt="2026-11-28T15:00Z", loggedAt="2026-11-28T16:00Z")
+                  for team, starter in (("NE", "Drake Maye"), ("LAC", "Justin Herbert"))]
+        late = dict(INJURY, season=2026, week=12, team="LAC", date_modified="2026-11-29T22:00Z")
+
+        def write_csv(path, row):
+            with path.open("w", encoding="utf-8", newline="") as handle:
+                writer = csv.DictWriter(handle, fieldnames=row.keys())
+                writer.writeheader()
+                writer.writerow(row)
+
+        def run_cli(root, cache, *args):
+            stdout = StringIO()
+            argv = ["pregame_availability.py", "--cache", str(cache), "--seasons", "2026", *args]
+            with patch("pregame_availability.ROOT", root), patch("sys.argv", argv), redirect_stdout(stdout):
+                main()
+            return json.loads(stdout.getvalue())
+
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            for directory in ("tools", "assets", "cache"):
+                (root / directory).mkdir()
+            cache = root / "cache"
+            bundled = root / "tools" / "nfl-games-source.csv"
+            write_csv(bundled, game)
+            write_csv(cache / "injuries_2026.csv", late)
+            for filename, payload in (("qb-news.json", {"alerts": alerts}), ("nfl-outs.json", {"outs": []}),
+                                      ("price-history.json", {"observations": [price]})):
+                (root / "assets" / filename).write_text(json.dumps(payload), encoding="utf-8")
+            no_cache = run_cli(root, cache)
+            write_csv(cache / "games.csv", dict(game, gametime="16:05"))
+            refreshed = run_cli(root, cache)
+            explicit_bundled = run_cli(root, cache, "--schedule", str(bundled))
+
+        self.assertEqual(no_cache, explicit_bundled)
+        conflict = no_cache["games"][0]
+        self.assertIsNone(conflict["kickoff"])
+        for team in conflict["teams"].values():
+            self.assertIsNone(team["quarterback"])
+            self.assertEqual(team["qbReason"], "conflicting_kickoff")
+            self.assertIsNone(team["injuries"])
+            self.assertEqual(team["injuryReason"], "conflicting_kickoff")
+        self.assertEqual(no_cache["coverage"]["2026"]["rejectedReports"]["nflverse"], {"conflicting_kickoff": 1})
+
+        verified = refreshed["games"][0]
+        self.assertEqual(verified["kickoff"], "2026-11-29T21:05:00+00:00")
+        for team, starter in (("NE", "Drake Maye"), ("LAC", "Justin Herbert")):
+            self.assertEqual(verified["teams"][team]["quarterback"]["reportedStarter"], starter)
+            self.assertEqual(verified["teams"][team]["qbReason"], "missing_projected_backup")
+        self.assertIsNone(verified["teams"]["LAC"]["injuries"])
+        self.assertEqual(refreshed["coverage"]["2026"]["rejectedReports"]["nflverse"], {"at_or_after_kickoff": 1})
+
+    def test_kickoff_comparison_requires_matching_event_and_consistent_saved_times(self):
+        price = {"eventId": f"nflverse:{GAME['game_id']}", "home": "KC", "away": "BUF", "kickoff": ALERT["kickoff"]}
+        conflicting = dict(price, kickoff="2025-09-14T18:00Z")
+        unrelated = [dict(conflicting, away="NYJ"), dict(conflicting, eventId="nflverse:2025_03_BUF_KC")]
+        verified = build(price_observations=[price, *unrelated])["games"][0]
+        self.assertIsNotNone(verified["teams"]["KC"]["quarterback"])
+        conflict = build(price_observations=[price, conflicting])["games"][0]
+        self.assertIsNone(conflict["kickoff"])
+        self.assertEqual(conflict["teams"]["KC"]["qbReason"], "conflicting_kickoff")
 
     def test_wrong_fixture_or_team_never_matches(self):
         result = build(alerts=[dict(ALERT, team="NYJ"), dict(ALERT, away="NYJ"),
@@ -114,6 +189,15 @@ class PregameAvailabilityTest(unittest.TestCase):
         self.assertIsNone(second["quarterback"])
         self.assertEqual(result["coverage"][2025]["rejectedReports"]["qb-news"]["stale_qb_report"], 2)
 
+    def test_game_with_conflicting_kickoff_still_blocks_stale_alert_for_next_game(self):
+        price = {"eventId": f"nflverse:{GAME['game_id']}", "home": "KC", "away": "BUF",
+                 "kickoff": "2025-09-14T18:00Z"}
+        alert = dict(CARRIED_ALERT, reportedAt="2025-09-14T17:30Z", loggedAt="2025-09-21T16:00Z")
+        result = build(schedule=[GAME, NEXT_GAME], alerts=[alert], price_observations=[price])
+        self.assertIsNone(result["games"][0]["kickoff"])
+        self.assertIsNone(result["games"][1]["teams"]["KC"]["quarterback"])
+        self.assertEqual(result["coverage"][2025]["rejectedReports"]["qb-news"], {"stale_qb_report": 1})
+
     def test_later_game_requires_a_fresh_qb_alert_or_a_timely_matching_injury_report(self):
         report = dict(INJURY, week=3, full_name="Sam Starter", position="QB", report_status="Doubtful",
                       game_id=NEXT_GAME["game_id"], date_modified="2025-09-20T16:30Z")
@@ -141,6 +225,37 @@ class PregameAvailabilityTest(unittest.TestCase):
                 self.assertEqual(kc["qbReason"], "ambiguous_starter")
         result = build(qbs=QBS + [QbAppearance(2025, 1, "KC", "other", "B.Backup", 5, 1)])
         self.assertEqual(result["games"][0]["teams"]["KC"]["qbReason"], "ambiguous_starter")
+
+    def test_qb_suffix_matches_abbreviated_surname_and_requires_unique_history(self):
+        game = dict(GAME, home_team="ATL", game_id="2025_02_BUF_ATL")
+        alert = dict(ALERT, home="ATL", team="ATL", starter="Michael Penix Jr.", backup="Cooper Rush")
+        penix = QbAppearance(2024, 18, "ATL", "penix", "M.Penix", 90, 18)
+        rush = QbAppearance(2025, 1, "ATL", "rush", "C.Rush", 30, -3)
+        jones = QbAppearance(2025, 1, "ATL", "jones", "M.Jones Jr.", 20, 0)
+        for history, reason in (([penix, rush, jones], None), ([rush, jones], "missing_prior_qb_history"),
+                                ([penix, rush, QbAppearance(2025, 1, "ATL", "other", "M.Penix Jr.", 20, 0)],
+                                 "ambiguous_starter")):
+            with self.subTest(reason=reason):
+                result = build(schedule=[game], alerts=[alert], injuries=[], outs=[], qbs=history)
+                atl = result["games"][0]["teams"]["ATL"]
+                self.assertEqual(atl["qbReason"], reason)
+                if reason is None:
+                    self.assertEqual(atl["quarterback"]["starterEpa"], _shrunk_epa(90, 18, 140, 15))
+                elif reason == "missing_prior_qb_history":
+                    self.assertNotIn("swapPoints", atl["quarterback"])
+                else:
+                    self.assertIsNone(atl["quarterback"])
+                    self.assertEqual(result["coverage"][2025]["qbProjected"], 0)
+
+    def test_partial_qb_projections_require_unambiguous_distinct_identities(self):
+        ambiguous = [QbAppearance(2025, 1, "KC", "other", "S.Starter", 5, 1)]
+        for backup, history in (("S.Starter", []), (None, QBS + ambiguous), ("Steve Starter", QBS)):
+            with self.subTest(backup=backup):
+                result = build(alerts=[dict(ALERT, backup=backup)], qbs=history)
+                kc = result["games"][0]["teams"]["KC"]
+                self.assertIsNone(kc["quarterback"])
+                self.assertEqual(kc["qbReason"], "ambiguous_starter")
+                self.assertEqual(result["coverage"][2025]["qbProjected"], 0)
 
     def test_eventual_starter_and_current_or_later_participation_have_no_effect(self):
         baseline = build()
