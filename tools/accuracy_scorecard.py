@@ -25,9 +25,10 @@ game's week (assets/nfl-model.json ``v2.walkForward``), which saw only weeks
 before it. A game with no such fit is not graded. Each game line records
 ``trainedThrough``, the last week its weights were allowed to see. A usual quarterback, no weighted
 outs, and no saved weather forecast add zero, which is what version 2
-already does on an ordinary week. Props use Coach's saved chance when available.
-The one-hour sportsbook consensus is reported under its own source. Prop
-closes come from the PropLine sample or the prop-pricing log.
+already does on an ordinary week. Coach's saved prop chances use closing
+prices and a blend weight fitted on the same sample. The one-hour sportsbook
+consensus is reported under its own source. Prop closes come from the PropLine
+sample or the prop-pricing log.
 """
 
 from __future__ import annotations
@@ -59,7 +60,10 @@ GAME_SOURCE = 'walk-forward-v2'
 # while assets/nfl-model.json predates the walk-forward block.
 LEGACY_SOURCE = 'served-v2'
 SAMPLE_GAMES = 'out-of-sample: weights fit only on earlier weeks'
-SAMPLE_PROPS = 'served before kickoff'
+SAMPLE_PROPS = (
+    'retrospective, in-sample comparison using closing prices and a blend weight fitted on the same sample'
+)
+SAMPLE_CONSENSUS = 'no-vig sportsbook consensus as of one hour before kickoff'
 SAMPLE_LEGACY = 'in-sample: published weights refit on every finished game'
 LEAN_FAMILIES = ('spreads', 'totals')
 LEAN_KEYS = ('leanHits', 'leanMisses', 'leanHitRate')
@@ -434,8 +438,11 @@ def sentence(row, *, season, week=None):
         waiting = f' {names[0].upper()}{names[1:]} are still waiting on a final result.'
     elif row.get('waiting'):
         waiting = ' Some saved prices are still waiting on a final result.'
+    prop_note = ''
+    if families.get('props', {}).get('picks'):
+        prop_note = " Coach's prop scores are in-sample and use closing prices."
     return (
-        f'{lead}{loss}{lines}{tied}{missing}{waiting} '
+        f'{lead}{loss}{lines}{tied}{missing}{waiting}{prop_note} '
         'This compares chances with the closing price. It is not a pick.'
     )
 
@@ -1181,7 +1188,9 @@ def _prop_groups(rows):
         key = _prop_key(row)
         if key is not None and key[3] != 'anytime_td':
             live = row.get('source') == CLOSE_PROP_PRICING
-            groups[key, live].append(row)
+            group = groups[key, live]
+            if row not in group:
+                group.append(row)
     return groups
 
 
@@ -1213,15 +1222,16 @@ def prop_lines(props, chances):
     chosen = {}
     for (key, live), forecasts in _prop_groups(chances).items():
         closes = closes_by_key.get((key, live), [])
+        pairs = _prop_pairs(closes, forecasts)
         if not live and not closes:
-            # A standalone Coach chance can be scored against the only
-            # available close on its exact line.
+            # Export-specific references describe the original close. For a
+            # cross-source comparison, the exact line must match uniquely.
             live_closes = closes_by_key.get((key, True), [])
-            if len(live_closes) == 1:
-                closes = live_closes
+            if len(live_closes) == len(forecasts) == 1:
+                pairs = zip(live_closes, forecasts)
         season, week, player, metric, line = key
         row_id = f'prop:{season}:{week}:{player}:{metric}:{_half(line):.1f}'
-        for close, forecast in _prop_pairs(closes, forecasts):
+        for close, forecast in pairs:
             probability = _num(forecast.get('coach'))
             book = _num(close.get('prior'))
             actual = _num(close.get('actual'))
@@ -1514,16 +1524,19 @@ def build_scorecard(
                 'model is refit. '
             )
             + 'A week with no saved close, or no fit from earlier weeks, is '
-            'unavailable. Prop scores by season list Coach forecasts and one-hour '
-            'sportsbook consensus separately. This is a comparison, not a pick.'
+            'unavailable. Coach\'s prop scores are retrospective, in-sample '
+            'comparisons using closing prices and a blend weight fitted on the '
+            'same sample. The prop tables also score the no-vig sportsbook '
+            'consensus as of one hour before kickoff. This is a comparison, not a pick.'
         ),
-        'sampleStatus': 'out-of-sample' if out_of_sample else 'in-sample-pending-refit',
+        'gameSampleStatus': 'out-of-sample' if out_of_sample else 'in-sample-pending-refit',
         'modelAsOf': (model or {}).get('asOf'),
         'sample': {
             'spreads': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
             'totals': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
             'h2h': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
             'props': SAMPLE_PROPS,
+            'one-hour-consensus': SAMPLE_CONSENSUS,
         },
         'leanNote': LEAN_NOTE,
         'closeSourceNote': (
@@ -1575,6 +1588,7 @@ def _prop_scores_by_season(lines):
         summary['markets'].setdefault(market, []).append({
             'source': source,
             'closeSource': close_source,
+            'sample': SAMPLE_PROPS if source == PROP_SOURCE else SAMPLE_CONSENSUS,
             'status': 'scored' if count else 'unavailable',
             'sampleCount': count,
             'pushes': tally['pushes'],
