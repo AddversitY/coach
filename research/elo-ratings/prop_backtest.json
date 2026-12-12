@@ -1,23 +1,23 @@
 {
  "projectionQuality": {
   "receiving_yards": {
-   "playerGames": 58571,
+   "playerGames": 58625,
    "mae": 15.78,
    "correlation": 0.614
   },
   "receptions": {
-   "playerGames": 58571,
+   "playerGames": 58625,
    "mae": 1.27,
    "correlation": 0.634
   },
   "rushing_yards": {
-   "playerGames": 49101,
-   "mae": 8.32,
+   "playerGames": 49145,
+   "mae": 8.31,
    "correlation": 0.734
   },
   "passing_yards": {
-   "playerGames": 6450,
-   "mae": 70.76,
+   "playerGames": 6452,
+   "mae": 70.75,
    "correlation": 0.576
   }
  },
@@ -48,17 +48,17 @@
     "receiving_yards": {
      "props": 375,
      "booksBrier": 0.2503,
-     "ratingsBrier": 0.2763
+     "ratingsBrier": 0.2762
     },
     "receptions": {
      "props": 379,
      "booksBrier": 0.2531,
-     "ratingsBrier": 0.279
+     "ratingsBrier": 0.2791
     },
     "rushing_yards": {
      "props": 188,
      "booksBrier": 0.2516,
-     "ratingsBrier": 0.2673
+     "ratingsBrier": 0.2674
     }
    }
   },
@@ -88,17 +88,17 @@
     "receiving_yards": {
      "props": 375,
      "booksBrier": 0.2503,
-     "ratingsBrier": 0.2763
+     "ratingsBrier": 0.2762
     },
     "receptions": {
      "props": 379,
      "booksBrier": 0.2531,
-     "ratingsBrier": 0.279
+     "ratingsBrier": 0.2791
     },
     "rushing_yards": {
      "props": 188,
      "booksBrier": 0.2516,
-     "ratingsBrier": 0.2673
+     "ratingsBrier": 0.2674
     }
    }
   }

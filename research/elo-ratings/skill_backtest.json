@@ -4,27 +4,27 @@
   "trainedThrough": 2022,
   "outOfSampleR2": {
    "2023": {
-    "allVariables": 0.3912,
+    "allVariables": 0.3911,
     "simpleRating": 0.2672,
-    "allVariablesPlusCombine": 0.3913
+    "allVariablesPlusCombine": 0.3912
    },
    "2024": {
-    "allVariables": 0.382,
-    "simpleRating": 0.2441,
-    "allVariablesPlusCombine": 0.3801
+    "allVariables": 0.3821,
+    "simpleRating": 0.2442,
+    "allVariablesPlusCombine": 0.3802
    },
    "2025": {
-    "allVariables": 0.3748,
+    "allVariables": 0.3746,
     "simpleRating": 0.2528,
-    "allVariablesPlusCombine": 0.3721
+    "allVariablesPlusCombine": 0.372
    },
    "2026": {
-    "allVariables": 0.3656,
-    "simpleRating": 0.2775,
-    "allVariablesPlusCombine": 0.3654
+    "allVariables": 0.3683,
+    "simpleRating": 0.2793,
+    "allVariablesPlusCombine": 0.368
    }
   },
-  "playerGames": 9987
+  "playerGames": 10021
  },
  "TE": {
   "target": "rec_yds/team_db",
@@ -36,9 +36,9 @@
     "allVariablesPlusCombine": 0.4152
    },
    "2024": {
-    "allVariables": 0.4212,
-    "simpleRating": 0.3182,
-    "allVariablesPlusCombine": 0.419
+    "allVariables": 0.4222,
+    "simpleRating": 0.3187,
+    "allVariablesPlusCombine": 0.42
    },
    "2025": {
     "allVariables": 0.4291,
@@ -46,12 +46,12 @@
     "allVariablesPlusCombine": 0.4296
    },
    "2026": {
-    "allVariables": 0.4303,
-    "simpleRating": 0.3343,
-    "allVariablesPlusCombine": 0.428
+    "allVariables": 0.43,
+    "simpleRating": 0.3336,
+    "allVariablesPlusCombine": 0.4276
    }
   },
-  "playerGames": 6312
+  "playerGames": 6324
  },
  "RB": {
   "target": "scrimmage/team_plays",
@@ -63,22 +63,22 @@
     "allVariablesPlusCombine": 0.4651
    },
    "2024": {
-    "allVariables": 0.4888,
+    "allVariables": 0.4889,
     "simpleRating": 0.4859,
     "allVariablesPlusCombine": 0.4845
    },
    "2025": {
-    "allVariables": 0.4937,
+    "allVariables": 0.4936,
     "simpleRating": 0.4807,
     "allVariablesPlusCombine": 0.4887
    },
    "2026": {
-    "allVariables": 0.51,
-    "simpleRating": 0.4838,
-    "allVariablesPlusCombine": 0.5054
+    "allVariables": 0.511,
+    "simpleRating": 0.485,
+    "allVariablesPlusCombine": 0.5066
    }
   },
-  "playerGames": 6128
+  "playerGames": 6141
  },
  "QB": {
   "target": "pass_epa/dropbacks",
@@ -100,18 +100,18 @@
     "allVariablesPlusCombine": 0.1239
    },
    "2026": {
-    "allVariables": 0.1349,
-    "simpleRating": 0.0722,
-    "allVariablesPlusCombine": 0.1304
+    "allVariables": 0.1379,
+    "simpleRating": 0.0737,
+    "allVariablesPlusCombine": 0.134
    }
   },
-  "playerGames": 2152
+  "playerGames": 2154
  },
  "receivingYardPropsVsBooks": {
   "2026": {
    "props": 282,
    "booksBrier": 0.2499,
-   "skillRatingBrier": 0.2673,
+   "skillRatingBrier": 0.2674,
    "pooled5pctBrier": 0.2496,
    "projectionVsLineCorrelation": 0.841
   }

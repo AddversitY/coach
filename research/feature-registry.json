@@ -42,22 +42,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 190,
-              "brier": 0.21371,
-              "brierBaseline": 0.21315,
-              "logLoss": 0.61617,
-              "logLossBaseline": 0.61508,
-              "meanBeta": 0.05549,
+              "n": 191,
+              "brier": 0.21311,
+              "brierBaseline": 0.21258,
+              "logLoss": 0.61492,
+              "logLossBaseline": 0.61392,
+              "meanBeta": 0.05463,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 184,
-              "brier": 0.24978,
-              "brierBaseline": 0.24946,
-              "logLoss": 0.6927,
-              "logLossBaseline": 0.69206,
-              "meanBeta": -0.02927,
+              "n": 185,
+              "brier": 0.24983,
+              "brierBaseline": 0.24954,
+              "logLoss": 0.6928,
+              "logLossBaseline": 0.69222,
+              "meanBeta": -0.02829,
               "beats": false
             }
           }
@@ -104,22 +104,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 190,
-              "brier": 0.2139,
-              "brierBaseline": 0.21315,
-              "logLoss": 0.61666,
-              "logLossBaseline": 0.61508,
-              "meanBeta": 0.04348,
+              "n": 191,
+              "brier": 0.21331,
+              "brierBaseline": 0.21258,
+              "logLoss": 0.61543,
+              "logLossBaseline": 0.61392,
+              "meanBeta": 0.04225,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 184,
-              "brier": 0.24955,
-              "brierBaseline": 0.24946,
-              "logLoss": 0.69224,
-              "logLossBaseline": 0.69206,
-              "meanBeta": -0.03272,
+              "n": 185,
+              "brier": 0.24958,
+              "brierBaseline": 0.24954,
+              "logLoss": 0.69231,
+              "logLossBaseline": 0.69222,
+              "meanBeta": -0.03219,
               "beats": false
             }
           }
@@ -166,22 +166,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 190,
-              "brier": 0.21389,
-              "brierBaseline": 0.21315,
-              "logLoss": 0.61654,
-              "logLossBaseline": 0.61508,
-              "meanBeta": 0.08001,
+              "n": 191,
+              "brier": 0.21326,
+              "brierBaseline": 0.21258,
+              "logLoss": 0.61522,
+              "logLossBaseline": 0.61392,
+              "meanBeta": 0.07877,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 184,
-              "brier": 0.24972,
-              "brierBaseline": 0.24946,
-              "logLoss": 0.69258,
-              "logLossBaseline": 0.69206,
-              "meanBeta": 0.01544,
+              "n": 185,
+              "brier": 0.24985,
+              "brierBaseline": 0.24954,
+              "logLoss": 0.69284,
+              "logLossBaseline": 0.69222,
+              "meanBeta": 0.01597,
               "beats": false
             }
           }
@@ -228,22 +228,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.21131,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.61119,
-              "logLossBaseline": 0.61239,
-              "meanBeta": 0.03513,
+              "n": 193,
+              "brier": 0.21075,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.61003,
+              "logLossBaseline": 0.61126,
+              "meanBeta": 0.03603,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.24951,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69216,
-              "logLossBaseline": 0.6918,
-              "meanBeta": -0.01788,
+              "n": 187,
+              "brier": 0.24959,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.69232,
+              "logLossBaseline": 0.69196,
+              "meanBeta": -0.01682,
               "beats": false
             }
           }
@@ -290,22 +290,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.21079,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.60987,
-              "logLossBaseline": 0.61239,
-              "meanBeta": 0.08405,
+              "n": 193,
+              "brier": 0.21031,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.6089,
+              "logLossBaseline": 0.61126,
+              "meanBeta": 0.08426,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.25026,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69367,
-              "logLossBaseline": 0.6918,
-              "meanBeta": -0.04996,
+              "n": 187,
+              "brier": 0.25038,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.69392,
+              "logLossBaseline": 0.69196,
+              "meanBeta": -0.04884,
               "beats": false
             }
           }
@@ -352,22 +352,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.21202,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.61283,
-              "logLossBaseline": 0.61239,
-              "meanBeta": -0.04532,
+              "n": 193,
+              "brier": 0.21161,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.612,
+              "logLossBaseline": 0.61126,
+              "meanBeta": -0.04632,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.24948,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69211,
-              "logLossBaseline": 0.6918,
-              "meanBeta": 0.01906,
+              "n": 187,
+              "brier": 0.2496,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.69235,
+              "logLossBaseline": 0.69196,
+              "meanBeta": 0.01841,
               "beats": false
             }
           }
@@ -414,22 +414,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.2107,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.60923,
-              "logLossBaseline": 0.61239,
-              "meanBeta": -0.0994,
+              "n": 193,
+              "brier": 0.21017,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.60815,
+              "logLossBaseline": 0.61126,
+              "meanBeta": -0.10007,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.24942,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69198,
-              "logLossBaseline": 0.6918,
-              "meanBeta": -0.03888,
+              "n": 187,
+              "brier": 0.24949,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.69213,
+              "logLossBaseline": 0.69196,
+              "meanBeta": -0.03829,
               "beats": false
             }
           }
@@ -476,22 +476,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.21248,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.61389,
-              "logLossBaseline": 0.61239,
-              "meanBeta": -0.02391,
+              "n": 193,
+              "brier": 0.21193,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.61276,
+              "logLossBaseline": 0.61126,
+              "meanBeta": -0.02374,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.24953,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69221,
-              "logLossBaseline": 0.6918,
-              "meanBeta": 0.00274,
+              "n": 187,
+              "brier": 0.24961,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.69237,
+              "logLossBaseline": 0.69196,
+              "meanBeta": 0.00248,
               "beats": false
             }
           }
@@ -538,22 +538,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.21113,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.61058,
-              "logLossBaseline": 0.61239,
-              "meanBeta": 0.04172,
+              "n": 193,
+              "brier": 0.21059,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.60946,
+              "logLossBaseline": 0.61126,
+              "meanBeta": 0.04331,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.24945,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69204,
-              "logLossBaseline": 0.6918,
-              "meanBeta": 0.01273,
+              "n": 187,
+              "brier": 0.24953,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.6922,
+              "logLossBaseline": 0.69196,
+              "meanBeta": 0.01335,
               "beats": false
             }
           }
@@ -600,22 +600,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.21215,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.61297,
-              "logLossBaseline": 0.61239,
-              "meanBeta": 0.00828,
+              "n": 193,
+              "brier": 0.2116,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.61184,
+              "logLossBaseline": 0.61126,
+              "meanBeta": 0.00752,
               "beats": false
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.24938,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69191,
-              "logLossBaseline": 0.6918,
-              "meanBeta": -0.01917,
+              "n": 187,
+              "brier": 0.24946,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.69207,
+              "logLossBaseline": 0.69196,
+              "meanBeta": -0.01909,
               "beats": false
             }
           }
@@ -662,22 +662,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 192,
-              "brier": 0.21131,
-              "brierBaseline": 0.2119,
-              "logLoss": 0.61097,
-              "logLossBaseline": 0.61239,
-              "meanBeta": 0.04526,
+              "n": 193,
+              "brier": 0.21077,
+              "brierBaseline": 0.21136,
+              "logLoss": 0.60985,
+              "logLossBaseline": 0.61126,
+              "meanBeta": 0.04634,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 186,
-              "brier": 0.24984,
-              "brierBaseline": 0.24933,
-              "logLoss": 0.69283,
-              "logLossBaseline": 0.6918,
-              "meanBeta": -0.01972,
+              "n": 187,
+              "brier": 0.24992,
+              "brierBaseline": 0.24941,
+              "logLoss": 0.69299,
+              "logLossBaseline": 0.69196,
+              "meanBeta": -0.01943,
               "beats": false
             }
           }
@@ -694,7 +694,7 @@
       "status": "promoted",
       "kind": "rest",
       "model": "game",
-      "weight": -0.05594891,
+      "weight": -0.05691907,
       "evidence": {
         "2025": {
           "markets": {
@@ -724,22 +724,22 @@
           "markets": {
             "win": {
               "status": "scored",
-              "n": 191,
-              "brier": 0.21186,
-              "brierBaseline": 0.21235,
-              "logLoss": 0.61245,
-              "logLossBaseline": 0.61329,
-              "meanBeta": -0.05661,
+              "n": 192,
+              "brier": 0.21128,
+              "brierBaseline": 0.2118,
+              "logLoss": 0.61123,
+              "logLossBaseline": 0.61215,
+              "meanBeta": -0.05656,
               "beats": true
             },
             "cover": {
               "status": "scored",
-              "n": 185,
-              "brier": 0.24786,
-              "brierBaseline": 0.24925,
-              "logLoss": 0.6888,
-              "logLossBaseline": 0.69164,
-              "meanBeta": -0.07769,
+              "n": 186,
+              "brier": 0.24805,
+              "brierBaseline": 0.24933,
+              "logLoss": 0.68918,
+              "logLossBaseline": 0.6918,
+              "meanBeta": -0.07796,
               "beats": true
             }
           }
@@ -751,10 +751,10 @@
         "clvLow": null,
         "note": "Closing-line value is unavailable. The free schedule and the saved prop file record the closing price, not an earlier price. A signal needs 200 scored bets with the low end of the 90% interval above zero. This is a comparison, not a pick."
       },
-      "beta": -0.05594891,
-      "trainMean": 0.07898877,
-      "trainSd": 1.57624095,
-      "trainRows": 1257,
+      "beta": -0.05691907,
+      "trainMean": 0.08009151,
+      "trainSd": 1.57609933,
+      "trainRows": 1258,
       "application": "logit_on_close",
       "stackedOnServedLine": false,
       "note": "The weight is the logistic coefficient on the closing win chance, fit on the completed rows only. It is not added on top of Coach's Line. That line already has its own residual, and this test did not score the two together."
@@ -768,13 +768,23 @@
         "2025": {
           "markets": {
             "win": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 180,
+              "brier": 0.20942,
+              "brierBaseline": 0.20888,
+              "logLoss": 0.60312,
+              "logLossBaseline": 0.60192,
+              "meanBeta": 0.00616,
               "beats": false
             },
             "total": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 180,
+              "brier": 0.25122,
+              "brierBaseline": 0.25012,
+              "logLoss": 0.69564,
+              "logLossBaseline": 0.69339,
+              "meanBeta": -0.03276,
               "beats": false
             }
           }
@@ -782,14 +792,24 @@
         "2026": {
           "markets": {
             "win": {
-              "status": "unavailable",
-              "n": 0,
-              "beats": false
+              "status": "scored",
+              "n": 132,
+              "brier": 0.20919,
+              "brierBaseline": 0.20964,
+              "logLoss": 0.60174,
+              "logLossBaseline": 0.60267,
+              "meanBeta": 0.02081,
+              "beats": true
             },
             "total": {
-              "status": "unavailable",
-              "n": 0,
-              "beats": false
+              "status": "scored",
+              "n": 133,
+              "brier": 0.24569,
+              "brierBaseline": 0.25049,
+              "logLoss": 0.68448,
+              "logLossBaseline": 0.69413,
+              "meanBeta": -0.12928,
+              "beats": true
             }
           }
         }
@@ -810,13 +830,23 @@
         "2025": {
           "markets": {
             "win": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 180,
+              "brier": 0.2113,
+              "brierBaseline": 0.20888,
+              "logLoss": 0.60834,
+              "logLossBaseline": 0.60192,
+              "meanBeta": -0.09151,
               "beats": false
             },
             "total": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 180,
+              "brier": 0.25193,
+              "brierBaseline": 0.25012,
+              "logLoss": 0.69701,
+              "logLossBaseline": 0.69339,
+              "meanBeta": -0.00821,
               "beats": false
             }
           }
@@ -824,13 +854,23 @@
         "2026": {
           "markets": {
             "win": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 132,
+              "brier": 0.21009,
+              "brierBaseline": 0.20964,
+              "logLoss": 0.60403,
+              "logLossBaseline": 0.60267,
+              "meanBeta": 0.04656,
               "beats": false
             },
             "total": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 133,
+              "brier": 0.2508,
+              "brierBaseline": 0.25049,
+              "logLoss": 0.69474,
+              "logLossBaseline": 0.69413,
+              "meanBeta": -0.00964,
               "beats": false
             }
           }
@@ -852,13 +892,23 @@
         "2025": {
           "markets": {
             "win": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 180,
+              "brier": 0.21044,
+              "brierBaseline": 0.20888,
+              "logLoss": 0.60561,
+              "logLossBaseline": 0.60192,
+              "meanBeta": 0.00473,
               "beats": false
             },
             "total": {
-              "status": "unavailable",
-              "n": 0,
+              "status": "scored",
+              "n": 180,
+              "brier": 0.25323,
+              "brierBaseline": 0.25012,
+              "logLoss": 0.70109,
+              "logLossBaseline": 0.69339,
+              "meanBeta": 0.0725,
               "beats": false
             }
           }
@@ -866,14 +916,24 @@
         "2026": {
           "markets": {
             "win": {
-              "status": "unavailable",
-              "n": 0,
-              "beats": false
+              "status": "scored",
+              "n": 132,
+              "brier": 0.20832,
+              "brierBaseline": 0.20964,
+              "logLoss": 0.60027,
+              "logLossBaseline": 0.60267,
+              "meanBeta": 0.02678,
+              "beats": true
             },
             "total": {
-              "status": "unavailable",
-              "n": 0,
-              "beats": false
+              "status": "scored",
+              "n": 133,
+              "brier": 0.24803,
+              "brierBaseline": 0.25049,
+              "logLoss": 0.6891,
+              "logLossBaseline": 0.69413,
+              "meanBeta": -0.06657,
+              "beats": true
             }
           }
         }
@@ -1227,414 +1287,41 @@
       "injuryUnavailable": 0,
       "restAvailable": 272,
       "restUnavailable": 0,
-      "weatherAvailable": 0,
+      "weatherAvailable": 180,
       "weatherNeutral": 92,
-      "weatherUnavailable": 180,
-      "uncertaintyFlagged": 180,
-      "weatherUnavailableGames": [
-        "2025_01_DAL_PHI",
-        "2025_01_CIN_CLE",
-        "2025_01_CAR_JAX",
-        "2025_01_LV_NE",
-        "2025_01_PIT_NYJ",
-        "2025_01_NYG_WAS",
-        "2025_01_TEN_DEN",
-        "2025_01_SF_SEA",
-        "2025_01_DET_GB",
-        "2025_01_BAL_BUF",
-        "2025_01_MIN_CHI",
-        "2025_02_WAS_GB",
-        "2025_02_CLE_BAL",
-        "2025_02_JAX_CIN",
-        "2025_02_NE_MIA",
-        "2025_02_BUF_NYJ",
-        "2025_02_SEA_PIT",
-        "2025_02_LA_TEN",
-        "2025_02_PHI_KC",
-        "2025_03_MIA_BUF",
-        "2025_03_ATL_CAR",
-        "2025_03_GB_CLE",
-        "2025_03_HOU_JAX",
-        "2025_03_PIT_NE",
-        "2025_03_LA_PHI",
-        "2025_03_NYJ_TB",
-        "2025_03_IND_TEN",
-        "2025_03_LV_WAS",
-        "2025_03_NO_SEA",
-        "2025_03_DAL_CHI",
-        "2025_03_ARI_SF",
-        "2025_03_KC_NYG",
-        "2025_03_DET_BAL",
-        "2025_04_MIN_PIT",
-        "2025_04_NO_BUF",
-        "2025_04_CAR_NE",
-        "2025_04_LAC_NYG",
-        "2025_04_PHI_TB",
-        "2025_04_JAX_SF",
-        "2025_04_BAL_KC",
-        "2025_04_NYJ_MIA",
-        "2025_04_CIN_DEN",
-        "2025_05_MIN_CLE",
-        "2025_05_HOU_BAL",
-        "2025_05_MIA_CAR",
-        "2025_05_DAL_NYJ",
-        "2025_05_DEN_PHI",
-        "2025_05_TB_SEA",
-        "2025_05_DET_CIN",
-        "2025_05_NE_BUF",
-        "2025_05_KC_JAX",
-        "2025_06_PHI_NYG",
-        "2025_06_DEN_NYJ",
-        "2025_06_LA_BAL",
-        "2025_06_DAL_CAR",
-        "2025_06_SEA_JAX",
-        "2025_06_LAC_MIA",
-        "2025_06_CLE_PIT",
-        "2025_06_CIN_GB",
-        "2025_06_SF_TB",
-        "2025_06_DET_KC",
-        "2025_06_CHI_WAS",
-        "2025_07_PIT_CIN",
-        "2025_07_LA_JAX",
-        "2025_07_NO_CHI",
-        "2025_07_MIA_CLE",
-        "2025_07_LV_KC",
-        "2025_07_CAR_NYJ",
-        "2025_07_NE_TEN",
-        "2025_07_NYG_DEN",
-        "2025_07_ATL_SF",
-        "2025_07_HOU_SEA",
-        "2025_08_CHI_BAL",
-        "2025_08_BUF_CAR",
-        "2025_08_NYJ_CIN",
-        "2025_08_CLE_NE",
-        "2025_08_NYG_PHI",
-        "2025_08_DAL_DEN",
-        "2025_08_GB_PIT",
-        "2025_08_WAS_KC",
-        "2025_09_BAL_MIA",
-        "2025_09_CHI_CIN",
-        "2025_09_CAR_GB",
-        "2025_09_ATL_NE",
-        "2025_09_SF_NYG",
-        "2025_09_IND_PIT",
-        "2025_09_LAC_TEN",
-        "2025_09_KC_BUF",
-        "2025_09_SEA_WAS",
-        "2025_10_LV_DEN",
-        "2025_10_NO_CAR",
-        "2025_10_NYG_CHI",
-        "2025_10_BUF_MIA",
-        "2025_10_CLE_NYJ",
-        "2025_10_NE_TB",
-        "2025_10_ARI_SEA",
-        "2025_10_LA_SF",
-        "2025_10_DET_WAS",
-        "2025_10_PHI_GB",
-        "2025_11_NYJ_NE",
-        "2025_11_WAS_MIA",
-        "2025_11_TB_BUF",
-        "2025_11_LAC_JAX",
-        "2025_11_GB_NYG",
-        "2025_11_CIN_PIT",
-        "2025_11_HOU_TEN",
-        "2025_11_BAL_CLE",
-        "2025_11_KC_DEN",
-        "2025_11_DET_PHI",
-        "2025_12_NYJ_BAL",
-        "2025_12_PIT_CHI",
-        "2025_12_NE_CIN",
-        "2025_12_MIN_GB",
-        "2025_12_IND_KC",
-        "2025_12_SEA_TEN",
-        "2025_12_CAR_SF",
-        "2025_13_CIN_BAL",
-        "2025_13_CHI_PHI",
-        "2025_13_LA_CAR",
-        "2025_13_SF_CLE",
-        "2025_13_NO_MIA",
-        "2025_13_ATL_NYJ",
-        "2025_13_ARI_TB",
-        "2025_13_JAX_TEN",
-        "2025_13_MIN_SEA",
-        "2025_13_BUF_PIT",
-        "2025_13_DEN_WAS",
-        "2025_13_NYG_NE",
-        "2025_14_PIT_BAL",
-        "2025_14_CIN_BUF",
-        "2025_14_TEN_CLE",
-        "2025_14_IND_JAX",
-        "2025_14_MIA_NYJ",
-        "2025_14_NO_TB",
-        "2025_14_CHI_GB",
-        "2025_14_HOU_KC",
-        "2025_15_ATL_TB",
-        "2025_15_CLE_CHI",
-        "2025_15_BAL_CIN",
-        "2025_15_NYJ_JAX",
-        "2025_15_LAC_KC",
-        "2025_15_BUF_NE",
-        "2025_15_WAS_NYG",
-        "2025_15_LV_PHI",
-        "2025_15_GB_DEN",
-        "2025_15_IND_SEA",
-        "2025_15_TEN_SF",
-        "2025_15_MIA_PIT",
-        "2025_16_LA_SEA",
-        "2025_16_PHI_WAS",
-        "2025_16_GB_CHI",
-        "2025_16_TB_CAR",
-        "2025_16_BUF_CLE",
-        "2025_16_CIN_MIA",
-        "2025_16_MIN_NYG",
-        "2025_16_KC_TEN",
-        "2025_16_JAX_DEN",
-        "2025_16_NE_BAL",
-        "2025_17_DAL_WAS",
-        "2025_17_DEN_KC",
-        "2025_17_BAL_GB",
-        "2025_17_SEA_CAR",
-        "2025_17_ARI_CIN",
-        "2025_17_PIT_CLE",
-        "2025_17_TB_MIA",
-        "2025_17_NE_NYJ",
-        "2025_17_NO_TEN",
-        "2025_17_PHI_BUF",
-        "2025_17_CHI_SF",
-        "2025_18_CAR_TB",
-        "2025_18_SEA_SF",
-        "2025_18_CLE_CIN",
-        "2025_18_TEN_JAX",
-        "2025_18_DAL_NYG",
-        "2025_18_NYJ_BUF",
-        "2025_18_DET_CHI",
-        "2025_18_LAC_DEN",
-        "2025_18_MIA_NE",
-        "2025_18_WAS_PHI",
-        "2025_18_BAL_PIT"
-      ]
+      "weatherUnavailable": 0,
+      "uncertaintyFlagged": 0
     },
     "2026": {
-      "games": 193,
-      "injuryAvailable": 193,
+      "games": 194,
+      "injuryAvailable": 194,
       "injuryUnavailable": 0,
-      "restAvailable": 192,
+      "restAvailable": 193,
       "restUnavailable": 1,
-      "weatherAvailable": 0,
+      "weatherAvailable": 133,
       "weatherNeutral": 60,
-      "weatherUnavailable": 133,
-      "uncertaintyFlagged": 133,
-      "weatherUnavailableGames": [
-        "2026_01_NE_SEA",
-        "2026_01_CHI_CAR",
-        "2026_01_TB_CIN",
-        "2026_01_CLE_JAX",
-        "2026_01_ATL_PIT",
-        "2026_01_NYJ_TEN",
-        "2026_01_WAS_PHI",
-        "2026_01_DAL_NYG",
-        "2026_01_DEN_KC",
-        "2026_02_DET_BUF",
-        "2026_02_NO_BAL",
-        "2026_02_MIN_CHI",
-        "2026_02_PIT_NE",
-        "2026_02_GB_NYJ",
-        "2026_02_CLE_TB",
-        "2026_02_PHI_TEN",
-        "2026_02_JAX_DEN",
-        "2026_02_MIA_SF",
-        "2026_02_IND_KC",
-        "2026_03_ATL_GB",
-        "2026_03_LAC_BUF",
-        "2026_03_CAR_CLE",
-        "2026_03_HOU_IND",
-        "2026_03_NE_JAX",
-        "2026_03_KC_MIA",
-        "2026_03_TEN_NYG",
-        "2026_03_CIN_PIT",
-        "2026_03_SEA_WAS",
-        "2026_03_ARI_SF",
-        "2026_03_MIN_TB",
-        "2026_03_BAL_DAL",
-        "2026_03_LA_DEN",
-        "2026_03_PHI_CHI",
-        "2026_04_PIT_CLE",
-        "2026_04_IND_WAS",
-        "2026_04_TEN_BAL",
-        "2026_04_NE_BUF",
-        "2026_04_NYJ_CHI",
-        "2026_04_JAX_CIN",
-        "2026_04_ARI_NYG",
-        "2026_04_LA_PHI",
-        "2026_04_GB_TB",
-        "2026_04_LAC_SEA",
-        "2026_04_DEN_SF",
-        "2026_04_DET_CAR",
-        "2026_05_PHI_JAX",
-        "2026_05_CHI_GB",
-        "2026_05_CIN_MIA",
-        "2026_05_LV_NE",
-        "2026_05_CLE_NYJ",
-        "2026_05_IND_PIT",
-        "2026_05_HOU_TEN",
-        "2026_05_NYG_WAS",
-        "2026_05_SF_SEA",
-        "2026_05_BAL_ATL",
-        "2026_06_SEA_DEN",
-        "2026_06_HOU_JAX",
-        "2026_06_BAL_CLE",
-        "2026_06_TEN_IND",
-        "2026_06_NYJ_NE",
-        "2026_06_NO_NYG",
-        "2026_06_CAR_PHI",
-        "2026_06_PIT_TB",
-        "2026_06_LAC_KC",
-        "2026_06_DAL_GB",
-        "2026_06_WAS_SF",
-        "2026_07_NE_CHI",
-        "2026_07_SF_ATL",
-        "2026_07_CIN_BAL",
-        "2026_07_TB_CAR",
-        "2026_07_MIA_NYJ",
-        "2026_07_CLE_TEN",
-        "2026_07_KC_SEA",
-        "2026_07_DAL_PHI",
-        "2026_08_CAR_GB",
-        "2026_08_BAL_BUF",
-        "2026_08_TEN_CIN",
-        "2026_08_IND_JAX",
-        "2026_08_LV_NYJ",
-        "2026_08_CLE_PIT",
-        "2026_08_ATL_TB",
-        "2026_08_KC_DEN",
-        "2026_08_NE_MIA",
-        "2026_08_PHI_WAS",
-        "2026_08_CHI_SEA",
-        "2026_09_JAX_BAL",
-        "2026_09_DEN_CAR",
-        "2026_09_DAL_IND",
-        "2026_09_NYJ_KC",
-        "2026_09_DET_MIA",
-        "2026_09_NYG_PHI",
-        "2026_09_LA_WAS",
-        "2026_09_GB_NE",
-        "2026_09_ARI_SEA",
-        "2026_09_LV_SF",
-        "2026_09_TB_CHI",
-        "2026_10_WAS_NYG",
-        "2026_10_HOU_CLE",
-        "2026_10_MIN_GB",
-        "2026_10_BUF_NYJ",
-        "2026_10_JAX_TEN",
-        "2026_10_LA_ARI",
-        "2026_10_PIT_CIN",
-        "2026_10_LAC_BAL",
-        "2026_11_IND_HOU",
-        "2026_11_MIA_BUF",
-        "2026_11_BAL_CAR",
-        "2026_11_NO_CHI",
-        "2026_11_ARI_KC",
-        "2026_11_PIT_PHI",
-        "2026_11_LV_DEN",
-        "2026_11_JAX_NYG",
-        "2026_11_MIN_SF",
-        "2026_11_CIN_WAS",
-        "2026_12_KC_BUF",
-        "2026_12_DEN_PIT",
-        "2026_12_NO_CIN",
-        "2026_12_TEN_JAX",
-        "2026_12_NYJ_MIA",
-        "2026_12_WAS_ARI",
-        "2026_12_SEA_SF",
-        "2026_12_LV_CLE",
-        "2026_12_CAR_TB",
-        "2026_13_JAX_CHI",
-        "2026_13_CIN_CLE",
-        "2026_13_SF_NYG",
-        "2026_13_LAC_TB",
-        "2026_13_WAS_TEN",
-        "2026_13_PHI_ARI",
-        "2026_13_MIA_DEN",
-        "2026_13_BUF_NE",
-        "2026_13_HOU_PIT",
-        "2026_13_DAL_SEA"
-      ],
+      "weatherUnavailable": 1,
+      "uncertaintyFlagged": 1,
       "restUnavailableGames": [
+        "2026_11_MIN_SF"
+      ],
+      "weatherUnavailableGames": [
         "2026_11_MIN_SF"
       ]
     }
   },
   "latestSlate": [
     {
-      "gameId": "2026_14_MIN_NE",
-      "home": "NE",
-      "away": "MIN",
-      "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
-      },
-      "rest": {
-        "status": "available",
-        "missing": [],
-        "home": {
-          "status": "available",
-          "days": 4.0,
-          "shortWeek": true,
-          "bye": false
-        },
-        "away": {
-          "status": "available",
-          "days": 4.0,
-          "shortWeek": true,
-          "bye": false
-        },
-        "travelZones": 1.4662266666666663,
-        "travelStatus": "available"
-      },
-      "weather": {
-        "status": "unavailable",
-        "missing": [
-          "wind",
-          "temperature",
-          "precipitation"
-        ],
-        "windMph": null,
-        "tempF": null,
-        "precipMm": null,
-        "source": "unavailable",
-        "note": "Pre-kickoff forecast is incomplete."
-      },
-      "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "injury",
-          "weather"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-      },
-      "comparison": "A comparison, not a pick."
-    },
-    {
       "gameId": "2026_14_TB_BAL",
       "home": "BAL",
       "away": "TB",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -1671,7 +1358,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -1684,14 +1370,12 @@
       "home": "CAR",
       "away": "NO",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -1728,7 +1412,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -1741,14 +1424,12 @@
       "home": "CLE",
       "away": "ATL",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -1785,7 +1466,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -1798,14 +1478,12 @@
       "home": "DET",
       "away": "TEN",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -1835,13 +1513,10 @@
         "note": "Dome or closed roof. Weather is neutral."
       },
       "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "injury"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+        "flag": false,
+        "sigma": 13.0,
+        "missing": [],
+        "servedChanceChanged": false
       },
       "comparison": "A comparison, not a pick."
     },
@@ -1850,14 +1525,12 @@
       "home": "MIA",
       "away": "CHI",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -1894,7 +1567,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -1907,14 +1579,12 @@
       "home": "NYJ",
       "away": "DEN",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -1951,7 +1621,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -1964,14 +1633,12 @@
       "home": "PHI",
       "away": "IND",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2008,7 +1675,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2021,14 +1687,12 @@
       "home": "WAS",
       "away": "HOU",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2065,7 +1729,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2078,14 +1741,12 @@
       "home": "LV",
       "away": "LAC",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2115,13 +1776,10 @@
         "note": "Dome or closed roof. Weather is neutral."
       },
       "uncertainty": {
-        "flag": true,
-        "sigma": 14.95,
-        "missing": [
-          "injury"
-        ],
-        "servedChanceChanged": false,
-        "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+        "flag": false,
+        "sigma": 13.0,
+        "missing": [],
+        "servedChanceChanged": false
       },
       "comparison": "A comparison, not a pick."
     },
@@ -2130,14 +1788,12 @@
       "home": "CIN",
       "away": "KC",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2174,7 +1830,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2187,14 +1842,12 @@
       "home": "SEA",
       "away": "NYG",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2231,7 +1884,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2244,14 +1896,12 @@
       "home": "SF",
       "away": "LAR",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2288,7 +1938,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2301,14 +1950,12 @@
       "home": "GB",
       "away": "BUF",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2345,7 +1992,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2358,14 +2004,12 @@
       "home": "JAX",
       "away": "PIT",
       "injury": {
-        "status": "unavailable",
-        "missing": [
-          "injuryReport"
-        ],
-        "homePoints": null,
-        "awayPoints": null,
-        "homeQbOut": null,
-        "awayQbOut": null
+        "status": "available",
+        "missing": [],
+        "homePoints": 0.0,
+        "awayPoints": 0.0,
+        "homeQbOut": 0,
+        "awayQbOut": 0
       },
       "rest": {
         "status": "available",
@@ -2402,7 +2046,6 @@
         "flag": true,
         "sigma": 14.95,
         "missing": [
-          "injury",
           "weather"
         ],
         "servedChanceChanged": false,
@@ -2411,7 +2054,7 @@
       "comparison": "A comparison, not a pick."
     }
   ],
-  "plainLanguage": "This is a comparison, not a pick.\nA feature is promoted only when its Brier score and its log loss are both lower than the closing price in 2025 and in 2026.\nClosing-line value is unavailable, so nothing is a betting signal.\nPromoted against the closing chance: travel_zones. That weight is not added on top of Coach's Line, so the card number is unchanged.\nqb_epa_diff is rejected. 2025: win n=270 Brier 0.21633 against 0.21286, log loss 0.61948 against 0.61109; cover n=270 Brier 0.25009 against 0.24959, log loss 0.69332 against 0.69232. 2026: win n=190 Brier 0.21371 against 0.21315, log loss 0.61617 against 0.61508; cover n=184 Brier 0.24978 against 0.24946, log loss 0.6927 against 0.69206.\nqb_anya_diff is rejected. 2025: win n=270 Brier 0.21627 against 0.21286, log loss 0.61956 against 0.61109; cover n=270 Brier 0.25015 against 0.24959, log loss 0.69345 against 0.69232. 2026: win n=190 Brier 0.2139 against 0.21315, log loss 0.61666 against 0.61508; cover n=184 Brier 0.24955 against 0.24946, log loss 0.69224 against 0.69206.\nqb_success_diff is rejected. 2025: win n=270 Brier 0.21696 against 0.21286, log loss 0.6208 against 0.61109; cover n=270 Brier 0.2502 against 0.24959, log loss 0.69355 against 0.69232. 2026: win n=190 Brier 0.21389 against 0.21315, log loss 0.61654 against 0.61508; cover n=184 Brier 0.24972 against 0.24946, log loss 0.69258 against 0.69206.\nrush_success_diff is rejected. 2025: win n=271 Brier 0.21256 against 0.21214, log loss 0.61032 against 0.60938; cover n=271 Brier 0.24961 against 0.24959, log loss 0.69238 against 0.69232. 2026: win n=192 Brier 0.21131 against 0.2119, log loss 0.61119 against 0.61239; cover n=186 Brier 0.24951 against 0.24933, log loss 0.69216 against 0.6918.\nrecv_ypt_diff is rejected. 2025: win n=271 Brier 0.21193 against 0.21214, log loss 0.60862 against 0.60938; cover n=271 Brier 0.25061 against 0.24959, log loss 0.69438 against 0.69232. 2026: win n=192 Brier 0.21079 against 0.2119, log loss 0.60987 against 0.61239; cover n=186 Brier 0.25026 against 0.24933, log loss 0.69367 against 0.6918.\nrecv_target_share_diff is rejected. 2025: win n=271 Brier 0.2119 against 0.21214, log loss 0.60869 against 0.60938; cover n=271 Brier 0.24999 against 0.24959, log loss 0.69313 against 0.69232. 2026: win n=192 Brier 0.21202 against 0.2119, log loss 0.61283 against 0.61239; cover n=186 Brier 0.24948 against 0.24933, log loss 0.69211 against 0.6918.\ninjury_points_diff is rejected. 2025: win n=271 Brier 0.21182 against 0.21214, log loss 0.60846 against 0.60938; cover n=271 Brier 0.24983 against 0.24959, log loss 0.6928 against 0.69232. 2026: win n=192 Brier 0.2107 against 0.2119, log loss 0.60923 against 0.61239; cover n=186 Brier 0.24942 against 0.24933, log loss 0.69198 against 0.6918.\nqb_out_diff is rejected. 2025: win n=271 Brier 0.21477 against 0.21214, log loss 0.61524 against 0.60938; cover n=271 Brier 0.25012 against 0.24959, log loss 0.69338 against 0.69232. 2026: win n=192 Brier 0.21248 against 0.2119, log loss 0.61389 against 0.61239; cover n=186 Brier 0.24953 against 0.24933, log loss 0.69221 against 0.6918.\nrest_days_diff is rejected. 2025: win n=271 Brier 0.21277 against 0.21214, log loss 0.61076 against 0.60938; cover n=271 Brier 0.24991 against 0.24959, log loss 0.69297 against 0.69232. 2026: win n=192 Brier 0.21113 against 0.2119, log loss 0.61058 against 0.61239; cover n=186 Brier 0.24945 against 0.24933, log loss 0.69204 against 0.6918.\nshort_week_diff is rejected. 2025: win n=271 Brier 0.21223 against 0.21214, log loss 0.60969 against 0.60938; cover n=271 Brier 0.24981 against 0.24959, log loss 0.69277 against 0.69232. 2026: win n=192 Brier 0.21215 against 0.2119, log loss 0.61297 against 0.61239; cover n=186 Brier 0.24938 against 0.24933, log loss 0.69191 against 0.6918.\nbye_diff is rejected. 2025: win n=271 Brier 0.21278 against 0.21214, log loss 0.61077 against 0.60938; cover n=271 Brier 0.25017 against 0.24959, log loss 0.6935 against 0.69232. 2026: win n=192 Brier 0.21131 against 0.2119, log loss 0.61097 against 0.61239; cover n=186 Brier 0.24984 against 0.24933, log loss 0.69283 against 0.6918.\ntravel_zones is promoted. 2025: win n=271 Brier 0.21208 against 0.21214, log loss 0.60923 against 0.60938; cover n=271 Brier 0.24925 against 0.24959, log loss 0.69164 against 0.69232. 2026: win n=191 Brier 0.21186 against 0.21235, log loss 0.61245 against 0.61329; cover n=185 Brier 0.24786 against 0.24925, log loss 0.6888 against 0.69164.\nweather_wind is rejected. 2025: win unavailable; total unavailable. 2026: win unavailable; total unavailable.\nweather_temp is rejected. 2025: win unavailable; total unavailable. 2026: win unavailable; total unavailable.\nweather_precip is rejected. 2025: win unavailable; total unavailable. 2026: win unavailable; total unavailable.\nrush_yac_diff is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_diff is rejected. 2025 unavailable. 2026 unavailable.\nqb_epa_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_anya_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrush_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrecv_ypt_prop is rejected. 2025: prop unavailable. 2026: prop n=193 Brier 0.25023 against 0.25009, log loss 0.69361 against 0.69332.\nrecv_target_share_prop is rejected. 2025: prop unavailable. 2026: prop n=189 Brier 0.24952 against 0.24993, log loss 0.6922 against 0.693.\nrush_yac_prop is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_prop is rejected. 2025 unavailable. 2026 unavailable.\n2025 required inputs: 272 played games, injury available 272, injury unavailable 0, rest available 272, rest unavailable 0, weather available 0, weather neutral 92, weather unavailable 180, uncertainty flagged 180. weather unavailable 2025_01_DAL_PHI, 2025_01_CIN_CLE, 2025_01_CAR_JAX, 2025_01_LV_NE, 2025_01_PIT_NYJ, 2025_01_NYG_WAS, 2025_01_TEN_DEN, 2025_01_SF_SEA, 2025_01_DET_GB, 2025_01_BAL_BUF, 2025_01_MIN_CHI, 2025_02_WAS_GB, 2025_02_CLE_BAL, 2025_02_JAX_CIN, 2025_02_NE_MIA, 2025_02_BUF_NYJ, 2025_02_SEA_PIT, 2025_02_LA_TEN, 2025_02_PHI_KC, 2025_03_MIA_BUF, 2025_03_ATL_CAR, 2025_03_GB_CLE, 2025_03_HOU_JAX, 2025_03_PIT_NE, 2025_03_LA_PHI, 2025_03_NYJ_TB, 2025_03_IND_TEN, 2025_03_LV_WAS, 2025_03_NO_SEA, 2025_03_DAL_CHI, 2025_03_ARI_SF, 2025_03_KC_NYG, 2025_03_DET_BAL, 2025_04_MIN_PIT, 2025_04_NO_BUF, 2025_04_CAR_NE, 2025_04_LAC_NYG, 2025_04_PHI_TB, 2025_04_JAX_SF, 2025_04_BAL_KC, 2025_04_NYJ_MIA, 2025_04_CIN_DEN, 2025_05_MIN_CLE, 2025_05_HOU_BAL, 2025_05_MIA_CAR, 2025_05_DAL_NYJ, 2025_05_DEN_PHI, 2025_05_TB_SEA, 2025_05_DET_CIN, 2025_05_NE_BUF, 2025_05_KC_JAX, 2025_06_PHI_NYG, 2025_06_DEN_NYJ, 2025_06_LA_BAL, 2025_06_DAL_CAR, 2025_06_SEA_JAX, 2025_06_LAC_MIA, 2025_06_CLE_PIT, 2025_06_CIN_GB, 2025_06_SF_TB, 2025_06_DET_KC, 2025_06_CHI_WAS, 2025_07_PIT_CIN, 2025_07_LA_JAX, 2025_07_NO_CHI, 2025_07_MIA_CLE, 2025_07_LV_KC, 2025_07_CAR_NYJ, 2025_07_NE_TEN, 2025_07_NYG_DEN, 2025_07_ATL_SF, 2025_07_HOU_SEA, 2025_08_CHI_BAL, 2025_08_BUF_CAR, 2025_08_NYJ_CIN, 2025_08_CLE_NE, 2025_08_NYG_PHI, 2025_08_DAL_DEN, 2025_08_GB_PIT, 2025_08_WAS_KC, 2025_09_BAL_MIA, 2025_09_CHI_CIN, 2025_09_CAR_GB, 2025_09_ATL_NE, 2025_09_SF_NYG, 2025_09_IND_PIT, 2025_09_LAC_TEN, 2025_09_KC_BUF, 2025_09_SEA_WAS, 2025_10_LV_DEN, 2025_10_NO_CAR, 2025_10_NYG_CHI, 2025_10_BUF_MIA, 2025_10_CLE_NYJ, 2025_10_NE_TB, 2025_10_ARI_SEA, 2025_10_LA_SF, 2025_10_DET_WAS, 2025_10_PHI_GB, 2025_11_NYJ_NE, 2025_11_WAS_MIA, 2025_11_TB_BUF, 2025_11_LAC_JAX, 2025_11_GB_NYG, 2025_11_CIN_PIT, 2025_11_HOU_TEN, 2025_11_BAL_CLE, 2025_11_KC_DEN, 2025_11_DET_PHI, 2025_12_NYJ_BAL, 2025_12_PIT_CHI, 2025_12_NE_CIN, 2025_12_MIN_GB, 2025_12_IND_KC, 2025_12_SEA_TEN, 2025_12_CAR_SF, 2025_13_CIN_BAL, 2025_13_CHI_PHI, 2025_13_LA_CAR, 2025_13_SF_CLE, 2025_13_NO_MIA, 2025_13_ATL_NYJ, 2025_13_ARI_TB, 2025_13_JAX_TEN, 2025_13_MIN_SEA, 2025_13_BUF_PIT, 2025_13_DEN_WAS, 2025_13_NYG_NE, 2025_14_PIT_BAL, 2025_14_CIN_BUF, 2025_14_TEN_CLE, 2025_14_IND_JAX, 2025_14_MIA_NYJ, 2025_14_NO_TB, 2025_14_CHI_GB, 2025_14_HOU_KC, 2025_15_ATL_TB, 2025_15_CLE_CHI, 2025_15_BAL_CIN, 2025_15_NYJ_JAX, 2025_15_LAC_KC, 2025_15_BUF_NE, 2025_15_WAS_NYG, 2025_15_LV_PHI, 2025_15_GB_DEN, 2025_15_IND_SEA, 2025_15_TEN_SF, 2025_15_MIA_PIT, 2025_16_LA_SEA, 2025_16_PHI_WAS, 2025_16_GB_CHI, 2025_16_TB_CAR, 2025_16_BUF_CLE, 2025_16_CIN_MIA, 2025_16_MIN_NYG, 2025_16_KC_TEN, 2025_16_JAX_DEN, 2025_16_NE_BAL, 2025_17_DAL_WAS, 2025_17_DEN_KC, 2025_17_BAL_GB, 2025_17_SEA_CAR, 2025_17_ARI_CIN, 2025_17_PIT_CLE, 2025_17_TB_MIA, 2025_17_NE_NYJ, 2025_17_NO_TEN, 2025_17_PHI_BUF, 2025_17_CHI_SF, 2025_18_CAR_TB, 2025_18_SEA_SF, 2025_18_CLE_CIN, 2025_18_TEN_JAX, 2025_18_DAL_NYG, 2025_18_NYJ_BUF, 2025_18_DET_CHI, 2025_18_LAC_DEN, 2025_18_MIA_NE, 2025_18_WAS_PHI, 2025_18_BAL_PIT.\n2026 required inputs: 193 played games, injury available 193, injury unavailable 0, rest available 192, rest unavailable 1, weather available 0, weather neutral 60, weather unavailable 133, uncertainty flagged 133. rest unavailable 2026_11_MIN_SF; weather unavailable 2026_01_NE_SEA, 2026_01_CHI_CAR, 2026_01_TB_CIN, 2026_01_CLE_JAX, 2026_01_ATL_PIT, 2026_01_NYJ_TEN, 2026_01_WAS_PHI, 2026_01_DAL_NYG, 2026_01_DEN_KC, 2026_02_DET_BUF, 2026_02_NO_BAL, 2026_02_MIN_CHI, 2026_02_PIT_NE, 2026_02_GB_NYJ, 2026_02_CLE_TB, 2026_02_PHI_TEN, 2026_02_JAX_DEN, 2026_02_MIA_SF, 2026_02_IND_KC, 2026_03_ATL_GB, 2026_03_LAC_BUF, 2026_03_CAR_CLE, 2026_03_HOU_IND, 2026_03_NE_JAX, 2026_03_KC_MIA, 2026_03_TEN_NYG, 2026_03_CIN_PIT, 2026_03_SEA_WAS, 2026_03_ARI_SF, 2026_03_MIN_TB, 2026_03_BAL_DAL, 2026_03_LA_DEN, 2026_03_PHI_CHI, 2026_04_PIT_CLE, 2026_04_IND_WAS, 2026_04_TEN_BAL, 2026_04_NE_BUF, 2026_04_NYJ_CHI, 2026_04_JAX_CIN, 2026_04_ARI_NYG, 2026_04_LA_PHI, 2026_04_GB_TB, 2026_04_LAC_SEA, 2026_04_DEN_SF, 2026_04_DET_CAR, 2026_05_PHI_JAX, 2026_05_CHI_GB, 2026_05_CIN_MIA, 2026_05_LV_NE, 2026_05_CLE_NYJ, 2026_05_IND_PIT, 2026_05_HOU_TEN, 2026_05_NYG_WAS, 2026_05_SF_SEA, 2026_05_BAL_ATL, 2026_06_SEA_DEN, 2026_06_HOU_JAX, 2026_06_BAL_CLE, 2026_06_TEN_IND, 2026_06_NYJ_NE, 2026_06_NO_NYG, 2026_06_CAR_PHI, 2026_06_PIT_TB, 2026_06_LAC_KC, 2026_06_DAL_GB, 2026_06_WAS_SF, 2026_07_NE_CHI, 2026_07_SF_ATL, 2026_07_CIN_BAL, 2026_07_TB_CAR, 2026_07_MIA_NYJ, 2026_07_CLE_TEN, 2026_07_KC_SEA, 2026_07_DAL_PHI, 2026_08_CAR_GB, 2026_08_BAL_BUF, 2026_08_TEN_CIN, 2026_08_IND_JAX, 2026_08_LV_NYJ, 2026_08_CLE_PIT, 2026_08_ATL_TB, 2026_08_KC_DEN, 2026_08_NE_MIA, 2026_08_PHI_WAS, 2026_08_CHI_SEA, 2026_09_JAX_BAL, 2026_09_DEN_CAR, 2026_09_DAL_IND, 2026_09_NYJ_KC, 2026_09_DET_MIA, 2026_09_NYG_PHI, 2026_09_LA_WAS, 2026_09_GB_NE, 2026_09_ARI_SEA, 2026_09_LV_SF, 2026_09_TB_CHI, 2026_10_WAS_NYG, 2026_10_HOU_CLE, 2026_10_MIN_GB, 2026_10_BUF_NYJ, 2026_10_JAX_TEN, 2026_10_LA_ARI, 2026_10_PIT_CIN, 2026_10_LAC_BAL, 2026_11_IND_HOU, 2026_11_MIA_BUF, 2026_11_BAL_CAR, 2026_11_NO_CHI, 2026_11_ARI_KC, 2026_11_PIT_PHI, 2026_11_LV_DEN, 2026_11_JAX_NYG, 2026_11_MIN_SF, 2026_11_CIN_WAS, 2026_12_KC_BUF, 2026_12_DEN_PIT, 2026_12_NO_CIN, 2026_12_TEN_JAX, 2026_12_NYJ_MIA, 2026_12_WAS_ARI, 2026_12_SEA_SF, 2026_12_LV_CLE, 2026_12_CAR_TB, 2026_13_JAX_CHI, 2026_13_CIN_CLE, 2026_13_SF_NYG, 2026_13_LAC_TB, 2026_13_WAS_TEN, 2026_13_PHI_ARI, 2026_13_MIA_DEN, 2026_13_BUF_NE, 2026_13_HOU_PIT, 2026_13_DAL_SEA.",
+  "plainLanguage": "This is a comparison, not a pick.\nA feature is promoted only when its Brier score and its log loss are both lower than the closing price in 2025 and in 2026.\nClosing-line value is unavailable, so nothing is a betting signal.\nPromoted against the closing chance: travel_zones. That weight is not added on top of Coach's Line, so the card number is unchanged.\nqb_epa_diff is rejected. 2025: win n=270 Brier 0.21633 against 0.21286, log loss 0.61948 against 0.61109; cover n=270 Brier 0.25009 against 0.24959, log loss 0.69332 against 0.69232. 2026: win n=191 Brier 0.21311 against 0.21258, log loss 0.61492 against 0.61392; cover n=185 Brier 0.24983 against 0.24954, log loss 0.6928 against 0.69222.\nqb_anya_diff is rejected. 2025: win n=270 Brier 0.21627 against 0.21286, log loss 0.61956 against 0.61109; cover n=270 Brier 0.25015 against 0.24959, log loss 0.69345 against 0.69232. 2026: win n=191 Brier 0.21331 against 0.21258, log loss 0.61543 against 0.61392; cover n=185 Brier 0.24958 against 0.24954, log loss 0.69231 against 0.69222.\nqb_success_diff is rejected. 2025: win n=270 Brier 0.21696 against 0.21286, log loss 0.6208 against 0.61109; cover n=270 Brier 0.2502 against 0.24959, log loss 0.69355 against 0.69232. 2026: win n=191 Brier 0.21326 against 0.21258, log loss 0.61522 against 0.61392; cover n=185 Brier 0.24985 against 0.24954, log loss 0.69284 against 0.69222.\nrush_success_diff is rejected. 2025: win n=271 Brier 0.21256 against 0.21214, log loss 0.61032 against 0.60938; cover n=271 Brier 0.24961 against 0.24959, log loss 0.69238 against 0.69232. 2026: win n=193 Brier 0.21075 against 0.21136, log loss 0.61003 against 0.61126; cover n=187 Brier 0.24959 against 0.24941, log loss 0.69232 against 0.69196.\nrecv_ypt_diff is rejected. 2025: win n=271 Brier 0.21193 against 0.21214, log loss 0.60862 against 0.60938; cover n=271 Brier 0.25061 against 0.24959, log loss 0.69438 against 0.69232. 2026: win n=193 Brier 0.21031 against 0.21136, log loss 0.6089 against 0.61126; cover n=187 Brier 0.25038 against 0.24941, log loss 0.69392 against 0.69196.\nrecv_target_share_diff is rejected. 2025: win n=271 Brier 0.2119 against 0.21214, log loss 0.60869 against 0.60938; cover n=271 Brier 0.24999 against 0.24959, log loss 0.69313 against 0.69232. 2026: win n=193 Brier 0.21161 against 0.21136, log loss 0.612 against 0.61126; cover n=187 Brier 0.2496 against 0.24941, log loss 0.69235 against 0.69196.\ninjury_points_diff is rejected. 2025: win n=271 Brier 0.21182 against 0.21214, log loss 0.60846 against 0.60938; cover n=271 Brier 0.24983 against 0.24959, log loss 0.6928 against 0.69232. 2026: win n=193 Brier 0.21017 against 0.21136, log loss 0.60815 against 0.61126; cover n=187 Brier 0.24949 against 0.24941, log loss 0.69213 against 0.69196.\nqb_out_diff is rejected. 2025: win n=271 Brier 0.21477 against 0.21214, log loss 0.61524 against 0.60938; cover n=271 Brier 0.25012 against 0.24959, log loss 0.69338 against 0.69232. 2026: win n=193 Brier 0.21193 against 0.21136, log loss 0.61276 against 0.61126; cover n=187 Brier 0.24961 against 0.24941, log loss 0.69237 against 0.69196.\nrest_days_diff is rejected. 2025: win n=271 Brier 0.21277 against 0.21214, log loss 0.61076 against 0.60938; cover n=271 Brier 0.24991 against 0.24959, log loss 0.69297 against 0.69232. 2026: win n=193 Brier 0.21059 against 0.21136, log loss 0.60946 against 0.61126; cover n=187 Brier 0.24953 against 0.24941, log loss 0.6922 against 0.69196.\nshort_week_diff is rejected. 2025: win n=271 Brier 0.21223 against 0.21214, log loss 0.60969 against 0.60938; cover n=271 Brier 0.24981 against 0.24959, log loss 0.69277 against 0.69232. 2026: win n=193 Brier 0.2116 against 0.21136, log loss 0.61184 against 0.61126; cover n=187 Brier 0.24946 against 0.24941, log loss 0.69207 against 0.69196.\nbye_diff is rejected. 2025: win n=271 Brier 0.21278 against 0.21214, log loss 0.61077 against 0.60938; cover n=271 Brier 0.25017 against 0.24959, log loss 0.6935 against 0.69232. 2026: win n=193 Brier 0.21077 against 0.21136, log loss 0.60985 against 0.61126; cover n=187 Brier 0.24992 against 0.24941, log loss 0.69299 against 0.69196.\ntravel_zones is promoted. 2025: win n=271 Brier 0.21208 against 0.21214, log loss 0.60923 against 0.60938; cover n=271 Brier 0.24925 against 0.24959, log loss 0.69164 against 0.69232. 2026: win n=192 Brier 0.21128 against 0.2118, log loss 0.61123 against 0.61215; cover n=186 Brier 0.24805 against 0.24933, log loss 0.68918 against 0.6918.\nweather_wind is rejected. 2025: win n=180 Brier 0.20942 against 0.20888, log loss 0.60312 against 0.60192; total n=180 Brier 0.25122 against 0.25012, log loss 0.69564 against 0.69339. 2026: win n=132 Brier 0.20919 against 0.20964, log loss 0.60174 against 0.60267; total n=133 Brier 0.24569 against 0.25049, log loss 0.68448 against 0.69413.\nweather_temp is rejected. 2025: win n=180 Brier 0.2113 against 0.20888, log loss 0.60834 against 0.60192; total n=180 Brier 0.25193 against 0.25012, log loss 0.69701 against 0.69339. 2026: win n=132 Brier 0.21009 against 0.20964, log loss 0.60403 against 0.60267; total n=133 Brier 0.2508 against 0.25049, log loss 0.69474 against 0.69413.\nweather_precip is rejected. 2025: win n=180 Brier 0.21044 against 0.20888, log loss 0.60561 against 0.60192; total n=180 Brier 0.25323 against 0.25012, log loss 0.70109 against 0.69339. 2026: win n=132 Brier 0.20832 against 0.20964, log loss 0.60027 against 0.60267; total n=133 Brier 0.24803 against 0.25049, log loss 0.6891 against 0.69413.\nrush_yac_diff is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_diff is rejected. 2025 unavailable. 2026 unavailable.\nqb_epa_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_anya_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nqb_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrush_success_prop is rejected. 2025: prop unavailable. 2026: prop unavailable.\nrecv_ypt_prop is rejected. 2025: prop unavailable. 2026: prop n=193 Brier 0.25023 against 0.25009, log loss 0.69361 against 0.69332.\nrecv_target_share_prop is rejected. 2025: prop unavailable. 2026: prop n=189 Brier 0.24952 against 0.24993, log loss 0.6922 against 0.693.\nrush_yac_prop is rejected. 2025 unavailable. 2026 unavailable.\nrecv_yprr_prop is rejected. 2025 unavailable. 2026 unavailable.\n2025 required inputs: 272 played games, injury available 272, injury unavailable 0, rest available 272, rest unavailable 0, weather available 180, weather neutral 92, weather unavailable 0, uncertainty flagged 0.\n2026 required inputs: 194 played games, injury available 194, injury unavailable 0, rest available 193, rest unavailable 1, weather available 133, weather neutral 60, weather unavailable 1, uncertainty flagged 1. rest unavailable 2026_11_MIN_SF; weather unavailable 2026_11_MIN_SF.",
   "signalsPlainLanguage": "prop-pricing is rejected: 3 scored comparisons, average closing-line value +1.7% (low end -1.8%), 200 are needed.",
   "research": {
     "marketAnchor": {

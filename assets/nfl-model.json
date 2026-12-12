@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-09T00:34:58+00:00",
+  "generatedAt": "2026-12-12T06:58:05+00:00",
   "source": {
     "name": "nflverse",
     "license": "CC BY 4.0",
@@ -9,7 +9,7 @@
     "licenseFile": "assets/NFLVERSE-LICENSE.md",
     "changes": "Play-by-play was summed into team rates for each game. Those rates were turned into team strength and the Coach's Line. Odds Edge is not affiliated with nflverse."
   },
-  "asOf": "2026-12-07",
+  "asOf": "2026-12-10",
   "settings": {
     "spreadEdgePoints": 2.5,
     "totalEdgePoints": 2.5,
@@ -19,12 +19,12 @@
     "logisticC": 1.0
   },
   "projection": {
-    "marginScale": 54.199631,
-    "homeFieldAdvantage": 1.795923,
-    "totalIntercept": 44.807816,
-    "totalScale": 26.683888,
-    "leagueOffEpa": 0.008733,
-    "leagueDefEpa": 0.008883
+    "marginScale": 54.19883,
+    "homeFieldAdvantage": 1.794988,
+    "totalIntercept": 44.799893,
+    "totalScale": 26.696174,
+    "leagueOffEpa": 0.007426,
+    "leagueDefEpa": 0.007622
   },
   "coverModel": {
     "features": [
@@ -39,39 +39,39 @@
       "out_diff"
     ],
     "mean": [
-      0.017932,
-      0.001637,
-      0.000166,
-      0.000665,
-      -0.008529,
-      0.000111,
-      5.8e-05,
-      -1.9e-05,
-      0.167353
+      0.018981,
+      0.001651,
+      0.000154,
+      0.000633,
+      -0.008527,
+      0.000118,
+      6.1e-05,
+      -2e-05,
+      0.167892
     ],
     "scale": [
-      3.761344,
-      0.068376,
-      0.0589,
-      0.194349,
-      2.510961,
-      0.031033,
+      3.762568,
+      0.068371,
+      0.058895,
+      0.194329,
+      2.510592,
+      0.031031,
       0.010624,
       0.005795,
-      2.110741
+      2.110665
     ],
     "coefficients": [
-      0.006682,
-      -0.16369,
-      -0.096777,
-      0.052985,
-      -4.2e-05,
-      0.13486,
-      -0.021277,
-      0.055611,
-      0.065292
+      0.008047,
+      -0.162566,
+      -0.096723,
+      0.051842,
+      4.9e-05,
+      0.135186,
+      -0.020959,
+      0.054966,
+      0.065876
     ],
-    "intercept": -0.045963
+    "intercept": -0.045363
   },
   "totalModel": {
     "features": [
@@ -84,609 +84,609 @@
       "out_sum"
     ],
     "mean": [
-      0.349193,
-      0.01865,
-      0.012935,
-      0.120882,
-      0.88055,
-      14.933468,
-      3.729245
+      0.343229,
+      0.018649,
+      0.012931,
+      0.120884,
+      0.880553,
+      14.931463,
+      3.729323
     ],
     "scale": [
-      3.269622,
-      0.071712,
-      0.062127,
-      0.012941,
-      0.034093,
-      3.328974,
-      2.240693
+      3.270312,
+      0.071702,
+      0.062119,
+      0.01294,
+      0.034089,
+      3.330579,
+      2.240373
     ],
     "coefficients": [
-      -0.039813,
-      0.011868,
-      -0.046158,
-      -0.050744,
-      0.001642,
-      -0.014389,
-      0.062897
+      -0.040905,
+      0.012646,
+      -0.04587,
+      -0.051375,
+      0.000724,
+      -0.013273,
+      0.063037
     ],
-    "intercept": -0.043442
+    "intercept": -0.044011
   },
   "teams": [
     {
       "abbr": "KC",
       "name": "Kansas City Chiefs",
-      "offEpa": 0.084603,
-      "defEpa": -0.063406,
-      "netEpa": 0.148008,
-      "strengthPoints": 8.022004,
-      "offensePoints": 4.11211,
-      "defensePoints": 3.918018,
-      "successRate": 0.472166,
-      "explosiveRate": 0.057344,
-      "turnoverRate": 0.014443,
+      "offEpa": 0.083295,
+      "defEpa": -0.062203,
+      "netEpa": 0.145497,
+      "strengthPoints": 7.885791,
+      "offensePoints": 4.111981,
+      "defensePoints": 3.784425,
+      "successRate": 0.471634,
+      "explosiveRate": 0.057382,
+      "turnoverRate": 0.014541,
       "formEpa": 0.284625,
       "playersOut": 0,
       "lastGame": "2026-12-03",
-      "samplePlays": 389.0,
+      "samplePlays": 370.2,
       "rank": 1
     },
     {
       "abbr": "SF",
       "name": "San Francisco 49ers",
-      "offEpa": 0.131996,
-      "defEpa": -0.009349,
-      "netEpa": 0.141345,
-      "strengthPoints": 7.660842,
-      "offensePoints": 6.680842,
-      "defensePoints": 0.988124,
-      "successRate": 0.490456,
-      "explosiveRate": 0.067387,
-      "turnoverRate": 0.015427,
+      "offEpa": 0.129828,
+      "defEpa": -0.009063,
+      "netEpa": 0.138891,
+      "strengthPoints": 7.527715,
+      "offensePoints": 6.634049,
+      "defensePoints": 0.904281,
+      "successRate": 0.489592,
+      "explosiveRate": 0.067251,
+      "turnoverRate": 0.015511,
       "formEpa": 0.246797,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 373.2,
+      "samplePlays": 355.1,
       "rank": 2
     },
     {
       "abbr": "LAR",
       "name": "Los Angeles Rams",
-      "offEpa": 0.041984,
-      "defEpa": -0.053929,
-      "netEpa": 0.095913,
-      "strengthPoints": 5.198448,
-      "offensePoints": 1.802184,
-      "defensePoints": 3.404387,
-      "successRate": 0.468706,
-      "explosiveRate": 0.049529,
-      "turnoverRate": 0.018531,
+      "offEpa": 0.041397,
+      "defEpa": -0.052792,
+      "netEpa": 0.094189,
+      "strengthPoints": 5.104924,
+      "offensePoints": 1.841179,
+      "defensePoints": 3.27436,
+      "successRate": 0.468232,
+      "explosiveRate": 0.049699,
+      "turnoverRate": 0.01856,
       "formEpa": 0.222563,
       "playersOut": 0,
       "lastGame": "2026-12-03",
-      "samplePlays": 388.1,
+      "samplePlays": 369.4,
       "rank": 3
     },
     {
       "abbr": "BUF",
       "name": "Buffalo Bills",
-      "offEpa": 0.052493,
-      "defEpa": -0.036259,
-      "netEpa": 0.088752,
-      "strengthPoints": 4.810341,
-      "offensePoints": 2.371798,
-      "defensePoints": 2.446667,
-      "successRate": 0.464564,
-      "explosiveRate": 0.060126,
-      "turnoverRate": 0.022365,
+      "offEpa": 0.051744,
+      "defEpa": -0.035495,
+      "netEpa": 0.087239,
+      "strengthPoints": 4.728259,
+      "offensePoints": 2.401996,
+      "defensePoints": 2.336878,
+      "successRate": 0.46417,
+      "explosiveRate": 0.060116,
+      "turnoverRate": 0.02233,
       "formEpa": 0.14595,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 401.0,
+      "samplePlays": 381.7,
       "rank": 4
     },
     {
       "abbr": "JAX",
       "name": "Jacksonville Jaguars",
-      "offEpa": 0.03748,
-      "defEpa": -0.049626,
-      "netEpa": 0.087106,
-      "strengthPoints": 4.721114,
-      "offensePoints": 1.558106,
-      "defensePoints": 3.171132,
-      "successRate": 0.448366,
-      "explosiveRate": 0.064856,
-      "turnoverRate": 0.019775,
+      "offEpa": 0.036968,
+      "defEpa": -0.048642,
+      "netEpa": 0.08561,
+      "strengthPoints": 4.639955,
+      "offensePoints": 1.601114,
+      "defensePoints": 3.049456,
+      "successRate": 0.448237,
+      "explosiveRate": 0.064766,
+      "turnoverRate": 0.019783,
       "formEpa": 0.0534,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 385.3,
+      "samplePlays": 366.7,
       "rank": 5
     },
     {
       "abbr": "DET",
       "name": "Detroit Lions",
-      "offEpa": 0.080284,
-      "defEpa": 0.003433,
-      "netEpa": 0.076851,
-      "strengthPoints": 4.165294,
-      "offensePoints": 3.878031,
-      "defensePoints": 0.295387,
-      "successRate": 0.478387,
-      "explosiveRate": 0.066356,
-      "turnoverRate": 0.014231,
+      "offEpa": 0.07907,
+      "defEpa": 0.003499,
+      "netEpa": 0.075571,
+      "strengthPoints": 4.095875,
+      "offensePoints": 3.883034,
+      "defensePoints": 0.223456,
+      "successRate": 0.477761,
+      "explosiveRate": 0.066242,
+      "turnoverRate": 0.014331,
       "formEpa": 0.220474,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 399.6,
+      "samplePlays": 380.3,
       "rank": 6
     },
     {
       "abbr": "CHI",
       "name": "Chicago Bears",
-      "offEpa": 0.025461,
-      "defEpa": -0.037716,
-      "netEpa": 0.063178,
-      "strengthPoints": 3.42421,
-      "offensePoints": 0.906682,
-      "defensePoints": 2.525652,
-      "successRate": 0.444806,
-      "explosiveRate": 0.060829,
-      "turnoverRate": 0.022714,
+      "offEpa": 0.025162,
+      "defEpa": -0.036914,
+      "netEpa": 0.062076,
+      "strengthPoints": 3.364442,
+      "offensePoints": 0.961267,
+      "defensePoints": 2.41379,
+      "successRate": 0.44474,
+      "explosiveRate": 0.060808,
+      "turnoverRate": 0.022673,
       "formEpa": 0.085096,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 402.2,
+      "samplePlays": 382.8,
       "rank": 7
     },
     {
       "abbr": "SEA",
       "name": "Seattle Seahawks",
-      "offEpa": 0.012963,
-      "defEpa": -0.049059,
-      "netEpa": 0.062022,
-      "strengthPoints": 3.361555,
-      "offensePoints": 0.22928,
-      "defensePoints": 3.140399,
-      "successRate": 0.445846,
-      "explosiveRate": 0.060488,
-      "turnoverRate": 0.021899,
+      "offEpa": 0.012865,
+      "defEpa": -0.048042,
+      "netEpa": 0.060907,
+      "strengthPoints": 3.301076,
+      "offensePoints": 0.294771,
+      "defensePoints": 3.01692,
+      "successRate": 0.445757,
+      "explosiveRate": 0.060472,
+      "turnoverRate": 0.02187,
       "formEpa": 0.207911,
       "playersOut": 0,
       "lastGame": "2026-12-07",
-      "samplePlays": 363.9,
+      "samplePlays": 346.4,
       "rank": 8
     },
     {
       "abbr": "CIN",
       "name": "Cincinnati Bengals",
-      "offEpa": 0.067572,
-      "defEpa": 0.01436,
-      "netEpa": 0.053212,
-      "strengthPoints": 2.884081,
-      "offensePoints": 3.189059,
-      "defensePoints": -0.296854,
-      "successRate": 0.468528,
-      "explosiveRate": 0.057974,
-      "turnoverRate": 0.016525,
+      "offEpa": 0.066548,
+      "defEpa": 0.014242,
+      "netEpa": 0.052306,
+      "strengthPoints": 2.834919,
+      "offensePoints": 3.204336,
+      "defensePoints": -0.358803,
+      "successRate": 0.468056,
+      "explosiveRate": 0.058001,
+      "turnoverRate": 0.016588,
       "formEpa": 0.047286,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 386.3,
+      "samplePlays": 367.7,
       "rank": 9
     },
     {
       "abbr": "HOU",
       "name": "Houston Texans",
-      "offEpa": 0.037399,
-      "defEpa": -0.001309,
-      "netEpa": 0.038708,
-      "strengthPoints": 2.09796,
-      "offensePoints": 1.55368,
-      "defensePoints": 0.552403,
-      "successRate": 0.436647,
-      "explosiveRate": 0.060329,
-      "turnoverRate": 0.013377,
+      "offEpa": 0.036893,
+      "defEpa": -0.001159,
+      "netEpa": 0.038052,
+      "strengthPoints": 2.062389,
+      "offensePoints": 1.597073,
+      "defensePoints": 0.475931,
+      "successRate": 0.436717,
+      "explosiveRate": 0.060316,
+      "turnoverRate": 0.013493,
       "formEpa": 0.054136,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 392.0,
+      "samplePlays": 373.1,
       "rank": 10
     },
     {
       "abbr": "PIT",
       "name": "Pittsburgh Steelers",
-      "offEpa": -0.002498,
-      "defEpa": -0.032093,
-      "netEpa": 0.029595,
-      "strengthPoints": 1.604038,
-      "offensePoints": -0.608679,
-      "defensePoints": 2.220841,
-      "successRate": 0.417222,
-      "explosiveRate": 0.062339,
-      "turnoverRate": 0.015064,
+      "offEpa": -0.002322,
+      "defEpa": -0.031406,
+      "netEpa": 0.029083,
+      "strengthPoints": 1.57627,
+      "offensePoints": -0.52836,
+      "defensePoints": 2.115245,
+      "successRate": 0.417639,
+      "explosiveRate": 0.06229,
+      "turnoverRate": 0.015155,
       "formEpa": -0.01309,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 364.0,
+      "samplePlays": 346.4,
       "rank": 11
     },
     {
       "abbr": "GB",
       "name": "Green Bay Packers",
-      "offEpa": 0.009839,
-      "defEpa": -0.019338,
-      "netEpa": 0.029177,
-      "strengthPoints": 1.581357,
-      "offensePoints": 0.059937,
-      "defensePoints": 1.529543,
-      "successRate": 0.422551,
-      "explosiveRate": 0.073242,
-      "turnoverRate": 0.023723,
+      "offEpa": 0.009794,
+      "defEpa": -0.018892,
+      "netEpa": 0.028686,
+      "strengthPoints": 1.554774,
+      "offensePoints": 0.128361,
+      "defensePoints": 1.437027,
+      "successRate": 0.422883,
+      "explosiveRate": 0.072993,
+      "turnoverRate": 0.02366,
       "formEpa": -0.013363,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 348.8,
+      "samplePlays": 331.9,
       "rank": 12
     },
     {
       "abbr": "DEN",
       "name": "Denver Broncos",
-      "offEpa": 0.009279,
-      "defEpa": -0.015053,
-      "netEpa": 0.024332,
-      "strengthPoints": 1.318803,
-      "offensePoints": 0.029617,
-      "defensePoints": 1.297309,
-      "successRate": 0.426995,
-      "explosiveRate": 0.051167,
-      "turnoverRate": 0.016065,
+      "offEpa": 0.009247,
+      "defEpa": -0.014664,
+      "netEpa": 0.023911,
+      "strengthPoints": 1.295928,
+      "offensePoints": 0.098688,
+      "defensePoints": 1.207854,
+      "successRate": 0.427233,
+      "explosiveRate": 0.051311,
+      "turnoverRate": 0.016137,
       "formEpa": 0.054334,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 379.4,
+      "samplePlays": 361.0,
       "rank": 13
     },
     {
       "abbr": "CLE",
       "name": "Cleveland Browns",
-      "offEpa": -0.009963,
-      "defEpa": -0.029734,
-      "netEpa": 0.019771,
-      "strengthPoints": 1.071564,
-      "offensePoints": -1.013307,
-      "defensePoints": 2.092995,
-      "successRate": 0.43365,
-      "explosiveRate": 0.065831,
-      "turnoverRate": 0.016867,
+      "offEpa": -0.009658,
+      "defEpa": -0.029091,
+      "netEpa": 0.019432,
+      "strengthPoints": 1.053211,
+      "offensePoints": -0.925951,
+      "defensePoints": 1.989777,
+      "successRate": 0.433776,
+      "explosiveRate": 0.065721,
+      "turnoverRate": 0.016927,
       "formEpa": 0.096126,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 368.3,
+      "samplePlays": 350.5,
       "rank": 14
     },
     {
-      "abbr": "NE",
-      "name": "New England Patriots",
-      "offEpa": 0.033057,
-      "defEpa": 0.022158,
-      "netEpa": 0.0109,
-      "strengthPoints": 0.590757,
-      "offensePoints": 1.318379,
-      "defensePoints": -0.719498,
-      "successRate": 0.458178,
-      "explosiveRate": 0.06917,
-      "turnoverRate": 0.023561,
-      "formEpa": -0.084773,
-      "playersOut": 0,
-      "lastGame": "2026-12-06",
-      "samplePlays": 351.5,
+      "abbr": "MIN",
+      "name": "Minnesota Vikings",
+      "offEpa": -0.03025,
+      "defEpa": -0.042126,
+      "netEpa": 0.011876,
+      "strengthPoints": 0.643689,
+      "offensePoints": -2.041978,
+      "defensePoints": 2.696282,
+      "successRate": 0.429602,
+      "explosiveRate": 0.058306,
+      "turnoverRate": 0.022885,
+      "formEpa": -0.024125,
+      "playersOut": 3,
+      "lastGame": "2026-12-10",
+      "samplePlays": 422.2,
       "rank": 15
     },
     {
       "abbr": "CAR",
       "name": "Carolina Panthers",
-      "offEpa": 0.041322,
-      "defEpa": 0.031368,
-      "netEpa": 0.009954,
-      "strengthPoints": 0.539488,
-      "offensePoints": 1.766303,
-      "defensePoints": -1.218691,
-      "successRate": 0.440976,
-      "explosiveRate": 0.061949,
-      "turnoverRate": 0.015272,
+      "offEpa": 0.040762,
+      "defEpa": 0.030982,
+      "netEpa": 0.00978,
+      "strengthPoints": 0.530056,
+      "offensePoints": 1.806766,
+      "defensePoints": -1.266095,
+      "successRate": 0.440973,
+      "explosiveRate": 0.061909,
+      "turnoverRate": 0.015354,
       "formEpa": 0.071118,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 405.1,
+      "samplePlays": 385.5,
       "rank": 16
     },
     {
-      "abbr": "MIN",
-      "name": "Minnesota Vikings",
-      "offEpa": -0.01771,
-      "defEpa": -0.01986,
-      "netEpa": 0.00215,
-      "strengthPoints": 0.116545,
-      "offensePoints": -1.433198,
-      "defensePoints": 1.557867,
-      "successRate": 0.433789,
-      "explosiveRate": 0.059569,
-      "turnoverRate": 0.020233,
-      "formEpa": 0.021848,
-      "playersOut": 0,
-      "lastGame": "2026-12-06",
-      "samplePlays": 378.6,
+      "abbr": "NE",
+      "name": "New England Patriots",
+      "offEpa": 0.004112,
+      "defEpa": 0.004822,
+      "netEpa": -0.00071,
+      "strengthPoints": -0.038476,
+      "offensePoints": -0.179632,
+      "defensePoints": 0.151772,
+      "successRate": 0.442211,
+      "explosiveRate": 0.067356,
+      "turnoverRate": 0.024544,
+      "formEpa": -0.038402,
+      "playersOut": 1,
+      "lastGame": "2026-12-10",
+      "samplePlays": 390.7,
       "rank": 17
     },
     {
       "abbr": "TB",
       "name": "Tampa Bay Buccaneers",
-      "offEpa": -0.010201,
-      "defEpa": -0.008258,
-      "netEpa": -0.001943,
-      "strengthPoints": -0.105305,
-      "offensePoints": -1.026205,
-      "defensePoints": 0.929024,
-      "successRate": 0.428061,
-      "explosiveRate": 0.0535,
-      "turnoverRate": 0.021605,
+      "offEpa": -0.009903,
+      "defEpa": -0.007972,
+      "netEpa": -0.001931,
+      "strengthPoints": -0.104683,
+      "offensePoints": -0.939242,
+      "defensePoints": 0.845174,
+      "successRate": 0.428276,
+      "explosiveRate": 0.053602,
+      "turnoverRate": 0.021582,
       "formEpa": -0.083241,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 390.5,
+      "samplePlays": 371.6,
       "rank": 18
     },
     {
       "abbr": "NYG",
       "name": "New York Giants",
-      "offEpa": 0.014335,
-      "defEpa": 0.017078,
-      "netEpa": -0.002744,
-      "strengthPoints": -0.148699,
-      "offensePoints": 0.303632,
-      "defensePoints": -0.444207,
-      "successRate": 0.427405,
-      "explosiveRate": 0.063647,
-      "turnoverRate": 0.021243,
+      "offEpa": 0.014216,
+      "defEpa": 0.016914,
+      "netEpa": -0.002698,
+      "strengthPoints": -0.146206,
+      "offensePoints": 0.368018,
+      "defensePoints": -0.50361,
+      "successRate": 0.427634,
+      "explosiveRate": 0.063577,
+      "turnoverRate": 0.021226,
       "formEpa": -0.032962,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 382.9,
+      "samplePlays": 364.4,
       "rank": 19
     },
     {
       "abbr": "DAL",
       "name": "Dallas Cowboys",
-      "offEpa": 0.080127,
-      "defEpa": 0.083604,
-      "netEpa": -0.003477,
-      "strengthPoints": -0.188438,
-      "offensePoints": 3.869547,
-      "defensePoints": -4.049862,
-      "successRate": 0.475947,
-      "explosiveRate": 0.060728,
-      "turnoverRate": 0.019245,
+      "offEpa": 0.079001,
+      "defEpa": 0.082364,
+      "netEpa": -0.003364,
+      "strengthPoints": -0.1823,
+      "offensePoints": 3.879266,
+      "defensePoints": -4.050951,
+      "successRate": 0.475403,
+      "explosiveRate": 0.06071,
+      "turnoverRate": 0.019261,
       "formEpa": -0.043769,
       "playersOut": 0,
       "lastGame": "2026-12-07",
-      "samplePlays": 445.3,
+      "samplePlays": 423.8,
       "rank": 20
     },
     {
       "abbr": "WAS",
       "name": "Washington Commanders",
-      "offEpa": -0.00053,
-      "defEpa": 0.012237,
-      "netEpa": -0.012767,
-      "strengthPoints": -0.691953,
-      "offensePoints": -0.502016,
-      "defensePoints": -0.181813,
-      "successRate": 0.435676,
-      "explosiveRate": 0.067968,
-      "turnoverRate": 0.016479,
+      "offEpa": -0.000392,
+      "defEpa": 0.012157,
+      "netEpa": -0.012549,
+      "strengthPoints": -0.680167,
+      "offensePoints": -0.423731,
+      "defensePoints": -0.245821,
+      "successRate": 0.435765,
+      "explosiveRate": 0.067822,
+      "turnoverRate": 0.016544,
       "formEpa": 0.008823,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 375.2,
+      "samplePlays": 357.1,
       "rank": 21
     },
     {
       "abbr": "NYJ",
       "name": "New York Jets",
-      "offEpa": 0.007478,
-      "defEpa": 0.037959,
-      "netEpa": -0.030481,
-      "strengthPoints": -1.652037,
-      "offensePoints": -0.068004,
-      "defensePoints": -1.57591,
-      "successRate": 0.455949,
-      "explosiveRate": 0.059235,
-      "turnoverRate": 0.017231,
+      "offEpa": 0.007477,
+      "defEpa": 0.037415,
+      "netEpa": -0.029938,
+      "strengthPoints": -1.622619,
+      "offensePoints": 0.002745,
+      "defensePoints": -1.614749,
+      "successRate": 0.455671,
+      "explosiveRate": 0.059241,
+      "turnoverRate": 0.017287,
       "formEpa": -0.132999,
       "playersOut": 0,
       "lastGame": "2026-11-29",
-      "samplePlays": 342.3,
+      "samplePlays": 325.8,
       "rank": 22
     },
     {
       "abbr": "BAL",
       "name": "Baltimore Ravens",
-      "offEpa": -0.011164,
-      "defEpa": 0.024401,
-      "netEpa": -0.035565,
-      "strengthPoints": -1.927611,
-      "offensePoints": -1.078393,
-      "defensePoints": -0.841094,
-      "successRate": 0.437255,
-      "explosiveRate": 0.057338,
-      "turnoverRate": 0.022302,
+      "offEpa": -0.010826,
+      "defEpa": 0.024103,
+      "netEpa": -0.03493,
+      "strengthPoints": -1.893142,
+      "offensePoints": -0.989251,
+      "defensePoints": -0.893276,
+      "successRate": 0.43732,
+      "explosiveRate": 0.057378,
+      "turnoverRate": 0.022264,
       "formEpa": -0.083734,
       "playersOut": 0,
       "lastGame": "2026-11-29",
-      "samplePlays": 348.0,
+      "samplePlays": 331.2,
       "rank": 23
     },
     {
       "abbr": "NO",
       "name": "New Orleans Saints",
-      "offEpa": -0.042234,
-      "defEpa": 0.015141,
-      "netEpa": -0.057375,
-      "strengthPoints": -3.109725,
-      "offensePoints": -2.762377,
-      "defensePoints": -0.339225,
-      "successRate": 0.417597,
-      "explosiveRate": 0.051533,
-      "turnoverRate": 0.023017,
+      "offEpa": -0.041429,
+      "defEpa": 0.015009,
+      "netEpa": -0.056438,
+      "strengthPoints": -3.058881,
+      "offensePoints": -2.647904,
+      "defensePoints": -0.400362,
+      "successRate": 0.417973,
+      "explosiveRate": 0.051664,
+      "turnoverRate": 0.022972,
       "formEpa": -0.114066,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 416.1,
+      "samplePlays": 396.0,
       "rank": 24
     },
     {
       "abbr": "PHI",
       "name": "Philadelphia Eagles",
-      "offEpa": -0.040537,
-      "defEpa": 0.043749,
-      "netEpa": -0.084287,
-      "strengthPoints": -4.568304,
-      "offensePoints": -2.670415,
-      "defensePoints": -1.889765,
-      "successRate": 0.40232,
-      "explosiveRate": 0.055504,
-      "turnoverRate": 0.018787,
+      "offEpa": -0.03967,
+      "defEpa": 0.04315,
+      "netEpa": -0.082821,
+      "strengthPoints": -4.4888,
+      "offensePoints": -2.552579,
+      "defensePoints": -1.925606,
+      "successRate": 0.403016,
+      "explosiveRate": 0.055577,
+      "turnoverRate": 0.018813,
       "formEpa": -0.060535,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 351.3,
+      "samplePlays": 334.4,
       "rank": 25
     },
     {
       "abbr": "LV",
       "name": "Las Vegas Raiders",
-      "offEpa": -0.015832,
-      "defEpa": 0.070275,
-      "netEpa": -0.086107,
-      "strengthPoints": -4.666968,
-      "offensePoints": -1.331402,
-      "defensePoints": -3.327442,
-      "successRate": 0.419491,
-      "explosiveRate": 0.060708,
-      "turnoverRate": 0.017739,
+      "offEpa": -0.015408,
+      "defEpa": 0.06916,
+      "netEpa": -0.084568,
+      "strengthPoints": -4.583485,
+      "offensePoints": -1.237589,
+      "defensePoints": -3.335281,
+      "successRate": 0.419879,
+      "explosiveRate": 0.060687,
+      "turnoverRate": 0.017785,
       "formEpa": -0.225882,
       "playersOut": 0,
       "lastGame": "2026-11-29",
-      "samplePlays": 346.4,
+      "samplePlays": 329.6,
       "rank": 26
     },
     {
       "abbr": "TEN",
       "name": "Tennessee Titans",
-      "offEpa": -0.000815,
-      "defEpa": 0.096304,
-      "netEpa": -0.097118,
-      "strengthPoints": -5.263786,
-      "offensePoints": -0.517473,
-      "defensePoints": -4.73819,
-      "successRate": 0.448737,
-      "explosiveRate": 0.051953,
-      "turnoverRate": 0.016664,
+      "offEpa": -0.000673,
+      "defEpa": 0.094799,
+      "netEpa": -0.095472,
+      "strengthPoints": -5.174468,
+      "offensePoints": -0.438969,
+      "defensePoints": -4.724885,
+      "successRate": 0.4486,
+      "explosiveRate": 0.052084,
+      "turnoverRate": 0.016726,
       "formEpa": -0.18245,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 379.0,
+      "samplePlays": 360.7,
       "rank": 27
     },
     {
       "abbr": "ATL",
       "name": "Atlanta Falcons",
-      "offEpa": -0.066582,
-      "defEpa": 0.031887,
-      "netEpa": -0.098469,
-      "strengthPoints": -5.336993,
-      "offensePoints": -4.082052,
-      "defensePoints": -1.246817,
-      "successRate": 0.421262,
-      "explosiveRate": 0.060771,
-      "turnoverRate": 0.029092,
+      "offEpa": -0.065268,
+      "defEpa": 0.031459,
+      "netEpa": -0.096727,
+      "strengthPoints": -5.242501,
+      "offensePoints": -3.939931,
+      "defensePoints": -1.291955,
+      "successRate": 0.421609,
+      "explosiveRate": 0.060749,
+      "turnoverRate": 0.028934,
       "formEpa": -0.249106,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 361.3,
+      "samplePlays": 343.8,
       "rank": 28
     },
     {
       "abbr": "IND",
       "name": "Indianapolis Colts",
-      "offEpa": -0.072434,
-      "defEpa": 0.029512,
-      "netEpa": -0.101947,
-      "strengthPoints": -5.525469,
-      "offensePoints": -4.399232,
-      "defensePoints": -1.118114,
-      "successRate": 0.415588,
-      "explosiveRate": 0.055819,
-      "turnoverRate": 0.025198,
+      "offEpa": -0.070986,
+      "defEpa": 0.029104,
+      "netEpa": -0.10009,
+      "strengthPoints": -5.424761,
+      "offensePoints": -4.249848,
+      "defensePoints": -1.164298,
+      "successRate": 0.416045,
+      "explosiveRate": 0.055887,
+      "turnoverRate": 0.025108,
       "formEpa": -0.187818,
       "playersOut": 0,
       "lastGame": "2026-11-29",
-      "samplePlays": 349.4,
+      "samplePlays": 332.6,
       "rank": 29
     },
     {
       "abbr": "ARI",
       "name": "Arizona Cardinals",
-      "offEpa": -0.043765,
-      "defEpa": 0.072315,
-      "netEpa": -0.11608,
-      "strengthPoints": -6.291499,
-      "offensePoints": -2.84538,
-      "defensePoints": -3.437995,
-      "successRate": 0.444781,
-      "explosiveRate": 0.051851,
-      "turnoverRate": 0.025269,
+      "offEpa": -0.04294,
+      "defEpa": 0.071258,
+      "netEpa": -0.114198,
+      "strengthPoints": -6.189375,
+      "offensePoints": -2.729777,
+      "defensePoints": -3.448983,
+      "successRate": 0.444716,
+      "explosiveRate": 0.051975,
+      "turnoverRate": 0.025188,
       "formEpa": -0.323561,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 419.1,
+      "samplePlays": 398.9,
       "rank": 30
     },
     {
       "abbr": "MIA",
       "name": "Miami Dolphins",
-      "offEpa": -0.073274,
-      "defEpa": 0.047162,
-      "netEpa": -0.120436,
-      "strengthPoints": -6.527568,
-      "offensePoints": -4.444713,
-      "defensePoints": -2.074731,
-      "successRate": 0.385758,
-      "explosiveRate": 0.05048,
-      "turnoverRate": 0.019329,
+      "offEpa": -0.071842,
+      "defEpa": 0.046477,
+      "netEpa": -0.11832,
+      "strengthPoints": -6.412779,
+      "offensePoints": -4.296251,
+      "defensePoints": -2.105913,
+      "successRate": 0.386734,
+      "explosiveRate": 0.050641,
+      "turnoverRate": 0.019346,
       "formEpa": -0.206803,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 362.0,
+      "samplePlays": 344.6,
       "rank": 31
     },
     {
       "abbr": "LAC",
       "name": "Los Angeles Chargers",
-      "offEpa": -0.080684,
-      "defEpa": 0.056291,
-      "netEpa": -0.136975,
-      "strengthPoints": -7.424001,
-      "offensePoints": -4.846337,
-      "defensePoints": -2.56954,
-      "successRate": 0.404684,
-      "explosiveRate": 0.04973,
-      "turnoverRate": 0.026344,
+      "offEpa": -0.079175,
+      "defEpa": 0.055447,
+      "netEpa": -0.134621,
+      "strengthPoints": -7.296304,
+      "offensePoints": -4.693652,
+      "defensePoints": -2.592038,
+      "successRate": 0.405302,
+      "explosiveRate": 0.049898,
+      "turnoverRate": 0.026239,
       "formEpa": -0.156801,
       "playersOut": 0,
       "lastGame": "2026-12-06",
-      "samplePlays": 382.4,
+      "samplePlays": 363.9,
       "rank": 32
     }
   ],
@@ -708,13 +708,13 @@
     ],
     "stake": "1.10 staked to win 1.00, the usual -110 price",
     "breakEvenHitRate": 0.52381,
-    "games": 2942,
-    "decided": 2866,
+    "games": 2943,
+    "decided": 2867,
     "wins": 1460,
-    "losses": 1406,
+    "losses": 1407,
     "pushes": 76,
-    "hitRate": 0.509421,
-    "roi": -0.02676,
+    "hitRate": 0.509243,
+    "roi": -0.02709,
     "brier": 0.250874,
     "logLoss": 0.694932,
     "calibration": [
@@ -735,9 +735,9 @@
       {
         "from": 0.45,
         "to": 0.5,
-        "games": 1198,
-        "predicted": 0.476104,
-        "actual": 0.489983
+        "games": 1199,
+        "predicted": 0.476124,
+        "actual": 0.490409
       },
       {
         "from": 0.5,
@@ -761,33 +761,33 @@
         "actual": 0.48
       }
     ],
-    "clvBeatRate": 0.42794,
-    "clvGames": 2942,
-    "meanModelError": 10.405365,
-    "meanMarketError": 9.788069,
-    "favoriteHitRate": 0.491614,
-    "homeHitRate": 0.487439,
+    "clvBeatRate": 0.428135,
+    "clvGames": 2943,
+    "meanModelError": 10.40294,
+    "meanMarketError": 9.785933,
+    "favoriteHitRate": 0.491443,
+    "homeHitRate": 0.487618,
     "flagged": {
-      "games": 1452,
-      "decided": 1417,
+      "games": 1453,
+      "decided": 1418,
       "wins": 727,
-      "losses": 690,
+      "losses": 691,
       "pushes": 35,
-      "hitRate": 0.513056,
-      "roi": -0.020035,
+      "hitRate": 0.512694,
+      "roi": -0.02071,
       "rule": "Bet only when our number and the closing number differ by 2.5 points or more."
     },
     "totals": {
-      "games": 2942,
-      "decided": 2920,
-      "wins": 1447,
+      "games": 2943,
+      "decided": 2921,
+      "wins": 1448,
       "losses": 1473,
       "pushes": 22,
-      "hitRate": 0.495548,
-      "roi": -0.05355
+      "hitRate": 0.495721,
+      "roi": -0.053223
     },
     "hasEdge": false,
-    "plainEnglish": "Tested on 2942 regular-season games from 2015\u20132026, one week at a time, using only earlier weeks to train. Betting the side our number liked, at the closing spread, at the usual -110 price: it hit 50.9% (1460 wins, 1406 losses, 76 pushes). Profit was -2.7% of the money staked. That is not an edge. A -110 bet needs about 52.4% just to break even, and these past weeks did not clear that bar. The Coach's Line is still shown so you can compare it with the books. It is not a pick. Our number was closer to the final margin than the closing number in 42.8% of these games (average miss 10.4 points for us, 9.8 points for the close). That is not a bettor's closing-line value, because the historical file only has the closing number, not the number from earlier in the week. On the smaller slice where our number and the close differed by at least 2.5 points (1417 decided games): hit 51.3%, profit -2.0% of the stake. A smaller slice is easier to overread. The same style of test on totals, betting over or under at -110, hit 49.6% and returned -5.4% of the stake."
+    "plainEnglish": "Tested on 2943 regular-season games from 2015\u20132026, one week at a time, using only earlier weeks to train. Betting the side our number liked, at the closing spread, at the usual -110 price: it hit 50.9% (1460 wins, 1407 losses, 76 pushes). Profit was -2.7% of the money staked. That is not an edge. A -110 bet needs about 52.4% just to break even, and these past weeks did not clear that bar. The Coach's Line is still shown so you can compare it with the books. It is not a pick. Our number was closer to the final margin than the closing number in 42.8% of these games (average miss 10.4 points for us, 9.8 points for the close). That is not a bettor's closing-line value, because the historical file only has the closing number, not the number from earlier in the week. On the smaller slice where our number and the close differed by at least 2.5 points (1418 decided games): hit 51.3%, profit -2.1% of the stake. A smaller slice is easier to overread. The same style of test on totals, betting over or under at -110, hit 49.6% and returned -5.3% of the stake."
   },
   "v2": {
     "adopted": true,
@@ -798,28 +798,28 @@
     "marginCap": 4.0,
     "totalCap": 6.0,
     "scales": {
-      "qb": 0.276575,
-      "injury": 0.241499,
-      "rest": 0.052379,
-      "travel": 0.596687,
-      "weather": 1.065774,
-      "injuryTotal": -1.222591,
-      "qbTotal": -0.179622
+      "qb": 0.276572,
+      "injury": 0.241823,
+      "rest": 0.052267,
+      "travel": 0.596683,
+      "weather": 0.915532,
+      "injuryTotal": -1.056767,
+      "qbTotal": -0.20595
     },
     "coverCalibration": {
-      "intercept": -0.050345,
+      "intercept": -0.049629,
       "slope": 0.25
     },
     "totalCalibration": {
-      "intercept": -0.030071,
-      "slope": 1.020238
+      "intercept": -0.045888,
+      "slope": 1.155561
     },
     "weather": {
       "backtest": "Open-Meteo archive, kickoff hour, Eastern time",
       "forecast": "National Weather Service, then Open-Meteo",
-      "archiveGames": 2391,
-      "fallbackGames": 108,
-      "missingGames": 9,
+      "archiveGames": 869,
+      "fallbackGames": 1450,
+      "missingGames": 190,
       "attribution": "Historical and forecast weather from Open-Meteo.com. US forecasts from the National Weather Service."
     },
     "backtest": {
@@ -840,15 +840,15 @@
       ],
       "stake": "1.10 staked to win 1.00, the usual -110 price",
       "breakEvenHitRate": 0.52381,
-      "games": 2942,
-      "decided": 2866,
+      "games": 2943,
+      "decided": 2867,
       "wins": 1450,
-      "losses": 1416,
+      "losses": 1417,
       "pushes": 76,
-      "hitRate": 0.505932,
-      "roi": -0.033249,
-      "brier": 0.250256,
-      "logLoss": 0.693662,
+      "hitRate": 0.505755,
+      "roi": -0.033577,
+      "brier": 0.250261,
+      "logLoss": 0.693673,
       "calibration": [
         {
           "from": 0.0,
@@ -867,9 +867,9 @@
         {
           "from": 0.45,
           "to": 0.5,
-          "games": 2619,
-          "predicted": 0.483128,
-          "actual": 0.489882
+          "games": 2620,
+          "predicted": 0.48313,
+          "actual": 0.490076
         },
         {
           "from": 0.5,
@@ -893,10 +893,10 @@
           "actual": 0.0
         }
       ],
-      "clvBeatRate": 0.469069,
-      "clvGames": 2942,
-      "meanModelError": 9.811608,
-      "meanMarketError": 9.788069,
+      "clvBeatRate": 0.469249,
+      "clvGames": 2943,
+      "meanModelError": 9.809409,
+      "meanMarketError": 9.785933,
       "favoriteHitRate": null,
       "homeHitRate": null,
       "flagged": {
@@ -910,120 +910,1566 @@
         "rule": "The side version 2 liked, only when its number and the close differed by 2.5 points or more."
       },
       "totals": {
-        "games": 2942,
-        "decided": 2920,
-        "wins": 1542,
-        "losses": 1378,
+        "games": 2943,
+        "decided": 2921,
+        "wins": 1532,
+        "losses": 1389,
         "pushes": 22,
-        "hitRate": 0.528082,
-        "roi": 0.008096
+        "hitRate": 0.524478,
+        "roi": 0.001266
       },
       "hasEdge": false,
-      "plainEnglish": "Version 2 was tested on 2942 regular-season games from 2015\u20132026, one week at a time. The number starts at the closing line. Only earlier weeks can move it, and only for a quarterback change, outs weighted by snaps, weather on an open roof, and rest or travel. Betting the side it liked, at the closing spread, at the usual -110 price: it hit 50.6% (1450 wins, 1416 losses, 76 pushes). Profit was -3.3% of the money staked. Brier 0.250. Log loss 0.694. That is not an edge against the market. A -110 bet needs about 52.4% to break even. It was closer to the final margin than the close in 46.9% of these games (average miss 9.8 points, the close 9.8). Moving off the market did not help on the past slice where the number differed, so the games do not say it differs from the books. Version 2 is the number on the game cards because its chances were closer to what happened than version 1. The same test on totals hit 52.8% and returned 0.8% of the stake. That is not an edge on totals either."
+      "plainEnglish": "Version 2 was tested on 2943 regular-season games from 2015\u20132026, one week at a time. The number starts at the closing line. Only earlier weeks can move it, and only for a quarterback change, outs weighted by snaps, weather on an open roof, and rest or travel. Betting the side it liked, at the closing spread, at the usual -110 price: it hit 50.6% (1450 wins, 1417 losses, 76 pushes). Profit was -3.4% of the money staked. Brier 0.250. Log loss 0.694. That is not an edge against the market. A -110 bet needs about 52.4% to break even. It was closer to the final margin than the close in 46.9% of these games (average miss 9.8 points, the close 9.8). Moving off the market did not help on the past slice where the number differed, so the games do not say it differs from the books. Version 2 is the number on the game cards because its chances were closer to what happened than version 1, in 2025 and in 2026 each on its own. The same test on totals hit 52.4% and returned 0.1% of the stake. That is not an edge on totals either."
+    },
+    "walkForward": {
+      "method": "Week-based walk-forward. Each fold's scales and recalibration were fit only on games up to trainedThrough. Same-week games are never used.",
+      "folds": [
+        {
+          "season": 2025,
+          "week": 1,
+          "trainedThrough": [
+            2024,
+            22
+          ],
+          "trainGames": 3010,
+          "scales": {
+            "qb": 0.34964,
+            "injury": 0.241181,
+            "rest": -0.585057,
+            "travel": 0.670935,
+            "weather": 0.898609,
+            "injuryTotal": -0.922013,
+            "qbTotal": 0.544306
+          },
+          "coverCalibration": {
+            "intercept": -0.047336,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.058851,
+            "slope": 1.139476
+          }
+        },
+        {
+          "season": 2025,
+          "week": 2,
+          "trainedThrough": [
+            2025,
+            1
+          ],
+          "trainGames": 3026,
+          "scales": {
+            "qb": 0.340346,
+            "injury": 0.248804,
+            "rest": -0.584921,
+            "travel": 0.643075,
+            "weather": 0.89931,
+            "injuryTotal": -0.915353,
+            "qbTotal": 0.279472
+          },
+          "coverCalibration": {
+            "intercept": -0.045358,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.065225,
+            "slope": 1.129577
+          }
+        },
+        {
+          "season": 2025,
+          "week": 3,
+          "trainedThrough": [
+            2025,
+            2
+          ],
+          "trainGames": 3042,
+          "scales": {
+            "qb": 0.334683,
+            "injury": 0.263612,
+            "rest": -0.574254,
+            "travel": 0.598702,
+            "weather": 0.909062,
+            "injuryTotal": -0.946997,
+            "qbTotal": 0.249188
+          },
+          "coverCalibration": {
+            "intercept": -0.049985,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.06206,
+            "slope": 1.138367
+          }
+        },
+        {
+          "season": 2025,
+          "week": 4,
+          "trainedThrough": [
+            2025,
+            3
+          ],
+          "trainGames": 3058,
+          "scales": {
+            "qb": 0.362497,
+            "injury": 0.25082,
+            "rest": -0.565831,
+            "travel": 0.596554,
+            "weather": 0.923439,
+            "injuryTotal": -0.974867,
+            "qbTotal": 0.264648
+          },
+          "coverCalibration": {
+            "intercept": -0.04803,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.061999,
+            "slope": 1.16889
+          }
+        },
+        {
+          "season": 2025,
+          "week": 5,
+          "trainedThrough": [
+            2025,
+            4
+          ],
+          "trainGames": 3074,
+          "scales": {
+            "qb": 0.347673,
+            "injury": 0.269006,
+            "rest": -0.572191,
+            "travel": 0.62309,
+            "weather": 0.934823,
+            "injuryTotal": -1.005315,
+            "qbTotal": 0.287778
+          },
+          "coverCalibration": {
+            "intercept": -0.042866,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.058761,
+            "slope": 1.196406
+          }
+        },
+        {
+          "season": 2025,
+          "week": 6,
+          "trainedThrough": [
+            2025,
+            5
+          ],
+          "trainGames": 3088,
+          "scales": {
+            "qb": 0.364807,
+            "injury": 0.257031,
+            "rest": -0.59304,
+            "travel": 0.678995,
+            "weather": 0.934692,
+            "injuryTotal": -1.040942,
+            "qbTotal": 0.225861
+          },
+          "coverCalibration": {
+            "intercept": -0.047457,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.055769,
+            "slope": 1.211647
+          }
+        },
+        {
+          "season": 2025,
+          "week": 7,
+          "trainedThrough": [
+            2025,
+            6
+          ],
+          "trainGames": 3103,
+          "scales": {
+            "qb": 0.362189,
+            "injury": 0.258327,
+            "rest": -0.525734,
+            "travel": 0.654499,
+            "weather": 0.933409,
+            "injuryTotal": -1.016685,
+            "qbTotal": 0.210963
+          },
+          "coverCalibration": {
+            "intercept": -0.044779,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.05822,
+            "slope": 1.175678
+          }
+        },
+        {
+          "season": 2025,
+          "week": 8,
+          "trainedThrough": [
+            2025,
+            7
+          ],
+          "trainGames": 3118,
+          "scales": {
+            "qb": 0.361855,
+            "injury": 0.250361,
+            "rest": -0.527084,
+            "travel": 0.623847,
+            "weather": 0.931991,
+            "injuryTotal": -1.016367,
+            "qbTotal": 0.210897
+          },
+          "coverCalibration": {
+            "intercept": -0.042122,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.055621,
+            "slope": 1.157011
+          }
+        },
+        {
+          "season": 2025,
+          "week": 9,
+          "trainedThrough": [
+            2025,
+            8
+          ],
+          "trainGames": 3131,
+          "scales": {
+            "qb": 0.346391,
+            "injury": 0.2498,
+            "rest": -0.455221,
+            "travel": 0.604497,
+            "weather": 0.938448,
+            "injuryTotal": -1.042366,
+            "qbTotal": 0.209293
+          },
+          "coverCalibration": {
+            "intercept": -0.039539,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.051999,
+            "slope": 1.181207
+          }
+        },
+        {
+          "season": 2025,
+          "week": 10,
+          "trainedThrough": [
+            2025,
+            9
+          ],
+          "trainGames": 3145,
+          "scales": {
+            "qb": 0.34559,
+            "injury": 0.253863,
+            "rest": -0.352203,
+            "travel": 0.538238,
+            "weather": 0.949115,
+            "injuryTotal": -1.05861,
+            "qbTotal": 0.125983
+          },
+          "coverCalibration": {
+            "intercept": -0.042472,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.05229,
+            "slope": 1.203954
+          }
+        },
+        {
+          "season": 2025,
+          "week": 11,
+          "trainedThrough": [
+            2025,
+            10
+          ],
+          "trainGames": 3159,
+          "scales": {
+            "qb": 0.349462,
+            "injury": 0.249647,
+            "rest": -0.314662,
+            "travel": 0.51848,
+            "weather": 0.972182,
+            "injuryTotal": -1.099199,
+            "qbTotal": 0.051717
+          },
+          "coverCalibration": {
+            "intercept": -0.045364,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.052235,
+            "slope": 1.249003
+          }
+        },
+        {
+          "season": 2025,
+          "week": 12,
+          "trainedThrough": [
+            2025,
+            11
+          ],
+          "trainGames": 3174,
+          "scales": {
+            "qb": 0.368033,
+            "injury": 0.243748,
+            "rest": -0.348613,
+            "travel": 0.566866,
+            "weather": 0.936544,
+            "injuryTotal": -1.075412,
+            "qbTotal": 0.108087
+          },
+          "coverCalibration": {
+            "intercept": -0.041226,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.0542,
+            "slope": 1.177358
+          }
+        },
+        {
+          "season": 2025,
+          "week": 13,
+          "trainedThrough": [
+            2025,
+            12
+          ],
+          "trainGames": 3188,
+          "scales": {
+            "qb": 0.378079,
+            "injury": 0.247458,
+            "rest": -0.385948,
+            "travel": 0.565381,
+            "weather": 0.935918,
+            "injuryTotal": -1.066119,
+            "qbTotal": 0.062277
+          },
+          "coverCalibration": {
+            "intercept": -0.040244,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.059216,
+            "slope": 1.1528
+          }
+        },
+        {
+          "season": 2025,
+          "week": 14,
+          "trainedThrough": [
+            2025,
+            13
+          ],
+          "trainGames": 3204,
+          "scales": {
+            "qb": 0.371259,
+            "injury": 0.224544,
+            "rest": -0.330248,
+            "travel": 0.549251,
+            "weather": 0.932212,
+            "injuryTotal": -1.049858,
+            "qbTotal": -0.070052
+          },
+          "coverCalibration": {
+            "intercept": -0.041526,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.060439,
+            "slope": 1.178262
+          }
+        },
+        {
+          "season": 2025,
+          "week": 15,
+          "trainedThrough": [
+            2025,
+            14
+          ],
+          "trainGames": 3218,
+          "scales": {
+            "qb": 0.36156,
+            "injury": 0.241999,
+            "rest": -0.369678,
+            "travel": 0.511747,
+            "weather": 0.936829,
+            "injuryTotal": -1.096066,
+            "qbTotal": -0.058868
+          },
+          "coverCalibration": {
+            "intercept": -0.042838,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.054781,
+            "slope": 1.212102
+          }
+        },
+        {
+          "season": 2025,
+          "week": 16,
+          "trainedThrough": [
+            2025,
+            15
+          ],
+          "trainGames": 3234,
+          "scales": {
+            "qb": 0.383268,
+            "injury": 0.267017,
+            "rest": -0.436057,
+            "travel": 0.545064,
+            "weather": 0.947853,
+            "injuryTotal": -1.11702,
+            "qbTotal": -0.117279
+          },
+          "coverCalibration": {
+            "intercept": -0.041078,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.051786,
+            "slope": 1.227954
+          }
+        },
+        {
+          "season": 2025,
+          "week": 17,
+          "trainedThrough": [
+            2025,
+            16
+          ],
+          "trainGames": 3250,
+          "scales": {
+            "qb": 0.412657,
+            "injury": 0.272508,
+            "rest": -0.441697,
+            "travel": 0.542911,
+            "weather": 0.902861,
+            "injuryTotal": -1.109774,
+            "qbTotal": -0.134801
+          },
+          "coverCalibration": {
+            "intercept": -0.045374,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.048677,
+            "slope": 1.177625
+          }
+        },
+        {
+          "season": 2025,
+          "week": 18,
+          "trainedThrough": [
+            2025,
+            17
+          ],
+          "trainGames": 3266,
+          "scales": {
+            "qb": 0.408792,
+            "injury": 0.259754,
+            "rest": -0.440606,
+            "travel": 0.589816,
+            "weather": 0.892086,
+            "injuryTotal": -1.091726,
+            "qbTotal": -0.320988
+          },
+          "coverCalibration": {
+            "intercept": -0.045134,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050574,
+            "slope": 1.158876
+          }
+        },
+        {
+          "season": 2025,
+          "week": 19,
+          "trainedThrough": [
+            2025,
+            18
+          ],
+          "trainGames": 3282,
+          "scales": {
+            "qb": 0.397875,
+            "injury": 0.256756,
+            "rest": -0.451614,
+            "travel": 0.607424,
+            "weather": 0.883085,
+            "injuryTotal": -1.052028,
+            "qbTotal": -0.295505
+          },
+          "coverCalibration": {
+            "intercept": -0.043384,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050956,
+            "slope": 1.165629
+          },
+          "scored": false
+        },
+        {
+          "season": 2025,
+          "week": 20,
+          "trainedThrough": [
+            2025,
+            19
+          ],
+          "trainGames": 3288,
+          "scales": {
+            "qb": 0.371761,
+            "injury": 0.253081,
+            "rest": -0.449685,
+            "travel": 0.6143,
+            "weather": 0.870517,
+            "injuryTotal": -1.047015,
+            "qbTotal": -0.315042
+          },
+          "coverCalibration": {
+            "intercept": -0.043384,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050956,
+            "slope": 1.165629
+          },
+          "scored": false
+        },
+        {
+          "season": 2025,
+          "week": 21,
+          "trainedThrough": [
+            2025,
+            20
+          ],
+          "trainGames": 3292,
+          "scales": {
+            "qb": 0.371327,
+            "injury": 0.254218,
+            "rest": -0.377642,
+            "travel": 0.617552,
+            "weather": 0.875536,
+            "injuryTotal": -1.054484,
+            "qbTotal": -0.314808
+          },
+          "coverCalibration": {
+            "intercept": -0.043384,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050956,
+            "slope": 1.165629
+          },
+          "scored": false
+        },
+        {
+          "season": 2025,
+          "week": 22,
+          "trainedThrough": [
+            2025,
+            21
+          ],
+          "trainGames": 3294,
+          "scales": {
+            "qb": 0.370169,
+            "injury": 0.254486,
+            "rest": -0.377535,
+            "travel": 0.615409,
+            "weather": 0.881948,
+            "injuryTotal": -1.055434,
+            "qbTotal": -0.25754
+          },
+          "coverCalibration": {
+            "intercept": -0.043384,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050956,
+            "slope": 1.165629
+          },
+          "scored": false
+        },
+        {
+          "season": 2026,
+          "week": 1,
+          "trainedThrough": [
+            2025,
+            22
+          ],
+          "trainGames": 3295,
+          "scales": {
+            "qb": 0.370161,
+            "injury": 0.255084,
+            "rest": -0.377722,
+            "travel": 0.615402,
+            "weather": 0.881905,
+            "injuryTotal": -1.055264,
+            "qbTotal": -0.257543
+          },
+          "coverCalibration": {
+            "intercept": -0.043384,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050956,
+            "slope": 1.165629
+          }
+        },
+        {
+          "season": 2026,
+          "week": 2,
+          "trainedThrough": [
+            2026,
+            1
+          ],
+          "trainGames": 3311,
+          "scales": {
+            "qb": 0.397409,
+            "injury": 0.245002,
+            "rest": -0.373139,
+            "travel": 0.573192,
+            "weather": 0.882354,
+            "injuryTotal": -1.05595,
+            "qbTotal": -0.212736
+          },
+          "coverCalibration": {
+            "intercept": -0.043924,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.049262,
+            "slope": 1.161694
+          }
+        },
+        {
+          "season": 2026,
+          "week": 3,
+          "trainedThrough": [
+            2026,
+            2
+          ],
+          "trainGames": 3327,
+          "scales": {
+            "qb": 0.357608,
+            "injury": 0.255413,
+            "rest": -0.269957,
+            "travel": 0.521742,
+            "weather": 0.905615,
+            "injuryTotal": -1.062207,
+            "qbTotal": -0.232932
+          },
+          "coverCalibration": {
+            "intercept": -0.043671,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.05206,
+            "slope": 1.177285
+          }
+        },
+        {
+          "season": 2026,
+          "week": 4,
+          "trainedThrough": [
+            2026,
+            3
+          ],
+          "trainGames": 3343,
+          "scales": {
+            "qb": 0.340548,
+            "injury": 0.278582,
+            "rest": -0.276537,
+            "travel": 0.525264,
+            "weather": 0.908228,
+            "injuryTotal": -1.071713,
+            "qbTotal": -0.235362
+          },
+          "coverCalibration": {
+            "intercept": -0.040553,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.052039,
+            "slope": 1.18738
+          }
+        },
+        {
+          "season": 2026,
+          "week": 5,
+          "trainedThrough": [
+            2026,
+            4
+          ],
+          "trainGames": 3359,
+          "scales": {
+            "qb": 0.345022,
+            "injury": 0.282759,
+            "rest": -0.238742,
+            "travel": 0.533854,
+            "weather": 0.900176,
+            "injuryTotal": -1.070122,
+            "qbTotal": -0.229877
+          },
+          "coverCalibration": {
+            "intercept": -0.041778,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050743,
+            "slope": 1.17953
+          }
+        },
+        {
+          "season": 2026,
+          "week": 6,
+          "trainedThrough": [
+            2026,
+            5
+          ],
+          "trainGames": 3374,
+          "scales": {
+            "qb": 0.333781,
+            "injury": 0.258903,
+            "rest": -0.225708,
+            "travel": 0.589736,
+            "weather": 0.901499,
+            "injuryTotal": -1.076424,
+            "qbTotal": -0.242527
+          },
+          "coverCalibration": {
+            "intercept": -0.045916,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.050095,
+            "slope": 1.163973
+          }
+        },
+        {
+          "season": 2026,
+          "week": 7,
+          "trainedThrough": [
+            2026,
+            6
+          ],
+          "trainGames": 3388,
+          "scales": {
+            "qb": 0.336822,
+            "injury": 0.257302,
+            "rest": -0.208923,
+            "travel": 0.583567,
+            "weather": 0.899442,
+            "injuryTotal": -1.061047,
+            "qbTotal": -0.239793
+          },
+          "coverCalibration": {
+            "intercept": -0.048563,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.05027,
+            "slope": 1.14102
+          }
+        },
+        {
+          "season": 2026,
+          "week": 8,
+          "trainedThrough": [
+            2026,
+            7
+          ],
+          "trainGames": 3402,
+          "scales": {
+            "qb": 0.339113,
+            "injury": 0.251271,
+            "rest": -0.120418,
+            "travel": 0.575634,
+            "weather": 0.900032,
+            "injuryTotal": -1.063241,
+            "qbTotal": -0.228392
+          },
+          "coverCalibration": {
+            "intercept": -0.05408,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.047744,
+            "slope": 1.164132
+          }
+        },
+        {
+          "season": 2026,
+          "week": 9,
+          "trainedThrough": [
+            2026,
+            8
+          ],
+          "trainGames": 3416,
+          "scales": {
+            "qb": 0.316056,
+            "injury": 0.262439,
+            "rest": 0.023335,
+            "travel": 0.583603,
+            "weather": 0.900941,
+            "injuryTotal": -1.068835,
+            "qbTotal": -0.254142
+          },
+          "coverCalibration": {
+            "intercept": -0.049508,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.047836,
+            "slope": 1.154417
+          }
+        },
+        {
+          "season": 2026,
+          "week": 10,
+          "trainedThrough": [
+            2026,
+            9
+          ],
+          "trainGames": 3431,
+          "scales": {
+            "qb": 0.317915,
+            "injury": 0.252004,
+            "rest": 0.117677,
+            "travel": 0.564727,
+            "weather": 0.906355,
+            "injuryTotal": -1.062249,
+            "qbTotal": -0.28812
+          },
+          "coverCalibration": {
+            "intercept": -0.054213,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.048662,
+            "slope": 1.143415
+          }
+        },
+        {
+          "season": 2026,
+          "week": 11,
+          "trainedThrough": [
+            2026,
+            10
+          ],
+          "trainGames": 3445,
+          "scales": {
+            "qb": 0.333601,
+            "injury": 0.245115,
+            "rest": 0.061701,
+            "travel": 0.58695,
+            "weather": 0.908029,
+            "injuryTotal": -1.069122,
+            "qbTotal": -0.25049
+          },
+          "coverCalibration": {
+            "intercept": -0.059651,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.046422,
+            "slope": 1.142358
+          }
+        },
+        {
+          "season": 2026,
+          "week": 12,
+          "trainedThrough": [
+            2026,
+            11
+          ],
+          "trainGames": 3458,
+          "scales": {
+            "qb": 0.330376,
+            "injury": 0.242138,
+            "rest": 0.083882,
+            "travel": 0.594401,
+            "weather": 0.911373,
+            "injuryTotal": -1.060224,
+            "qbTotal": -0.236651
+          },
+          "coverCalibration": {
+            "intercept": -0.054419,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.045766,
+            "slope": 1.131696
+          }
+        },
+        {
+          "season": 2026,
+          "week": 13,
+          "trainedThrough": [
+            2026,
+            12
+          ],
+          "trainGames": 3474,
+          "scales": {
+            "qb": 0.304881,
+            "injury": 0.240499,
+            "rest": 0.075545,
+            "travel": 0.629753,
+            "weather": 0.915321,
+            "injuryTotal": -1.07424,
+            "qbTotal": -0.20949
+          },
+          "coverCalibration": {
+            "intercept": -0.054803,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.045008,
+            "slope": 1.155384
+          }
+        },
+        {
+          "season": 2026,
+          "week": 14,
+          "trainedThrough": [
+            2026,
+            13
+          ],
+          "trainGames": 3488,
+          "scales": {
+            "qb": 0.276579,
+            "injury": 0.241013,
+            "rest": 0.052547,
+            "travel": 0.596692,
+            "weather": 0.916794,
+            "injuryTotal": -1.061627,
+            "qbTotal": -0.205924
+          },
+          "coverCalibration": {
+            "intercept": -0.050346,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.045203,
+            "slope": 1.160045
+          }
+        },
+        {
+          "season": null,
+          "week": null,
+          "trainedThrough": [
+            2026,
+            14
+          ],
+          "trainGames": 3489,
+          "scales": {
+            "qb": 0.276572,
+            "injury": 0.241823,
+            "rest": 0.052267,
+            "travel": 0.596683,
+            "weather": 0.915532,
+            "injuryTotal": -1.056767,
+            "qbTotal": -0.20595
+          },
+          "coverCalibration": {
+            "intercept": -0.049629,
+            "slope": 0.25
+          },
+          "totalCalibration": {
+            "intercept": -0.045888,
+            "slope": 1.155561
+          }
+        }
+      ],
+      "trainedThrough": [
+        2026,
+        14
+      ],
+      "seasonScores": {
+        "v1": {
+          "2015": {
+            "n": 106,
+            "brier": 0.247575,
+            "logLoss": 0.688209
+          },
+          "2016": {
+            "n": 251,
+            "brier": 0.249418,
+            "logLoss": 0.692056
+          },
+          "2017": {
+            "n": 248,
+            "brier": 0.251642,
+            "logLoss": 0.696294
+          },
+          "2018": {
+            "n": 247,
+            "brier": 0.251616,
+            "logLoss": 0.696641
+          },
+          "2019": {
+            "n": 246,
+            "brier": 0.249819,
+            "logLoss": 0.692725
+          },
+          "2020": {
+            "n": 256,
+            "brier": 0.253207,
+            "logLoss": 0.699617
+          },
+          "2021": {
+            "n": 268,
+            "brier": 0.251147,
+            "logLoss": 0.695492
+          },
+          "2022": {
+            "n": 261,
+            "brier": 0.247982,
+            "logLoss": 0.689113
+          },
+          "2023": {
+            "n": 258,
+            "brier": 0.252801,
+            "logLoss": 0.698835
+          },
+          "2024": {
+            "n": 268,
+            "brier": 0.25158,
+            "logLoss": 0.696362
+          },
+          "2025": {
+            "n": 271,
+            "brier": 0.251254,
+            "logLoss": 0.695675
+          },
+          "2026": {
+            "n": 187,
+            "brier": 0.250314,
+            "logLoss": 0.693833
+          }
+        },
+        "v2": {
+          "2015": {
+            "n": 106,
+            "brier": 0.253806,
+            "logLoss": 0.700772
+          },
+          "2016": {
+            "n": 251,
+            "brier": 0.251075,
+            "logLoss": 0.695314
+          },
+          "2017": {
+            "n": 248,
+            "brier": 0.250592,
+            "logLoss": 0.694333
+          },
+          "2018": {
+            "n": 247,
+            "brier": 0.250134,
+            "logLoss": 0.693415
+          },
+          "2019": {
+            "n": 246,
+            "brier": 0.248323,
+            "logLoss": 0.689798
+          },
+          "2020": {
+            "n": 256,
+            "brier": 0.250409,
+            "logLoss": 0.693965
+          },
+          "2021": {
+            "n": 268,
+            "brier": 0.249912,
+            "logLoss": 0.692973
+          },
+          "2022": {
+            "n": 261,
+            "brier": 0.250128,
+            "logLoss": 0.693404
+          },
+          "2023": {
+            "n": 258,
+            "brier": 0.250566,
+            "logLoss": 0.69428
+          },
+          "2024": {
+            "n": 268,
+            "brier": 0.250542,
+            "logLoss": 0.694231
+          },
+          "2025": {
+            "n": 271,
+            "brier": 0.249954,
+            "logLoss": 0.693055
+          },
+          "2026": {
+            "n": 187,
+            "brier": 0.249547,
+            "logLoss": 0.692241
+          }
+        }
+      },
+      "adoptionRule": "A switch between version 1 and version 2 on the game cards needs the new one's Brier score and log loss to be strictly lower than the current one's in each of 2025, 2026 on its own. A pooled win does not count."
     },
     "teams": {
-      "PHI": {
-        "homeLon": -75.1675,
+      "NYG": {
+        "homeLon": -74.0745,
         "usualQb": {
-          "id": "00-0039398",
-          "name": "Joe Milton III",
-          "epa": 0.003857,
-          "dropbacks": 184.0
+          "id": "00-0039923",
+          "name": "J.J. McCarthy",
+          "epa": -0.033343,
+          "dropbacks": 483.0
         },
         "plannedQb": {
-          "id": "00-0039398",
-          "name": "Joe Milton III",
-          "epa": 0.003857,
-          "dropbacks": 184.0
+          "id": "00-0039923",
+          "name": "J.J. McCarthy",
+          "epa": -0.033343,
+          "dropbacks": 483.0
         },
         "replacements": [
           {
-            "id": "00-0036389",
-            "name": "Jalen Hurts",
-            "epa": 0.048644,
-            "dropbacks": 3061.0
+            "id": "00-0029263",
+            "name": "Russell Wilson",
+            "epa": 0.052733,
+            "dropbacks": 6196.0
           },
           {
-            "id": "00-0021206",
-            "name": "J.McCown",
-            "epa": -0.043252,
-            "dropbacks": 1444.0
+            "id": "00-0031503",
+            "name": "Jameis Winston",
+            "epa": 0.042804,
+            "dropbacks": 3665.0
           },
           {
-            "id": "00-0038400",
-            "name": "Tanner McKee",
-            "epa": -0.015922,
-            "dropbacks": 217.0
+            "id": "00-0022803",
+            "name": "Eli Manning",
+            "epa": 0.012714,
+            "dropbacks": 3323.0
           }
         ]
       },
-      "DET": {
-        "homeLon": -83.0456,
+      "BUF": {
+        "homeLon": -78.787,
         "usualQb": {
-          "id": "00-0033106",
-          "name": "Jared Goff",
-          "epa": 0.09363,
-          "dropbacks": 6293.0
+          "id": "00-0034857",
+          "name": "Josh Allen",
+          "epa": 0.102149,
+          "dropbacks": 5278.0
         },
         "plannedQb": {
-          "id": "00-0033106",
-          "name": "Jared Goff",
-          "epa": 0.09363,
-          "dropbacks": 6293.0
+          "id": "00-0034857",
+          "name": "Josh Allen",
+          "epa": 0.102149,
+          "dropbacks": 5278.0
         },
         "replacements": [
           {
-            "id": "00-0034577",
-            "name": "K.Allen",
-            "epa": -0.037,
-            "dropbacks": 773.0
+            "id": "00-0033869",
+            "name": "Mitchell Trubisky",
+            "epa": 0.002929,
+            "dropbacks": 2141.0
           },
           {
-            "id": "00-0033949",
-            "name": "J.Dobbs",
-            "epa": -0.096731,
-            "dropbacks": 600.0
+            "id": "00-0023541",
+            "name": "Kyle Orton",
+            "epa": 0.010665,
+            "dropbacks": 479.0
           },
           {
-            "id": "00-0023662",
-            "name": "M.Cassel",
-            "epa": -0.151724,
-            "dropbacks": 416.0
+            "id": "00-0034401",
+            "name": "M.White",
+            "epa": -0.045402,
+            "dropbacks": 338.0
           }
         ]
       },
-      "LV": {
-        "homeLon": -115.1833,
+      "SEA": {
+        "homeLon": -122.3316,
         "usualQb": {
-          "id": "00-0041562",
-          "name": "Fernando Mendoza",
-          "epa": -0.004814,
-          "dropbacks": 106.0
+          "id": "00-0034869",
+          "name": "Sam Darnold",
+          "epa": -0.02688,
+          "dropbacks": 3477.0
         },
         "plannedQb": {
-          "id": "00-0041562",
-          "name": "Fernando Mendoza",
-          "epa": -0.004814,
-          "dropbacks": 106.0
+          "id": "00-0034869",
+          "name": "Sam Darnold",
+          "epa": -0.02688,
+          "dropbacks": 3477.0
         },
         "replacements": [
           {
-            "id": "00-0026625",
-            "name": "Brian Hoyer",
-            "epa": -0.027855,
-            "dropbacks": 1484.0
+            "id": "00-0035704",
+            "name": "Drew Lock",
+            "epa": -0.030675,
+            "dropbacks": 1121.0
           },
           {
-            "id": "00-0038579",
-            "name": "Aidan O'Connell",
-            "epa": -0.00897,
-            "dropbacks": 644.0
+            "id": "00-0032462",
+            "name": "T.Boykin",
+            "epa": 0.041429,
+            "dropbacks": 19.0
+          }
+        ]
+      },
+      "JAX": {
+        "homeLon": -81.6373,
+        "usualQb": {
+          "id": "00-0036971",
+          "name": "Trevor Lawrence",
+          "epa": 0.0182,
+          "dropbacks": 3274.0
+        },
+        "plannedQb": {
+          "id": "00-0036971",
+          "name": "Trevor Lawrence",
+          "epa": 0.0182,
+          "dropbacks": 3274.0
+        },
+        "replacements": [
+          {
+            "id": "00-0033319",
+            "name": "N.Mullens",
+            "epa": 0.070045,
+            "dropbacks": 853.0
           },
           {
-            "id": "00-0038122",
-            "name": "D.Ridder",
-            "epa": -0.059768,
-            "dropbacks": 638.0
+            "id": "00-0033936",
+            "name": "C.J. Beathard",
+            "epa": -0.080918,
+            "dropbacks": 618.0
+          },
+          {
+            "id": "00-0033104",
+            "name": "Cody Kessler",
+            "epa": -0.029943,
+            "dropbacks": 399.0
+          }
+        ]
+      },
+      "PIT": {
+        "homeLon": -80.0158,
+        "usualQb": {
+          "id": "00-0034771",
+          "name": "Mason Rudolph",
+          "epa": -0.016252,
+          "dropbacks": 861.0
+        },
+        "plannedQb": {
+          "id": "00-0034771",
+          "name": "Mason Rudolph",
+          "epa": -0.016252,
+          "dropbacks": 861.0
+        },
+        "replacements": [
+          {
+            "id": "00-0023459",
+            "name": "Aaron Rodgers",
+            "epa": 0.091904,
+            "dropbacks": 7080.0
+          },
+          {
+            "id": "00-0022924",
+            "name": "Ben Roethlisberger",
+            "epa": 0.097148,
+            "dropbacks": 4683.0
+          },
+          {
+            "id": "00-0020245",
+            "name": "Michael Vick",
+            "epa": -0.147124,
+            "dropbacks": 214.0
+          }
+        ]
+      },
+      "MIN": {
+        "homeLon": -93.2577,
+        "usualQb": {
+          "id": "00-0029604",
+          "name": "Kirk Cousins",
+          "epa": 0.06859,
+          "dropbacks": 6710.0
+        },
+        "plannedQb": {
+          "id": "00-0029604",
+          "name": "Kirk Cousins",
+          "epa": 0.06859,
+          "dropbacks": 6710.0
+        },
+        "replacements": [
+          {
+            "id": "00-0032950",
+            "name": "Carson Wentz",
+            "epa": 0.01219,
+            "dropbacks": 3863.0
+          },
+          {
+            "id": "00-0035228",
+            "name": "Kyler Murray",
+            "epa": 0.013127,
+            "dropbacks": 3343.0
+          },
+          {
+            "id": "00-0020679",
+            "name": "Shaun Hill",
+            "epa": -0.031336,
+            "dropbacks": 291.0
+          }
+        ]
+      },
+      "NYJ": {
+        "homeLon": -74.0745,
+        "usualQb": {
+          "id": "00-0030565",
+          "name": "Geno Smith",
+          "epa": -0.001507,
+          "dropbacks": 3303.0
+        },
+        "plannedQb": {
+          "id": "00-0030565",
+          "name": "Geno Smith",
+          "epa": -0.001507,
+          "dropbacks": 3303.0
+        },
+        "replacements": [
+          {
+            "id": "00-0032156",
+            "name": "Trevor Siemian",
+            "epa": -0.077387,
+            "dropbacks": 1300.0
+          },
+          {
+            "id": "00-0031568",
+            "name": "Bryce Petty",
+            "epa": -0.117109,
+            "dropbacks": 267.0
+          },
+          {
+            "id": "00-0040398",
+            "name": "Brady Cook",
+            "epa": -0.136011,
+            "dropbacks": 173.0
+          }
+        ]
+      },
+      "CAR": {
+        "homeLon": -80.8528,
+        "usualQb": {
+          "id": "00-0039150",
+          "name": "Bryce Young",
+          "epa": -0.069838,
+          "dropbacks": 2025.0
+        },
+        "plannedQb": {
+          "id": "00-0039150",
+          "name": "Bryce Young",
+          "epa": -0.069838,
+          "dropbacks": 2025.0
+        },
+        "replacements": [
+          {
+            "id": "00-0027939",
+            "name": "Cam Newton",
+            "epa": 0.004113,
+            "dropbacks": 3429.0
+          },
+          {
+            "id": "00-0038102",
+            "name": "K.Pickett",
+            "epa": -0.062544,
+            "dropbacks": 868.0
+          },
+          {
+            "id": "00-0035251",
+            "name": "Will Grier",
+            "epa": -0.074584,
+            "dropbacks": 58.0
+          }
+        ]
+      },
+      "DEN": {
+        "homeLon": -105.0201,
+        "usualQb": {
+          "id": "00-0039732",
+          "name": "Bo Nix",
+          "epa": 0.040803,
+          "dropbacks": 1708.0
+        },
+        "plannedQb": {
+          "id": "00-0039732",
+          "name": "Bo Nix",
+          "epa": 0.040803,
+          "dropbacks": 1708.0
+        },
+        "replacements": [
+          {
+            "id": "00-0010346",
+            "name": "Peyton Manning",
+            "epa": 0.044791,
+            "dropbacks": 1110.0
+          },
+          {
+            "id": "00-0035264",
+            "name": "Jarrett Stidham",
+            "epa": -0.070026,
+            "dropbacks": 252.0
+          },
+          {
+            "id": "00-0033108",
+            "name": "Paxton Lynch",
+            "epa": -0.040319,
+            "dropbacks": 145.0
+          }
+        ]
+      },
+      "DAL": {
+        "homeLon": -97.0945,
+        "usualQb": {
+          "id": "00-0033077",
+          "name": "Dak Prescott",
+          "epa": 0.094198,
+          "dropbacks": 5844.0
+        },
+        "plannedQb": {
+          "id": "00-0033077",
+          "name": "Dak Prescott",
+          "epa": 0.094198,
+          "dropbacks": 5844.0
+        },
+        "replacements": [
+          {
+            "id": "00-0037077",
+            "name": "S.Howell",
+            "epa": -0.119331,
+            "dropbacks": 722.0
+          },
+          {
+            "id": "00-0021678",
+            "name": "Tony Romo",
+            "epa": 0.138417,
+            "dropbacks": 654.0
+          },
+          {
+            "id": "00-0029234",
+            "name": "Kellen Moore",
+            "epa": 0.013957,
+            "dropbacks": 109.0
+          }
+        ]
+      },
+      "NO": {
+        "homeLon": -90.0812,
+        "usualQb": {
+          "id": "00-0039376",
+          "name": "Spencer Rattler",
+          "epa": -0.121679,
+          "dropbacks": 551.0
+        },
+        "plannedQb": {
+          "id": "00-0039376",
+          "name": "Spencer Rattler",
+          "epa": -0.121679,
+          "dropbacks": 551.0
+        },
+        "replacements": [
+          {
+            "id": "00-0031280",
+            "name": "Derek Carr",
+            "epa": 0.035382,
+            "dropbacks": 6143.0
+          },
+          {
+            "id": "00-0020531",
+            "name": "Drew Brees",
+            "epa": 0.146548,
+            "dropbacks": 4149.0
+          },
+          {
+            "id": "00-0040743",
+            "name": "Tyler Shough",
+            "epa": -0.007912,
+            "dropbacks": 810.0
+          }
+        ]
+      },
+      "WAS": {
+        "homeLon": -76.8645,
+        "usualQb": {
+          "id": "00-0039910",
+          "name": "Jayden Daniels",
+          "epa": 0.046075,
+          "dropbacks": 1154.0
+        },
+        "plannedQb": {
+          "id": "00-0039910",
+          "name": "Jayden Daniels",
+          "epa": 0.046075,
+          "dropbacks": 1154.0
+        },
+        "replacements": [
+          {
+            "id": "00-0023436",
+            "name": "Alex Smith",
+            "epa": 0.042875,
+            "dropbacks": 2858.0
+          },
+          {
+            "id": "00-0032268",
+            "name": "Marcus Mariota",
+            "epa": 0.014369,
+            "dropbacks": 2753.0
+          },
+          {
+            "id": "00-0023682",
+            "name": "Ryan Fitzpatrick",
+            "epa": 0.047226,
+            "dropbacks": 2600.0
+          }
+        ]
+      },
+      "CHI": {
+        "homeLon": -87.6167,
+        "usualQb": {
+          "id": "00-0039918",
+          "name": "Caleb Williams",
+          "epa": 0.025172,
+          "dropbacks": 1639.0
+        },
+        "plannedQb": {
+          "id": "00-0039918",
+          "name": "Caleb Williams",
+          "epa": 0.025172,
+          "dropbacks": 1639.0
+        },
+        "replacements": [
+          {
+            "id": "00-0028986",
+            "name": "Case Keenum",
+            "epa": -0.020163,
+            "dropbacks": 2239.0
+          },
+          {
+            "id": "00-0038416",
+            "name": "Tyson Bagent",
+            "epa": -0.048654,
+            "dropbacks": 222.0
+          },
+          {
+            "id": "00-0033958",
+            "name": "Nathan Peterman",
+            "epa": -0.208902,
+            "dropbacks": 173.0
           }
         ]
       },
@@ -1032,33 +2478,202 @@
         "usualQb": {
           "id": "00-0039577",
           "name": "Kedon Slovis",
-          "epa": 0.01645,
+          "epa": 0.016401,
           "dropbacks": 42.0
         },
         "plannedQb": {
           "id": "00-0039577",
           "name": "Kedon Slovis",
-          "epa": 0.01645,
+          "epa": 0.016401,
           "dropbacks": 42.0
         },
         "replacements": [
           {
             "id": "00-0035289",
             "name": "Gardner Minshew",
-            "epa": -0.008207,
+            "epa": -0.008213,
             "dropbacks": 1938.0
           },
           {
             "id": "00-0021429",
             "name": "Carson Palmer",
-            "epa": 0.079649,
+            "epa": 0.079643,
             "dropbacks": 1806.0
           },
           {
             "id": "00-0027854",
             "name": "Sam Bradford",
-            "epa": 0.022445,
+            "epa": 0.022437,
             "dropbacks": 1284.0
+          }
+        ]
+      },
+      "BAL": {
+        "homeLon": -76.6227,
+        "usualQb": {
+          "id": "00-0033119",
+          "name": "Jacoby Brissett",
+          "epa": -0.032653,
+          "dropbacks": 2872.0
+        },
+        "plannedQb": {
+          "id": "00-0033119",
+          "name": "Jacoby Brissett",
+          "epa": -0.032653,
+          "dropbacks": 2872.0
+        },
+        "replacements": [
+          {
+            "id": "00-0034796",
+            "name": "Lamar Jackson",
+            "epa": 0.10063,
+            "dropbacks": 3481.0
+          },
+          {
+            "id": "00-0035993",
+            "name": "Tyler Huntley",
+            "epa": -0.060447,
+            "dropbacks": 758.0
+          },
+          {
+            "id": "00-0029665",
+            "name": "Robert Griffin",
+            "epa": -0.107436,
+            "dropbacks": 482.0
+          }
+        ]
+      },
+      "GB": {
+        "homeLon": -88.0622,
+        "usualQb": {
+          "id": "00-0036264",
+          "name": "Jordan Love",
+          "epa": 0.113806,
+          "dropbacks": 2193.0
+        },
+        "plannedQb": {
+          "id": "00-0036264",
+          "name": "Jordan Love",
+          "epa": 0.113806,
+          "dropbacks": 2193.0
+        },
+        "replacements": [
+          {
+            "id": "00-0028118",
+            "name": "T.Taylor",
+            "epa": 0.007411,
+            "dropbacks": 2076.0
+          },
+          {
+            "id": "00-0033899",
+            "name": "DeShone Kizer",
+            "epa": -0.168272,
+            "dropbacks": 558.0
+          },
+          {
+            "id": "00-0038582",
+            "name": "Clayton Tune",
+            "epa": -0.15695,
+            "dropbacks": 50.0
+          }
+        ]
+      },
+      "CLE": {
+        "homeLon": -81.6995,
+        "usualQb": {
+          "id": "00-0040668",
+          "name": "Shedeur Sanders",
+          "epa": -0.090772,
+          "dropbacks": 298.0
+        },
+        "plannedQb": {
+          "id": "00-0040668",
+          "name": "Shedeur Sanders",
+          "epa": -0.090772,
+          "dropbacks": 298.0
+        },
+        "replacements": [
+          {
+            "id": "00-0033537",
+            "name": "Deshaun Watson",
+            "epa": 0.036805,
+            "dropbacks": 3050.0
+          },
+          {
+            "id": "00-0032436",
+            "name": "Jeff Driskel",
+            "epa": -0.065309,
+            "dropbacks": 437.0
+          },
+          {
+            "id": "00-0028957",
+            "name": "Austin Davis",
+            "epa": -0.086532,
+            "dropbacks": 416.0
+          }
+        ]
+      },
+      "SF": {
+        "homeLon": -121.9698,
+        "usualQb": {
+          "id": "00-0037834",
+          "name": "Brock Purdy",
+          "epa": 0.178891,
+          "dropbacks": 2011.0
+        },
+        "plannedQb": {
+          "id": "00-0037834",
+          "name": "Brock Purdy",
+          "epa": 0.178891,
+          "dropbacks": 2011.0
+        },
+        "replacements": [
+          {
+            "id": "00-0036972",
+            "name": "Mac Jones",
+            "epa": -0.016085,
+            "dropbacks": 2060.0
+          },
+          {
+            "id": "00-0027974",
+            "name": "Colin Kaepernick",
+            "epa": -0.024357,
+            "dropbacks": 1170.0
+          }
+        ]
+      },
+      "MIA": {
+        "homeLon": -80.2389,
+        "usualQb": {
+          "id": "00-0040014",
+          "name": "Kyle McCord",
+          "epa": -0.106366,
+          "dropbacks": 146.0
+        },
+        "plannedQb": {
+          "id": "00-0040014",
+          "name": "Kyle McCord",
+          "epa": -0.106366,
+          "dropbacks": 146.0
+        },
+        "replacements": [
+          {
+            "id": "00-0024226",
+            "name": "Jay Cutler",
+            "epa": -0.025942,
+            "dropbacks": 1720.0
+          },
+          {
+            "id": "00-0029682",
+            "name": "Brock Osweiler",
+            "epa": -0.059636,
+            "dropbacks": 1287.0
+          },
+          {
+            "id": "00-0037013",
+            "name": "Z.Wilson",
+            "epa": -0.152997,
+            "dropbacks": 1118.0
           }
         ]
       },
@@ -1067,68 +2682,103 @@
         "usualQb": {
           "id": "00-0040676",
           "name": "Cam Ward",
-          "epa": -0.089904,
+          "epa": -0.089914,
           "dropbacks": 993.0
         },
         "plannedQb": {
           "id": "00-0040676",
           "name": "Cam Ward",
-          "epa": -0.089904,
+          "epa": -0.089914,
           "dropbacks": 993.0
         },
         "replacements": [
           {
             "id": "00-0029701",
             "name": "Ryan Tannehill",
-            "epa": 0.033955,
+            "epa": 0.033952,
             "dropbacks": 4127.0
           },
           {
             "id": "00-0039152",
             "name": "Will Levis",
-            "epa": -0.076781,
+            "epa": -0.076795,
             "dropbacks": 626.0
           },
           {
             "id": "00-0031266",
             "name": "Zach Mettenberger",
-            "epa": -0.126149,
+            "epa": -0.12617,
             "dropbacks": 376.0
           }
         ]
       },
-      "IND": {
-        "homeLon": -86.1639,
+      "CIN": {
+        "homeLon": -84.5161,
         "usualQb": {
-          "id": "00-0039164",
-          "name": "Anthony Richardson",
-          "epa": -0.057975,
-          "dropbacks": 402.0
+          "id": "00-0036442",
+          "name": "Joe Burrow",
+          "epa": 0.098317,
+          "dropbacks": 3772.0
         },
         "plannedQb": {
-          "id": "00-0039164",
-          "name": "Anthony Richardson",
-          "epa": -0.057975,
-          "dropbacks": 402.0
+          "id": "00-0036442",
+          "name": "Joe Burrow",
+          "epa": 0.098317,
+          "dropbacks": 3772.0
         },
         "replacements": [
           {
-            "id": "00-0026143",
-            "name": "Matt Ryan",
-            "epa": 0.085284,
-            "dropbacks": 5697.0
+            "id": "00-0026158",
+            "name": "Joe Flacco",
+            "epa": -0.016365,
+            "dropbacks": 4379.0
           },
           {
-            "id": "00-0022942",
-            "name": "Philip Rivers",
-            "epa": 0.105334,
-            "dropbacks": 4479.0
+            "id": "00-0035100",
+            "name": "Jake Browning",
+            "epa": -0.031035,
+            "dropbacks": 402.0
           },
           {
-            "id": "00-0035710",
-            "name": "Daniel Jones",
-            "epa": -0.055226,
-            "dropbacks": 3309.0
+            "id": "00-0031288",
+            "name": "A.J. McCarron",
+            "epa": -0.026771,
+            "dropbacks": 244.0
+          }
+        ]
+      },
+      "PHI": {
+        "homeLon": -75.1675,
+        "usualQb": {
+          "id": "00-0039398",
+          "name": "Joe Milton III",
+          "epa": 0.003826,
+          "dropbacks": 184.0
+        },
+        "plannedQb": {
+          "id": "00-0039398",
+          "name": "Joe Milton III",
+          "epa": 0.003826,
+          "dropbacks": 184.0
+        },
+        "replacements": [
+          {
+            "id": "00-0036389",
+            "name": "Jalen Hurts",
+            "epa": 0.04864,
+            "dropbacks": 3061.0
+          },
+          {
+            "id": "00-0021206",
+            "name": "J.McCown",
+            "epa": -0.043259,
+            "dropbacks": 1444.0
+          },
+          {
+            "id": "00-0038400",
+            "name": "Tanner McKee",
+            "epa": -0.015951,
+            "dropbacks": 217.0
           }
         ]
       },
@@ -1137,33 +2787,278 @@
         "usualQb": {
           "id": "00-0034855",
           "name": "Baker Mayfield",
-          "epa": 0.025365,
+          "epa": 0.025363,
           "dropbacks": 4690.0
         },
         "plannedQb": {
           "id": "00-0034855",
           "name": "Baker Mayfield",
-          "epa": 0.025365,
+          "epa": 0.025363,
           "dropbacks": 4690.0
         },
         "replacements": [
           {
             "id": "00-0019596",
             "name": "Tom Brady",
-            "epa": 0.135683,
+            "epa": 0.135681,
             "dropbacks": 6698.0
           },
           {
             "id": "00-0031237",
             "name": "T.Bridgewater",
-            "epa": 0.022753,
+            "epa": 0.022749,
             "dropbacks": 2279.0
           },
           {
             "id": "00-0041251",
             "name": "Jalon Daniels",
-            "epa": -0.046448,
+            "epa": -0.046487,
             "dropbacks": 107.0
+          }
+        ]
+      },
+      "KC": {
+        "homeLon": -94.4839,
+        "usualQb": {
+          "id": "00-0033873",
+          "name": "Patrick Mahomes",
+          "epa": 0.165009,
+          "dropbacks": 6125.0
+        },
+        "plannedQb": {
+          "id": "00-0033873",
+          "name": "Patrick Mahomes",
+          "epa": 0.165009,
+          "dropbacks": 6125.0
+        },
+        "replacements": [
+          {
+            "id": "00-0036945",
+            "name": "J.Fields",
+            "epa": -0.104951,
+            "dropbacks": 1509.0
+          },
+          {
+            "id": "00-0027948",
+            "name": "Blaine Gabbert",
+            "epa": -0.120893,
+            "dropbacks": 858.0
+          },
+          {
+            "id": "00-0025708",
+            "name": "Matt Moore",
+            "epa": 0.026448,
+            "dropbacks": 370.0
+          }
+        ]
+      },
+      "LV": {
+        "homeLon": -115.1833,
+        "usualQb": {
+          "id": "00-0041562",
+          "name": "Fernando Mendoza",
+          "epa": -0.004852,
+          "dropbacks": 106.0
+        },
+        "plannedQb": {
+          "id": "00-0041562",
+          "name": "Fernando Mendoza",
+          "epa": -0.004852,
+          "dropbacks": 106.0
+        },
+        "replacements": [
+          {
+            "id": "00-0026625",
+            "name": "Brian Hoyer",
+            "epa": -0.027862,
+            "dropbacks": 1484.0
+          },
+          {
+            "id": "00-0038579",
+            "name": "Aidan O'Connell",
+            "epa": -0.008984,
+            "dropbacks": 644.0
+          },
+          {
+            "id": "00-0038122",
+            "name": "D.Ridder",
+            "epa": -0.059782,
+            "dropbacks": 638.0
+          }
+        ]
+      },
+      "ATL": {
+        "homeLon": -84.4008,
+        "usualQb": {
+          "id": "00-0039917",
+          "name": "Michael Penix Jr.",
+          "epa": -0.016079,
+          "dropbacks": 681.0
+        },
+        "plannedQb": {
+          "id": "00-0027973",
+          "name": "A.Dalton",
+          "epa": 0.011798,
+          "dropbacks": 4359.0
+        },
+        "replacements": [
+          {
+            "id": "00-0027973",
+            "name": "A.Dalton",
+            "epa": 0.011798,
+            "dropbacks": 4359.0
+          },
+          {
+            "id": "00-0036212",
+            "name": "Tua Tagovailoa",
+            "epa": 0.0854,
+            "dropbacks": 2609.0
+          },
+          {
+            "id": "00-0033662",
+            "name": "Cooper Rush",
+            "epa": -0.091746,
+            "dropbacks": 664.0
+          }
+        ]
+      },
+      "IND": {
+        "homeLon": -86.1639,
+        "usualQb": {
+          "id": "00-0039164",
+          "name": "Anthony Richardson",
+          "epa": -0.057995,
+          "dropbacks": 402.0
+        },
+        "plannedQb": {
+          "id": "00-0039164",
+          "name": "Anthony Richardson",
+          "epa": -0.057995,
+          "dropbacks": 402.0
+        },
+        "replacements": [
+          {
+            "id": "00-0026143",
+            "name": "Matt Ryan",
+            "epa": 0.085282,
+            "dropbacks": 5697.0
+          },
+          {
+            "id": "00-0022942",
+            "name": "Philip Rivers",
+            "epa": 0.105331,
+            "dropbacks": 4479.0
+          },
+          {
+            "id": "00-0035710",
+            "name": "Daniel Jones",
+            "epa": -0.055229,
+            "dropbacks": 3309.0
+          }
+        ]
+      },
+      "HOU": {
+        "homeLon": -95.4107,
+        "usualQb": {
+          "id": "00-0039163",
+          "name": "C.J. Stroud",
+          "epa": 0.043841,
+          "dropbacks": 2226.0
+        },
+        "plannedQb": {
+          "id": "00-0039163",
+          "name": "C.J. Stroud",
+          "epa": 0.043841,
+          "dropbacks": 2226.0
+        },
+        "replacements": [
+          {
+            "id": "00-0036898",
+            "name": "Davis Mills",
+            "epa": -0.086616,
+            "dropbacks": 1187.0
+          },
+          {
+            "id": "00-0031064",
+            "name": "Tom Savage",
+            "epa": -0.088953,
+            "dropbacks": 341.0
+          },
+          {
+            "id": "00-0029677",
+            "name": "Brandon Weeden",
+            "epa": 0.022962,
+            "dropbacks": 191.0
+          }
+        ]
+      },
+      "DET": {
+        "homeLon": -83.0456,
+        "usualQb": {
+          "id": "00-0033106",
+          "name": "Jared Goff",
+          "epa": 0.093628,
+          "dropbacks": 6293.0
+        },
+        "plannedQb": {
+          "id": "00-0033106",
+          "name": "Jared Goff",
+          "epa": 0.093628,
+          "dropbacks": 6293.0
+        },
+        "replacements": [
+          {
+            "id": "00-0034577",
+            "name": "K.Allen",
+            "epa": -0.037012,
+            "dropbacks": 773.0
+          },
+          {
+            "id": "00-0033949",
+            "name": "J.Dobbs",
+            "epa": -0.096746,
+            "dropbacks": 600.0
+          },
+          {
+            "id": "00-0023662",
+            "name": "M.Cassel",
+            "epa": -0.151743,
+            "dropbacks": 416.0
+          }
+        ]
+      },
+      "LAR": {
+        "homeLon": -118.339,
+        "usualQb": {
+          "id": "00-0026498",
+          "name": "Matthew Stafford",
+          "epa": 0.08552,
+          "dropbacks": 7576.0
+        },
+        "plannedQb": {
+          "id": "00-0026498",
+          "name": "Matthew Stafford",
+          "epa": 0.08552,
+          "dropbacks": 7576.0
+        },
+        "replacements": [
+          {
+            "id": "00-0031407",
+            "name": "B.Bortles",
+            "epa": -0.042949,
+            "dropbacks": 2929.0
+          },
+          {
+            "id": "00-0031345",
+            "name": "Jimmy Garoppolo",
+            "epa": 0.106596,
+            "dropbacks": 2216.0
+          },
+          {
+            "id": "00-0034899",
+            "name": "John Wolford",
+            "epa": -0.061616,
+            "dropbacks": 121.0
           }
         ]
       },
@@ -1172,20 +3067,20 @@
         "usualQb": {
           "id": "00-0038476",
           "name": "Tommy DeVito",
-          "epa": -0.078153,
-          "dropbacks": 357.0
+          "epa": -0.091699,
+          "dropbacks": 393.0
         },
         "plannedQb": {
           "id": "00-0038476",
           "name": "Tommy DeVito",
-          "epa": -0.078153,
-          "dropbacks": 357.0
+          "epa": -0.091699,
+          "dropbacks": 393.0
         },
         "replacements": [
           {
             "id": "00-0039851",
             "name": "Drake Maye",
-            "epa": 0.067794,
+            "epa": 0.067786,
             "dropbacks": 1353.0
           }
         ]
@@ -1195,826 +3090,33 @@
         "usualQb": {
           "id": "00-0036355",
           "name": "Justin Herbert",
-          "epa": 0.045046,
+          "epa": 0.045044,
           "dropbacks": 4129.0
         },
         "plannedQb": {
           "id": "00-0036355",
           "name": "Justin Herbert",
-          "epa": 0.045046,
+          "epa": 0.045044,
           "dropbacks": 4129.0
         },
         "replacements": [
           {
             "id": "00-0031800",
             "name": "T.Heinicke",
-            "epa": -0.055823,
+            "epa": -0.055832,
             "dropbacks": 1085.0
           },
           {
             "id": "00-0026544",
             "name": "C.Daniel",
-            "epa": -0.036079,
+            "epa": -0.036105,
             "dropbacks": 251.0
           },
           {
             "id": "00-0037012",
             "name": "Trey Lance",
-            "epa": -0.096767,
+            "epa": -0.096796,
             "dropbacks": 212.0
-          }
-        ]
-      },
-      "SF": {
-        "homeLon": -121.9698,
-        "usualQb": {
-          "id": "00-0037834",
-          "name": "Brock Purdy",
-          "epa": 0.178896,
-          "dropbacks": 2011.0
-        },
-        "plannedQb": {
-          "id": "00-0037834",
-          "name": "Brock Purdy",
-          "epa": 0.178896,
-          "dropbacks": 2011.0
-        },
-        "replacements": [
-          {
-            "id": "00-0036972",
-            "name": "Mac Jones",
-            "epa": -0.016079,
-            "dropbacks": 2060.0
-          },
-          {
-            "id": "00-0027974",
-            "name": "Colin Kaepernick",
-            "epa": -0.024348,
-            "dropbacks": 1170.0
-          }
-        ]
-      },
-      "GB": {
-        "homeLon": -88.0622,
-        "usualQb": {
-          "id": "00-0036264",
-          "name": "Jordan Love",
-          "epa": 0.113811,
-          "dropbacks": 2193.0
-        },
-        "plannedQb": {
-          "id": "00-0036264",
-          "name": "Jordan Love",
-          "epa": 0.113811,
-          "dropbacks": 2193.0
-        },
-        "replacements": [
-          {
-            "id": "00-0028118",
-            "name": "T.Taylor",
-            "epa": 0.007416,
-            "dropbacks": 2076.0
-          },
-          {
-            "id": "00-0033899",
-            "name": "DeShone Kizer",
-            "epa": -0.168256,
-            "dropbacks": 558.0
-          },
-          {
-            "id": "00-0038582",
-            "name": "Clayton Tune",
-            "epa": -0.156903,
-            "dropbacks": 50.0
-          }
-        ]
-      },
-      "CHI": {
-        "homeLon": -87.6167,
-        "usualQb": {
-          "id": "00-0039918",
-          "name": "Caleb Williams",
-          "epa": 0.025179,
-          "dropbacks": 1639.0
-        },
-        "plannedQb": {
-          "id": "00-0039918",
-          "name": "Caleb Williams",
-          "epa": 0.025179,
-          "dropbacks": 1639.0
-        },
-        "replacements": [
-          {
-            "id": "00-0028986",
-            "name": "Case Keenum",
-            "epa": -0.020158,
-            "dropbacks": 2239.0
-          },
-          {
-            "id": "00-0038416",
-            "name": "Tyson Bagent",
-            "epa": -0.048626,
-            "dropbacks": 222.0
-          },
-          {
-            "id": "00-0033958",
-            "name": "Nathan Peterman",
-            "epa": -0.20887,
-            "dropbacks": 173.0
-          }
-        ]
-      },
-      "MIN": {
-        "homeLon": -93.2577,
-        "usualQb": {
-          "id": "00-0029604",
-          "name": "Kirk Cousins",
-          "epa": 0.069364,
-          "dropbacks": 6670.0
-        },
-        "plannedQb": {
-          "id": "00-0029604",
-          "name": "Kirk Cousins",
-          "epa": 0.069364,
-          "dropbacks": 6670.0
-        },
-        "replacements": [
-          {
-            "id": "00-0032950",
-            "name": "Carson Wentz",
-            "epa": 0.012193,
-            "dropbacks": 3863.0
-          },
-          {
-            "id": "00-0035228",
-            "name": "Kyler Murray",
-            "epa": 0.013131,
-            "dropbacks": 3343.0
-          },
-          {
-            "id": "00-0020679",
-            "name": "Shaun Hill",
-            "epa": -0.031312,
-            "dropbacks": 291.0
-          }
-        ]
-      },
-      "CIN": {
-        "homeLon": -84.5161,
-        "usualQb": {
-          "id": "00-0036442",
-          "name": "Joe Burrow",
-          "epa": 0.09832,
-          "dropbacks": 3772.0
-        },
-        "plannedQb": {
-          "id": "00-0036442",
-          "name": "Joe Burrow",
-          "epa": 0.09832,
-          "dropbacks": 3772.0
-        },
-        "replacements": [
-          {
-            "id": "00-0026158",
-            "name": "Joe Flacco",
-            "epa": -0.016362,
-            "dropbacks": 4379.0
-          },
-          {
-            "id": "00-0035100",
-            "name": "Jake Browning",
-            "epa": -0.031015,
-            "dropbacks": 402.0
-          },
-          {
-            "id": "00-0031288",
-            "name": "A.J. McCarron",
-            "epa": -0.026744,
-            "dropbacks": 244.0
-          }
-        ]
-      },
-      "JAX": {
-        "homeLon": -81.6373,
-        "usualQb": {
-          "id": "00-0036971",
-          "name": "Trevor Lawrence",
-          "epa": 0.018204,
-          "dropbacks": 3274.0
-        },
-        "plannedQb": {
-          "id": "00-0036971",
-          "name": "Trevor Lawrence",
-          "epa": 0.018204,
-          "dropbacks": 3274.0
-        },
-        "replacements": [
-          {
-            "id": "00-0033319",
-            "name": "N.Mullens",
-            "epa": 0.070056,
-            "dropbacks": 853.0
-          },
-          {
-            "id": "00-0033936",
-            "name": "C.J. Beathard",
-            "epa": -0.080904,
-            "dropbacks": 618.0
-          },
-          {
-            "id": "00-0033104",
-            "name": "Cody Kessler",
-            "epa": -0.029924,
-            "dropbacks": 399.0
-          }
-        ]
-      },
-      "NYG": {
-        "homeLon": -74.0745,
-        "usualQb": {
-          "id": "00-0039923",
-          "name": "J.J. McCarthy",
-          "epa": -0.033326,
-          "dropbacks": 483.0
-        },
-        "plannedQb": {
-          "id": "00-0039923",
-          "name": "J.J. McCarthy",
-          "epa": -0.033326,
-          "dropbacks": 483.0
-        },
-        "replacements": [
-          {
-            "id": "00-0029263",
-            "name": "Russell Wilson",
-            "epa": 0.052734,
-            "dropbacks": 6196.0
-          },
-          {
-            "id": "00-0031503",
-            "name": "Jameis Winston",
-            "epa": 0.042807,
-            "dropbacks": 3665.0
-          },
-          {
-            "id": "00-0022803",
-            "name": "Eli Manning",
-            "epa": 0.012717,
-            "dropbacks": 3323.0
-          }
-        ]
-      },
-      "DAL": {
-        "homeLon": -97.0945,
-        "usualQb": {
-          "id": "00-0033077",
-          "name": "Dak Prescott",
-          "epa": 0.0942,
-          "dropbacks": 5844.0
-        },
-        "plannedQb": {
-          "id": "00-0033077",
-          "name": "Dak Prescott",
-          "epa": 0.0942,
-          "dropbacks": 5844.0
-        },
-        "replacements": [
-          {
-            "id": "00-0037077",
-            "name": "S.Howell",
-            "epa": -0.119318,
-            "dropbacks": 722.0
-          },
-          {
-            "id": "00-0021678",
-            "name": "Tony Romo",
-            "epa": 0.138431,
-            "dropbacks": 654.0
-          },
-          {
-            "id": "00-0029234",
-            "name": "Kellen Moore",
-            "epa": 0.013995,
-            "dropbacks": 109.0
-          }
-        ]
-      },
-      "MIA": {
-        "homeLon": -80.2389,
-        "usualQb": {
-          "id": "00-0040014",
-          "name": "Kyle McCord",
-          "epa": -0.106331,
-          "dropbacks": 146.0
-        },
-        "plannedQb": {
-          "id": "00-0040014",
-          "name": "Kyle McCord",
-          "epa": -0.106331,
-          "dropbacks": 146.0
-        },
-        "replacements": [
-          {
-            "id": "00-0024226",
-            "name": "Jay Cutler",
-            "epa": -0.025936,
-            "dropbacks": 1720.0
-          },
-          {
-            "id": "00-0029682",
-            "name": "Brock Osweiler",
-            "epa": -0.059628,
-            "dropbacks": 1287.0
-          },
-          {
-            "id": "00-0037013",
-            "name": "Z.Wilson",
-            "epa": -0.152988,
-            "dropbacks": 1118.0
-          }
-        ]
-      },
-      "CAR": {
-        "homeLon": -80.8528,
-        "usualQb": {
-          "id": "00-0039150",
-          "name": "Bryce Young",
-          "epa": -0.069833,
-          "dropbacks": 2025.0
-        },
-        "plannedQb": {
-          "id": "00-0039150",
-          "name": "Bryce Young",
-          "epa": -0.069833,
-          "dropbacks": 2025.0
-        },
-        "replacements": [
-          {
-            "id": "00-0027939",
-            "name": "Cam Newton",
-            "epa": 0.004117,
-            "dropbacks": 3429.0
-          },
-          {
-            "id": "00-0038102",
-            "name": "K.Pickett",
-            "epa": -0.062533,
-            "dropbacks": 868.0
-          },
-          {
-            "id": "00-0035251",
-            "name": "Will Grier",
-            "epa": -0.074538,
-            "dropbacks": 58.0
-          }
-        ]
-      },
-      "HOU": {
-        "homeLon": -95.4107,
-        "usualQb": {
-          "id": "00-0039163",
-          "name": "C.J. Stroud",
-          "epa": 0.043846,
-          "dropbacks": 2226.0
-        },
-        "plannedQb": {
-          "id": "00-0039163",
-          "name": "C.J. Stroud",
-          "epa": 0.043846,
-          "dropbacks": 2226.0
-        },
-        "replacements": [
-          {
-            "id": "00-0036898",
-            "name": "Davis Mills",
-            "epa": -0.086607,
-            "dropbacks": 1187.0
-          },
-          {
-            "id": "00-0031064",
-            "name": "Tom Savage",
-            "epa": -0.088931,
-            "dropbacks": 341.0
-          },
-          {
-            "id": "00-0029677",
-            "name": "Brandon Weeden",
-            "epa": 0.022992,
-            "dropbacks": 191.0
-          }
-        ]
-      },
-      "NYJ": {
-        "homeLon": -74.0745,
-        "usualQb": {
-          "id": "00-0030565",
-          "name": "Geno Smith",
-          "epa": -0.001504,
-          "dropbacks": 3303.0
-        },
-        "plannedQb": {
-          "id": "00-0030565",
-          "name": "Geno Smith",
-          "epa": -0.001504,
-          "dropbacks": 3303.0
-        },
-        "replacements": [
-          {
-            "id": "00-0032156",
-            "name": "Trevor Siemian",
-            "epa": -0.077379,
-            "dropbacks": 1300.0
-          },
-          {
-            "id": "00-0031568",
-            "name": "Bryce Petty",
-            "epa": -0.117084,
-            "dropbacks": 267.0
-          },
-          {
-            "id": "00-0040398",
-            "name": "Brady Cook",
-            "epa": -0.13598,
-            "dropbacks": 173.0
-          }
-        ]
-      },
-      "BAL": {
-        "homeLon": -76.6227,
-        "usualQb": {
-          "id": "00-0033119",
-          "name": "Jacoby Brissett",
-          "epa": -0.032649,
-          "dropbacks": 2872.0
-        },
-        "plannedQb": {
-          "id": "00-0033119",
-          "name": "Jacoby Brissett",
-          "epa": -0.032649,
-          "dropbacks": 2872.0
-        },
-        "replacements": [
-          {
-            "id": "00-0034796",
-            "name": "Lamar Jackson",
-            "epa": 0.100634,
-            "dropbacks": 3481.0
-          },
-          {
-            "id": "00-0035993",
-            "name": "Tyler Huntley",
-            "epa": -0.060435,
-            "dropbacks": 758.0
-          },
-          {
-            "id": "00-0029665",
-            "name": "Robert Griffin",
-            "epa": -0.107418,
-            "dropbacks": 482.0
-          }
-        ]
-      },
-      "DEN": {
-        "homeLon": -105.0201,
-        "usualQb": {
-          "id": "00-0039732",
-          "name": "Bo Nix",
-          "epa": 0.04081,
-          "dropbacks": 1708.0
-        },
-        "plannedQb": {
-          "id": "00-0039732",
-          "name": "Bo Nix",
-          "epa": 0.04081,
-          "dropbacks": 1708.0
-        },
-        "replacements": [
-          {
-            "id": "00-0010346",
-            "name": "Peyton Manning",
-            "epa": 0.0448,
-            "dropbacks": 1110.0
-          },
-          {
-            "id": "00-0035264",
-            "name": "Jarrett Stidham",
-            "epa": -0.07,
-            "dropbacks": 252.0
-          },
-          {
-            "id": "00-0033108",
-            "name": "Paxton Lynch",
-            "epa": -0.040285,
-            "dropbacks": 145.0
-          }
-        ]
-      },
-      "LAR": {
-        "homeLon": -118.339,
-        "usualQb": {
-          "id": "00-0026498",
-          "name": "Matthew Stafford",
-          "epa": 0.085521,
-          "dropbacks": 7576.0
-        },
-        "plannedQb": {
-          "id": "00-0026498",
-          "name": "Matthew Stafford",
-          "epa": 0.085521,
-          "dropbacks": 7576.0
-        },
-        "replacements": [
-          {
-            "id": "00-0031407",
-            "name": "B.Bortles",
-            "epa": -0.042945,
-            "dropbacks": 2929.0
-          },
-          {
-            "id": "00-0031345",
-            "name": "Jimmy Garoppolo",
-            "epa": 0.106601,
-            "dropbacks": 2216.0
-          },
-          {
-            "id": "00-0034899",
-            "name": "John Wolford",
-            "epa": -0.061579,
-            "dropbacks": 121.0
-          }
-        ]
-      },
-      "SEA": {
-        "homeLon": -122.3316,
-        "usualQb": {
-          "id": "00-0034869",
-          "name": "Sam Darnold",
-          "epa": -0.026876,
-          "dropbacks": 3477.0
-        },
-        "plannedQb": {
-          "id": "00-0034869",
-          "name": "Sam Darnold",
-          "epa": -0.026876,
-          "dropbacks": 3477.0
-        },
-        "replacements": [
-          {
-            "id": "00-0035704",
-            "name": "Drew Lock",
-            "epa": -0.030666,
-            "dropbacks": 1121.0
-          },
-          {
-            "id": "00-0032462",
-            "name": "T.Boykin",
-            "epa": 0.041483,
-            "dropbacks": 19.0
-          }
-        ]
-      },
-      "WAS": {
-        "homeLon": -76.8645,
-        "usualQb": {
-          "id": "00-0039910",
-          "name": "Jayden Daniels",
-          "epa": 0.046084,
-          "dropbacks": 1154.0
-        },
-        "plannedQb": {
-          "id": "00-0039910",
-          "name": "Jayden Daniels",
-          "epa": 0.046084,
-          "dropbacks": 1154.0
-        },
-        "replacements": [
-          {
-            "id": "00-0023436",
-            "name": "Alex Smith",
-            "epa": 0.042879,
-            "dropbacks": 2858.0
-          },
-          {
-            "id": "00-0032268",
-            "name": "Marcus Mariota",
-            "epa": 0.014373,
-            "dropbacks": 2753.0
-          },
-          {
-            "id": "00-0023682",
-            "name": "Ryan Fitzpatrick",
-            "epa": 0.04723,
-            "dropbacks": 2600.0
-          }
-        ]
-      },
-      "ATL": {
-        "homeLon": -84.4008,
-        "usualQb": {
-          "id": "00-0039917",
-          "name": "Michael Penix Jr.",
-          "epa": -0.016066,
-          "dropbacks": 681.0
-        },
-        "plannedQb": {
-          "id": "00-0039917",
-          "name": "Michael Penix Jr.",
-          "epa": -0.016066,
-          "dropbacks": 681.0
-        },
-        "replacements": [
-          {
-            "id": "00-0027973",
-            "name": "A.Dalton",
-            "epa": 0.0118,
-            "dropbacks": 4359.0
-          },
-          {
-            "id": "00-0036212",
-            "name": "Tua Tagovailoa",
-            "epa": 0.085404,
-            "dropbacks": 2609.0
-          },
-          {
-            "id": "00-0033662",
-            "name": "Cooper Rush",
-            "epa": -0.091733,
-            "dropbacks": 664.0
-          }
-        ]
-      },
-      "NO": {
-        "homeLon": -90.0812,
-        "usualQb": {
-          "id": "00-0039376",
-          "name": "Spencer Rattler",
-          "epa": -0.121663,
-          "dropbacks": 551.0
-        },
-        "plannedQb": {
-          "id": "00-0039376",
-          "name": "Spencer Rattler",
-          "epa": -0.121663,
-          "dropbacks": 551.0
-        },
-        "replacements": [
-          {
-            "id": "00-0031280",
-            "name": "Derek Carr",
-            "epa": 0.035384,
-            "dropbacks": 6143.0
-          },
-          {
-            "id": "00-0020531",
-            "name": "Drew Brees",
-            "epa": 0.146551,
-            "dropbacks": 4149.0
-          },
-          {
-            "id": "00-0040743",
-            "name": "Tyler Shough",
-            "epa": -0.0079,
-            "dropbacks": 810.0
-          }
-        ]
-      },
-      "CLE": {
-        "homeLon": -81.6995,
-        "usualQb": {
-          "id": "00-0040668",
-          "name": "Shedeur Sanders",
-          "epa": -0.090748,
-          "dropbacks": 298.0
-        },
-        "plannedQb": {
-          "id": "00-0040668",
-          "name": "Shedeur Sanders",
-          "epa": -0.090748,
-          "dropbacks": 298.0
-        },
-        "replacements": [
-          {
-            "id": "00-0033537",
-            "name": "Deshaun Watson",
-            "epa": 0.036808,
-            "dropbacks": 3050.0
-          },
-          {
-            "id": "00-0032436",
-            "name": "Jeff Driskel",
-            "epa": -0.065291,
-            "dropbacks": 437.0
-          },
-          {
-            "id": "00-0028957",
-            "name": "Austin Davis",
-            "epa": -0.086512,
-            "dropbacks": 416.0
-          }
-        ]
-      },
-      "KC": {
-        "homeLon": -94.4839,
-        "usualQb": {
-          "id": "00-0033873",
-          "name": "Patrick Mahomes",
-          "epa": 0.165011,
-          "dropbacks": 6125.0
-        },
-        "plannedQb": {
-          "id": "00-0033873",
-          "name": "Patrick Mahomes",
-          "epa": 0.165011,
-          "dropbacks": 6125.0
-        },
-        "replacements": [
-          {
-            "id": "00-0036945",
-            "name": "J.Fields",
-            "epa": -0.104944,
-            "dropbacks": 1509.0
-          },
-          {
-            "id": "00-0027948",
-            "name": "Blaine Gabbert",
-            "epa": -0.120882,
-            "dropbacks": 858.0
-          },
-          {
-            "id": "00-0025708",
-            "name": "Matt Moore",
-            "epa": 0.026469,
-            "dropbacks": 370.0
-          }
-        ]
-      },
-      "BUF": {
-        "homeLon": -78.787,
-        "usualQb": {
-          "id": "00-0034857",
-          "name": "Josh Allen",
-          "epa": 0.102151,
-          "dropbacks": 5278.0
-        },
-        "plannedQb": {
-          "id": "00-0034857",
-          "name": "Josh Allen",
-          "epa": 0.102151,
-          "dropbacks": 5278.0
-        },
-        "replacements": [
-          {
-            "id": "00-0033869",
-            "name": "Mitchell Trubisky",
-            "epa": 0.002934,
-            "dropbacks": 2141.0
-          },
-          {
-            "id": "00-0023541",
-            "name": "Kyle Orton",
-            "epa": 0.010683,
-            "dropbacks": 479.0
-          },
-          {
-            "id": "00-0034401",
-            "name": "M.White",
-            "epa": -0.04538,
-            "dropbacks": 338.0
-          }
-        ]
-      },
-      "PIT": {
-        "homeLon": -80.0158,
-        "usualQb": {
-          "id": "00-0034771",
-          "name": "Mason Rudolph",
-          "epa": -0.016241,
-          "dropbacks": 861.0
-        },
-        "plannedQb": {
-          "id": "00-0034771",
-          "name": "Mason Rudolph",
-          "epa": -0.016241,
-          "dropbacks": 861.0
-        },
-        "replacements": [
-          {
-            "id": "00-0023459",
-            "name": "Aaron Rodgers",
-            "epa": 0.091906,
-            "dropbacks": 7080.0
-          },
-          {
-            "id": "00-0022924",
-            "name": "Ben Roethlisberger",
-            "epa": 0.09715,
-            "dropbacks": 4683.0
-          },
-          {
-            "id": "00-0020245",
-            "name": "Michael Vick",
-            "epa": -0.147095,
-            "dropbacks": 214.0
           }
         ]
       }
@@ -6986,7 +8088,7 @@
         "team": "MIN",
         "name": "Brian O'Neill",
         "position": "T",
-        "points": 1.584
+        "points": 1.592
       },
       {
         "team": "MIN",
@@ -7004,7 +8106,7 @@
         "team": "MIN",
         "name": "Justin Jefferson",
         "position": "WR",
-        "points": 0.91
+        "points": 0.911
       },
       {
         "team": "MIN",
@@ -7022,13 +8124,13 @@
         "team": "MIN",
         "name": "Will Fries",
         "position": "G",
-        "points": 0.891
+        "points": 0.895
       },
       {
         "team": "MIN",
         "name": "Jordan Addison",
         "position": "WR",
-        "points": 0.854
+        "points": 0.839
       },
       {
         "team": "MIN",
@@ -7040,13 +8142,13 @@
         "team": "MIN",
         "name": "Byron Murphy",
         "position": "CB",
-        "points": 0.778
+        "points": 0.796
       },
       {
         "team": "MIN",
         "name": "Jalen Redmond",
         "position": "DL",
-        "points": 0.748
+        "points": 0.759
       },
       {
         "team": "MIN",
@@ -7062,39 +8164,33 @@
       },
       {
         "team": "MIN",
-        "name": "Blake Cashman",
-        "position": "LB",
-        "points": 0.661
+        "name": "James Pierre",
+        "position": "CB",
+        "points": 0.663
       },
       {
         "team": "MIN",
         "name": "Eric Wilson",
         "position": "LB",
-        "points": 0.652
+        "points": 0.658
       },
       {
         "team": "MIN",
-        "name": "Cody White",
-        "position": "WR",
-        "points": 0.63
+        "name": "Blake Cashman",
+        "position": "LB",
+        "points": 0.639
       },
       {
         "team": "MIN",
-        "name": "James Pierre",
-        "position": "CB",
-        "points": 0.603
+        "name": "Levi Drake Rodriguez",
+        "position": "DL",
+        "points": 0.581
       },
       {
         "team": "MIN",
         "name": "Josh Metellus",
         "position": "S",
         "points": 0.578
-      },
-      {
-        "team": "MIN",
-        "name": "Levi Drake Rodriguez",
-        "position": "DL",
-        "points": 0.555
       },
       {
         "team": "MIN",
@@ -7106,19 +8202,25 @@
         "team": "MIN",
         "name": "Dallas Turner",
         "position": "LB",
-        "points": 0.542
+        "points": 0.543
       },
       {
         "team": "MIN",
         "name": "Tyrion Ingram-Dawkins",
         "position": "DL",
-        "points": 0.532
+        "points": 0.539
+      },
+      {
+        "team": "MIN",
+        "name": "Cody White",
+        "position": "WR",
+        "points": 0.53
       },
       {
         "team": "MIN",
         "name": "T.J. Hockenson",
         "position": "TE",
-        "points": 0.513
+        "points": 0.511
       },
       {
         "team": "MIN",
@@ -7134,21 +8236,21 @@
       },
       {
         "team": "MIN",
+        "name": "Harrison Smith",
+        "position": "S",
+        "points": 0.388
+      },
+      {
+        "team": "MIN",
         "name": "Tai Felton",
         "position": "WR",
-        "points": 0.426
+        "points": 0.367
       },
       {
         "team": "MIN",
         "name": "Ben Yurosek",
         "position": "TE",
-        "points": 0.364
-      },
-      {
-        "team": "MIN",
-        "name": "Harrison Smith",
-        "position": "S",
-        "points": 0.364
+        "points": 0.366
       },
       {
         "team": "MIN",
@@ -7158,33 +8260,33 @@
       },
       {
         "team": "MIN",
-        "name": "Jordan Mason",
-        "position": "RB",
-        "points": 0.332
-      },
-      {
-        "team": "MIN",
-        "name": "Aaron Jones",
-        "position": "RB",
-        "points": 0.308
-      },
-      {
-        "team": "MIN",
         "name": "Ivan Pace",
         "position": "LB",
-        "points": 0.295
+        "points": 0.34
+      },
+      {
+        "team": "MIN",
+        "name": "Jihad Ward",
+        "position": "LB",
+        "points": 0.335
+      },
+      {
+        "team": "MIN",
+        "name": "Jordan Mason",
+        "position": "RB",
+        "points": 0.326
       },
       {
         "team": "MIN",
         "name": "Kyle Van Noy",
         "position": "LB",
-        "points": 0.293
+        "points": 0.319
       },
       {
         "team": "MIN",
-        "name": "Gavin Bartholomew",
-        "position": "TE",
-        "points": 0.244
+        "name": "Aaron Jones",
+        "position": "RB",
+        "points": 0.276
       },
       {
         "team": "MIN",
@@ -7196,13 +8298,13 @@
         "team": "MIN",
         "name": "Elijah Williams",
         "position": "DL",
-        "points": 0.221
+        "points": 0.215
       },
       {
         "team": "MIN",
         "name": "Domonique Orange",
         "position": "DL",
-        "points": 0.217
+        "points": 0.211
       },
       {
         "team": "MIN",
@@ -7214,13 +8316,13 @@
         "team": "NE",
         "name": "Will Campbell",
         "position": "T",
-        "points": 1.396
+        "points": 1.522
       },
       {
         "team": "NE",
         "name": "Morgan Moses",
         "position": "T",
-        "points": 1.322
+        "points": 1.316
       },
       {
         "team": "NE",
@@ -7238,13 +8340,13 @@
         "team": "NE",
         "name": "Matt Pryor",
         "position": "OL",
-        "points": 0.916
+        "points": 0.936
       },
       {
         "team": "NE",
         "name": "Christian Gonzalez",
         "position": "CB",
-        "points": 0.846
+        "points": 0.864
       },
       {
         "team": "NE",
@@ -7256,31 +8358,37 @@
         "team": "NE",
         "name": "Carlton Davis",
         "position": "CB",
-        "points": 0.799
+        "points": 0.809
       },
       {
         "team": "NE",
         "name": "Marcus Jones",
         "position": "CB",
-        "points": 0.768
+        "points": 0.732
       },
       {
         "team": "NE",
         "name": "Ben Brown",
         "position": "C",
-        "points": 0.747
+        "points": 0.731
       },
       {
         "team": "NE",
         "name": "Mack Hollins",
         "position": "WR",
-        "points": 0.705
+        "points": 0.73
       },
       {
         "team": "NE",
         "name": "Christian Elliss",
         "position": "LB",
-        "points": 0.657
+        "points": 0.669
+      },
+      {
+        "team": "NE",
+        "name": "Robert Spillane",
+        "position": "LB",
+        "points": 0.655
       },
       {
         "team": "NE",
@@ -7290,27 +8398,21 @@
       },
       {
         "team": "NE",
-        "name": "Robert Spillane",
-        "position": "LB",
-        "points": 0.64
-      },
-      {
-        "team": "NE",
         "name": "Walter Rouse",
         "position": "OL",
         "points": 0.616
       },
       {
         "team": "NE",
-        "name": "DeMario Douglas",
-        "position": "WR",
-        "points": 0.603
+        "name": "Milton Williams",
+        "position": "DT",
+        "points": 0.596
       },
       {
         "team": "NE",
-        "name": "Milton Williams",
-        "position": "DT",
-        "points": 0.595
+        "name": "DeMario Douglas",
+        "position": "WR",
+        "points": 0.594
       },
       {
         "team": "NE",
@@ -7322,19 +8424,19 @@
         "team": "NE",
         "name": "Kevin Byard",
         "position": "S",
-        "points": 0.559
+        "points": 0.572
       },
       {
         "team": "NE",
         "name": "Craig Woodson",
         "position": "S",
-        "points": 0.558
+        "points": 0.571
       },
       {
         "team": "NE",
         "name": "Romeo Doubs",
         "position": "WR",
-        "points": 0.533
+        "points": 0.559
       },
       {
         "team": "NE",
@@ -7344,69 +8446,63 @@
       },
       {
         "team": "NE",
-        "name": "Efton Chism III",
-        "position": "WR",
-        "points": 0.525
+        "name": "Elijah Ponder",
+        "position": "LB",
+        "points": 0.521
       },
       {
         "team": "NE",
         "name": "Eli Raridon",
         "position": "TE",
-        "points": 0.502
-      },
-      {
-        "team": "NE",
-        "name": "Elijah Ponder",
-        "position": "LB",
-        "points": 0.5
-      },
-      {
-        "team": "NE",
-        "name": "Caleb Lomu",
-        "position": "T",
-        "points": 0.49
+        "points": 0.498
       },
       {
         "team": "NE",
         "name": "Rhamondre Stevenson",
         "position": "RB",
-        "points": 0.472
-      },
-      {
-        "team": "NE",
-        "name": "Charles Woods",
-        "position": "CB",
-        "points": 0.468
+        "points": 0.477
       },
       {
         "team": "NE",
         "name": "Hunter Henry",
         "position": "TE",
-        "points": 0.463
+        "points": 0.475
+      },
+      {
+        "team": "NE",
+        "name": "Efton Chism III",
+        "position": "WR",
+        "points": 0.466
       },
       {
         "team": "NE",
         "name": "Dre'Mont Jones",
         "position": "LB",
-        "points": 0.428
+        "points": 0.435
       },
       {
         "team": "NE",
         "name": "Cory Durden",
         "position": "DT",
-        "points": 0.411
+        "points": 0.433
+      },
+      {
+        "team": "NE",
+        "name": "Charles Woods",
+        "position": "CB",
+        "points": 0.408
+      },
+      {
+        "team": "NE",
+        "name": "Caleb Lomu",
+        "position": "T",
+        "points": 0.38
       },
       {
         "team": "NE",
         "name": "Gabe Jacas",
         "position": "LB",
-        "points": 0.392
-      },
-      {
-        "team": "NE",
-        "name": "Christian Barmore",
-        "position": "DT",
-        "points": 0.383
+        "points": 0.379
       },
       {
         "team": "NE",
@@ -7416,9 +8512,15 @@
       },
       {
         "team": "NE",
+        "name": "Christian Barmore",
+        "position": "DT",
+        "points": 0.365
+      },
+      {
+        "team": "NE",
         "name": "DaQuan Jones",
         "position": "DT",
-        "points": 0.298
+        "points": 0.302
       },
       {
         "team": "NE",
@@ -7440,21 +8542,21 @@
       },
       {
         "team": "NE",
-        "name": "Joshua Farmer",
-        "position": "DT",
-        "points": 0.241
-      },
-      {
-        "team": "NE",
         "name": "Leonard Taylor",
         "position": "DL",
-        "points": 0.234
+        "points": 0.246
       },
       {
         "team": "NE",
         "name": "TreVeyon Henderson",
         "position": "RB",
         "points": 0.213
+      },
+      {
+        "team": "NE",
+        "name": "Joshua Farmer",
+        "position": "DT",
+        "points": 0.21
       },
       {
         "team": "NO",
@@ -9967,18 +11069,6 @@
     ],
     "forecasts": [
       {
-        "home": "NE",
-        "away": "MIN",
-        "stadium": "Gillette Stadium",
-        "openRoof": true,
-        "windMph": 2.0,
-        "tempF": 39.0,
-        "precipMm": 0.0,
-        "source": "nws",
-        "at": "2026-12-11T01:15:00+00:00",
-        "longitude": -71.2643
-      },
-      {
         "home": "BAL",
         "away": "TB",
         "stadium": "M&T Bank Stadium",
@@ -9995,9 +11085,9 @@
         "away": "NO",
         "stadium": "Bank of America Stadium",
         "openRoof": true,
-        "windMph": 5.0,
+        "windMph": 3.0,
         "tempF": 57.0,
-        "precipMm": 0.4,
+        "precipMm": 0.0,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
         "longitude": -80.8528
@@ -10009,7 +11099,7 @@
         "openRoof": true,
         "windMph": 13.0,
         "tempF": 50.0,
-        "precipMm": 1.5,
+        "precipMm": 4.0,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
         "longitude": -81.6995
@@ -10019,9 +11109,9 @@
         "away": "TEN",
         "stadium": "Ford Field",
         "openRoof": false,
-        "windMph": 9.0,
-        "tempF": 47.0,
-        "precipMm": 1.5,
+        "windMph": 8.0,
+        "tempF": 48.0,
+        "precipMm": 0.4,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
         "longitude": -83.0456
@@ -10031,8 +11121,8 @@
         "away": "CHI",
         "stadium": "Hard Rock Stadium",
         "openRoof": true,
-        "windMph": 16.0,
-        "tempF": 79.0,
+        "windMph": 20.0,
+        "tempF": 80.0,
         "precipMm": 0.4,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
@@ -10043,8 +11133,8 @@
         "away": "DEN",
         "stadium": "MetLife Stadium",
         "openRoof": true,
-        "windMph": 7.0,
-        "tempF": 53.0,
+        "windMph": 8.0,
+        "tempF": 54.0,
         "precipMm": 0.0,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
@@ -10055,7 +11145,7 @@
         "away": "IND",
         "stadium": "Lincoln Financial Field",
         "openRoof": true,
-        "windMph": 5.0,
+        "windMph": 10.0,
         "tempF": 55.0,
         "precipMm": 0.0,
         "source": "nws",
@@ -10068,7 +11158,7 @@
         "stadium": "Northwest Stadium",
         "openRoof": true,
         "windMph": 9.0,
-        "tempF": 56.0,
+        "tempF": 55.0,
         "precipMm": 0.0,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
@@ -10079,8 +11169,8 @@
         "away": "LAC",
         "stadium": "Allegiant Stadium",
         "openRoof": false,
-        "windMph": 3.0,
-        "tempF": 54.0,
+        "windMph": 6.0,
+        "tempF": 52.0,
         "precipMm": 0.0,
         "source": "nws",
         "at": "2026-12-13T21:05:00+00:00",
@@ -10091,8 +11181,8 @@
         "away": "KC",
         "stadium": "Paycor Stadium",
         "openRoof": true,
-        "windMph": 8.0,
-        "tempF": 50.0,
+        "windMph": 7.0,
+        "tempF": 49.0,
         "precipMm": 4.0,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
@@ -10103,9 +11193,9 @@
         "away": "NYG",
         "stadium": "Lumen Field",
         "openRoof": true,
-        "windMph": 6.0,
-        "tempF": 48.0,
-        "precipMm": 0.4,
+        "windMph": 5.0,
+        "tempF": 47.0,
+        "precipMm": 1.5,
         "source": "nws",
         "at": "2026-12-13T21:25:00+00:00",
         "longitude": -122.3316
@@ -10115,8 +11205,8 @@
         "away": "LAR",
         "stadium": "Levi's Stadium",
         "openRoof": true,
-        "windMph": 5.0,
-        "tempF": 59.0,
+        "windMph": 6.0,
+        "tempF": 57.0,
         "precipMm": 0.0,
         "source": "nws",
         "at": "2026-12-13T21:25:00+00:00",
@@ -10127,8 +11217,8 @@
         "away": "BUF",
         "stadium": "Lambeau Field",
         "openRoof": true,
-        "windMph": 5.0,
-        "tempF": 33.0,
+        "windMph": 3.0,
+        "tempF": 29.0,
         "precipMm": 0.0,
         "source": "nws",
         "at": "2026-12-14T01:20:00+00:00",
@@ -10139,9 +11229,9 @@
         "away": "PIT",
         "stadium": "EverBank Stadium",
         "openRoof": true,
-        "windMph": 8.0,
-        "tempF": 69.0,
-        "precipMm": 1.5,
+        "windMph": 10.0,
+        "tempF": 67.0,
+        "precipMm": 4.0,
         "source": "nws",
         "at": "2026-12-15T01:15:00+00:00",
         "longitude": -81.6373
@@ -10151,9 +11241,9 @@
         "away": "BUF",
         "stadium": "GEHA Field at Arrowhead Stadium",
         "openRoof": true,
-        "windMph": 7.0,
-        "tempF": 41.0,
-        "precipMm": 0.4,
+        "windMph": 5.0,
+        "tempF": 42.0,
+        "precipMm": 0.0,
         "source": "nws",
         "at": "2026-12-13T18:00:00+00:00",
         "longitude": -94.4839
@@ -10176,70 +11266,16 @@
       "rule": "Injury, rest, and weather are computed for every game. A missing input is marked unavailable and the shown uncertainty band is wider. The served chance uses a weight only when the feature registry marks that input promoted. Otherwise the weight is zero.",
       "games": [
         {
-          "gameId": "2026_14_MIN_NE",
-          "home": "NE",
-          "away": "MIN",
-          "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
-          },
-          "rest": {
-            "status": "available",
-            "missing": [],
-            "home": {
-              "status": "available",
-              "days": 4.0,
-              "shortWeek": true,
-              "bye": false
-            },
-            "away": {
-              "status": "available",
-              "days": 4.0,
-              "shortWeek": true,
-              "bye": false
-            },
-            "travelZones": 1.4662266666666663,
-            "travelStatus": "available"
-          },
-          "weather": {
-            "status": "available",
-            "missing": [],
-            "windMph": 2.0,
-            "tempF": 39.0,
-            "precipMm": 0.0,
-            "source": "nws",
-            "note": null
-          },
-          "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
-          },
-          "comparison": "A comparison, not a pick."
-        },
-        {
           "gameId": "2026_14_TB_BAL",
           "home": "BAL",
           "away": "TB",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10269,13 +11305,10 @@
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10284,14 +11317,12 @@
           "home": "CAR",
           "away": "NO",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10314,20 +11345,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 5.0,
+            "windMph": 3.0,
             "tempF": 57.0,
-            "precipMm": 0.4,
+            "precipMm": 0.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10336,14 +11364,12 @@
           "home": "CLE",
           "away": "ATL",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10368,18 +11394,15 @@
             "missing": [],
             "windMph": 13.0,
             "tempF": 50.0,
-            "precipMm": 1.5,
+            "precipMm": 4.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10388,14 +11411,12 @@
           "home": "DET",
           "away": "TEN",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10425,13 +11446,10 @@
             "note": "Dome or closed roof. Weather is neutral."
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10440,14 +11458,12 @@
           "home": "MIA",
           "away": "CHI",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10470,20 +11486,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 16.0,
-            "tempF": 79.0,
+            "windMph": 20.0,
+            "tempF": 80.0,
             "precipMm": 0.4,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10492,14 +11505,12 @@
           "home": "NYJ",
           "away": "DEN",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10522,20 +11533,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 7.0,
-            "tempF": 53.0,
+            "windMph": 8.0,
+            "tempF": 54.0,
             "precipMm": 0.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10544,14 +11552,12 @@
           "home": "PHI",
           "away": "IND",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10574,20 +11580,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 5.0,
+            "windMph": 10.0,
             "tempF": 55.0,
             "precipMm": 0.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10596,14 +11599,12 @@
           "home": "WAS",
           "away": "HOU",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10627,19 +11628,16 @@
             "status": "available",
             "missing": [],
             "windMph": 9.0,
-            "tempF": 56.0,
+            "tempF": 55.0,
             "precipMm": 0.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10648,14 +11646,12 @@
           "home": "LV",
           "away": "LAC",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10685,13 +11681,10 @@
             "note": "Dome or closed roof. Weather is neutral."
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10700,14 +11693,12 @@
           "home": "CIN",
           "away": "KC",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10730,20 +11721,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 8.0,
-            "tempF": 50.0,
+            "windMph": 7.0,
+            "tempF": 49.0,
             "precipMm": 4.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10752,14 +11740,12 @@
           "home": "SEA",
           "away": "NYG",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10782,20 +11768,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 6.0,
-            "tempF": 48.0,
-            "precipMm": 0.4,
+            "windMph": 5.0,
+            "tempF": 47.0,
+            "precipMm": 1.5,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10804,14 +11787,12 @@
           "home": "SF",
           "away": "LAR",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10834,20 +11815,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 5.0,
-            "tempF": 59.0,
+            "windMph": 6.0,
+            "tempF": 57.0,
             "precipMm": 0.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10856,14 +11834,12 @@
           "home": "GB",
           "away": "BUF",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10886,20 +11862,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 5.0,
-            "tempF": 33.0,
+            "windMph": 3.0,
+            "tempF": 29.0,
             "precipMm": 0.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         },
@@ -10908,14 +11881,12 @@
           "home": "JAX",
           "away": "PIT",
           "injury": {
-            "status": "unavailable",
-            "missing": [
-              "injuryReport"
-            ],
-            "homePoints": null,
-            "awayPoints": null,
-            "homeQbOut": null,
-            "awayQbOut": null
+            "status": "available",
+            "missing": [],
+            "homePoints": 0.0,
+            "awayPoints": 0.0,
+            "homeQbOut": 0,
+            "awayQbOut": 0
           },
           "rest": {
             "status": "available",
@@ -10938,20 +11909,17 @@
           "weather": {
             "status": "available",
             "missing": [],
-            "windMph": 8.0,
-            "tempF": 69.0,
-            "precipMm": 1.5,
+            "windMph": 10.0,
+            "tempF": 67.0,
+            "precipMm": 4.0,
             "source": "nws",
             "note": null
           },
           "uncertainty": {
-            "flag": true,
-            "sigma": 14.95,
-            "missing": [
-              "injury"
-            ],
-            "servedChanceChanged": false,
-            "note": "A required input is unavailable. The uncertainty band is wider. The served chance is not changed."
+            "flag": false,
+            "sigma": 13.0,
+            "missing": [],
+            "servedChanceChanged": false
           },
           "comparison": "A comparison, not a pick."
         }
