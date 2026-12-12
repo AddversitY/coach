@@ -66,8 +66,8 @@ from nfl_model_v2 import (
     v2_plain,
     walk_forward_v2,
 )
-from gate_math import TEST_SEASONS, beats_main_each_season, season_scores_json
-from paired_scores import gate_blocks, paired_report, report_json
+from gate_math import TEST_SEASONS, season_scores_json
+from paired_scores import PREGAME_INPUTS_CHECKED, paired_report, release_evidence, report_json
 from weather import historical_weather
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -714,18 +714,8 @@ def version_two(schedule, games, v1) -> dict:
         )
     v1_seasons = season_scores_json(v1.season_scores)
     v2_seasons = season_scores_json(result.season_scores)
-    adopted = adopt_v2(
-        v1_brier=v1.brier,
-        v1_log_loss=v1.log_loss,
-        v2_brier=result.brier,
-        v2_log_loss=result.log_loss,
-        games=result.brier_count,
-        v1_seasons=v1_seasons,
-        v2_seasons=v2_seasons,
-        incumbent_v2=published_v2_adopted(),
-    )
-    paired = paired_report(v1.game_predictions, result.game_predictions)
-    print_paired(paired)
+    adopted, paired, release = choose_version(v1, result, incumbent_v2=published_v2_adopted())
+    print_paired(paired, release)
     helped = differs_helped(result.flagged)
     edge = has_betting_edge(result.primary)
     future = [
@@ -855,7 +845,9 @@ def version_two(schedule, games, v1) -> dict:
             "hasEdge": edge,
             "plainEnglish": summary,
         },
-        "walkForward": walk_forward_block(result, v1_seasons, v2_seasons, paired=paired),
+        "walkForward": walk_forward_block(
+            result, v1_seasons, v2_seasons, paired=paired, release=release
+        ),
         "teams": teams,
         "players": players,
         "forecasts": forecasts,
@@ -895,22 +887,58 @@ def published_v2_adopted(path: Path = OUTPUT) -> bool:
     return bool(((document or {}).get("v2") or {}).get("adopted") is True)
 
 
-def print_paired(report: dict) -> None:
+def choose_version(
+    v1, v2, incumbent_v2: bool, pregame_checked: bool = PREGAME_INPUTS_CHECKED
+) -> tuple[bool, dict, dict]:
+    """(adopted, paired report, release evidence) for the game cards.
+
+    The version on the cards changes only when the season scores ask for a
+    switch and the paired release evidence passes too: the challenger beats
+    the incumbent in each test season, on identical decided games, for both
+    the spread and the total. Anything missing, failing or unchecked keeps
+    the incumbent.
+    """
+    aggregate = adopt_v2(
+        v1_brier=v1.brier,
+        v1_log_loss=v1.log_loss,
+        v2_brier=v2.brier,
+        v2_log_loss=v2.log_loss,
+        games=v2.brier_count,
+        v1_seasons=season_scores_json(v1.season_scores),
+        v2_seasons=season_scores_json(v2.season_scores),
+        incumbent_v2=incumbent_v2,
+    )
+    paired = paired_report(v1.game_predictions, v2.game_predictions)
+    release = release_evidence(paired, incumbent_v2, pregame_checked)
+    switch = aggregate != incumbent_v2 and release["passes"] is True
+    adopted = (not incumbent_v2) if switch else bool(incumbent_v2)
+    release = {**release, "seasonScoresAskForSwitch": aggregate != incumbent_v2, "switched": switch}
+    return adopted, paired, release
+
+
+def print_paired(report: dict, release: dict | None = None) -> None:
     """Game-by-game v1 against v2 in the log. A comparison, not a pick."""
+    print(report.get("label", "Retrospective comparison, not release evidence."))
     for market, block in report["markets"].items():
         for season, scores in block["seasons"].items():
+            counts = (
+                f"pushes {scores['pushes']} unmatched {scores['unmatched']} "
+                f"excluded {scores['excluded']}"
+            )
             if scores.get("status") != "scored":
-                print(f"Paired {market} {season}: unavailable, pushes {scores['pushes']}")
+                print(
+                    f"Paired {market} {season}: unavailable (brier, logLoss), "
+                    f"n 0 {counts}"
+                )
                 continue
             se = scores["standardError"]
             print(
-                f"Paired {market} {season}: n {scores['n']} pushes {scores['pushes']} "
+                f"Paired {market} {season}: n {scores['n']} {counts} "
                 f"brier v1 {scores['main']['brier']:.6f} v2 {scores['candidate']['brier']:.6f} "
                 f"diff {scores['difference']['brier']:+.6f} se {_se_text(se['brier'])} "
                 f"logLoss v1 {scores['main']['logLoss']:.6f} v2 {scores['candidate']['logLoss']:.6f} "
                 f"diff {scores['difference']['logLoss']:+.6f} se {_se_text(se['logLoss'])}"
             )
-    candidate, main = gate_blocks(report, "spread")
     print(
         "Paired unmatched",
         len(report["unmatched"]),
@@ -918,9 +946,16 @@ def print_paired(report: dict) -> None:
         len(report["excluded"]),
         "pushes",
         report["pushes"],
-        "v2 beats v1 on paired spread games in each test season",
-        beats_main_each_season(candidate, main),
     )
+    if release is not None:
+        markets = ", ".join(
+            f"{market} {info['status']}" for market, info in (release.get("markets") or {}).items()
+        )
+        print(
+            f"Release evidence: {release['status']} ({release['challenger']} against "
+            f"{release['incumbent']}{'; ' + markets if markets else ''}). {release['reason']} "
+            f"Switched: {release.get('switched', False)}"
+        )
 
 
 def _se_text(value) -> str:
@@ -928,7 +963,12 @@ def _se_text(value) -> str:
 
 
 def walk_forward_block(
-    result, v1_seasons: dict, v2_seasons: dict, keep_seasons: int = 2, paired: dict | None = None
+    result,
+    v1_seasons: dict,
+    v2_seasons: dict,
+    keep_seasons: int = 2,
+    paired: dict | None = None,
+    release: dict | None = None,
 ) -> dict:
     """The weights each recent week was graded with, for the accuracy scorecard.
 
@@ -968,12 +1008,17 @@ def walk_forward_block(
         "adoptionRule": (
             "A switch between version 1 and version 2 on the game cards needs the new one's "
             "Brier score and log loss to be strictly lower than the current one's in each of "
-            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count."
+            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count. "
+            "The switch also needs the same win on identical decided games, paired game by game, "
+            "for both the spread and the total, with inputs checked as known before kickoff. "
+            "Missing evidence keeps the current version."
         ),
     }
     if paired is not None:
-        # Differences are v2 minus v1 on the same games.
+        # Differences are v2 minus v1 on the same games. Retrospective, not release evidence.
         block["pairedScores"] = {"main": "v1", "candidate": "v2", **report_json(paired)}
+    if release is not None:
+        block["releaseEvidence"] = release
     return block
 
 
