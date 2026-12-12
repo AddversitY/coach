@@ -13,6 +13,7 @@ from nfl_model_v2 import V2Game, walk_forward_v2
 from paired_scores import (
     gate_blocks,
     pair_predictions,
+    paired_comparison,
     paired_report,
     release_evidence,
     report_json,
@@ -140,6 +141,26 @@ class PairingTest(unittest.TestCase):
             ],
         )
 
+    def test_a_row_with_no_outcome_field_is_excluded_not_a_push(self):
+        class NoOutcome:
+            season, week, game_id, market, line, probability = 2025, 1, "G", "spread", -3.0, 0.6
+
+        for main, candidate, side in (
+            ([NoOutcome()], [_p("G", 0.6)], "main"),
+            ([_p("G", 0.6)], [NoOutcome()], "candidate"),
+        ):
+            paired = pair_predictions(main + [_p("ok")], candidate + [_p("ok")])
+            self.assertEqual([r["gameId"] for r in paired["pairs"]], ["ok"])
+            self.assertEqual(paired["pushes"], [])
+            self.assertIn(
+                ("G", side, "missing_outcome"),
+                [(r["gameId"], r["side"], r["reason"]) for r in paired["excluded"]],
+            )
+            report = paired_report(main, candidate)
+            self.assertEqual(report["pushes"], 0)
+            self.assertEqual(report["markets"]["spread"]["seasons"]["2025"]["excluded"], 2)
+        # An explicit None is still a push.
+        self.assertEqual(len(pair_predictions([_p("P", outcome=None)], [_p("P", outcome=None)])["pushes"]), 1)
 
     def test_fractional_week_is_refused_not_truncated(self):
         # int(1.9) is 1, which would pair this with the real week 1 game.
@@ -314,32 +335,73 @@ class ReleaseEvidenceTest(unittest.TestCase):
         self.v1 = _both_markets(2025, 1) + _both_markets(2026, 2)
         self.sharp = _both_markets(2025, 1, sharp=True) + _both_markets(2026, 2, sharp=True)
 
-    def test_unavailable_until_pregame_inputs_are_checked(self):
+    def test_a_retrospective_report_cannot_pass(self):
+        # The challenger is far better on every paired game, in both markets and
+        # both seasons, and it still is not release evidence.
         report = paired_report(self.v1, self.sharp)
-        self.assertEqual(report["kind"], "retrospective")
-        release = release_evidence(report, incumbent_v2=False)
-        self.assertEqual((release["status"], release["passes"]), ("unavailable", False))
-        self.assertIn("Retrospective", release["reason"])
-        self.assertFalse(release["pregameInputsChecked"])
+        self.assertEqual((report["kind"], report["releaseEvidence"]), ("retrospective", "unavailable"))
+        self.assertEqual(report_json(report)["releaseEvidence"], "unavailable")
+        for incumbent_v2, main, candidate in ((False, self.v1, self.sharp), (True, self.sharp, self.v1)):
+            release = release_evidence(paired_report(main, candidate), incumbent_v2)
+            self.assertEqual((release["status"], release["passes"]), ("unavailable", False))
+            self.assertEqual(release["pregameReplay"], "unavailable")
+            self.assertIn("Retrospective", release["reason"])
+            retro = release["retrospective"]
+            self.assertEqual(retro["kind"], "retrospective")
+            self.assertEqual(
+                {m: b["challengerBetter"] for m, b in retro["markets"].items()},
+                {"spread": True, "total": True},
+            )
+        # There is no argument that turns a retrospective report into a pass.
+        with self.assertRaises(TypeError):
+            release_evidence(report, False, pregame_checked=True)
+        self.assertEqual(release_evidence(None, False)["status"], "unavailable")
 
     def test_both_markets_must_win_in_both_seasons(self):
         report = paired_report(self.v1, self.sharp)
-        self.assertTrue(release_evidence(report, False, pregame_checked=True)["passes"])
-        # The incumbent v2 is kept: v1 does not beat it.
-        self.assertFalse(release_evidence(report, True, pregame_checked=True)["passes"])
-        # Spread wins, total does not: the served version sets both, so no switch.
+        self.assertEqual(paired_comparison(report, False)["markets"]["total"]["challengerBetter"], True)
+        # The incumbent v2 is better, so challenger v1 is not.
+        markets = paired_comparison(report, True)["markets"]
+        self.assertEqual({m: b["challengerBetter"] for m, b in markets.items()}, {"spread": False, "total": False})
         spread_only = [r if r.market == "spread" else self.v1[i] for i, r in enumerate(self.sharp)]
-        release = release_evidence(paired_report(self.v1, spread_only), False, pregame_checked=True)
-        self.assertEqual(release["status"], "failed")
-        self.assertEqual(release["markets"]["spread"]["status"], "passed")
-        self.assertEqual(release["markets"]["total"]["status"], "failed")
+        markets = paired_comparison(paired_report(self.v1, spread_only), False)["markets"]
+        self.assertEqual({m: b["challengerBetter"] for m, b in markets.items()}, {"spread": True, "total": False})
 
-    def test_a_missing_season_is_unavailable_and_does_not_pass(self):
+    def test_a_missing_season_is_unavailable(self):
         only_2025 = [r for r in self.sharp if r.season == 2025]
-        release = release_evidence(paired_report(self.v1, only_2025), False, pregame_checked=True)
-        self.assertEqual((release["status"], release["passes"]), ("unavailable", False))
-        self.assertEqual(release["markets"]["spread"]["unavailableSeasons"], [2026])
-        self.assertEqual(release_evidence(None, False, pregame_checked=True)["status"], "unavailable")
+        markets = paired_comparison(paired_report(self.v1, only_2025), False)["markets"]
+        self.assertIsNone(markets["spread"]["challengerBetter"])
+        self.assertEqual(markets["spread"]["unavailableSeasons"], [2026])
+        self.assertIsNone(paired_comparison(None, False)["markets"]["total"]["challengerBetter"])
+
+    def test_unmatched_games_that_reverse_the_aggregate_are_ignored(self):
+        # On the shared games v2 is better in each season and market. Version 1
+        # also has many extra, perfectly forecast games that v2 never made, so
+        # v1's season scores over all its own games beat v2's. Only the shared
+        # games may count.
+        extra = [
+            replace(r, game_id="extra_" + r.game_id, probability=1.0 if r.outcome == 1.0 else 0.0)
+            for r in _both_markets(2025, 7) + _both_markets(2026, 8)
+        ]
+        middling = [replace(r, probability=0.7 if r.outcome == 1.0 else 0.3) for r in self.v1]
+        v1_rows = self.v1 + [replace(r, game_id=f"{r.game_id}_{k}") for k in range(3) for r in extra]
+        report = paired_report(v1_rows, middling)
+
+        def aggregate(rows, season, market):
+            scored = [r for r in rows if r.season == season and r.market == market and r.outcome is not None]
+            return sum((r.probability - r.outcome) ** 2 for r in scored) / len(scored)
+
+        for season in (2025, 2026):
+            for market in ("spread", "total"):
+                # Aggregates over each version's own games say v1 is better.
+                self.assertLess(aggregate(v1_rows, season, market), aggregate(middling, season, market))
+                block = report["markets"][market]["seasons"][str(season)]
+                self.assertEqual(block["unmatched"], 300)
+                self.assertLess(block["candidate"]["brier"], block["main"]["brier"])
+        markets = paired_comparison(report, False)["markets"]
+        self.assertEqual({m: b["challengerBetter"] for m, b in markets.items()}, {"spread": True, "total": True})
+        markets = paired_comparison(report, True)["markets"]
+        self.assertEqual({m: b["challengerBetter"] for m, b in markets.items()}, {"spread": False, "total": False})
 
 
 def _shared_games():
@@ -353,8 +415,10 @@ def _shared_games():
                 home_net = rng.uniform(-0.2, 0.2)
                 spread_line = -float(rng.choice((1, 2.5, 3, 3.5, 6, 7)))
                 margin = -spread_line if index == 0 else round(rng.gauss(-spread_line, 10.0))
-                total_line = 44.5
-                total = total_line + rng.choice((-7, -3, 3, 10))
+                # Game 1 of every week lands exactly on a whole-number total: a push.
+                step = rng.choice((-7, -3, 3, 10))
+                total_line = 44.0 if index == 1 else 44.5
+                total = total_line if index == 1 else total_line + step
                 rated.append(
                     RatedGame(
                         season=season, week=week, played_on=date(season, 9, 1), game_id=game_id,
@@ -408,6 +472,29 @@ class WalkForwardRecordsTest(unittest.TestCase):
         v2_2025 = second.season_scores[2025]
         self.assertAlmostEqual(block["candidate"]["brier"], v2_2025[0] / v2_2025[1])
 
+    def test_both_versions_record_every_total_with_its_pushes(self):
+        rated, v2 = _shared_games()
+        first = walk_forward(rated, min_train=80)
+        second = walk_forward_v2(v2, min_train=80)
+        expected = {g.game_id: g for g in rated if g.season == 2025}
+        expected_pushes = sorted(gid for gid, g in expected.items() if g.total == g.total_line)
+        self.assertEqual(len(expected_pushes), 12)
+        for result in (first, second):
+            totals = {p.game_id: p for p in result.game_predictions if p.market == "total" and p.season == 2025}
+            # Every 2025 game has a total forecast on its own closing total.
+            self.assertEqual(sorted(totals), sorted(expected))
+            for game_id, p in totals.items():
+                game = expected[game_id]
+                self.assertEqual(p.line, game.total_line)
+                self.assertEqual(p.outcome, None if game.total == game.total_line else float(game.total > game.total_line))
+                self.assertTrue(0.0 <= p.probability <= 1.0)
+            self.assertEqual(sorted(g for g, p in totals.items() if p.outcome is None), expected_pushes)
+        report = paired_report(first.game_predictions, second.game_predictions)
+        block = report["markets"]["total"]["seasons"]["2025"]
+        self.assertEqual(block["status"], "scored")
+        self.assertEqual((block["n"], block["pushes"], block["unmatched"], block["excluded"]), (12 * 8 - 12, 12, 0, 0))
+        self.assertEqual([r for r in report["excluded"] if r["market"] == "total"], [])
+
     def test_a_same_week_final_score_does_not_change_that_weeks_forecasts(self):
         # This only checks that a week's own results are not fit on. The rows
         # are built before the walk, so it cannot catch an input that was not
@@ -415,18 +502,36 @@ class WalkForwardRecordsTest(unittest.TestCase):
         # why the paired scores are a retrospective comparison for now.
         rated, v2 = _shared_games()
         target = ("2025_06_3",)
-        changed_rated = [
-            replace(g, margin=g.margin + 40.0) if g.game_id in target else g for g in rated
-        ]
-        changed_v2 = [replace(g, margin=g.margin + 40.0) if g.game_id in target else g for g in v2]
-        for run, before, after in (
-            (lambda rows: walk_forward(rows, min_train=80), rated, changed_rated),
-            (lambda rows: walk_forward_v2(rows, min_train=80), v2, changed_v2),
-        ):
-            old = {(p.game_id, p.market): p.probability for p in run(before).game_predictions if p.week == 6 and p.season == 2025}
-            new = {(p.game_id, p.market): p.probability for p in run(after).game_predictions if p.week == 6 and p.season == 2025}
-            self.assertEqual(old, new)
-            self.assertTrue(old)
+
+        def changed(rows, **fields):
+            return [replace(g, **{k: getattr(g, k) + d for k, d in fields.items()}) if g.game_id in target else g for g in rows]
+
+        cases = (
+            ("margin", changed(rated, margin=40.0), changed(v2, margin=40.0)),
+            # A final total far over the line flips that game's over result.
+            ("total", changed(rated, total=30.0), changed(v2, total_points=30.0)),
+        )
+        runs = (
+            (lambda rows: walk_forward(rows, min_train=80), rated, 0),
+            (lambda rows: walk_forward_v2(rows, min_train=80), v2, 1),
+        )
+        for label, *versions in cases:
+            for run, before, which in runs:
+                after = versions[which]
+                with self.subTest(change=label, version=which + 1):
+                    old_rows = [p for p in run(before).game_predictions if p.week == 6 and p.season == 2025]
+                    old = {(p.game_id, p.market): p.probability for p in old_rows}
+                    new_rows = [p for p in run(after).game_predictions if p.week == 6 and p.season == 2025]
+                    new = {(p.game_id, p.market): p.probability for p in new_rows}
+                    self.assertEqual(old, new)
+                    self.assertEqual(sum(1 for key in old if key[1] == "total"), 8)
+                    self.assertEqual(sum(1 for key in old if key[1] == "spread"), 8)
+                    if label == "total":
+                        # The changed result really reached the record; only the forecast held.
+                        def outcomes(rows):
+                            return [p.outcome for p in rows if p.game_id == target[0] and p.market == "total"]
+
+                        self.assertEqual((outcomes(old_rows), outcomes(new_rows)), ([0.0], [1.0]))
 
 
 if __name__ == "__main__":

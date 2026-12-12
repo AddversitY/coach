@@ -23,11 +23,13 @@ The draws use a fixed seed, so the same input gives the same numbers.
 
 This is a comparison of two forecasts, not a pick.
 
-Retrospective only, for now. Version 2's historical rows use the eventual
-starting quarterbacks without a pregame timestamp, and archived rain that
-includes hours after kickoff. Until both inputs are checked as known before
-kickoff (``PREGAME_INPUTS_CHECKED``), ``release_evidence`` reports the release
-evidence as unavailable, and the version on the game cards does not change.
+Retrospective only. Version 2's historical rows use the eventual starting
+quarterbacks without a pregame timestamp, archived rain that includes hours
+after kickoff, and injury reports whose timing is not checked. Every report
+built here is marked ``retrospective`` with release evidence ``unavailable``,
+and ``release_evidence`` has no switch that turns it into a pass. Release
+evidence needs a replay that checks each game's inputs were known before
+kickoff, and that replay does not exist yet.
 """
 
 from __future__ import annotations
@@ -49,21 +51,21 @@ BOOTSTRAP_SEED = 20251
 # The first NFL season. A season key below this, or a week below 1, is broken.
 FIRST_SEASON = 1920
 
-# The pregame input checks the release gate waits for. Version 2's history
-# uses (1) the eventual starting quarterbacks, with no timestamp showing they
-# were known before kickoff, and (2) archived rain summed over hours after
-# kickoff. Until both are checked, the paired scores are a retrospective
-# comparison and cannot authorize a switch.
-PREGAME_INPUTS_CHECKED = False
+# What a replay has to show for each game before paired scores can count as
+# release evidence. None of it is checked yet.
 PREGAME_INPUTS = (
     "Starting quarterbacks known before kickoff, with a timestamp",
     "Weather taken from hours before kickoff only",
+    "Injury reports published before kickoff, with a timestamp",
 )
 RETROSPECTIVE = (
     "Retrospective comparison, not release evidence. Version 2's history uses the "
-    "eventual starting quarterbacks without a pregame timestamp and archived rain that "
-    "includes hours after kickoff."
+    "eventual starting quarterbacks without a pregame timestamp, archived rain that "
+    "includes hours after kickoff, and injury reports whose timing is not checked."
 )
+# Missing attribute marker: a forecast with no ``outcome`` field is broken,
+# while an explicit ``outcome=None`` is a push.
+_MISSING = object()
 
 
 def _whole(value) -> int | None:
@@ -121,7 +123,9 @@ def invalid_reason(row) -> str | None:
     probability = getattr(row, "probability", None)
     if not _finite(probability) or not 0.0 <= float(probability) <= 1.0:
         return "bad_probability"
-    outcome = getattr(row, "outcome", None)
+    outcome = getattr(row, "outcome", _MISSING)
+    if outcome is _MISSING:
+        return "missing_outcome"
     if outcome is not None and (not _finite(outcome) or float(outcome) not in (0.0, 1.0)):
         return "bad_outcome"
     return None
@@ -312,6 +316,7 @@ def paired_report(
     return {
         "kind": "retrospective",
         "label": RETROSPECTIVE,
+        "releaseEvidence": "unavailable",
         "method": (
             "Paired by season, week, game ID and market. A pair needs the same closing "
             "line and the same result in both versions. Differences are candidate minus "
@@ -341,78 +346,73 @@ def gate_blocks(report: dict, market: str = "spread") -> tuple[dict, dict]:
     return candidate, main
 
 
-def release_evidence(
-    report: dict | None,
-    incumbent_v2: bool,
-    pregame_checked: bool = PREGAME_INPUTS_CHECKED,
-    seasons=TEST_SEASONS,
-) -> dict:
-    """Whether the paired games let the version on the game cards change.
+def paired_comparison(report: dict | None, incumbent_v2: bool, seasons=TEST_SEASONS) -> dict:
+    """What the paired games say, market by market. Retrospective, not a release pass.
 
     ``report`` has version 1 as main and version 2 as candidate. The
-    challenger is whichever version is not on the cards. It passes only when
-    it beats the incumbent with gate_math.beats_main_each_season on the
-    unrounded paired scores in every season in ``seasons``, for the spread and
-    for the total: the served version sets both, so one market cannot carry
-    the other. Missing evidence keeps the incumbent.
-
-    ``status`` is ``passed``, ``failed`` or ``unavailable``. Until the pregame
-    input checks are in place it is always ``unavailable``.
+    challenger is whichever version is not on the cards. For each market,
+    ``challengerBetter`` is True when gate_math.beats_main_each_season says the
+    challenger beat the incumbent in every season in ``seasons``, on the
+    unrounded scores of identical decided games only; False when it did not;
+    None when a season has no paired decided game. Season scores built from
+    different games are never read here.
     """
-    incumbent = "v2" if incumbent_v2 else "v1"
-    challenger = "v1" if incumbent_v2 else "v2"
-    out = {
-        "incumbent": incumbent,
-        "challenger": challenger,
-        "seasons": [int(season) for season in seasons],
-        "markets": {},
-        "pregameInputs": list(PREGAME_INPUTS),
-        "pregameInputsChecked": bool(pregame_checked),
-    }
-    if not pregame_checked:
-        return {
-            **out,
-            "status": "unavailable",
-            "passes": False,
-            "reason": RETROSPECTIVE + " The pregame input checks are not in place yet.",
-        }
-    if not report:
-        return {**out, "status": "unavailable", "passes": False, "reason": "No paired report."}
-    missing = False
-    passes = True
+    markets: dict[str, dict] = {}
     for market in MARKETS:
-        v2_blocks, v1_blocks = gate_blocks(report, market)
-        blocks = (report.get("markets") or {}).get(market, {}).get("seasons", {})
+        blocks = ((report or {}).get("markets") or {}).get(market, {}).get("seasons", {})
         unavailable = [
             int(season)
             for season in seasons
             if (blocks.get(str(season)) or {}).get("status") != "scored"
         ]
-        if incumbent_v2:
-            wins = beats_main_each_season(v1_blocks, v2_blocks, seasons)
-        else:
-            wins = beats_main_each_season(v2_blocks, v1_blocks, seasons)
         if unavailable:
-            status = "unavailable"
-            missing = True
+            better = None
         else:
-            status = "passed" if wins else "failed"
-        passes = passes and wins and not unavailable
-        out["markets"][market] = {"status": status, "unavailableSeasons": unavailable}
-    if passes:
-        return {**out, "status": "passed", "passes": True, "reason": f"{challenger} beat {incumbent} on paired games."}
-    if missing:
-        return {
-            **out,
-            "status": "unavailable",
-            "passes": False,
-            "reason": "A required season has no paired decided games, so the incumbent stays.",
-        }
+            v2_blocks, v1_blocks = gate_blocks(report, market)
+            if incumbent_v2:
+                better = beats_main_each_season(v1_blocks, v2_blocks, seasons)
+            else:
+                better = beats_main_each_season(v2_blocks, v1_blocks, seasons)
+        markets[market] = {"challengerBetter": better, "unavailableSeasons": unavailable}
     return {
-        **out,
-        "status": "failed",
+        "kind": "retrospective",
+        "label": RETROSPECTIVE,
+        "incumbent": "v2" if incumbent_v2 else "v1",
+        "challenger": "v1" if incumbent_v2 else "v2",
+        "seasons": [int(season) for season in seasons],
+        "markets": markets,
+    }
+
+
+def release_evidence(report: dict | None, incumbent_v2: bool, seasons=TEST_SEASONS) -> dict:
+    """Whether the paired games let the version on the game cards change.
+
+    Always ``unavailable`` for now, with ``passes`` False. Every report this
+    module builds is retrospective, and there is no flag that makes one count.
+    Release evidence needs a replay that checks, game by game, that each input
+    was known before kickoff (``PREGAME_INPUTS``). When that replay exists, the
+    decision should read only ``paired_comparison`` on its games: the
+    challenger beats the incumbent in each season, for the spread and for the
+    total, on identical decided games.
+
+    What the retrospective paired games say is kept alongside under
+    ``retrospective`` so the numbers are visible, labeled as not a release pass.
+    """
+    comparison = paired_comparison(report, incumbent_v2, seasons)
+    return {
+        "status": "unavailable",
         "passes": False,
-        "reason": f"{challenger} did not beat {incumbent} in every season and market, so the incumbent stays.",
+        "incumbent": comparison["incumbent"],
+        "challenger": comparison["challenger"],
+        "seasons": comparison["seasons"],
+        "pregameInputs": list(PREGAME_INPUTS),
+        "pregameReplay": "unavailable",
+        "reason": (
+            RETROSPECTIVE
+            + " No replay checks that each game's inputs were known before kickoff, "
+            "so the version on the game cards does not change."
+        ),
+        "retrospective": comparison,
     }
 
 
@@ -440,8 +440,9 @@ def report_json(report: dict, seasons=TEST_SEASONS, places: int = 6) -> dict:
         return dict(sorted(counts.items()))
 
     return {
-        "kind": report.get("kind", "retrospective"),
+        "kind": "retrospective",
         "label": report.get("label", RETROSPECTIVE),
+        "releaseEvidence": "unavailable",
         "method": report["method"],
         "bootstrap": report["bootstrap"],
         "markets": rounded(report["markets"]),
