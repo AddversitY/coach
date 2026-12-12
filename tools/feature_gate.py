@@ -13,7 +13,7 @@ from __future__ import annotations
 import csv
 import json
 import sys
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "model"))
 
 from gate_math import decide_model, decide_signal, score_column, season_beats, served_fit  # noqa: E402
 from production_features import REGISTRY, assert_served, load_registry  # noqa: E402
+import wind_forecast  # noqa: E402
 
 FIRST_SEASON = 2022
 LAST_SEASON = 2026
@@ -505,44 +506,7 @@ def load_plays(cache: Path) -> tuple[dict, dict]:
 
 def load_forecasts(games: list[dict], cache: Path) -> dict:
     """Previous-day forecast at kickoff. A miss stays missing. Domes are not fetched."""
-    from weather import STADIUMS, open_roof
-    from wind_forecast import _fetch, _hour, _index, kickoff_forecast
-
-    groups = {}
-    for game in games:
-        if not open_roof(game["roof"]):
-            continue
-        point = STADIUMS.get(game["stadium"])
-        if not point or game["date"] is None:
-            continue
-        groups.setdefault(point, []).append(game)
-    forecasts = {}
-    failed = 0
-    folder = cache / "forecast-previous-day"
-    # History stops at yesterday so one bad request cannot drop a past season.
-    # A game played today gets its own previous-day request. A later date stays missing.
-    yesterday = (date.today() - timedelta(days=1)).isoformat()
-    today = date.today().isoformat()
-
-    def pull(lat, lon, start, end):
-        if start > end:
-            return {}
-        try:
-            return _index(_fetch(lat, lon, start, end, folder))
-        except (OSError, ValueError, json.JSONDecodeError):
-            return {}
-
-    for (lat, lon), rows in groups.items():
-        days = [game["date"].isoformat() for game in rows]
-        indexed = pull(lat, lon, min(days), min(max(days), yesterday))
-        if not indexed and any(day <= yesterday for day in days):
-            failed += 1
-        if any(day == today for day in days):
-            indexed.update(pull(lat, lon, today, today))
-        for game in rows:
-            reading = kickoff_forecast(indexed, game["date"].isoformat(), _hour(game["gametime"]))
-            if reading:
-                forecasts[game["game_id"]] = reading
+    forecasts, failed = wind_forecast.load_forecasts(games, cache / "forecast-previous-day")
     print(f"Previous-day forecasts: {len(forecasts)} games, {failed} stadiums skipped", flush=True)
     return forecasts
 
@@ -644,13 +608,8 @@ def build_rows(games, plays, snaps, reports, forecasts):
         stadium = STADIUMS.get(game["stadium"])
         game_lon = None if stadium is None else stadium[1]
         zones = travel_zones(game_lon, home_lon.get(game["away"]))
-        forecast = forecasts.get(game["game_id"]) if open_roof(game["roof"]) else None
-        if open_roof(game["roof"]) and forecast:
-            wind, temp, precip = forecast.get("wind"), forecast.get("temp"), forecast.get("rain")
-            source = "open-meteo-previous-day"
-        else:
-            wind = temp = precip = None
-            source = None
+        forecast = forecasts.get(game["game_id"], {}) if open_roof(game["roof"]) else {}
+        wind, temp, precip = forecast.get("wind"), forecast.get("temp"), forecast.get("precip")
         recorded = record_game(
             game_id=game["game_id"],
             home=game["home"],
@@ -659,7 +618,7 @@ def build_rows(games, plays, snaps, reports, forecasts):
             wind=wind,
             temp=temp,
             precip=precip,
-            weather_source=source,
+            weather_source=forecast.get("source"),
             home_days=home_days,
             away_days=away_days,
             zones=zones,
@@ -669,6 +628,12 @@ def build_rows(games, plays, snaps, reports, forecasts):
             home_qb_out=home["qb_out"],
             away_qb_out=away["qb_out"],
         )
+        recorded["weather"].update(
+            rainMm=forecast.get("rain"),
+            snowCm=forecast.get("snow"),
+            forecastHour=forecast.get("forecastHour"),
+            leadHours=forecast.get("leadHours"),
+        )
         played = game["home_score"] is not None and game["away_score"] is not None
         if played and game["season"] in coverage:
             bucket = coverage[game["season"]]
@@ -676,6 +641,7 @@ def build_rows(games, plays, snaps, reports, forecasts):
             bucket["injuryAvailable" if recorded["injury"]["status"] == "available" else "injuryUnavailable"] += 1
             bucket["restAvailable" if recorded["rest"]["status"] == "available" else "restUnavailable"] += 1
             weather_status = recorded["weather"]["status"]
+            wind_forecast.count_weather(bucket, forecast, weather_status == "neutral")
             if weather_status == "neutral":
                 bucket["weatherNeutral"] += 1
             elif weather_status == "available":
@@ -711,6 +677,11 @@ def build_rows(games, plays, snaps, reports, forecasts):
             "weather_wind": wind,
             "weather_temp": temp,
             "weather_precip": precip,
+            "weather_rain": forecast.get("rain"),
+            "weather_snow": forecast.get("snow"),
+            "weather_source": recorded["weather"]["source"],
+            "weather_forecast_hour": forecast.get("forecastHour"),
+            "weather_lead_hours": forecast.get("leadHours"),
         }
         feature_row.update(_prices(game) if played else {})
         return feature_row, recorded, played
@@ -920,6 +891,11 @@ def plain_language(features: dict, coverage: dict) -> str:
             f"uncertainty flagged {bucket['uncertaintyFlagged']}."
             + _missing_games(bucket)
         )
+        for name, counts in bucket.get("weatherByVariable", {}).items():
+            lines.append(
+                f"{season} {name} forecast available for {counts['available']} games, "
+                f"unavailable for {counts['unavailable']}, neutral for {counts['neutral']}."
+            )
     return "\n".join(lines)
 
 

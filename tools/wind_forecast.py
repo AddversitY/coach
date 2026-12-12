@@ -14,14 +14,26 @@ closes are unavailable until a book posts them.
 import csv
 import json
 import math
+import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'model'))
+from weather import EASTERN, STADIUMS, open_roof  # noqa: E402
+
 SCHEMA = 'coach-wind-forecast-v1'
-FORECAST = 'https://historical-forecast-api.open-meteo.com/v1/forecast'
+FORECAST = 'https://previous-runs-api.open-meteo.com/v1/forecast'
+FIELDS = {
+    'wind': 'wind_speed_10m_previous_day1',
+    'temp': 'temperature_2m_previous_day1',
+    'rain': 'rain_previous_day1',
+    'snow': 'snowfall_previous_day1',
+    'precip': 'precipitation_previous_day1',
+}
+WINDOW_HOURS = 4
 MIN_TRAIN = 30
 MIN_TEST = 30
 USER_AGENT = 'Coach/1.0 (https://github.com/AddversitY/coach)'
@@ -123,7 +135,7 @@ def passes(results):
 
 def forecast_context(wind, temp, rain, roof=None):
     """One sentence. A missing number stays unavailable. A dome stays out."""
-    if str(roof or '').lower() in {'dome', 'closed'}:
+    if str(roof or '').strip().lower() in {'dome', 'closed'}:
         return None
     if wind is None and temp is None and rain is None:
         return None
@@ -144,17 +156,6 @@ def forecast_context(wind, temp, rain, roof=None):
     )
 
 
-def _stadiums():
-    import importlib.util
-    import sys
-    path = Path(__file__).resolve().parents[1] / 'model' / 'weather.py'
-    spec = importlib.util.spec_from_file_location('coach_model_weather', path)
-    module = importlib.util.module_from_spec(spec)
-    sys.modules[spec.name] = module
-    spec.loader.exec_module(module)
-    return module.STADIUMS
-
-
 def _hour(gametime):
     text = str(gametime or '')
     if len(text) < 2 or not text[:2].isdigit():
@@ -166,14 +167,14 @@ def _hour(gametime):
 
 
 def _fetch(lat, lon, start, end, cache):
-    key = f'{lat:.4f}_{lon:.4f}_{start}_{end}.json'
+    key = f'previous-day-v2_{lat:.4f}_{lon:.4f}_{start}_{end}.json'
     path = cache / key
     if path.exists():
         return json.loads(path.read_text())
     query = urllib.parse.urlencode({
         'latitude': lat, 'longitude': lon, 'start_date': start, 'end_date': end,
-        'hourly': 'temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1',
-        'temperature_unit': 'fahrenheit', 'wind_speed_unit': 'mph', 'timezone': 'America/New_York',
+        'hourly': ','.join(FIELDS.values()), 'precipitation_unit': 'mm',
+        'temperature_unit': 'fahrenheit', 'wind_speed_unit': 'mph', 'timezone': EASTERN.key,
     })
     request = urllib.request.Request(f'{FORECAST}?{query}', headers={'User-Agent': USER_AGENT})
     with urllib.request.urlopen(request, timeout=40) as response:
@@ -193,40 +194,97 @@ def _index(payload):
             values = hourly.get(key) or []
             if i >= len(values) or values[i] is None:
                 return None
-            return float(values[i])
-        indexed[stamp] = {
-            'temp': cell('temperature_2m_previous_day1'),
-            'rain': cell('precipitation_previous_day1'),
-            'wind': cell('wind_speed_10m_previous_day1'),
-        }
+            try:
+                value = float(values[i])
+            except (ValueError, TypeError):
+                return None
+            return value if math.isfinite(value) else None
+        indexed[stamp] = {name: cell(key) for name, key in FIELDS.items()}
     return indexed
 
 
-def kickoff_forecast(indexed, day, hour):
-    """Previous-day forecast at kickoff. None when that run was not saved."""
-    if hour is None:
+def kickoff_forecast(indexed, day, hour, *, require_wind=True):
+    """Kickoff mph and F, then rain/precipitation (mm) and snowfall (cm) over four hours."""
+    if hour is None or not day:
         return None
     stamp = f'{day}T{hour:02d}:00'
     reading = indexed.get(stamp)
-    if not reading or reading.get('wind') is None:
+    if not reading or (require_wind and reading.get('wind') is None):
         return None
-    rains = []
-    for offset in range(4):
-        hour_reading = indexed.get(f'{day}T{(hour + offset) % 24:02d}:00')
-        if hour_reading and hour_reading.get('rain') is not None:
-            rains.append(hour_reading['rain'])
+    start = datetime.fromisoformat(stamp)
+    window = [indexed.get((start + timedelta(hours=i)).isoformat(timespec='minutes'))
+              for i in range(WINDOW_HOURS)]
+
+    def total(name):
+        values = [row.get(name) for row in window if row]
+        return None if None in values else round(sum(values), 2)
+
     return {
-        'wind': reading['wind'],
-        'temp': reading.get('temp'),
-        'rain': round(sum(rains), 2) if rains else None,
+        'wind': reading.get('wind'), 'temp': reading.get('temp'),
+        'rain': total('rain'), 'snow': total('snow'), 'precip': total('precip'),
+        'source': 'open-meteo-previous-day',
+        'forecastHour': start.replace(tzinfo=EASTERN).isoformat(timespec='minutes'),
+        'leadHours': 24,
+        'windowHours': sum(row is not None for row in window),
     }
+
+
+def load_forecasts(games, cache, *, fetch=True):
+    """Group regular-season games by venue. Never fall back to observed weather."""
+    groups = {}
+    today = datetime.now(EASTERN).date()
+    for game in games:
+        point = STADIUMS.get(game.get('stadium'))
+        hour = _hour(game.get('gametime'))
+        day = game.get('date')
+        if not open_roof(game.get('roof')) or not point or not day or day > today or hour is None:
+            continue
+        groups.setdefault(point, []).append((game['game_id'], day, hour))
+
+    def pull(point, start, end):
+        if not fetch or start > end:
+            return {}
+        try:
+            return _index(_fetch(*point, start.isoformat(), end.isoformat(), Path(cache)))
+        except (OSError, ValueError):
+            return {}
+
+    forecasts = {}
+    failed = 0
+    for point, rows in groups.items():
+        start = min(day for _, day, _ in rows)
+        end = max(day + timedelta(days=(hour + WINDOW_HOURS - 1) // 24) for _, day, hour in rows)
+        # Keep today's request separate so an outage cannot discard history.
+        indexed = pull(point, start, min(end, today - timedelta(days=1)))
+        if end >= today:
+            indexed.update(pull(point, today, today))
+        if not indexed and fetch:
+            failed += 1
+        for game_id, day, hour in rows:
+            reading = kickoff_forecast(indexed, day, hour, require_wind=False)
+            if not reading:
+                continue
+            # A partial sum cannot stand in for a full game window.
+            if reading['windowHours'] < WINDOW_HOURS:
+                reading['rain'] = reading['snow'] = reading['precip'] = None
+            if any(reading[name] is not None for name in FIELDS):
+                forecasts[game_id] = reading
+    return forecasts, failed
+
+
+def count_weather(bucket, forecast, neutral):
+    variables = bucket.setdefault('weatherByVariable', {})
+    for name in FIELDS:
+        counts = variables.setdefault(name, {'available': 0, 'unavailable': 0, 'neutral': 0})
+        status = 'available' if forecast.get(name) is not None else 'unavailable'
+        counts['neutral' if neutral else status] += 1
 
 
 def total_rows(schedule_rows, forecasts):
     """Outdoor games with a closing total and a previous-day forecast."""
     out = []
     for row in schedule_rows:
-        if row.get('game_type') != 'REG' or str(row.get('roof') or '') not in {'outdoors', 'open'}:
+        if row.get('game_type') != 'REG' or not open_roof(row.get('roof')):
             continue
         try:
             season, week = int(row['season']), int(row['week'])
@@ -237,7 +295,7 @@ def total_rows(schedule_rows, forecasts):
         if home + away == line:
             continue
         forecast = forecasts.get(row.get('game_id'))
-        if not forecast:
+        if not forecast or forecast.get('wind') is None:
             continue
         out.append({
             'season': season, 'week': week, 'wind': forecast['wind'],
@@ -274,7 +332,7 @@ def build_report(totals, passing, coverage):
         'passesBothSeasons': won,
         'reason': _reason(totals, passing),
         'source': (
-            'Open-Meteo Historical Forecast API, previous-day model run, at outdoor stadiums. '
+            'Open-Meteo Previous Runs API, previous_day1 at outdoor stadiums. '
             'Not the archive and not the wind recorded on game day. Open-Meteo.com.'
         ),
         'baseline': 'The closing number is scored as a 50% chance. A push is left out.',
@@ -308,7 +366,7 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
                 game_id = game.get('game_id')
                 info = roofs.get(game_id)
                 forecast = forecasts.get(game_id)
-                if not info or str(info.get('roof') or '') not in {'outdoors', 'open'} or not forecast:
+                if not info or not open_roof(info.get('roof')) or not forecast or forecast.get('wind') is None:
                     continue
                 try:
                     actual, line = float(game['actual']), float(game['line'])
@@ -331,10 +389,10 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
                 match = by_teams.get((str(row.get('season')), str(row.get('week')), home_away[0], home_away[1]))
                 if match:
                     break
-            if not match or str(match.get('roof') or '') not in {'outdoors', 'open'}:
+            if not match or not open_roof(match.get('roof')):
                 continue
             forecast = forecasts.get(match.get('game_id'))
-            if not forecast:
+            if not forecast or forecast.get('wind') is None:
                 continue
             try:
                 actual, line = float(row['actual']), float(row['line'])
@@ -351,50 +409,44 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
 
 def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True):
     schedule = _load_schedule(schedule_path)
-    stadiums = _stadiums()
-    points = {}
+    games = []
+    today = datetime.now(EASTERN).date()
     for row in schedule:
-        if row.get('game_type') != 'REG' or str(row.get('season')) not in {'2024', '2025', '2026'}:
+        if row.get('game_type') != 'REG' or row.get('season') not in {'2024', '2025', '2026'}:
             continue
-        if str(row.get('roof') or '') not in {'outdoors', 'open'}:
+        try:
+            day = date.fromisoformat(row.get('gameday') or '')
+        except ValueError:
+            day = None
+        if day and day > today:
             continue
-        point = stadiums.get(row.get('stadium') or '')
-        if point:
-            points.setdefault(point, []).append(row)
-    forecasts = {}
-    failed = 0
-    for (lat, lon), games in points.items():
-        days = [row['gameday'] for row in games if row.get('gameday')]
-        if not days:
-            continue
-        payload = None
-        if fetch:
-            start, end = min(days), max(days)
-            latest = (date.today() - timedelta(days=1)).isoformat()
-            if start > latest:
-                continue
-            if end > latest:
-                end = latest
-            try:
-                payload = _fetch(lat, lon, start, end, Path(cache))
-            except (OSError, ValueError, json.JSONDecodeError):
-                failed += 1
-                payload = None
-        indexed = _index(payload)
-        for row in games:
-            hour = _hour(row.get('gametime'))
-            reading = kickoff_forecast(indexed, row.get('gameday'), hour)
-            if reading:
-                forecasts[row['game_id']] = reading
+        games.append({**row, 'date': day})
+    forecasts, failed = load_forecasts(games, cache, fetch=fetch)
+    seasons = {}
+    for game in games:
+        bucket = seasons.setdefault(game['season'], {'games': 0})
+        bucket['games'] += 1
+        neutral = str(game.get('roof') or '').strip().lower() in {'closed', 'dome'}
+        count_weather(bucket, forecasts.get(game['game_id'], {}), neutral)
     totals = walk_forward(total_rows(schedule, forecasts))
     passing = walk_forward(_passing_rows(schedule, forecasts, raw_dir, closes_path))
-    outdoor = [row for row in schedule if row.get('game_type') == 'REG' and str(row.get('season')) in {'2025', '2026'} and str(row.get('roof') or '') in {'outdoors', 'open'} and row.get('total_line') and row.get('home_score')]
+    outdoor = [row for row in games if row['season'] in {'2025', '2026'} and open_roof(row.get('roof'))
+               and row.get('total_line') and row.get('home_score')]
     coverage = {
         'outdoorGamesWithAClosingTotal': len(outdoor),
         'gamesWithAPreviousDayForecast': len(forecasts),
         'stadiumsSkipped': failed,
+        'bySeason': seasons,
     }
-    return build_report(totals, passing, coverage)
+    report = build_report(totals, passing, coverage)
+    report['forecastUnits'] = {'wind': 'mph', 'temp': 'F', 'rain': 'mm', 'snow': 'cm', 'precip': 'mm'}
+    unavailable = dict.fromkeys(FIELDS)
+    unavailable.update(source='unavailable', forecastHour=None, leadHours=None, windowHours=None)
+    report['forecasts'] = {
+        game['game_id']: forecasts.get(game['game_id'], unavailable)
+        for game in games if open_roof(game.get('roof'))
+    }
+    return report
 
 
 def main():
