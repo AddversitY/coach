@@ -399,6 +399,7 @@ def scorecard_export(log):
         chances.append({
             'season': row['season'], 'week': row['week'], 'playerId': player_id, 'metric': metric,
             'line': row['line'], 'coach': row['coach'], 'source': SIGNAL,
+            'prior': row['prior'], 'player': row.get('player'), 'eventId': row.get('eventId'),
         })
     return {
         'note': (
