@@ -193,6 +193,11 @@ def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
             "hour": hour,
             "minute": minute,
             "cover": 0.5 if cover is None else cover,
+            "cover_available": cover is not None,
+            "win": no_vig_probability(
+                _finite(getattr(row, "home_moneyline", None)),
+                _finite(getattr(row, "away_moneyline", None)),
+            ),
             "over": 0.5 if over is None else over,
             "home": canon_team(str(row.home_team)),
             "away": canon_team(str(row.away_team)),
@@ -284,7 +289,12 @@ def travel_venue(game_id: str, stadium: str, location: str) -> tuple[float | Non
 
 
 def attach_longitudes(
-    contexts: list[GameContext], extra: dict[str, dict], cache: Path, *, venue_travel: bool = False
+    contexts: list[GameContext],
+    extra: dict[str, dict],
+    cache: Path,
+    *,
+    venue_travel: bool = False,
+    offline: bool = False,
 ) -> list[GameContext]:
     from weather import stadium_point
 
@@ -293,18 +303,21 @@ def attach_longitudes(
         for game in contexts:
             info = extra.get(game.game_id) or {}
             lon, home_site = travel_venue(game.game_id, info.get("stadium", ""), info.get("location", ""))
-            updated.append(replace(game, game_lon=lon, home_site=home_site))
+            updated.append(replace(game, game_lon=lon, home_site=home_site, venue_travel=True))
         return updated
 
     points: dict[str, float] = {}
     for info in extra.values():
         if info["stadium"] in points or not info["stadium"]:
             continue
-        found = stadium_point(info["stadium"], cache)
+        found = stadium_point(info["stadium"], cache, fetch=not offline)
         if found is not None:
             points[info["stadium"]] = found[1]
     return [
-        replace(game, game_lon=points.get(extra.get(game.game_id, {}).get("stadium")), home_site=True)
+        replace(
+            game, game_lon=points.get(extra.get(game.game_id, {}).get("stadium")),
+            home_site=True, venue_travel=False,
+        )
         for game in contexts
     ]
 

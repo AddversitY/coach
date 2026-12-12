@@ -214,6 +214,15 @@ class WeatherTest(unittest.TestCase):
         self.assertGreater(east, 0)
         self.assertEqual(travel_margin_points(-84.0, -88.0), 0.0)
 
+    def test_candidate_wraps_the_date_line_in_both_directions(self):
+        sf = STADIUMS["Levi's Stadium"][1]
+        melbourne = STADIUMS["Melbourne Cricket Ground"][1]
+        self.assertEqual(travel_margin_points(sf, melbourne), 1.0)
+        self.assertEqual(travel_margin_points(sf, melbourne, venue_travel=True), -1.0)
+        self.assertEqual(travel_margin_points(melbourne, sf, venue_travel=True), 1.0)
+        self.assertAlmostEqual(travel_margin_points(165, -165, venue_travel=True), 0.7)
+        self.assertEqual(travel_margin_points(179, -179, venue_travel=True), 0.0)
+
 
 class RecalibrationTest(unittest.TestCase):
     def test_an_overconfident_chance_is_pulled_toward_what_happened(self):

@@ -38,9 +38,10 @@ import json
 import math
 import sys
 import urllib.request
+from contextlib import redirect_stdout
 from datetime import date, datetime, time, timezone
-from itertools import groupby
 from pathlib import Path
+from typing import NamedTuple
 from zoneinfo import ZoneInfo
 
 # The optional offline experiment shares the trainer's venue lookup and gate.
@@ -511,7 +512,6 @@ def schedule_from_csv(text):
             clock=row.get('gametime'),
         )
         if played:
-            played['venue'] = (row.get('game_id'), row.get('stadium'), row.get('location') or '')
             games.append(played)
     return games
 
@@ -578,8 +578,6 @@ def merge_schedule(primary, fallback):
                 merged[key] = dict(game)
             elif current['date'] != game['date'] and game['home_score'] is not None:
                 merged[key] = dict(game)
-            if game.get('venue'):
-                merged[key]['venue'] = game['venue']
             if merged[key].get('kickoff') is None:
                 merged[key]['kickoff'] = current.get('kickoff') or game.get('kickoff')
     return list(merged.values())
@@ -826,11 +824,10 @@ def _consensus(pairs):
     return {'line': best, 'chance': chance, 'source': 'books'}
 
 
-def _margin_residual(bits, schedule, away, home, kickoff_day, travel=None):
+def _margin_residual(bits, schedule, away, home, kickoff_day):
     home_rest = rest_points(_rest_days(schedule, home, kickoff_day))
     away_rest = rest_points(_rest_days(schedule, away, kickoff_day))
-    if travel is None:
-        travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
+    travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
     # Quarterback and injuries stay zero: those snapshots were not saved.
     # Weather stays zero: no pre-kickoff forecast was saved for the total.
     parts = scale_and_cap(
@@ -1008,8 +1005,7 @@ def _close_for(verified, stored, saved, kickoff, market):
     return None, None
 
 
-def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None,
-               *, travel_by_game=None, unrounded=False):
+def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None):
     """Graded game lines and the weeks still waiting on a result.
 
     ``no_fit``, when given, collects (season, week, market) for finished
@@ -1060,8 +1056,7 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
             ('h2h', NAMES[home], NAMES[away], False),
         )
         day = final.get('date') or (eastern_day(kickoff) if kickoff else None)
-        travel = None if travel_by_game is None else travel_by_game.get(key, 0.0)
-        residual, total_residual = _margin_residual(bits, schedule, away, home, day, travel)
+        residual, total_residual = _margin_residual(bits, schedule, away, home, day)
         for market, _left, _right, _lined in specs:
             if not finished:
                 if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):
@@ -1108,7 +1103,7 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
                 'week': week,
                 'family': market,
                 'market': market,
-                'coach': coach if unrounded else _round(coach),
+                'coach': _round(coach),
                 'book': _round(agreed['chance']),
                 'result': result,
                 'frozen': True,
@@ -1632,55 +1627,137 @@ def build_from_files(
     return card
 
 
-def _venue_travel(schedule):
-    """Experimental travel from earlier home sites to this week's venues."""
-    # Keep the ordinary scorecard free of trainer dependencies.
-    from build_features import travel_venue
+def _travel_rows(contexts, extra, quarterbacks, snaps, outs, cache):
+    """Build the incumbent once. The candidate changes just the travel column."""
+    from build_features import attach_longitudes
+    from nfl_model_v2 import assemble_v2, weekly_travel
 
-    bases = {}
-    travel = {}
-    games = _result_index(schedule)
-    for _, slate in groupby(sorted(games), key=lambda key: key[:2]):
-        updates = {}
-        for key in slate:
-            away, home = key[2:]
-            venue = games[key].get('venue')
-            lon, home_site = travel_venue(*venue) if venue else (None, False)
-            travel[key] = travel_points(bases.get(away), lon)
-            if home_site:
-                updates[home] = lon
-        bases.update(updates)
-    return travel
+    main = attach_longitudes(contexts, extra, cache / 'weather', offline=True)
+    candidate = attach_longitudes(contexts, extra, cache / 'weather', venue_travel=True)
+    rows, _ = assemble_v2(main, quarterbacks, snaps, outs)
+    travel, _ = weekly_travel(candidate)
+    return rows, travel
 
 
-def travel_experiment(schedule, model, official, now):
-    """Replay the saved weekly fits twice, changing only the travel input."""
-    travel = _venue_travel(schedule)
+class _TravelPair(NamedTuple):
+    season: int
+    market: str
+    game_id: str
+    outcome: int
+    main: float
+    candidate: float
+
+
+def _walk(rows, min_train):
+    """The trainer's in-memory weekly fits, before train.walk_forward_block rounds them."""
+    from nfl_model_v2 import walk_forward_v2
+
+    result = walk_forward_v2(rows) if min_train is None else walk_forward_v2(rows, min_train=min_train)
+    fits = {(f['season'], f['week']): f for f in result.fold_params if f['season'] is not None}
+    for pred in result.predictions:
+        if tuple(fits[(pred.season, pred.week)]['trainedThrough']) >= (pred.season, pred.week):
+            raise ValueError('Travel experiment used the test week in training')
+    return {pred.game_id: pred for pred in result.predictions}
+
+
+def _paired_chances(rows, travel, extra, *, min_train=None):
+    """Grade both markets with each arm's own full-precision fit for each week.
+
+    The candidate rows are the incumbent rows with only the travel column
+    replaced, so quarterback, injury and rest inputs are identical. Each arm
+    refits its weekly scales and calibration on its own travel history.
+    """
+    from dataclasses import replace
+    from gate_math import TEST_SEASONS
+    from nfl_model_v2 import MARGIN_SIGMA, shifted_probability
+
+    candidate_rows = [
+        replace(row, travel_margin=travel[row.game_id] or 0.0,
+                travel_available=travel[row.game_id] is not None)
+        for row in rows
+    ]
+    arms = {'main': _walk(rows, min_train), 'candidate': _walk(candidate_rows, min_train)}
+    for row, other in zip(rows, candidate_rows):
+        main, candidate = arms['main'].get(row.game_id), arms['candidate'].get(row.game_id)
+        # Unresolved venues leave both arms, so each season grades the same games.
+        if (row.season not in TEST_SEASONS or main is None or candidate is None
+                or not row.travel_available or not other.travel_available):
+            continue
+        info = extra[row.game_id]
+        cover = row.margin - row.market_margin
+        if info['cover_available'] and abs(cover) >= 1e-6:
+            yield _TravelPair(row.season, 'spreads', row.game_id, int(cover > 0),
+                              main.probability, candidate.probability)
+        if info['win'] is not None and row.margin != 0:
+            yield _TravelPair(
+                row.season, 'h2h', row.game_id, int(row.margin > 0),
+                shifted_probability(info['win'], main.margin - row.market_margin, MARGIN_SIGMA),
+                shifted_probability(info['win'], candidate.margin - row.market_margin, MARGIN_SIGMA),
+            )
+
+
+def _travel_scores(pairs):
+    """Each comparison records one outcome and both chances for the same game."""
     from gate_math import TEST_SEASONS, beats_main_each_season, brier, log_loss
 
-    report = {market: {'main': {}, 'candidate': {}} for market in ('spreads', 'h2h')}
-    for season in TEST_SEASONS:
-        paired = None
-        for name, inputs in (('main', None), ('candidate', travel)):
-            lines, _ = game_lines([], schedule, model, now, official, season,
-                                  travel_by_game=inputs, unrounded=True)
-            decided = [r for r in lines if r['market'] in report and r['result'] != 'push'
-                       and r['outOfSample'] and r['closeSource'] == CLOSE_NFLVERSE]
-            games = [(r['id'], r['result']) for r in decided]
-            if paired is not None and games != paired:
-                raise ValueError('Travel comparison requires identical decided games')
-            paired = games
-            for market, scores in report.items():
-                rows = [r for r in decided if r['market'] == market]
-                y = [r['result'] for r in rows]
-                p = [r['coach'] for r in rows]
+    report = {}
+    for market in ('spreads', 'h2h'):
+        scores = {'main': {}, 'candidate': {}}
+        for season in TEST_SEASONS:
+            decided = [p for p in pairs if p.season == season and p.market == market]
+            y = [p.outcome for p in decided]
+            for name in ('main', 'candidate'):
+                chances = [getattr(p, name) for p in decided]
                 scores[name][season] = (
-                    dict(n=len(y), brier=brier(y, p), logLoss=log_loss(y, p))
-                    if rows else {'n': 0, 'status': 'unavailable'}
+                    dict(n=len(y), brier=brier(y, chances), logLoss=log_loss(y, chances))
+                    if y else {'n': 0, 'status': 'unavailable'}
                 )
-    for scores in report.values():
         scores['passed'] = beats_main_each_season(scores['candidate'], scores['main'])
+        report[market] = scores
     return report
+
+
+def travel_experiment(rows, travel, extra, *, min_train=None):
+    from gate_math import TEST_SEASONS
+
+    report = _travel_scores(list(_paired_chances(rows, travel, extra, min_train=min_train)))
+    report['travelUnavailable'] = sorted(
+        r.game_id for r in rows if r.regular and r.season in TEST_SEASONS and r.margin is not None
+        and (not r.travel_available or travel[r.game_id] is None)
+    )
+    return report
+
+
+def _cached_travel_experiment(cache):
+    """Read the same nflverse inputs as train.version_two, without any downloads."""
+    import pandas as pd
+    import train
+    from gate_math import TEST_SEASONS
+
+    seasons = list(range(train.FIRST_SEASON, max(TEST_SEASONS) + 1))
+    required = ['games.csv']
+    for season in seasons:
+        required.extend([f'play_by_play_{season}.parquet', f'snap_counts_{season}.csv',
+                         f'injuries_{season}.csv'])
+    missing = [name for name in required if not (cache / name).is_file()]
+    if missing:
+        raise FileNotFoundError(f'Missing {len(missing)} trainer files in {cache}, starting with {missing[0]}')
+    schedule = train.read_schedule(cache / 'games.csv')
+    offense = train.load_offense(seasons, offline_cache=cache)
+    # The aggregate outs in assemble are v1-only. V2 uses the individual reports and snap history.
+    _, games = train.assemble(schedule, offense, pd.DataFrame())
+    extra = train._lookup(schedule)
+    # Weather enters only the separate total fit. Neither market uses that fit.
+    contexts = train.contexts_for(games, extra, {})
+    quarterbacks = train.load_quarterbacks(cache, seasons)
+    snaps = train.read_snaps(cache, seasons)
+    outs = train.load_out_players(cache, seasons)
+    for name, data in [('games', contexts), ('quarterbacks', quarterbacks), ('injuries', outs)]:
+        absent = set(seasons) - {row.season for row in data}
+        if absent:
+            raise ValueError(f'Missing {name} for {sorted(absent)}')
+    rows, travel = _travel_rows(contexts, extra, quarterbacks, snaps, outs, cache)
+    return travel_experiment(rows, travel, extra)
 
 
 def main():
@@ -1696,12 +1773,17 @@ def main():
     parser.add_argument('--no-fetch', action='store_true')
     parser.add_argument('--travel-experiment', action='store_true',
                         help='Compare international travel offline without writing a scorecard')
+    parser.add_argument('--travel-cache', type=Path, default=Path(MODEL_DIR) / '.cache',
+                        help='Local nflverse training files for --travel-experiment')
     args = parser.parse_args()
     if args.travel_experiment:
-        schedule = schedule_from_csv(Path(__file__).with_name('nfl-games-source.csv').read_text(encoding='utf-8'))
-        report = travel_experiment(schedule, load_json(args.model), load_json(args.closing_lines),
-                                   datetime.now(timezone.utc))
         print('A comparison, not a pick.')
+        try:
+            with redirect_stdout(sys.stderr):  # Keep trainer progress out of the report.
+                report = _cached_travel_experiment(args.travel_cache)
+        except (FileNotFoundError, ValueError, SystemExit) as exc:
+            report = _travel_scores([])
+            report.update(status='unavailable', reason=str(exc))
         print(json.dumps(report, indent=2))
         return
     card = build_from_files(

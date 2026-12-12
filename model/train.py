@@ -127,6 +127,10 @@ def load_schedule() -> pd.DataFrame:
     )
     if not available:
         raise SystemExit("Schedule source missing; keeping the published report.")
+    return read_schedule(path)
+
+
+def read_schedule(path: Path) -> pd.DataFrame:
     frame = pd.read_csv(path, low_memory=False)
     frame["season"] = frame["season"].astype(int)
     frame["week"] = frame["week"].astype(int)
@@ -136,7 +140,7 @@ def load_schedule() -> pd.DataFrame:
     return frame
 
 
-def load_offense(seasons: list[int]) -> pd.DataFrame:
+def load_offense(seasons: list[int], *, offline_cache: Path | None = None) -> pd.DataFrame:
     frames = []
     columns = [
         "game_id",
@@ -154,12 +158,12 @@ def load_offense(seasons: list[int]) -> pd.DataFrame:
         "qb_spike",
     ]
     for season in seasons:
-        path = CACHE / f"play_by_play_{season}.parquet"
+        path = (offline_cache or CACHE) / f"play_by_play_{season}.parquet"
         url = (
             "https://github.com/nflverse/nflverse-data/releases/download/pbp/"
             f"play_by_play_{season}.parquet"
         )
-        if not download(url, path, force=season == max(seasons)):
+        if offline_cache is None and not download(url, path, force=season == max(seasons)):
             raise SystemExit(f"Play-by-play source missing for {season}; keeping the published report.")
         print(f"Reading play-by-play {season}", flush=True)
         schema = set(pq.read_schema(path).names)
@@ -946,6 +950,10 @@ def acquire_snaps(seasons: list[int], cache: Path = CACHE, fetch=download):
         )
         if not fetch(url, path, force=season == max(seasons)):
             raise SystemExit(f"Snap-count source missing for {season}; keeping the published report.")
+    return read_snaps(cache, seasons)
+
+
+def read_snaps(cache: Path, seasons: list[int]):
     snaps = load_snaps(cache, seasons)
     for season in seasons:
         participants = {(row.team, row.name) for row in snaps if row.season == season}

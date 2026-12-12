@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
+from itertools import groupby
 from typing import Sequence
 
 import numpy as np
@@ -183,14 +184,19 @@ def rest_side_points(days: float) -> float:
     return 0.0
 
 
-def travel_margin_points(away_home_lon: float | None, game_lon: float | None) -> float:
+def travel_margin_points(
+    away_home_lon: float | None, game_lon: float | None, *, venue_travel: bool = False
+) -> float:
     """Points added to the home margin when the away team crossed time zones.
 
     Positive means the away team traveled east. A trip under 1.5 zones is zero.
     """
     if away_home_lon is None or game_lon is None:
         return 0.0
-    zones = (float(game_lon) - float(away_home_lon)) / 15.0
+    delta = float(game_lon) - float(away_home_lon)
+    if venue_travel and abs(delta) > 180.0:
+        delta -= math.copysign(360.0, delta)
+    zones = delta / 15.0
     if abs(zones) < 1.5:
         return 0.0
     return float(max(-1.0, min(1.0, 0.35 * zones)))
@@ -372,6 +378,7 @@ class V2Game:
     weather_total: float
     injury_total: float
     qb_total: float
+    travel_available: bool = True
 
 
 @dataclass(frozen=True)
@@ -836,6 +843,30 @@ class GameContext:
     precip: float | None
     game_lon: float | None
     home_site: bool = True  # Incumbent treats every designated home game as a base.
+    venue_travel: bool = False
+
+
+def weekly_travel(games: Sequence[GameContext]) -> tuple[dict[str, float | None], dict[str, float]]:
+    """Travel before each week and the final bases. Missing travel is distinct from a short trip."""
+    bases: dict[str, float] = {}
+    travel: dict[str, float | None] = {}
+
+    def week_key(game):
+        return game.season, game.week
+
+    for _, slate in groupby(sorted(games, key=week_key), key=week_key):
+        updates = {}
+        for game in slate:
+            origin = bases.get(game.away)
+            travel[game.game_id] = (
+                None if origin is None or game.game_lon is None
+                else travel_margin_points(origin, game.game_lon, venue_travel=game.venue_travel)
+            )
+            # Include completed playoff contexts, never a postponed game or a same-week result.
+            if game.margin is not None and game.home_site and game.game_lon is not None:
+                updates[game.home] = game.game_lon
+        bases.update(updates)
+    return travel, bases
 
 
 @dataclass(frozen=True)
@@ -936,7 +967,7 @@ def assemble_v2(
     snap_pos: dict[tuple[str, str], str] = {}
     snap_display: dict[tuple[str, str], str] = {}
     snap_season: dict[tuple[str, str], int] = {}
-    team_lon: dict[str, float] = {}
+    travel, team_lon = weekly_travel(games)
     built: list[V2Game] = []
 
     def epa_of(player_id: str) -> float:
@@ -995,7 +1026,8 @@ def assemble_v2(
                     qb_margin=home_qb - away_qb,
                     injury_margin=away_inj - home_inj,
                     rest_margin=rest_side_points(game.home_rest) - rest_side_points(game.away_rest),
-                    travel_margin=travel_margin_points(team_lon.get(game.away), game.game_lon),
+                    travel_margin=travel[game.game_id] or 0.0,
+                    travel_available=travel[game.game_id] is not None,
                     weather_total=weather_total_points(
                         game.wind, game.temp_f, game.precip, game.open_roof
                     ),
@@ -1018,8 +1050,6 @@ def assemble_v2(
                 last_starter[game.home] = game.home_qb_id
             if game.away_qb_id:
                 last_starter[game.away] = game.away_qb_id
-            if game.home_site and game.game_lon is not None:
-                team_lon[game.home] = game.game_lon
         for row in snap_by_week.get((season, week), []):
             key_name = norm_name(row.name)
             if not key_name or row.snap_share <= 0:

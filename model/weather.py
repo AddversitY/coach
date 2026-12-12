@@ -131,7 +131,7 @@ def _cache_file(directory: Path, lat: float, lon: float) -> Path:
     return directory / f"archive_{lat:.3f}_{lon:.3f}_{date.today().isoformat()}.json"
 
 
-def stadium_point(name: str, cache: Path) -> tuple[float, float] | None:
+def stadium_point(name: str, cache: Path, *, fetch: bool = True) -> tuple[float, float] | None:
     if name in STADIUMS:
         return STADIUMS[name]
     key = "".join(ch.lower() if ch.isalnum() else "-" for ch in name).strip("-")
@@ -144,6 +144,8 @@ def stadium_point(name: str, cache: Path) -> tuple[float, float] | None:
         if not saved:
             return None
         return float(saved["lat"]), float(saved["lon"])
+    if not fetch:
+        return None
     query = urllib.parse.urlencode({"name": name, "count": 1})
     payload = _request(f"{GEOCODE}?{query}")
     time.sleep(0.2)

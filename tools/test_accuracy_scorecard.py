@@ -1,20 +1,22 @@
 import io
 import json
 import unittest
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import pandas as pd
 
 from accuracy_scorecard import (
+    _paired_chances,
     _saved_agreed,
-    _venue_travel,
+    _travel_rows,
     apply_platt,
     build_from_files,
     build_scorecard,
     fallback_closes,
-    game_lines,
     no_vig,
     schedule_from_csv,
     sentence,
@@ -23,7 +25,7 @@ from accuracy_scorecard import (
 )
 from build_features import _lookup, attach_longitudes, contexts_for
 from nfl_model import ScheduleGame
-from nfl_model_v2 import assemble_v2
+from nfl_model_v2 import assemble_v2, travel_margin_points
 from weather import STADIUMS
 
 
@@ -521,59 +523,145 @@ def model_with(folds):
 
 
 class TravelExperimentTests(unittest.TestCase):
-    schedule = """game_id,season,week,gameday,away_team,home_team,stadium,location,game_type
-road,2026,3,2026-09-27,JAX,DEN,Empower Field at Mile High,Home,REG
-buf,2026,1,2026-09-13,NE,BUF,Highmark Stadium,Home,REG
-home,2026,1,2026-09-13,MIA,JAX,EverBank Stadium,Home,REG
-london,2026,2,2026-09-20,BUF,JAX,Wembley Stadium,Neutral,REG
-future,2026,4,2026-10-04,MIA,JAX,EverBank Stadium,Home,REG
+    schedule = """game_id,season,week,gameday,away_team,home_team,stadium,location,game_type,home_score,away_score,home_qb_id
+road,2026,3,2026-09-27,JAX,DEN,Empower Field at Mile High,Home,REG,24,17,den
+buf,2025,18,2026-01-04,NE,BUF,Highmark Stadium,Home,REG,21,14,buf
+sea,2025,18,2026-01-04,JAX,SEA,Lumen Field,Home,REG,17,20,sea
+playoff,2025,19,2026-01-11,SEA,JAX,EverBank Stadium,Home,WC,24,17,old
+london,2026,1,2026-09-13,BUF,JAX,Wembley Stadium,Neutral,REG,24,17,new
+postponed,2026,2,2026-09-20,MIA,JAX,Lumen Field,Home,REG,,,
+future,2026,4,2026-10-04,MIA,JAX,EverBank Stadium,Home,REG,14,21,new
 """
 
-    def test_trainer_and_scorecard_agree_before_and_after_wembley(self):
-        games = schedule_from_csv(self.schedule)
-        travel = _venue_travel(games)
+    def setUp(self):
         frame = pd.read_csv(io.StringIO(self.schedule))
         frame['played_on'] = pd.to_datetime(frame.gameday).dt.date
-        extra = _lookup(frame)
-        schedule = [
+        frame['home_spread_odds'] = frame['away_spread_odds'] = -110
+        frame['home_moneyline'], frame['away_moneyline'] = -200, 170
+        self.extra = _lookup(frame)
+        games = [
             ScheduleGame(r.season, r.week, r.played_on, r.game_id, r.home_team, r.away_team,
-                         24, 17, -3.5, 44.5, 7, 7, True, 0, 0)
+                         None if pd.isna(r.home_score) else r.home_score,
+                         None if pd.isna(r.away_score) else r.away_score,
+                         -3.5, 44.5, 7, 7, r.game_type == 'REG', 0, 0)
             for r in frame.itertuples()
         ]
-        contexts = attach_longitudes(contexts_for(schedule, extra, {}), extra, Path('.'), venue_travel=True)
-        rows, _ = assemble_v2(contexts, [], [], [])
-        for row in rows:
-            info = extra[row.game_id]
-            self.assertEqual(row.travel_margin, travel[row.season, row.week, info['away'], info['home']])
+        self.contexts = contexts_for(games, self.extra, {})
 
-        road = travel[2026, 3, 'JAX', 'DEN']
-        fit = fold((2026, 1))
-        fit['scales']['travel'] = 1
-        saved = model_with([fit])
-        closes = official(week=3, away='JAX', home='DEN')
+    def replay(self):
+        return _travel_rows(self.contexts, self.extra, [], [], [], Path('.'))
 
-        def predictions(schedule):
-            return game_lines([], schedule, saved, NOW, closes, 2026,
-                              travel_by_game=_venue_travel(schedule), unrounded=True)[0]
+    def test_both_paths_use_completed_playoffs_but_ignore_postponed_games(self):
+        main, travel = self.replay()
+        contexts = attach_longitudes(self.contexts, self.extra, Path('.'), venue_travel=True)
+        trained, _ = assemble_v2(contexts, [], [], [])
+        for row in trained:
+            self.assertEqual(travel[row.game_id], row.travel_margin if row.travel_available else None)
+        self.assertEqual(travel['london'], 1)
+        expected = travel_margin_points(STADIUMS['EverBank Stadium'][1],
+                                        STADIUMS['Empower Field at Mile High'][1])
+        self.assertEqual(travel['road'], expected)
+        self.assertNotEqual(expected, -1)
+        # Main still treats Wembley as Jacksonville's most recent home.
+        self.assertEqual(next(r.travel_margin for r in main if r.game_id == 'road'), -1)
 
-        lines = predictions(games)
-        spread = next(row for row in lines if row['market'] == 'spreads')
-        self.assertAlmostEqual(spread['coach'], shifted_probability(0.5, road, 13))
-        games[-1]['venue'] = ('future', 'Lumen Field', 'Home')
-        saved['v2']['teams']['JAX'] = {'homeLon': STADIUMS['Lumen Field'][1]}
-        self.assertEqual(predictions(games), lines)
+    def test_future_venue_cannot_change_either_arm_or_market(self):
+        def earlier():
+            rows, travel = self.replay()
+            return [pair for pair in _paired_chances(rows, travel, self.extra, min_train=3)
+                    if pair.game_id == 'road']
 
-    def test_gate_excludes_pushes_and_keeps_the_unrounded_chance(self):
-        games = schedule_from_csv(self.schedule)
-        fit = fold((2026, 1))
-        fit['scales']['travel'] = 1
-        closes = official(week=2, away='BUF', home='JAX', spreadLine=7)
-        report = travel_experiment(games, model_with([fit]), closes, NOW)
-        self.assertEqual(report['spreads']['candidate'][2026]['n'], 0)
-        self.assertEqual(report['h2h']['main'][2026]['n'], 1)
-        chance = shifted_probability(no_vig(1.5, 2.7), 1, 13)
-        self.assertAlmostEqual(report['h2h']['candidate'][2026]['brier'], (1 - chance) ** 2, places=14)
+        before = earlier()
+        self.assertEqual({pair.market for pair in before}, {'spreads', 'h2h'})
+        self.assertTrue(all(pair.main != pair.candidate for pair in before))
+        self.extra['future']['stadium'] = 'Lumen Field'
+        # Neither arm reads the published model, including its final team longitudes.
+        with patch('accuracy_scorecard.load_json', side_effect=AssertionError):
+            self.assertEqual(earlier(), before)
+
+    def test_full_weekly_fit_preserves_qb_and_injury_in_both_markets(self):
+        from nfl_model_v2 import (
+            MARGIN_SIGMA, OutAppearance, QbAppearance, SnapAppearance, _fit_scales,
+            project_margin, walk_forward_v2,
+        )
+
+        # Jacksonville changes quarterbacks twice and has a starting tackle out.
+        contexts = [replace(c, away_qb_id='old') if c.game_id == 'road' else c for c in self.contexts]
+        quarterbacks = [QbAppearance(2025, 19, 'JAX', 'old', 'Old Arm', 41, 8)]
+        snaps = [SnapAppearance(2025, 19, 'JAX', 'Big Tackle', 'LT', .75)]
+        outs = [OutAppearance(2026, week, 'JAX', 'Big Tackle', 'LT') for week in (1, 3)]
+        rows, travel = _travel_rows(contexts, self.extra, quarterbacks, snaps, outs, Path('.'))
+        # The candidate differs from the incumbent only in its travel column.
+        candidate = [replace(r, travel_margin=travel[r.game_id] or 0.0,
+                             travel_available=travel[r.game_id] is not None) for r in rows]
+        road = next(r for r in rows if r.game_id == 'road')
+        self.assertNotEqual(road.qb_margin, 0)
+        self.assertNotEqual(road.injury_margin, 0)
+        pred = next(p for p in walk_forward_v2(rows, min_train=3).predictions if p.game_id == 'road')
+        pairs = {p.market: (p.main, p.candidate) for p in
+                 _paired_chances(rows, travel, self.extra, min_train=3) if p.game_id == 'road'}
+        self.assertEqual(pairs['spreads'][0], pred.probability)
+        for i, arm in enumerate([rows, candidate]):
+            # Each arm refits on its own earlier weeks, at full precision.
+            fit = _fit_scales([r for r in arm if (r.season, r.week) < (2026, 3) and r.margin is not None])
+            self.assertNotEqual(fit.qb, round(fit.qb, 6))
+            self.assertNotEqual(fit.injury, 0)
+            game_row = next(r for r in arm if r.game_id == 'road')
+            self.assertEqual((game_row.qb_margin, game_row.injury_margin, game_row.rest_margin),
+                             (road.qb_margin, road.injury_margin, road.rest_margin))
+            delta = project_margin(game_row, fit) - road.market_margin
+            self.assertAlmostEqual(pairs['h2h'][i], shifted_probability(no_vig(1.5, 2.7), delta, MARGIN_SIGMA), 14)
+            self.assertAlmostEqual(pairs['spreads'][i], apply_platt(shifted_probability(.5, delta, MARGIN_SIGMA), 0, 1), 14)
+
+    def test_candidate_matching_the_incumbent_travel_scores_identically(self):
+        rows, _ = self.replay()
+        same = {r.game_id: r.travel_margin for r in rows}
+        pairs = list(_paired_chances(rows, same, self.extra, min_train=3))
+        self.assertTrue(pairs)
+        self.assertTrue(all(p.main == p.candidate for p in pairs))
+
+    def test_excludes_unresolved_venues_and_pushes_from_both_arms(self):
+        self.contexts = [replace(c, market_margin=c.margin) if c.game_id == 'london' else c
+                         for c in self.contexts]
+        for game_id in ('2025_04_MIN_PIT', '2025_10_ATL_IND'):
+            self.extra[game_id] = dict(self.extra['road'], location='Neutral')
+            self.contexts.append(replace(self.contexts[0], game_id=game_id))
+        rows, travel = self.replay()
+        report = travel_experiment(rows, travel, self.extra, min_train=3)
+        for game_id in ('2025_04_MIN_PIT', '2025_10_ATL_IND'):
+            self.assertIn(game_id, report['travelUnavailable'])
+            self.assertIsNone(travel[game_id])
+        for arm in ('main', 'candidate'):
+            self.assertEqual(report['spreads'][arm][2026]['n'], 1)
+            self.assertEqual(report['h2h'][arm][2026]['n'], 2)
         self.assertFalse(report['h2h']['passed'])
+
+    def test_missing_training_history_cannot_fall_back_to_snapshots_or_downloads(self):
+        import accuracy_scorecard
+
+        output = io.StringIO()
+        with TemporaryDirectory() as cache, patch('sys.stdout', output), patch(
+            'sys.argv', ['scorecard', '--travel-experiment', '--travel-cache', cache]
+        ), patch('urllib.request.urlopen', side_effect=AssertionError), patch(
+            'accuracy_scorecard.load_json', side_effect=AssertionError
+        ):
+            accuracy_scorecard.main()
+        report = json.loads(output.getvalue().split('\n', 1)[1])
+        self.assertEqual(report['status'], 'unavailable')
+        for market in ('spreads', 'h2h'):
+            self.assertFalse(report[market]['passed'])
+            for season in ('2025', '2026'):
+                self.assertEqual(report[market]['main'][season]['status'], 'unavailable')
+                self.assertEqual(report[market]['candidate'][season]['status'], 'unavailable')
+
+    def test_melbourne_is_west_from_san_francisco_only_in_candidate(self):
+        self.extra['playoff']['stadium'] = "Levi's Stadium"
+        self.extra['road'].update(stadium='Melbourne Cricket Ground', location='Neutral')
+        self.contexts = [replace(c, home='SF') if c.game_id == 'playoff' else
+                         replace(c, away='SF') if c.game_id == 'road' else c for c in self.contexts]
+        rows, travel = self.replay()
+        self.assertEqual(next(r.travel_margin for r in rows if r.game_id == 'road'), 1)
+        self.assertEqual(travel['road'], -1)
 
 
 class OutOfSampleTests(unittest.TestCase):
