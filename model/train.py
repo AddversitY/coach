@@ -66,7 +66,8 @@ from nfl_model_v2 import (
     v2_plain,
     walk_forward_v2,
 )
-from gate_math import TEST_SEASONS, season_scores_json
+from gate_math import TEST_SEASONS, beats_main_each_season, season_scores_json
+from paired_scores import gate_blocks, paired_report, report_json
 from weather import historical_weather
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -723,6 +724,8 @@ def version_two(schedule, games, v1) -> dict:
         v2_seasons=v2_seasons,
         incumbent_v2=published_v2_adopted(),
     )
+    paired = paired_report(v1.game_predictions, result.game_predictions)
+    print_paired(paired)
     helped = differs_helped(result.flagged)
     edge = has_betting_edge(result.primary)
     future = [
@@ -852,7 +855,7 @@ def version_two(schedule, games, v1) -> dict:
             "hasEdge": edge,
             "plainEnglish": summary,
         },
-        "walkForward": walk_forward_block(result, v1_seasons, v2_seasons),
+        "walkForward": walk_forward_block(result, v1_seasons, v2_seasons, paired=paired),
         "teams": teams,
         "players": players,
         "forecasts": forecasts,
@@ -892,7 +895,41 @@ def published_v2_adopted(path: Path = OUTPUT) -> bool:
     return bool(((document or {}).get("v2") or {}).get("adopted") is True)
 
 
-def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons: int = 2) -> dict:
+def print_paired(report: dict) -> None:
+    """Game-by-game v1 against v2 in the log. A comparison, not a pick."""
+    for market, block in report["markets"].items():
+        for season, scores in block["seasons"].items():
+            if scores.get("status") != "scored":
+                print(f"Paired {market} {season}: unavailable, pushes {scores['pushes']}")
+                continue
+            se = scores["standardError"]
+            print(
+                f"Paired {market} {season}: n {scores['n']} pushes {scores['pushes']} "
+                f"brier v1 {scores['main']['brier']:.6f} v2 {scores['candidate']['brier']:.6f} "
+                f"diff {scores['difference']['brier']:+.6f} se {_se_text(se['brier'])} "
+                f"logLoss v1 {scores['main']['logLoss']:.6f} v2 {scores['candidate']['logLoss']:.6f} "
+                f"diff {scores['difference']['logLoss']:+.6f} se {_se_text(se['logLoss'])}"
+            )
+    candidate, main = gate_blocks(report, "spread")
+    print(
+        "Paired unmatched",
+        len(report["unmatched"]),
+        "excluded",
+        len(report["excluded"]),
+        "pushes",
+        report["pushes"],
+        "v2 beats v1 on paired spread games in each test season",
+        beats_main_each_season(candidate, main),
+    )
+
+
+def _se_text(value) -> str:
+    return "unavailable" if value is None else f"{value:.6f}"
+
+
+def walk_forward_block(
+    result, v1_seasons: dict, v2_seasons: dict, keep_seasons: int = 2, paired: dict | None = None
+) -> dict:
     """The weights each recent week was graded with, for the accuracy scorecard.
 
     Every fold was fit only on weeks up to ``trainedThrough``, so the
@@ -920,7 +957,7 @@ def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons:
             season: {"n": block["n"], "brier": _round(block["brier"]), "logLoss": _round(block["logLoss"])}
             for season, block in blocks.items()
         }
-    return {
+    block = {
         "method": (
             "Week-based walk-forward. Each fold's scales and recalibration were fit only on "
             "games up to trainedThrough. Same-week games are never used."
@@ -934,6 +971,10 @@ def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons:
             f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count."
         ),
     }
+    if paired is not None:
+        # Differences are v2 minus v1 on the same games.
+        block["pairedScores"] = {"main": "v1", "candidate": "v2", **report_json(paired)}
+    return block
 
 
 def acquire_snaps(seasons: list[int], cache: Path = CACHE, fetch=download):
