@@ -4,19 +4,19 @@
   "method": "Rank-normal Gaussian copula; n/(n+40) shrink, 0.65 cap, 12-pair minimum, PSD repair. Two-leg validation integrates the fitted copula analytically; live simulation uses 10,000 seeded draws.",
   "scope": "Dependence-layer test only, conditional on participants with recorded box scores. Not validation of live usage marginals or sportsbook profitability.",
   "correlated": {
-    "count": 1082,
-    "brier": 0.20419294354115475,
-    "logLoss": 0.5989727893421837
+    "count": 1083,
+    "brier": 0.20453088088972712,
+    "logLoss": 0.5997188104492754
   },
   "independent": {
-    "count": 1082,
-    "brier": 0.2047929114330916,
-    "logLoss": 0.6005453882317295
+    "count": 1083,
+    "brier": 0.20513029479469075,
+    "logLoss": 0.6012899572622844
   },
-  "uniqueGames": 681,
+  "uniqueGames": 682,
   "adopted": false,
   "hasEdge": false,
-  "omitted": 1478,
+  "omitted": 1479,
   "minimumEarlierPairedGames": 0,
   "seasons": [
     {
@@ -51,14 +51,14 @@
       "season": 2026,
       "trainedThrough": 2025,
       "correlated": {
-        "count": 312,
-        "brier": 0.23184685197288665,
-        "logLoss": 0.6590067420934769
+        "count": 313,
+        "brier": 0.2329277856472384,
+        "logLoss": 0.6613962210271163
       },
       "independent": {
-        "count": 312,
-        "brier": 0.23513524522666662,
-        "logLoss": 0.6675788008964847
+        "count": 313,
+        "brier": 0.23620567285228422,
+        "logLoss": 0.6699408930607854
       }
     }
   ],
@@ -80,9 +80,9 @@
     {
       "from": 0.2,
       "to": 0.30000000000000004,
-      "count": 1082,
-      "meanChance": 0.2584435312186827,
-      "observed": 0.28373382624768945
+      "count": 1083,
+      "meanChance": 0.2584310237652801,
+      "observed": 0.28439519852262235
     },
     {
       "from": 0.3,
@@ -139,9 +139,9 @@
     "nflverse bundled final scores"
   ],
   "creditsUsed": 0,
-  "dataCutoff": "2026-12-07",
+  "dataCutoff": "2026-12-10",
   "sourceHashes": {
-    "nfl-player-stats.json": "c12f56b27929a3e3c2609ff2e315f0443dae096a0d18243be7a63d533e0b8d28",
-    "nfl-history.json": "ee0f46be901f52f60fceeca81cf4d2a48d03219e65bef7467eb3ab6a2251df98"
+    "nfl-player-stats.json": "f06ab4abe1ef8c47524b9c7a633c51d4e62f1e690320e4fa0888c684d6809e91",
+    "nfl-history.json": "c35c186c6a16ca0bfba966f60cb41e74a1f286fc6f90165ec69db4814bd3d898"
   }
 }
