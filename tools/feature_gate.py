@@ -305,7 +305,6 @@ def load_schedule(path: Path) -> list[dict]:
                     "over_odds": _finite(row.get("over_odds")),
                     "under_odds": _finite(row.get("under_odds")),
                     "roof": row.get("roof") or "",
-                    "roof_confirmed_at": row.get("roof_confirmed_at"),
                     "stadium": row.get("stadium") or "",
                     "gametime": row.get("gametime") or "",
                 }
@@ -507,15 +506,15 @@ def load_plays(cache: Path) -> tuple[dict, dict]:
 
 def load_forecasts(games: list[dict], cache: Path, *, cutoff_hours=0) -> dict:
     """The close uses kickoff. Earlier replays can require a longer lead."""
-    forecasts, failed = wind_forecast.load_forecasts(
-        games, cache / "forecast-previous-day", cutoff_hours=cutoff_hours
-    )
+    store = wind_forecast.receipt_store(cache)
+    forecasts, failed = wind_forecast.load_forecasts(games, store, cutoff_hours=cutoff_hours)
     print(f"Previous-day forecasts: {len(forecasts)} games, {failed} stadiums skipped", flush=True)
     # A confirmed closure has no forecast, but the projection still needs
-    # the replay cutoff to distinguish it from a later roof decision.
+    # to tell it apart from a missing or late roof decision.
+    decisions = wind_forecast.load_roof_decisions(store)
     for game in games:
-        if wind_forecast.replay_roof(game, cutoff_hours) == "closed":
-            forecasts[game["game_id"]] = {"cutoffHours": cutoff_hours}
+        if wind_forecast.replay_roof(game, cutoff_hours, decisions) == "closed":
+            forecasts[game["game_id"]] = {"cutoffHours": cutoff_hours, "roof": "closed"}
     return forecasts
 
 
@@ -617,7 +616,7 @@ def build_rows(games, plays, snaps, reports, forecasts):
         game_lon = None if stadium is None else stadium[1]
         zones = travel_zones(game_lon, home_lon.get(game["away"]))
         forecast = forecasts.get(game["game_id"], {})
-        roof = wind_forecast.replay_roof(game, forecast.get("cutoffHours"))
+        roof = wind_forecast.forecast_roof(game, forecast)
         if not open_roof(roof):
             forecast = {}
         wind, temp, precip = forecast.get("wind"), forecast.get("temp"), forecast.get("precip")
