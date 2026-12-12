@@ -211,6 +211,67 @@ class PairingTest(unittest.TestCase):
         self.assertEqual(len(pair_predictions([_p("G", week=3.0)], [_p("G", week=3)])["pairs"]), 1)
 
 
+class MalformedInputTest(unittest.TestCase):
+    """Each broken or mismatched pair is left out of the sample and of both scores."""
+
+    CASES = (
+        # (name, main override, candidate override, side, reason)
+        ("near_line", {}, {"line": -3.0 + 5e-7}, "both", "line_mismatch"),
+        ("near_total", {"market": "total", "line": 44.5}, {"market": "total", "line": 44.5 - 1e-9},
+         "both", "line_mismatch"),
+        ("bool_prob_main", {"probability": True}, {}, "main", "bad_probability"),
+        ("bool_prob_cand", {}, {"probability": False}, "candidate", "bad_probability"),
+        ("bool_line", {"line": False}, {"line": 0.0}, "main", "missing_line"),
+        ("bool_outcome", {}, {"outcome": True}, "candidate", "bad_outcome"),
+        ("week_99", {"week": 99}, {"week": 99}, "main", "bad_week"),
+        ("week_23", {"week": 23}, {}, "main", "bad_week"),
+    )
+
+    def _clean(self):
+        # Two weeks of good games in both markets, so every block is scored.
+        rows = []
+        for week in (1, 2):
+            for index, (p, outcome) in enumerate(((0.6, 1.0), (0.35, 0.0), (0.55, 0.0))):
+                rows.append(_p(f"s{week}{index}", p, week=week, outcome=outcome))
+                rows.append(_p(f"t{week}{index}", p, week=week, market="total", line=44.5, outcome=outcome))
+        return rows
+
+    def test_each_case_is_excluded_from_the_sample_and_both_scores(self):
+        clean_main = self._clean()
+        clean_candidate = [replace(row, probability=round(1.0 - row.probability, 6)) for row in clean_main]
+        baseline = paired_report(clean_main, clean_candidate)
+        for name, main_change, candidate_change, side, reason in self.CASES:
+            with self.subTest(name):
+                base = {"week": 1, "outcome": 1.0}
+                main_row = replace(_p(name, 0.9, **base), **main_change)
+                candidate_row = replace(_p(name, 0.1, **base), **candidate_change)
+                paired = pair_predictions(clean_main + [main_row], clean_candidate + [candidate_row])
+                kept = [r["gameId"] for r in paired["pairs"] + paired["pushes"]]
+                self.assertNotIn(name, kept)
+                self.assertIn(
+                    (name, side, reason),
+                    [(r["gameId"], r["side"], r["reason"]) for r in paired["excluded"]],
+                )
+                report = paired_report(clean_main + [main_row], clean_candidate + [candidate_row])
+                self.assertEqual(report["excludedPairs"], 1)
+                for market in ("spread", "total"):
+                    got = report["markets"][market]["seasons"]["2025"]
+                    want = baseline["markets"][market]["seasons"]["2025"]
+                    self.assertEqual(got["n"], want["n"])
+                    self.assertEqual(got["main"], want["main"])
+                    self.assertEqual(got["candidate"], want["candidate"])
+                    self.assertEqual(got["difference"], want["difference"])
+
+    def test_spread_sign_of_zero_is_normalized_and_exact_lines_pair(self):
+        paired = pair_predictions(
+            [_p("pk", line=-0.0), _p("same", line=-3.5)],
+            [_p("pk", line=0.0), _p("same", line=-3.5)],
+        )
+        self.assertEqual([(r["gameId"], r["line"]) for r in paired["pairs"]], [("pk", 0.0), ("same", -3.5)])
+        self.assertEqual(math.copysign(1.0, paired["pairs"][0]["line"]), 1.0)
+        self.assertEqual(paired["excluded"], [])
+
+
 class ExcludedCountTest(unittest.TestCase):
     def test_each_excluded_game_market_pair_counts_once(self):
         main = [

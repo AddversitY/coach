@@ -7,8 +7,9 @@ same result. Everything else is reported, not dropped silently:
 
 * unmatched: a forecast only one version made;
 * excluded: a duplicate key, a blank or broken row (including a season or
-  week that is not a whole number in range), or a line or result that differs
-  between the two versions. Each side keeps its own reason in the list, but a
+  week that is not a whole number in range, and a probability, line or result
+  given as True or False), or a line or result that differs between the two
+  versions. Lines must be exactly equal; there is no tolerance. Each side keeps its own reason in the list, but a
   game and market counts once in the excluded totals however many sides or
   reasons it has;
 * pushes: matched games with no cover or over result. They carry no Brier or
@@ -27,7 +28,9 @@ This is a comparison of two forecasts, not a pick.
 
 Retrospective only. Version 2's historical rows use the eventual starting
 quarterbacks without a pregame timestamp, archived rain that includes hours
-after kickoff, and injury reports whose timing is not checked. Every report
+after kickoff, and injury reports whose timing is not checked. Version 1's
+rows use injury-report Out counts whose publication time was never checked
+against kickoff either. Every report
 built here is marked ``retrospective`` with release evidence ``unavailable``,
 and ``release_evidence`` has no switch that turns it into a pass. Release
 evidence needs a replay that checks each game's inputs were known before
@@ -46,24 +49,26 @@ from gate_math import MIN_SEASON, TEST_SEASONS, beats_main_each_season
 from nfl_model import bernoulli_log_loss
 
 MARKETS = ("spread", "total")
-# A closing line or result closer than this counts as the same number.
-TOLERANCE = 1e-6
 BOOTSTRAP_DRAWS = 2000
 BOOTSTRAP_SEED = 20251
 # The first NFL season. A season key below this, or a week below 1, is broken.
 FIRST_SEASON = 1920
+# The last NFL week, the Super Bowl in an 18-game season. A week above this is broken.
+LAST_WEEK = 22
 
 # What a replay has to show for each game before paired scores can count as
 # release evidence. None of it is checked yet.
 PREGAME_INPUTS = (
     "Starting quarterbacks known before kickoff, with a timestamp",
     "Weather taken from hours before kickoff only",
-    "Injury reports published before kickoff, with a timestamp",
+    "Injury reports published before kickoff, with a timestamp, for both versions",
 )
 RETROSPECTIVE = (
     "Retrospective comparison, not release evidence. Version 2's history uses the "
     "eventual starting quarterbacks without a pregame timestamp, archived rain that "
-    "includes hours after kickoff, and injury reports whose timing is not checked."
+    "includes hours after kickoff, and injury reports whose timing is not checked. "
+    "Version 1's history uses injury-report Out counts whose publication time was "
+    "never checked against kickoff."
 )
 # Missing attribute marker: a forecast with no ``outcome`` field is broken,
 # while an explicit ``outcome=None`` is a push.
@@ -92,7 +97,7 @@ def _season_week(row) -> tuple[int | None, int | None]:
     week = _whole(getattr(row, "week", None))
     if season is not None and season < FIRST_SEASON:
         season = None
-    if week is not None and week < 1:
+    if week is not None and not 1 <= week <= LAST_WEEK:
         week = None
     return season, week
 
@@ -103,6 +108,9 @@ def _key(row) -> tuple:
 
 
 def _finite(value) -> bool:
+    """A finite number. True and False are not numbers here."""
+    if isinstance(value, bool):
+        return False
     try:
         return math.isfinite(float(value))
     except (TypeError, ValueError):
@@ -167,6 +175,16 @@ def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
     return kept, dropped
 
 
+def _line(row) -> float:
+    """The closing line as a float, with -0.0 read as 0.0.
+
+    Both versions record a spread as the home betting number (negative means
+    the home team lays points), so only the sign of zero needs normalizing.
+    Two lines pair only when they are then exactly equal.
+    """
+    return float(row.line) + 0.0
+
+
 def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
     """Pair two lists of forecasts. Returns pairs, pushes, unmatched and excluded rows."""
     excluded: list[dict] = []
@@ -189,7 +207,7 @@ def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
                 unmatched.append(_entry(key, "candidate"))
             continue
         a, b = left[key], right[key]
-        if abs(float(a.line) - float(b.line)) > TOLERANCE:
+        if _line(a) != _line(b):
             excluded.append(_entry(key, "both", "line_mismatch"))
             continue
         if (a.outcome is None) != (b.outcome is None) or (
@@ -203,7 +221,7 @@ def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
             "week": week,
             "gameId": game_id,
             "market": market,
-            "line": float(a.line),
+            "line": _line(a),
             "outcome": None if a.outcome is None else float(a.outcome),
             "main": float(a.probability),
             "candidate": float(b.probability),

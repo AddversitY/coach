@@ -277,8 +277,10 @@ class V2SummaryTest(unittest.TestCase):
             text,
             "This is a comparison of two forecasts, not a pick. "
             "Version 2 was tested on 2943 regular-season games from 2015–2026, one week at a time. "
-            "Its chance starts at the closing line. Only earlier weeks can move it, and only for a "
-            "quarterback change, outs weighted by snaps, weather on an open roof, and rest or travel. "
+            "Its chance starts at the closing line and moves only for a quarterback change, outs "
+            "weighted by snaps, weather on an open roof, and rest or travel. Earlier weeks set how far "
+            "each of those moves it and the recalibration; the test game's own inputs include its "
+            "eventual starting quarterbacks and weather recorded after kickoff. "
             "Over those games its cover chances scored Brier 0.2501 and log loss 0.6936. "
             "Its margin was closer to the final margin than the closing line's in 46.9% of these games "
             "(average miss 9.8 points, the closing line 9.8). "
@@ -296,7 +298,8 @@ class V2SummaryTest(unittest.TestCase):
             "These scores are retrospective, not release evidence. Version 2's past games use "
             "the quarterbacks who ended up starting, with no pregame timestamp; archived weather that "
             "includes hours after kickoff; injury reports whose publication time is not checked against "
-            "kickoff. A game card made before kickoff would not have had all of that. "
+            "kickoff. Version 1's past games use injury-report Out counts whose publication time was "
+            "never checked against kickoff. A game card made before kickoff would not have had all of that. "
             "The game cards show version 2 because it was already the published version. "
             "This run kept it and did not test it again for release: release evidence is unavailable "
             "until a replay checks that each game's inputs were known before kickoff.",
@@ -305,6 +308,7 @@ class V2SummaryTest(unittest.TestCase):
         for word in STAKING_WORDS:
             self.assertNotIn(word, lowered)
         self.assertNotIn("closer to what happened than version 1", text)
+        self.assertNotIn("Only earlier weeks can move it", text)
 
     def test_too_few_games_and_version_one_kept(self):
         adopted, _, release = choose_version(
@@ -334,6 +338,69 @@ class V2SummaryTest(unittest.TestCase):
         text = v2_plain(empty, True, None)
         self.assertIn("Its Brier score and log loss are unavailable.", text)
         self.assertIn("The game-by-game comparison of version 1 and version 2 is unavailable.", text)
+
+
+class _ProfitableV1:
+    """A v1 walk-forward that looks profitable at -110, with no closing-line evidence."""
+
+    def __init__(self):
+        # 640-400 is 61.5%, far above 52.4% and two standard errors clear.
+        self.primary = ScoreLine(wins=640, losses=400, pushes=30)
+        self.flagged = ScoreLine(wins=300, losses=180, pushes=10)
+        self.overs = ScoreLine(wins=560, losses=440, pushes=20)
+        self.seasons = [2015, 2026]
+        self.brier = 0.2312
+        self.log_loss = 0.6543
+        self.clv_beat_rate = 0.531
+        self.mean_model_error = 9.71
+        self.mean_market_error = 9.81
+
+
+class SignalGateTest(unittest.TestCase):
+    def test_profitable_sample_without_closing_line_evidence_leaves_both_flags_off(self):
+        result = _ProfitableV1()
+        for score in (result.primary, result.flagged):
+            self.assertGreater(score.roi, 0.1)
+            self.assertGreaterEqual(score.decided, 200)
+        self.assertEqual(train.signal_flags(), {"hasEdge": False, "differsHelped": False})
+        self.assertEqual(train.signal_flags(None), {"hasEdge": False, "differsHelped": False})
+        # Not enough bets, a range touching zero, or a missing range: still off.
+        for evidence in (
+            {"scoredBets": 199, "clvLow": 0.01},
+            {"scoredBets": 500, "clvLow": 0.0},
+            {"scoredBets": 500, "clvLow": -0.002},
+            {"scoredBets": 500, "clvLow": None},
+            {"scoredBets": None, "clvLow": 0.01},
+            {"scoredBets": 500, "clvLow": float("nan")},
+        ):
+            flags = train.signal_flags({"hasEdge": evidence, "differsHelped": evidence})
+            self.assertEqual(flags, {"hasEdge": False, "differsHelped": False}, evidence)
+        # Only qualifying closing-line evidence turns a flag on, and only its own.
+        flags = train.signal_flags({"hasEdge": {"scoredBets": 200, "clvLow": 0.004}})
+        self.assertEqual(flags, {"hasEdge": True, "differsHelped": False})
+        # The old -110 rules are gone from the model code.
+        import nfl_model_v2
+        self.assertFalse(hasattr(nfl_model_v2, "has_betting_edge"))
+        self.assertFalse(hasattr(nfl_model_v2, "differs_helped"))
+
+    def test_v1_summary_has_no_staking_instruction_or_edge_claim(self):
+        text = train.plain_english(_ProfitableV1())
+        self.assertIsInstance(text, str)
+        lowered = text.lower()
+        for word in ("-110", "stake", "profit", "return", "edge", "break even", "break-even"):
+            self.assertNotIn(word, lowered)
+        self.assertIn("not a pick", text)
+        self.assertIn("640 games", text)
+        self.assertIn("Closing-line value is unavailable", text)
+        self.assertIn("publication time was never checked against kickoff", text)
+
+    def test_published_backtest_has_no_staking_instruction(self):
+        import inspect
+        source = inspect.getsource(train.build_document) + inspect.getsource(train.version_two)
+        for phrase in ("staked to win", "Bet only when", "breakEvenHitRate", "has_betting_edge", "differs_helped"):
+            self.assertNotIn(phrase, source)
+        self.assertIn("signal_flags()", inspect.getsource(train.build_document))
+        self.assertIn("signal_flags()", inspect.getsource(train.version_two))
 
 
 class WalkForwardBlockTest(unittest.TestCase):
