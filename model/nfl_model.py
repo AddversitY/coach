@@ -755,6 +755,25 @@ def _total_row(game: RatedGame, total_intercept: float, total_scale: float) -> d
     )
 
 
+@dataclass(frozen=True)
+class GamePrediction:
+    """One walk-forward forecast, kept so two versions can be paired game by game.
+
+    ``market`` is ``spread`` or ``total``. ``line`` is the home betting number
+    for a spread (negative means the home team lays points) and the closing
+    number for a total. ``probability`` is the home-cover or over chance.
+    ``outcome`` is 1.0, 0.0, or None for a push.
+    """
+
+    season: int
+    week: int
+    game_id: str
+    market: str
+    line: float
+    outcome: float | None
+    probability: float
+
+
 @dataclass
 class WalkForwardResult:
     primary: ScoreLine
@@ -784,6 +803,8 @@ class WalkForwardResult:
     # Per test season: [Brier sum, scored covers, log-loss sum]. The ship rule
     # reads each season on its own, never the pooled number.
     season_scores: dict[int, list[float]] = field(default_factory=dict)
+    # Every scored test-week forecast, pushes included, for paired_scores.py.
+    game_predictions: list[GamePrediction] = field(default_factory=list)
 
     @property
     def brier(self) -> float | None:
@@ -843,6 +864,7 @@ def walk_forward(
     home_decided = 0
     calibration_rows: list[tuple[float, int]] = []
     season_scores: dict[int, list[float]] = {}
+    game_predictions: list[GamePrediction] = []
 
     for season, week in weeks:
         train = [
@@ -905,6 +927,17 @@ def walk_forward(
                 continue
             probability = cover_model.predict(features)
             covered = home_covered(row.margin, row.spread_line)
+            game_predictions.append(
+                GamePrediction(
+                    season=season,
+                    week=week,
+                    game_id=row.game_id,
+                    market="spread",
+                    line=float(row.spread_line),
+                    outcome=None if covered is None else (1.0 if covered else 0.0),
+                    probability=float(probability),
+                )
+            )
             if covered is not None:
                 outcome = 1.0 if covered else 0.0
                 brier_sum += (probability - outcome) ** 2
@@ -946,6 +979,17 @@ def walk_forward(
                 if total_features is not None:
                     over_probability = total_model.predict(total_features)
                     over = over_hit(row.total, row.total_line)
+                    game_predictions.append(
+                        GamePrediction(
+                            season=season,
+                            week=week,
+                            game_id=row.game_id,
+                            market="total",
+                            line=float(row.total_line),
+                            outcome=None if over is None else (1.0 if over else 0.0),
+                            probability=float(over_probability),
+                        )
+                    )
                     bet_over = over_probability >= 0.5
                     over_won = None if over is None else (over if bet_over else not over)
                     overs = overs.add(over_won)
@@ -1004,6 +1048,7 @@ def walk_forward(
         final_cover=_fit_logistic(final_cover_rows, final_cover_labels, COVER_FEATURES),
         final_total=_fit_logistic(final_total_rows, final_total_labels, TOTAL_FEATURES),
         season_scores=season_scores,
+        game_predictions=game_predictions,
     )
 
 

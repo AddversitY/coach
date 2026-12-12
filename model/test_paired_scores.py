@@ -1,0 +1,316 @@
+"""Game-by-game pairing of version 1 and version 2. No downloads."""
+
+import json
+import math
+import random
+import unittest
+from dataclasses import replace
+from datetime import date
+
+from gate_math import beats_main_each_season
+from nfl_model import GamePrediction, RatedGame, walk_forward
+from nfl_model_v2 import V2Game, walk_forward_v2
+from paired_scores import (
+    gate_blocks,
+    pair_predictions,
+    paired_report,
+    report_json,
+    week_bootstrap,
+)
+
+
+def _p(game_id, probability=0.5, *, season=2025, week=1, market="spread", line=-3.0, outcome=1.0):
+    return GamePrediction(
+        season=season,
+        week=week,
+        game_id=game_id,
+        market=market,
+        line=line,
+        outcome=outcome,
+        probability=probability,
+    )
+
+
+def _season(season, weeks=10, per_week=10, seed=0, push_every=0):
+    """Synthetic forecasts: several games in every week, some pushes."""
+    rng = random.Random(seed)
+    rows = []
+    for week in range(1, weeks + 1):
+        for index in range(per_week):
+            push = push_every and index % push_every == 0
+            rows.append(
+                _p(
+                    f"{season}_{week:02d}_{index}",
+                    round(rng.uniform(0.3, 0.7), 6),
+                    season=season,
+                    week=week,
+                    line=-float(index % 7),
+                    outcome=None if push else float(rng.random() < 0.5),
+                )
+            )
+    return rows
+
+
+class PairingTest(unittest.TestCase):
+    def test_equal_counts_with_different_games_pair_only_the_shared_games(self):
+        main = [_p("A", 0.6), _p("B", 0.4), _p("C", 0.55)]
+        candidate = [_p("A", 0.7), _p("B", 0.3), _p("D", 0.5)]
+        self.assertEqual(len(main), len(candidate))
+        paired = pair_predictions(main, candidate)
+        self.assertEqual([row["gameId"] for row in paired["pairs"]], ["A", "B"])
+        self.assertEqual(
+            [(row["gameId"], row["side"]) for row in paired["unmatched"]],
+            [("C", "main"), ("D", "candidate")],
+        )
+        self.assertEqual(paired["excluded"], [])
+        a = paired["pairs"][0]
+        self.assertEqual((a["main"], a["candidate"], a["outcome"], a["line"]), (0.6, 0.7, 1.0, -3.0))
+
+    def test_same_id_in_another_week_or_market_is_not_the_same_forecast(self):
+        main = [_p("G", week=1), _p("G", market="total", line=44.5)]
+        candidate = [_p("G", week=2), _p("G", market="total", line=44.5)]
+        paired = pair_predictions(main, candidate)
+        self.assertEqual([(r["market"], r["week"]) for r in paired["pairs"]], [("total", 1)])
+        self.assertEqual(
+            sorted((r["week"], r["side"]) for r in paired["unmatched"]),
+            [(1, "main"), (2, "candidate")],
+        )
+
+    def test_pushes_are_counted_and_never_scored(self):
+        main = [_p("A", 0.6), _p("P", 0.9, outcome=None)]
+        candidate = [_p("A", 0.6), _p("P", 0.1, outcome=None)]
+        paired = pair_predictions(main, candidate)
+        self.assertEqual([r["gameId"] for r in paired["pairs"]], ["A"])
+        self.assertEqual([r["gameId"] for r in paired["pushes"]], ["P"])
+        report = paired_report(main, candidate)
+        block = report["markets"]["spread"]["seasons"]["2025"]
+        self.assertEqual((block["n"], block["pushes"]), (1, 1))
+        self.assertEqual(report["pushes"], 1)
+        self.assertEqual(block["difference"]["brier"], 0.0)
+
+    def test_invalid_rows_are_excluded_with_a_reason(self):
+        main = [
+            _p("ok", 0.6),
+            _p("line", 0.6, line=-3.0),
+            _p("result", 0.6, outcome=1.0),
+            _p("pushdiff", 0.6, outcome=None),
+            _p("nan", float("nan")),
+            _p("dup", 0.5),
+            _p("dup", 0.6),
+            _p("", 0.5),
+            _p("wide", 1.5),
+            _p("nolin", 0.5, line=float("nan")),
+            _p("odd", 0.5, outcome=0.5),
+            _p("mkt", 0.5, market="moneyline"),
+        ]
+        candidate = [
+            _p("ok", 0.6),
+            _p("line", 0.6, line=-3.5),
+            _p("result", 0.6, outcome=0.0),
+            _p("pushdiff", 0.6, outcome=0.0),
+            _p("nan", 0.5),
+            _p("dup", 0.5),
+            _p("wide", 0.5),
+            _p("nolin", 0.5),
+            _p("odd", 0.5),
+        ]
+        paired = pair_predictions(main, candidate)
+        self.assertEqual([r["gameId"] for r in paired["pairs"]], ["ok"])
+        self.assertEqual(paired["unmatched"], [])
+        reasons = sorted((r["gameId"], r["side"], r["reason"]) for r in paired["excluded"])
+        self.assertEqual(
+            reasons,
+            [
+                ("", "main", "missing_game_id"),
+                ("dup", "candidate", "partner_excluded"),
+                ("dup", "main", "duplicate"),
+                ("line", "both", "line_mismatch"),
+                ("mkt", "main", "unknown_market"),
+                ("nan", "candidate", "partner_excluded"),
+                ("nan", "main", "bad_probability"),
+                ("nolin", "candidate", "partner_excluded"),
+                ("nolin", "main", "missing_line"),
+                ("odd", "candidate", "partner_excluded"),
+                ("odd", "main", "bad_outcome"),
+                ("pushdiff", "both", "outcome_mismatch"),
+                ("result", "both", "outcome_mismatch"),
+                ("wide", "candidate", "partner_excluded"),
+                ("wide", "main", "bad_probability"),
+            ],
+        )
+
+
+class ScoreTest(unittest.TestCase):
+    def test_identical_predictions_give_zero_differences(self):
+        rows = _season(2025, push_every=4) + _season(2026, seed=1, push_every=5)
+        report = paired_report(rows, list(rows))
+        for season in ("2025", "2026"):
+            block = report["markets"]["spread"]["seasons"][season]
+            self.assertEqual(block["status"], "scored")
+            self.assertEqual(block["difference"], {"brier": 0.0, "logLoss": 0.0})
+            self.assertEqual(block["standardError"], {"brier": 0.0, "logLoss": 0.0})
+            self.assertEqual(block["main"], block["candidate"])
+        self.assertEqual(report["unmatched"], [])
+        self.assertEqual(report["excluded"], [])
+        self.assertEqual(report["pushes"], 30 + 20)
+
+    def test_season_scores_match_a_direct_calculation(self):
+        main = [_p("A", 0.6, outcome=1.0), _p("B", 0.3, week=2, outcome=0.0)]
+        candidate = [_p("A", 0.8, outcome=1.0), _p("B", 0.4, week=2, outcome=0.0)]
+        block = paired_report(main, candidate)["markets"]["spread"]["seasons"]["2025"]
+        main_brier = ((0.4) ** 2 + (0.3) ** 2) / 2
+        cand_brier = ((0.2) ** 2 + (0.4) ** 2) / 2
+        main_log = -(math.log(0.6) + math.log(0.7)) / 2
+        cand_log = -(math.log(0.8) + math.log(0.6)) / 2
+        self.assertAlmostEqual(block["main"]["brier"], main_brier)
+        self.assertAlmostEqual(block["candidate"]["brier"], cand_brier)
+        self.assertAlmostEqual(block["difference"]["brier"], cand_brier - main_brier)
+        self.assertAlmostEqual(block["difference"]["logLoss"], cand_log - main_log)
+        self.assertEqual(block["weeks"], 2)
+
+    def test_bootstrap_is_reproducible_and_seeded_per_season(self):
+        main = _season(2025, seed=3) + _season(2026, seed=4)
+        candidate = [replace(row, probability=min(1.0, row.probability + 0.05 * (row.week % 3))) for row in main]
+        first = paired_report(main, candidate)
+        second = paired_report(main, candidate)
+        self.assertEqual(first, second)
+        se = first["markets"]["spread"]["seasons"]["2025"]["standardError"]
+        self.assertGreater(se["brier"], 0.0)
+        self.assertGreater(se["logLoss"], 0.0)
+        # Another seed moves the estimate; dropping 2026 does not move 2025's.
+        other = paired_report(main, candidate, seed=7)
+        self.assertNotEqual(other["markets"]["spread"]["seasons"]["2025"]["standardError"], se)
+        alone = paired_report(
+            [r for r in main if r.season == 2025], [r for r in candidate if r.season == 2025]
+        )
+        self.assertEqual(alone["markets"]["spread"]["seasons"]["2025"]["standardError"], se)
+
+    def test_bootstrap_resamples_whole_weeks(self):
+        # Doubling every game inside its own week leaves the week totals in the
+        # same proportion, so a week-level bootstrap gives the same answer.
+        weeks = {1: (0.02, 0.05, 10), 2: (-0.01, -0.03, 8), 3: (0.04, 0.06, 12), 4: (0.0, 0.01, 9)}
+        doubled = {w: (b * 2, l * 2, n * 2) for w, (b, l, n) in weeks.items()}
+        self.assertEqual(week_bootstrap(weeks, seed=11), week_bootstrap(doubled, seed=11))
+        self.assertEqual(week_bootstrap({1: (0.1, 0.1, 5)}), (None, None))
+
+    def test_one_scored_week_reports_the_error_as_unavailable(self):
+        block = paired_report([_p("A", 0.6)], [_p("A", 0.7)])["markets"]["spread"]["seasons"]["2025"]
+        self.assertEqual(block["standardError"], {"brier": None, "logLoss": None})
+
+    def test_a_season_of_only_pushes_is_unavailable(self):
+        report = paired_report([_p("P", 0.6, outcome=None)], [_p("P", 0.7, outcome=None)])
+        self.assertEqual(
+            report["markets"]["spread"]["seasons"]["2025"],
+            {"n": 0, "pushes": 1, "status": "unavailable"},
+        )
+        self.assertEqual(gate_blocks(report), ({}, {}))
+
+    def test_gate_reads_the_paired_blocks(self):
+        main = _season(2025, seed=5) + _season(2026, seed=6)
+        sharper = [replace(r, probability=0.9 if r.outcome == 1.0 else 0.1) for r in main]
+        report = paired_report(main, sharper)
+        candidate, base = gate_blocks(report)
+        self.assertEqual(candidate["2025"]["n"], 100)
+        self.assertTrue(beats_main_each_season(candidate, base))
+        self.assertFalse(beats_main_each_season(base, candidate))
+        same, again = gate_blocks(paired_report(main, list(main)))
+        self.assertFalse(beats_main_each_season(same, again))
+
+    def test_published_copy_is_strict_json_and_lists_only_test_seasons(self):
+        main = _season(2024, weeks=2, per_week=3) + _season(2025, weeks=2, per_week=3) + [
+            _p("only_v1_2024", season=2024),
+            _p("only_v1_2025", season=2025),
+        ]
+        report = paired_report(main, _season(2024, weeks=2, per_week=3) + _season(2025, weeks=2, per_week=3))
+        published = report_json(report)
+        json.dumps(published, allow_nan=False)
+        self.assertEqual(published["unmatchedBySeason"], {"2024": 1, "2025": 1})
+        self.assertEqual([r["gameId"] for r in published["unmatched"]], ["only_v1_2025"])
+        self.assertIn("2024", published["markets"]["spread"]["seasons"])
+
+
+def _shared_games():
+    """One slate for both versions, several games a week, with pushes in every week."""
+    rng = random.Random(9)
+    rated, v2 = [], []
+    for season in (2024, 2025):
+        for week in range(1, 13):
+            for index in range(8):
+                game_id = f"{season}_{week:02d}_{index}"
+                home_net = rng.uniform(-0.2, 0.2)
+                spread_line = -float(rng.choice((1, 2.5, 3, 3.5, 6, 7)))
+                margin = -spread_line if index == 0 else round(rng.gauss(-spread_line, 10.0))
+                total_line = 44.5
+                total = total_line + rng.choice((-7, -3, 3, 10))
+                rated.append(
+                    RatedGame(
+                        season=season, week=week, played_on=date(season, 9, 1), game_id=game_id,
+                        home="H", away="A", regular=True,
+                        home_off=home_net, away_off=-home_net, home_def=0.0, away_def=0.0,
+                        home_net=home_net, away_net=-home_net, home_form=0.0, away_form=0.0,
+                        home_success=0.45, away_success=0.45, home_explosive=0.1, away_explosive=0.1,
+                        home_turnover=0.02, away_turnover=0.02, home_rest=7, away_rest=7,
+                        home_out=0, away_out=0, margin=float(margin), total=float(total),
+                        spread_line=spread_line, total_line=total_line,
+                    )
+                )
+                v2.append(
+                    V2Game(
+                        season=season, week=week, game_id=game_id, regular=True,
+                        margin=float(margin), total_points=float(total),
+                        market_margin=-spread_line, market_total=total_line,
+                        market_cover=0.5, market_over=0.5, qb_margin=rng.uniform(-1, 1),
+                        injury_margin=0.0, rest_margin=0.0, travel_margin=0.0,
+                        weather_total=0.0, injury_total=0.0, qb_total=0.0,
+                    )
+                )
+    return rated, v2
+
+
+class WalkForwardRecordsTest(unittest.TestCase):
+    def test_both_versions_keep_every_forecast_and_pair_on_the_same_lines(self):
+        rated, v2 = _shared_games()
+        first = walk_forward(rated, min_train=80)
+        second = walk_forward_v2(v2, min_train=80)
+        spreads_v1 = [p for p in first.game_predictions if p.market == "spread"]
+        spreads_v2 = [p for p in second.game_predictions if p.market == "spread"]
+        # Every scored cover plus every push is kept, and the season blocks still add up.
+        self.assertEqual(sum(1 for p in spreads_v1 if p.outcome is not None), first.brier_count)
+        self.assertEqual(sum(1 for p in spreads_v2 if p.outcome is not None), second.brier_count)
+        self.assertTrue(any(p.outcome is None for p in spreads_v1))
+        report = paired_report(first.game_predictions, second.game_predictions)
+        # Version 1 and version 2 describe the same closing line and result.
+        self.assertEqual(
+            [r for r in report["excluded"] if r["reason"] in ("line_mismatch", "outcome_mismatch")], []
+        )
+        block = report["markets"]["spread"]["seasons"]["2025"]
+        self.assertEqual(block["n"] + block["pushes"], 12 * 8)
+        expected_pushes = sum(1 for g in rated if g.season == 2025 and g.margin + g.spread_line == 0)
+        self.assertGreaterEqual(expected_pushes, 12)
+        self.assertEqual(block["pushes"], expected_pushes)
+        # Paired season scores reproduce each version's own season score on the same games.
+        v1_2025 = first.season_scores[2025]
+        self.assertAlmostEqual(block["main"]["brier"], v1_2025[0] / v1_2025[1])
+        self.assertAlmostEqual(block["main"]["logLoss"], v1_2025[2] / v1_2025[1])
+        v2_2025 = second.season_scores[2025]
+        self.assertAlmostEqual(block["candidate"]["brier"], v2_2025[0] / v2_2025[1])
+
+    def test_a_same_week_result_does_not_change_that_weeks_forecasts(self):
+        rated, v2 = _shared_games()
+        target = ("2025_06_3",)
+        changed_rated = [
+            replace(g, margin=g.margin + 40.0) if g.game_id in target else g for g in rated
+        ]
+        changed_v2 = [replace(g, margin=g.margin + 40.0) if g.game_id in target else g for g in v2]
+        for run, before, after in (
+            (lambda rows: walk_forward(rows, min_train=80), rated, changed_rated),
+            (lambda rows: walk_forward_v2(rows, min_train=80), v2, changed_v2),
+        ):
+            old = {(p.game_id, p.market): p.probability for p in run(before).game_predictions if p.week == 6 and p.season == 2025}
+            new = {(p.game_id, p.market): p.probability for p in run(after).game_predictions if p.week == 6 and p.season == 2025}
+            self.assertEqual(old, new)
+            self.assertTrue(old)
+
+
+if __name__ == "__main__":
+    unittest.main()

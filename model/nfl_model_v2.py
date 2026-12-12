@@ -24,6 +24,7 @@ from gate_math import TEST_SEASONS, beats_main_each_season
 from nfl_model import (
     BREAK_EVEN_RATE,
     SPREAD_EDGE_POINTS,
+    GamePrediction,
     ScoreLine,
     bernoulli_log_loss,
     is_before,
@@ -411,6 +412,8 @@ class V2Result:
     # was fit only on weeks before ``trainedThrough``'s next week. The last
     # entry is the published fit, trained through the newest finished week.
     fold_params: list[dict] = field(default_factory=list)
+    # Same shape as version 1's, pushes included, for paired_scores.py.
+    game_predictions: list[GamePrediction] = field(default_factory=list)
 
     @property
     def brier(self) -> float | None:
@@ -551,6 +554,7 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
     total_y: list[int] = []
     season_scores: dict[int, list[float]] = {}
     fold_params: list[dict] = []
+    game_predictions: list[GamePrediction] = []
     # Playoff weeks are not scored, but a fit is still written for them so a
     # playoff game is graded with the newest fit from before its own week.
     every_week = sorted(
@@ -622,6 +626,18 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
             # margin > market_margin. The betting number is the negative of that.
             if abs(result) >= 1e-6:
                 covered = result > 0
+            game_predictions.append(
+                GamePrediction(
+                    season=season,
+                    week=week,
+                    game_id=row.game_id,
+                    market="spread",
+                    # Version 1's home betting number is the negative of market_margin.
+                    line=-float(row.market_margin),
+                    outcome=None if covered is None else (1.0 if covered else 0.0),
+                    probability=float(probability),
+                )
+            )
             if covered is not None:
                 outcome = 1.0 if covered else 0.0
                 brier_sum += (probability - outcome) ** 2
@@ -662,6 +678,17 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
                 over_probability = apply_platt(raw_over, total_fit[0], total_fit[1])
                 over_result = row.total_points - row.market_total
                 over = None if abs(over_result) < 1e-6 else over_result > 0
+                game_predictions.append(
+                    GamePrediction(
+                        season=season,
+                        week=week,
+                        game_id=row.game_id,
+                        market="total",
+                        line=float(row.market_total),
+                        outcome=None if over is None else (1.0 if over else 0.0),
+                        probability=float(over_probability),
+                    )
+                )
                 if over is not None:
                     total_raw.append(raw_over)
                     total_y.append(1 if over else 0)
@@ -709,6 +736,7 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
         folds=folds,
         season_scores=season_scores,
         fold_params=fold_params,
+        game_predictions=game_predictions,
     )
 
 
