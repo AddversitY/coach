@@ -1,0 +1,328 @@
+"""Build offline NFL availability inputs and coverage from saved reports.
+
+Run `python model/pregame_availability.py --cache model/.cache` for 2025 and
+2026. The cache can contain nflverse injuries, play-by-play and snap counts.
+JSON null means unavailable. Injury lists contain the observed non-QB Out
+reports and may be incomplete. Coverage counts team-games, with separate
+counts for rejected report rows and missing player history.
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from collections import Counter, defaultdict, deque
+from contextlib import redirect_stdout
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from math import isfinite
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from build_features import FIRST_SEASON, load_quarterbacks, load_snaps
+from nfl_model import canon_team
+from nfl_model_v2 import (
+    QB_POSITIONS, QbAppearance, SnapAppearance, _shrunk_epa, injury_points,
+    names_match, norm_name, qb_swap_points,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+EASTERN = ZoneInfo("America/New_York")
+QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "physically unable to perform"}
+GAME_STATUSES = {"out", "doubtful", "questionable", "probable", "available", "active"}
+GAME_TYPES = {"REG", "WC", "DIV", "CON", "SB", "POST"}
+
+
+def _timestamp(value: str) -> datetime | None:
+    """Require an explicit timezone and at least minute-level precision."""
+    value = value.strip()
+    if value[13:14] != ":":
+        return None
+    try:
+        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return stamp.astimezone(timezone.utc) if stamp.tzinfo is not None else None
+
+
+@dataclass(frozen=True)
+class Fixture:
+    game_id: str
+    season: int
+    week: int
+    phase: str
+    home: str
+    away: str
+    kickoff: datetime | None
+
+    @classmethod
+    def from_schedule(cls, row: dict) -> Fixture:
+        try:
+            kickoff = datetime.strptime(f"{row['gameday']} {row['gametime']}", "%Y-%m-%d %H:%M")
+            kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
+        except (KeyError, ValueError):
+            kickoff = None
+        return cls(row["game_id"], int(row["season"]), int(row["week"]),
+                   "REG" if row["game_type"] == "REG" else "POST",
+                   canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
+
+
+def _time_rejection(kickoff: datetime | None, *stamps: datetime | None) -> str | None:
+    if kickoff is None:
+        return "missing_kickoff"
+    if any(stamp is None for stamp in stamps):
+        return "unverified_timestamp"
+    if any(stamp >= kickoff for stamp in stamps):
+        return "at_or_after_kickoff"
+    return None
+
+
+def _qb_reports(fixtures, alerts, audit):
+    match = defaultdict(list)
+    for game in fixtures:
+        match[game.home, game.away, game.kickoff].append(game)
+    reports = defaultdict(list)
+    for alert in alerts:
+        kickoff = _timestamp(alert.get("kickoff") or "")
+        if kickoff is None:
+            audit["unknown"]["qb-news"]["unverified_fixture"] += 1
+            continue
+        home, away, team = (canon_team(alert.get(key) or "") for key in ("home", "away", "team"))
+        games = match.get((home, away, kickoff), [])
+        if len(games) != 1 or team not in (home, away) or alert.get("game_id") not in (None, games[0].game_id):
+            # NFL regular and postseason games in January and February belong to the prior season.
+            day = kickoff.astimezone(EASTERN).date()
+            audit[day.year - (day.month <= 2)]["qb-news"]["wrong_or_ambiguous_game"] += 1
+            continue
+        game = games[0]
+        logged = _timestamp(alert.get("loggedAt") or "")
+        reported = _timestamp(alert.get("reportedAt") or "")
+        reason = _time_rejection(game.kickoff, logged, reported)
+        if reason is None and reported > logged:
+            reason = "report_after_observation"
+        starter = (alert.get("starter") or "").strip()
+        status = (alert.get("status") or "").strip().lower()
+        if reason is None and (not starter or status not in QB_ABSENCE_STATUSES):
+            reason = "missing_starter_absence"
+        if reason:
+            audit[game.season]["qb-news"][reason] += 1
+            continue
+        reports[game.game_id, team].append({
+            "reportedStarter": starter, "projectedBackup": (alert.get("backup") or "").strip() or None,
+            "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
+            "source": "qb-news",
+        })
+    return reports
+
+
+def _injury_reports(fixtures, rows, bundled_outs, audit):
+    by_week = defaultdict(list)
+    for game in fixtures:
+        for team in (game.home, game.away):
+            by_week[game.season, game.week, team, game.phase].append(game)
+
+    by_player = defaultdict(list)
+    for row in rows:
+        season, week = int(row["season"]), int(row["week"])
+        team = canon_team(row["team"])
+        phase = row.get("season_type") or row.get("game_type")
+        games = by_week.get((season, week, team, phase), [])
+        game_id = row.get("game_id")
+        if game_id:
+            games = [game for game in games if game.game_id == game_id]
+        if len(games) != 1:
+            audit[season]["nflverse"]["wrong_or_ambiguous_game"] += 1
+            continue
+        game = games[0]
+        # nflverse date_modified is the source's update time for this report.
+        stamp = _timestamp(row.get("date_modified") or "")
+        reason = _time_rejection(game.kickoff, stamp)
+        name = (row.get("full_name") or "").strip()
+        status = (row.get("report_status") or "").strip().lower()
+        if reason is None and (not name or status not in GAME_STATUSES):
+            reason = "missing_player_or_game_status"
+        if reason:
+            audit[season]["nflverse"][reason] += 1
+            continue
+        position = (row.get("position") or "").strip().upper()
+        by_player[season, game.game_id, team, norm_name(name)].append((stamp, status, position, name))
+
+    reports = defaultdict(dict)
+    for (season, game_id, team, key), entries in by_player.items():
+        stamp = max(row[0] for row in entries)
+        latest = {row[1:] for row in entries if row[0] == stamp}
+        if len({(status, position) for status, position, _ in latest}) != 1:
+            audit[season]["nflverse"]["conflicting_player_status"] += 1
+            continue
+        status, position, name = min(latest)
+        reports[game_id, team][key] = {
+            "player": name, "position": position, "status": status,
+            "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
+        }
+
+    # The bundled weekly list strips timestamps. Only an independently timed
+    # version of the same record can establish when that status was available.
+    for season, week, team, name, position in bundled_outs:
+        team = canon_team(team)
+        games = by_week.get((season, week, team, "REG"), [])
+        if len(games) != 1:
+            audit[season]["nfl-outs"]["wrong_or_ambiguous_game"] += 1
+            continue
+        report = reports[games[0].game_id, team].get(norm_name(name))
+        if not report or report["status"] != "out" or report["position"] != position.strip().upper():
+            audit[season]["nfl-outs"]["unverified_timestamp"] += 1
+        elif "nfl-outs" not in report["sources"]:
+            report["sources"].append("nfl-outs")
+    return reports
+
+
+def _quarterback(reports, injuries, history, league):
+    if not reports:
+        return None, "no_timely_qb_alert"
+    starters = {norm_name(row["reportedStarter"]) for row in reports}
+    paired = [row for row in reports if row["projectedBackup"]]
+    backups = {norm_name(row["projectedBackup"]) for row in paired}
+    if len(starters) != 1 or len(backups) > 1 or starters & backups:
+        return None, "ambiguous_starter"
+    if not paired:
+        return reports[0], "missing_projected_backup"
+    report = min(paired, key=lambda row: row["observedAt"])
+    for injury in injuries:
+        if injury["status"] == "out" and names_match(report["projectedBackup"], injury["player"]):
+            return None, "projected_backup_out"
+        if (injury["status"] not in QB_ABSENCE_STATUSES and injury["reportedAt"] >= report["reportedAt"]
+                and names_match(report["reportedStarter"], injury["player"])):
+            return None, "conflicting_starter_status"
+    candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
+                  for field in ("reportedStarter", "projectedBackup")]
+    if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
+        return None, "ambiguous_starter"
+    if not all(candidates):
+        return report, "missing_prior_qb_history"
+    (starter,), (backup,) = candidates
+    starter_epa = _shrunk_epa(*history[starter][1:], *league)
+    backup_epa = _shrunk_epa(*history[backup][1:], *league)
+    return dict(report, starterEpa=starter_epa, backupEpa=backup_epa,
+                swapPoints=qb_swap_points(backup, starter, backup_epa, starter_epa)), None
+
+
+def build_pregame_availability(
+    schedule, *, seasons, qb_news: dict, nfl_outs: dict, injury_rows,
+    quarterbacks: list[QbAppearance], snaps: list[SnapAppearance],
+) -> dict:
+    """Build by schedule identity and kickoff, advancing participation one week at a time."""
+    weeks = defaultdict(list)
+    fixtures = [Fixture.from_schedule(row) for row in schedule
+                if int(row["season"]) in seasons and row["game_type"] in GAME_TYPES]
+    for game in fixtures:
+        weeks[game.season, game.week].append(game)
+
+    audit = defaultdict(lambda: defaultdict(Counter))
+    # The other QB-news sections are current snapshots. Only the archived
+    # alerts identify a fixture and preserve an observation time per entry.
+    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), audit)
+    injuries = _injury_reports(fixtures, (row for row in injury_rows if int(row["season"]) in seasons),
+                               (row for row in nfl_outs.get("outs", []) if row[0] in seasons), audit)
+
+    qb_weeks, snap_weeks = defaultdict(list), defaultdict(list)
+    for row in quarterbacks:
+        if row.player_id and row.dropbacks > 0 and isfinite(row.dropbacks) and isfinite(row.epa_sum):
+            qb_weeks[row.season, row.week].append(row)
+    for row in snaps:
+        if norm_name(row.name) and row.snap_share > 0 and isfinite(row.snap_share):
+            snap_weeks[row.season, row.week].append(row)
+
+    qb_history = defaultdict(dict)
+    qb_totals = defaultdict(lambda: (0.0, 0.0))
+    snap_history = defaultdict(lambda: deque(maxlen=8))
+    league_dropbacks = league_epa = 0.0
+    coverage = {season: {"teamGames": 0, "qbProjected": 0, "qbRated": 0, "injuryReports": 0, "absences": 0,
+                         "absencesWithSnapHistory": 0, "missing": Counter(),
+                         "rejectedReports": audit[season]} for season in sorted(seasons)}
+    output = []
+    for week in sorted(weeks.keys() | qb_weeks.keys() | snap_weeks.keys()):
+        for game in weeks.get(week, []):
+            summary = coverage[game.season]
+            teams = {}
+            for team in (game.home, game.away):
+                summary["teamGames"] += 1
+                reports = injuries.get((game.game_id, team), {})
+                outs = [row for row in reports.values() if row["status"] == "out"]
+                qb_alerts = alerts.get((game.game_id, team), [])
+                history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
+                qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
+                qb_names = list(qb_history[team].values()) + [name for row in qb_alerts for name in
+                           (row["reportedStarter"], row["projectedBackup"]) if name]
+                non_qb = []
+                for row in sorted(outs, key=lambda row: norm_name(row["player"])):
+                    key = norm_name(row["player"])
+                    prior = snap_history.get((team, key), ())
+                    if (row["position"] in QB_POSITIONS or any(pos in QB_POSITIONS for _, pos in prior)
+                            or any(names_match(row["player"], name) for name in qb_names)):
+                        continue
+                    share = sum(value for value, _ in prior) / len(prior) if prior else None
+                    position = row["position"] or next((pos for _, pos in reversed(prior) if pos), "")
+                    non_qb.append(dict(row, position=position, snapShare=share,
+                                       injuryPoints=injury_points(position, share) if share is not None else None))
+                    summary["absences"] += 1
+                    summary["absencesWithSnapHistory"] += share is not None
+                    if share is None:
+                        summary["missing"]["missing_prior_snap_history"] += 1
+                injury_reason = None if reports else "no_timely_injury_report"
+                if game.kickoff is None:
+                    reason = injury_reason = "missing_kickoff"
+                summary["qbProjected"] += bool(qb and qb["projectedBackup"])
+                summary["qbRated"] += reason is None
+                summary["injuryReports"] += injury_reason is None
+                for field, missing in (("qb", reason), ("injuries", injury_reason)):
+                    if missing:
+                        summary["missing"][f"{field}.{missing}"] += 1
+                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if reports else None,
+                               "injuryReason": injury_reason}
+            output.append({"gameId": game.game_id, "season": game.season, "week": game.week,
+                           "kickoff": game.kickoff.isoformat() if game.kickoff else None, "teams": teams})
+
+        for row in qb_weeks.get(week, []):
+            dropbacks, epa_sum = qb_totals[row.player_id]
+            qb_totals[row.player_id] = dropbacks + row.dropbacks, epa_sum + row.epa_sum
+            league_dropbacks += row.dropbacks
+            league_epa += row.epa_sum
+            if row.name:
+                qb_history[canon_team(row.team)][row.player_id] = row.name
+        for row in snap_weeks.get(week, []):
+            snap_history[canon_team(row.team), norm_name(row.name)].append(
+                (min(row.snap_share, 1.0), row.position.strip().upper()))
+
+    return {"games": output, "coverage": coverage, "unassignedRejectedReports": audit.get("unknown", {})}
+
+
+def _csv(path: Path):
+    with path.open(newline="", encoding="utf-8-sig") as handle:
+        yield from csv.DictReader(handle)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--schedule", type=Path, default=ROOT / "tools" / "nfl-games-source.csv")
+    parser.add_argument("--cache", type=Path, default=ROOT / "model" / ".cache")
+    parser.add_argument("--seasons", type=int, nargs="+", default=[2025, 2026])
+    args = parser.parse_args()
+    injury_paths = [args.cache / f"injuries_{year}.csv" for year in sorted(set(args.seasons))]
+    history_seasons = list(range(FIRST_SEASON, max(args.seasons) + 1))
+    with redirect_stdout(sys.stderr):
+        quarterbacks = load_quarterbacks(args.cache, history_seasons)
+        snaps = load_snaps(args.cache, history_seasons)
+    result = build_pregame_availability(
+        _csv(args.schedule), seasons=set(args.seasons),
+        qb_news=json.loads((ROOT / "assets" / "qb-news.json").read_text(encoding="utf-8")),
+        nfl_outs=json.loads((ROOT / "assets" / "nfl-outs.json").read_text(encoding="utf-8")),
+        injury_rows=(row for path in injury_paths if path.exists() for row in _csv(path)),
+        quarterbacks=quarterbacks, snaps=snaps,
+    )
+    print(json.dumps(result, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()
