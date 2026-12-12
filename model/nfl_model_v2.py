@@ -22,8 +22,8 @@ import numpy as np
 
 from gate_math import TEST_SEASONS, beats_main_each_season
 from nfl_model import (
-    BREAK_EVEN_RATE,
     SPREAD_EDGE_POINTS,
+    GamePrediction,
     ScoreLine,
     bernoulli_log_loss,
     is_before,
@@ -54,8 +54,6 @@ PLATT_SLOPE_MIN = 0.25
 PLATT_SLOPE_MAX = 1.5
 # Version 2 is adopted only when both scores are strictly better on this many games.
 ADOPTION_MIN_GAMES = 1000
-# The "differs" slice has to clear this many decided games before it can be shown.
-DIFFERS_MIN_DECIDED = 200
 PRIOR_DROPBACKS = 200.0
 
 # Points lost if a player who takes every snap at that position is out.
@@ -411,6 +409,8 @@ class V2Result:
     # was fit only on weeks before ``trainedThrough``'s next week. The last
     # entry is the published fit, trained through the newest finished week.
     fold_params: list[dict] = field(default_factory=list)
+    # Same shape as version 1's, pushes included, for paired_scores.py.
+    game_predictions: list[GamePrediction] = field(default_factory=list)
 
     @property
     def brier(self) -> float | None:
@@ -551,6 +551,7 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
     total_y: list[int] = []
     season_scores: dict[int, list[float]] = {}
     fold_params: list[dict] = []
+    game_predictions: list[GamePrediction] = []
     # Playoff weeks are not scored, but a fit is still written for them so a
     # playoff game is graded with the newest fit from before its own week.
     every_week = sorted(
@@ -622,6 +623,18 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
             # margin > market_margin. The betting number is the negative of that.
             if abs(result) >= 1e-6:
                 covered = result > 0
+            game_predictions.append(
+                GamePrediction(
+                    season=season,
+                    week=week,
+                    game_id=row.game_id,
+                    market="spread",
+                    # Version 1's home betting number is the negative of market_margin.
+                    line=-float(row.market_margin),
+                    outcome=None if covered is None else (1.0 if covered else 0.0),
+                    probability=float(probability),
+                )
+            )
             if covered is not None:
                 outcome = 1.0 if covered else 0.0
                 brier_sum += (probability - outcome) ** 2
@@ -662,6 +675,17 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
                 over_probability = apply_platt(raw_over, total_fit[0], total_fit[1])
                 over_result = row.total_points - row.market_total
                 over = None if abs(over_result) < 1e-6 else over_result > 0
+                game_predictions.append(
+                    GamePrediction(
+                        season=season,
+                        week=week,
+                        game_id=row.game_id,
+                        market="total",
+                        line=float(row.market_total),
+                        outcome=None if over is None else (1.0 if over else 0.0),
+                        probability=float(over_probability),
+                    )
+                )
                 if over is not None:
                     total_raw.append(raw_over)
                     total_y.append(1 if over else 0)
@@ -709,6 +733,7 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
         folds=folds,
         season_scores=season_scores,
         fold_params=fold_params,
+        game_predictions=game_predictions,
     )
 
 
@@ -731,22 +756,6 @@ def _params_entry(season, week, trained_through, train_games, scales, cover, tot
         "coverCalibration": {"intercept": float(cover[0]), "slope": float(cover[1])},
         "totalCalibration": {"intercept": float(total[0]), "slope": float(total[1])},
     }
-
-
-def differs_helped(flagged: ScoreLine, min_decided: int = DIFFERS_MIN_DECIDED) -> bool:
-    """True only when moving off the market beat a -110 price on a large slice."""
-    if flagged.decided < min_decided or flagged.hit_rate is None or flagged.roi is None:
-        return False
-    return flagged.roi > 0 and flagged.hit_rate > BREAK_EVEN_RATE
-
-
-def has_betting_edge(primary: ScoreLine) -> bool:
-    """Same bar as version 1: profit, and a hit rate that clears luck on this sample."""
-    if primary.hit_rate is None or primary.roi is None or primary.decided == 0:
-        return False
-    standard_error = (primary.hit_rate * (1.0 - primary.hit_rate) / primary.decided) ** 0.5
-    clear = primary.roi > 0 and primary.hit_rate > BREAK_EVEN_RATE + 2.0 * standard_error
-    return bool(clear)
 
 
 def adopt_v2(
@@ -1125,53 +1134,93 @@ def choose_quarterback(
     return qb_swap_points(starter.player_id, usual.player_id, starter.epa, usual.epa)
 
 
-def v2_plain(result: V2Result, adopted: bool, helped: bool) -> str:
+# What the retrospective history used that a game card would not have had.
+HINDSIGHT_INPUTS = (
+    "the quarterbacks who ended up starting, with no pregame timestamp",
+    "archived weather that includes hours after kickoff",
+    "injury reports whose publication time is not checked against kickoff",
+)
+
+
+def _paired_text(comparison: dict | None) -> str:
+    """Version 1 against version 2 on identical decided games, season by season."""
+    markets = (comparison or {}).get("markets") or {}
+    if not markets:
+        return "The game-by-game comparison of version 1 and version 2 is unavailable. "
+    text = "On identical decided games, paired game by game: "
+    for market in ("spread", "total"):
+        info = markets.get(market) or {}
+        label = "spread covers" if market == "spread" else "totals"
+        for season in (comparison or {}).get("seasons") or []:
+            block = (info.get("seasons") or {}).get(str(season)) or {}
+            if block.get("status") != "scored":
+                text += f"{label} {season}, unavailable. "
+                continue
+            v1, v2 = block["v1"], block["v2"]
+            text += (
+                f"{label} {season}, {block['n']} games: Brier {v1['brier']:.4f} for version 1 "
+                f"and {v2['brier']:.4f} for version 2, log loss {v1['logLoss']:.4f} and "
+                f"{v2['logLoss']:.4f}. "
+            )
+        reason = info.get("reason")
+        text += f"{label.capitalize()} verdict: {reason} " if reason else f"{label.capitalize()} verdict: unavailable. "
+    return text
+
+
+def v2_plain(result: V2Result, adopted: bool, release: dict | None = None) -> str:
+    """A plain comparison of the forecasts, not a pick.
+
+    ``release`` is paired_scores.release_evidence's output with ``switched``.
+    No hit rate, price or return is quoted: those describe staking, and this
+    describes how close the chances were to what happened.
+    """
     primary = result.primary
-    if primary.hit_rate is None or primary.roi is None or not result.seasons:
+    if not primary.games or not result.seasons:
         return "Version 2 did not score any games."
+    release = release or {}
     season_text = f"{result.seasons[0]}–{result.seasons[-1]}"
     text = (
+        "This is a comparison of two forecasts, not a pick. "
         f"Version 2 was tested on {primary.games} regular-season games from {season_text}, "
-        f"one week at a time. The number starts at the closing line. "
-        f"Only earlier weeks can move it, and only for a quarterback change, "
-        f"outs weighted by snaps, weather on an open roof, and rest or travel. "
-        f"Betting the side it liked, at the closing spread, at the usual -110 price: "
-        f"it hit {primary.hit_rate * 100:.1f}% "
-        f"({primary.wins} wins, {primary.losses} losses, {primary.pushes} pushes). "
-        f"Profit was {primary.roi * 100:.1f}% of the money staked. "
+        "one week at a time. Its chance starts at the closing line and moves only for a "
+        "quarterback change, outs weighted by snaps, weather on an open roof, and rest or "
+        "travel. Earlier weeks set how far each of those moves it and the recalibration; "
+        "the test game's own inputs include its eventual starting quarterbacks and weather "
+        "recorded after kickoff. "
     )
     if result.brier is not None and result.log_loss is not None:
-        text += f"Brier {result.brier:.3f}. Log loss {result.log_loss:.3f}. "
-    if not has_betting_edge(result.primary):
         text += (
-            "That is not an edge against the market. "
-            "A -110 bet needs about 52.4% to break even. "
+            f"Over those games its cover chances scored Brier {result.brier:.4f} "
+            f"and log loss {result.log_loss:.4f}. "
         )
     else:
-        text += "That beat the break-even line on this past sample. It can still lose next week. "
-    if result.clv_beat_rate is not None and result.mean_model_error is not None:
+        text += "Its Brier score and log loss are unavailable. "
+    if (
+        result.clv_beat_rate is not None
+        and result.mean_model_error is not None
+        and result.mean_market_error is not None
+    ):
         text += (
-            f"It was closer to the final margin than the close in "
+            f"Its margin was closer to the final margin than the closing line's in "
             f"{result.clv_beat_rate * 100:.1f}% of these games "
             f"(average miss {result.mean_model_error:.1f} points, "
-            f"the close {result.mean_market_error:.1f}). "
+            f"the closing line {result.mean_market_error:.1f}). "
         )
-    if helped:
-        text += "Moving off the market helped on the past slice where the number differed, so that mark can be shown. "
+    text += _paired_text(release.get("retrospective"))
+    text += (
+        "These scores are retrospective, not release evidence. Version 2's past games use "
+        + "; ".join(HINDSIGHT_INPUTS)
+        + ". Version 1's past games use injury-report Out counts whose publication time "
+        "was never checked against kickoff. "
+        "A game card made before kickoff would not have had all of that. "
+    )
+    shown = "version 2" if adopted else "version 1"
+    if release.get("switched"):
+        text += f"The game cards changed to {shown} after a replay checked each game's inputs. "
     else:
         text += (
-            "Moving off the market did not help on the past slice where the number differed, "
-            "so the games do not say it differs from the books. "
+            f"The game cards show {shown} because it was already the published version. "
+            "This run kept it and did not test it again for release: release evidence is "
+            "unavailable until a replay checks that each game's inputs were known before kickoff. "
         )
-    if adopted:
-        text += "Version 2 is the number on the game cards because its chances were closer to what happened than version 1, in 2025 and in 2026 each on its own. "
-    else:
-        text += "Version 2 was not adopted. The game cards still use version 1. "
-    if result.overs.hit_rate is not None and result.overs.roi is not None:
-        text += (
-            f"The same test on totals hit {result.overs.hit_rate * 100:.1f}% "
-            f"and returned {result.overs.roi * 100:.1f}% of the stake. "
-        )
-        if not has_betting_edge(result.overs):
-            text += "That is not an edge on totals either."
     return " ".join(text.split())

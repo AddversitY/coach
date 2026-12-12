@@ -59,14 +59,12 @@ from nfl_model_v2 import (
     TOTAL_CAP,
     TOTAL_SIGMA,
     LiveQb,
-    adopt_v2,
     assemble_v2,
-    differs_helped,
-    has_betting_edge,
     v2_plain,
     walk_forward_v2,
 )
-from gate_math import TEST_SEASONS, season_scores_json
+from gate_math import MIN_SEASON, SIGNAL_BETS, TEST_SEASONS, decide_signal, season_scores_json
+from paired_scores import distinct_pairs, paired_report, release_evidence, report_json
 from weather import historical_weather
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -373,6 +371,26 @@ def upcoming_outs(schedule: pd.DataFrame, outs: pd.DataFrame) -> dict[str, float
     return {row.team: float(row.players_out) for row in slate.itertuples(index=False)}
 
 
+def signal_flags(evidence: dict | None = None) -> dict:
+    """``hasEdge`` and ``differsHelped`` for the published report.
+
+    Each flag is on only when gate_math.decide_signal promotes it: at least
+    SIGNAL_BETS scored bets that beat the close, with the low end of the
+    closing-line-value range above zero. ``evidence`` maps a flag name to
+    ``{"scoredBets": int, "clvLow": float}``. Hit rates and returns at -110 are
+    never read. The nflverse history has only the closing number, so training
+    has no such evidence and passes None: both flags stay off.
+    """
+    evidence = evidence or {}
+    flags = {}
+    for name in ("hasEdge", "differsHelped"):
+        item = evidence.get(name) or {}
+        flags[name] = (
+            decide_signal(item.get("scoredBets"), item.get("clvLow"), SIGNAL_BETS) == "promoted"
+        )
+    return flags
+
+
 def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dict:
     ratings = current_ratings(team_games, as_of)
     out_counts = upcoming_outs(schedule_frame, outs)
@@ -407,7 +425,8 @@ def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dic
     teams.sort(key=lambda team: team["strengthPoints"], reverse=True)
     for rank, team in enumerate(teams, start=1):
         team["rank"] = rank
-    has_edge, summary = plain_english(result)
+    summary = plain_english(result)
+    has_edge = signal_flags()["hasEdge"]
     favorite_rate = (
         None
         if result.favorite_decided == 0
@@ -459,8 +478,6 @@ def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dic
                 "earlier weeks. Same-week games are not used. The split is not random."
             ),
             "seasons": result.seasons,
-            "stake": "1.10 staked to win 1.00, the usual -110 price",
-            "breakEvenHitRate": _round(110 / 210),
             "games": result.primary.games,
             "decided": result.primary.decided,
             "wins": result.primary.wins,
@@ -493,8 +510,8 @@ def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dic
             "flagged": {
                 **_score_json(result.flagged),
                 "rule": (
-                    f"Bet only when our number and the closing number differ by "
-                    f"{SPREAD_EDGE_POINTS:.1f} points or more."
+                    f"Games where our number and the closing number differed by "
+                    f"{SPREAD_EDGE_POINTS:.1f} points or more. A comparison, not a pick."
                 ),
             },
             "totals": _score_json(result.overs),
@@ -690,8 +707,12 @@ def _qb_out(live, team: str, outs, season: int, week: int, names_match) -> float
     return 1.0 if any(names_match(usual.name, name) for name in listed) else 0.0
 
 
-def version_two(schedule, games, v1) -> dict:
-    """Fit version 2 on the same completed games and describe the next week."""
+def version_two(schedule, games, v1, incumbent_v2: bool) -> dict:
+    """Fit version 2 on the same completed games and describe the next week.
+
+    ``incumbent_v2`` is what the published report serves now, from
+    ``incumbent_version``. It has to be read, never assumed.
+    """
     print("Building version 2 features...", flush=True)
     seasons = list(range(FIRST_SEASON, int(schedule["season"].max()) + 1))
     snaps = acquire_snaps(seasons)
@@ -713,18 +734,11 @@ def version_two(schedule, games, v1) -> dict:
         )
     v1_seasons = season_scores_json(v1.season_scores)
     v2_seasons = season_scores_json(result.season_scores)
-    adopted = adopt_v2(
-        v1_brier=v1.brier,
-        v1_log_loss=v1.log_loss,
-        v2_brier=result.brier,
-        v2_log_loss=result.log_loss,
-        games=result.brier_count,
-        v1_seasons=v1_seasons,
-        v2_seasons=v2_seasons,
-        incumbent_v2=published_v2_adopted(),
-    )
-    helped = differs_helped(result.flagged)
-    edge = has_betting_edge(result.primary)
+    adopted, paired, release = choose_version(v1, result, incumbent_v2=incumbent_v2)
+    print_paired(paired, release)
+    flags = signal_flags()
+    helped = flags["differsHelped"]
+    edge = flags["hasEdge"]
     future = [
         info
         for info in extra.values()
@@ -770,7 +784,7 @@ def version_two(schedule, games, v1) -> dict:
     forecasts = upcoming_forecasts(extra, CACHE / "weather")
     required = _required_slate(schedule, forecasts, snaps, detailed_outs, live)
     scales = result.scales
-    summary = v2_plain(result, adopted, helped)
+    summary = v2_plain(result, adopted, release)
     block = {
         "adopted": adopted,
         "hasEdge": edge,
@@ -810,8 +824,6 @@ def version_two(schedule, games, v1) -> dict:
                 "Scales and the recalibration use only earlier weeks. Same-week games are not used."
             ),
             "seasons": result.seasons,
-            "stake": "1.10 staked to win 1.00, the usual -110 price",
-            "breakEvenHitRate": _round(110 / 210),
             "games": result.primary.games,
             "decided": result.primary.decided,
             "wins": result.primary.wins,
@@ -852,7 +864,9 @@ def version_two(schedule, games, v1) -> dict:
             "hasEdge": edge,
             "plainEnglish": summary,
         },
-        "walkForward": walk_forward_block(result, v1_seasons, v2_seasons),
+        "walkForward": walk_forward_block(
+            result, v1_seasons, v2_seasons, paired=paired, release=release
+        ),
         "teams": teams,
         "players": players,
         "forecasts": forecasts,
@@ -883,16 +897,124 @@ def version_two(schedule, games, v1) -> dict:
     return block
 
 
-def published_v2_adopted(path: Path = OUTPUT) -> bool:
-    """Whether the committed report already serves version 2 (the incumbent)."""
+def published_v2_adopted(path: Path = OUTPUT) -> bool | None:
+    """Whether the committed report serves version 2 (the incumbent).
+
+    True or False only when the report says so with a real boolean at
+    ``v2.adopted``. A missing, unreadable or malformed report gives None:
+    the incumbent is unknown, and it is never assumed to be version 1.
+    """
     try:
         document = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
-        return False
-    return bool(((document or {}).get("v2") or {}).get("adopted") is True)
+        return None
+    if not isinstance(document, dict):
+        return None
+    block = document.get("v2")
+    if not isinstance(block, dict):
+        return None
+    adopted = block.get("adopted")
+    return adopted if isinstance(adopted, bool) else None
 
 
-def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons: int = 2) -> dict:
+def incumbent_version(path: Path = OUTPUT) -> bool:
+    """The published version, or stop before anything is built or written.
+
+    Defaulting to version 1 here could replace a published version 2 while the
+    report says no switch happened, so an unknown incumbent blocks publication.
+    """
+    incumbent = published_v2_adopted(path)
+    if incumbent is None:
+        raise SystemExit(
+            f"Cannot read which version {path} serves on the game cards "
+            "(missing, unreadable, or no true/false v2.adopted). Keeping the published report."
+        )
+    return incumbent
+
+
+def choose_version(v1, v2, incumbent_v2: bool) -> tuple[bool, dict, dict]:
+    """(adopted, paired report, release evidence) for the game cards.
+
+    Only the paired games are read: identical decided games, scored without
+    rounding. Season scores built from different games play no part. Release
+    evidence is unavailable while the paired scores are retrospective, so the
+    incumbent stays and the paired numbers are reported alongside.
+    """
+    if not isinstance(incumbent_v2, bool):
+        raise TypeError("incumbent_v2 must be read from the published report as True or False")
+    paired = paired_report(v1.game_predictions, v2.game_predictions)
+    release = release_evidence(paired, incumbent_v2)
+    switch = release["passes"] is True
+    adopted = (not incumbent_v2) if switch else incumbent_v2
+    return adopted, paired, {**release, "switched": switch}
+
+
+def print_paired(report: dict, release: dict | None = None) -> None:
+    """Game-by-game v1 against v2 in the log. A comparison, not a pick."""
+    print(report.get("label", "Retrospective comparison, not release evidence."))
+    for market, block in report["markets"].items():
+        for season, scores in block["seasons"].items():
+            counts = (
+                f"pushes {scores['pushes']} unmatched {scores['unmatched']} "
+                f"excluded {scores['excluded']}"
+            )
+            if scores.get("status") != "scored":
+                print(
+                    f"Paired {market} {season}: unavailable (brier, logLoss), "
+                    f"n 0 {counts}"
+                )
+                continue
+            se = scores["standardError"]
+            print(
+                f"Paired {market} {season}: n {scores['n']} {counts} "
+                f"brier v1 {scores['main']['brier']:.6f} v2 {scores['candidate']['brier']:.6f} "
+                f"diff {scores['difference']['brier']:+.6f} se {_se_text(se['brier'])} "
+                f"logLoss v1 {scores['main']['logLoss']:.6f} v2 {scores['candidate']['logLoss']:.6f} "
+                f"diff {scores['difference']['logLoss']:+.6f} se {_se_text(se['logLoss'])}"
+            )
+    print(
+        "Paired unmatched",
+        len(report["unmatched"]),
+        "excluded pairs",
+        distinct_pairs(report["excluded"]),
+        "pushes",
+        report["pushes"],
+    )
+    if release is not None:
+        markets = ", ".join(
+            f"{market} {_better_text(info)}"
+            for market, info in ((release.get("retrospective") or {}).get("markets") or {}).items()
+        )
+        print(
+            f"Retrospective paired result ({release['challenger']} against "
+            f"{release['incumbent']}, not a release pass): {markets or 'unavailable'}"
+        )
+        print(
+            f"Release evidence: {release['status']}. {release['reason']} "
+            f"Switched: {release.get('switched', False)}"
+        )
+
+
+def _better_text(info: dict) -> str:
+    value = info.get("challengerBetter")
+    if value is None:
+        reason = info.get("reason")
+        return f"unavailable ({reason})" if reason else "unavailable"
+    return "better in each season" if value else "not better in each season"
+
+
+def _se_text(value) -> str:
+    return "unavailable" if value is None else f"{value:.6f}"
+
+
+def walk_forward_block(
+    result,
+    v1_seasons: dict,
+    v2_seasons: dict,
+    keep_seasons: int = 2,
+    paired: dict | None = None,
+    release: dict | None = None,
+) -> dict:
     """The weights each recent week was graded with, for the accuracy scorecard.
 
     Every fold was fit only on weeks up to ``trainedThrough``, so the
@@ -920,7 +1042,7 @@ def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons:
             season: {"n": block["n"], "brier": _round(block["brier"]), "logLoss": _round(block["logLoss"])}
             for season, block in blocks.items()
         }
-    return {
+    block = {
         "method": (
             "Week-based walk-forward. Each fold's scales and recalibration were fit only on "
             "games up to trainedThrough. Same-week games are never used."
@@ -931,9 +1053,21 @@ def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons:
         "adoptionRule": (
             "A switch between version 1 and version 2 on the game cards needs the new one's "
             "Brier score and log loss to be strictly lower than the current one's in each of "
-            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count."
+            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own, on at least {MIN_SEASON} paired "
+            "decided games each; a smaller season makes the verdict unavailable, not a loss. "
+            "A pooled win does not count. The switch is decided on identical decided games only, paired game by game, "
+            "for both the spread and the total, and needs a replay that checks each game's "
+            "inputs were known before kickoff. That replay does not exist yet, so the paired "
+            "scores are a retrospective comparison, release evidence is unavailable, and the "
+            "current version stays."
         ),
     }
+    if paired is not None:
+        # Differences are v2 minus v1 on the same games. Retrospective, not release evidence.
+        block["pairedScores"] = {"main": "v1", "candidate": "v2", **report_json(paired)}
+    if release is not None:
+        block["releaseEvidence"] = release
+    return block
 
 
 def acquire_snaps(seasons: list[int], cache: Path = CACHE, fetch=download):
@@ -965,6 +1099,9 @@ def write_document(document: dict, output: Path = OUTPUT) -> None:
 
 
 def main() -> None:
+    # Read the published version first: if it is unknown, stop before any
+    # download, and the published report is left as it is.
+    incumbent_v2 = incumbent_version(OUTPUT)
     schedule = load_schedule()
     latest = int(schedule["season"].max())
     seasons = list(range(FIRST_SEASON, latest + 1))
@@ -977,9 +1114,9 @@ def main() -> None:
     print(f"Rated games: {len(rated)}. Walking forward...", flush=True)
     result = walk_forward(rated)
     document = build_document(team_games, schedule, outs, result, date.today())
-    document["v2"] = version_two(schedule, games, result)
+    document["v2"] = version_two(schedule, games, result, incumbent_v2)
     document["version"] = 2
-    write_document(document)
+    write_document(document, OUTPUT)
     backtest = document["backtest"]
     print("Wrote", OUTPUT)
     print("Seasons", backtest["seasons"])

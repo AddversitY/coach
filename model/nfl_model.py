@@ -755,6 +755,25 @@ def _total_row(game: RatedGame, total_intercept: float, total_scale: float) -> d
     )
 
 
+@dataclass(frozen=True)
+class GamePrediction:
+    """One walk-forward forecast, kept so two versions can be paired game by game.
+
+    ``market`` is ``spread`` or ``total``. ``line`` is the home betting number
+    for a spread (negative means the home team lays points) and the closing
+    number for a total. ``probability`` is the home-cover or over chance.
+    ``outcome`` is 1.0, 0.0, or None for a push.
+    """
+
+    season: int
+    week: int
+    game_id: str
+    market: str
+    line: float
+    outcome: float | None
+    probability: float
+
+
 @dataclass
 class WalkForwardResult:
     primary: ScoreLine
@@ -784,6 +803,8 @@ class WalkForwardResult:
     # Per test season: [Brier sum, scored covers, log-loss sum]. The ship rule
     # reads each season on its own, never the pooled number.
     season_scores: dict[int, list[float]] = field(default_factory=dict)
+    # Every scored test-week forecast, pushes included, for paired_scores.py.
+    game_predictions: list[GamePrediction] = field(default_factory=list)
 
     @property
     def brier(self) -> float | None:
@@ -843,6 +864,7 @@ def walk_forward(
     home_decided = 0
     calibration_rows: list[tuple[float, int]] = []
     season_scores: dict[int, list[float]] = {}
+    game_predictions: list[GamePrediction] = []
 
     for season, week in weeks:
         train = [
@@ -905,6 +927,17 @@ def walk_forward(
                 continue
             probability = cover_model.predict(features)
             covered = home_covered(row.margin, row.spread_line)
+            game_predictions.append(
+                GamePrediction(
+                    season=season,
+                    week=week,
+                    game_id=row.game_id,
+                    market="spread",
+                    line=float(row.spread_line),
+                    outcome=None if covered is None else (1.0 if covered else 0.0),
+                    probability=float(probability),
+                )
+            )
             if covered is not None:
                 outcome = 1.0 if covered else 0.0
                 brier_sum += (probability - outcome) ** 2
@@ -946,6 +979,17 @@ def walk_forward(
                 if total_features is not None:
                     over_probability = total_model.predict(total_features)
                     over = over_hit(row.total, row.total_line)
+                    game_predictions.append(
+                        GamePrediction(
+                            season=season,
+                            week=week,
+                            game_id=row.game_id,
+                            market="total",
+                            line=float(row.total_line),
+                            outcome=None if over is None else (1.0 if over else 0.0),
+                            probability=float(over_probability),
+                        )
+                    )
                     bet_over = over_probability >= 0.5
                     over_won = None if over is None else (over if bet_over else not over)
                     overs = overs.add(over_won)
@@ -1004,6 +1048,7 @@ def walk_forward(
         final_cover=_fit_logistic(final_cover_rows, final_cover_labels, COVER_FEATURES),
         final_total=_fit_logistic(final_total_rows, final_total_labels, TOTAL_FEATURES),
         season_scores=season_scores,
+        game_predictions=game_predictions,
     )
 
 
@@ -1035,68 +1080,47 @@ def _calibration(rows: Sequence[tuple[float, int]]) -> list[dict[str, float]]:
     return bins
 
 
-def plain_english(result: WalkForwardResult) -> tuple[bool, str]:
-    """Say what the past weeks did. Do not dress up a loss as an edge."""
+def plain_english(result: WalkForwardResult) -> str:
+    """Say what the past weeks did, as a comparison, not a pick.
+
+    No price, stake, return or edge is described. The history has only the
+    closing number, so no past bet can be scored against the close, and a
+    betting signal needs that (gate_math.decide_signal).
+    """
     primary = result.primary
-    if primary.hit_rate is None or primary.roi is None or not result.seasons:
-        return False, "The backtest did not score any games."
+    if primary.hit_rate is None or not result.seasons:
+        return "The backtest did not score any games."
     season_text = f"{result.seasons[0]}–{result.seasons[-1]}"
-    hit = f"{primary.hit_rate * 100:.1f}%"
-    roi = f"{primary.roi * 100:.1f}%"
     text = (
+        "This is a comparison of our number with the closing line, not a pick. "
         f"Tested on {primary.games} regular-season games from {season_text}, "
-        f"one week at a time, using only earlier weeks to train. "
-        f"Betting the side our number liked, at the closing spread, at the usual -110 price: "
-        f"it hit {hit} ({primary.wins} wins, {primary.losses} losses, {primary.pushes} pushes). "
-        f"Profit was {roi} of the money staked. "
+        "one week at a time, with the fit using only earlier weeks. "
+        "Each game's injury-report Out counts are that week's, and their publication time "
+        "was never checked against kickoff. "
     )
-    decided = primary.decided
-    standard_error = (
-        (primary.hit_rate * (1.0 - primary.hit_rate) / decided) ** 0.5 if decided else 1.0
+    if result.brier is not None and result.log_loss is not None:
+        text += (
+            f"Its cover chances scored Brier {result.brier:.4f} and log loss {result.log_loss:.4f}. "
+        )
+    text += (
+        f"The side our number liked covered the closing spread in {primary.wins} games "
+        f"and did not in {primary.losses} ({primary.hit_rate * 100:.1f}%), "
+        f"with {primary.pushes} pushes. "
     )
-    clear = primary.roi > 0 and primary.hit_rate > BREAK_EVEN_RATE + 2.0 * standard_error
-    if primary.roi <= 0 or primary.hit_rate <= BREAK_EVEN_RATE:
-        text += (
-            "That is not an edge. A -110 bet needs about 52.4% just to break even, "
-            "and these past weeks did not clear that bar. "
-            "The Coach's Line is still shown so you can compare it with the books. It is not a pick."
-        )
-        has_edge = False
-    elif not clear:
-        text += (
-            "That is above the 52.4% break-even line, but it is close enough that it can be ordinary luck. "
-            "Treat it as no proven edge."
-        )
-        has_edge = False
-    else:
-        text += (
-            "That beat the 52.4% break-even line by more than a small margin on this past sample. "
-            "It can still lose next week. It is not a guarantee."
-        )
-        has_edge = True
     if result.clv_beat_rate is not None and result.mean_model_error is not None:
         text += (
-            f" Our number was closer to the final margin than the closing number in "
+            f"Our number was closer to the final margin than the closing number in "
             f"{result.clv_beat_rate * 100:.1f}% of these games "
             f"(average miss {result.mean_model_error:.1f} points for us, "
             f"{result.mean_market_error:.1f} points for the close). "
-            "That is not a bettor's closing-line value, because the historical file only has the closing number, "
-            "not the number from earlier in the week."
         )
-    flagged = result.flagged
-    if flagged.hit_rate is not None and flagged.roi is not None and flagged.decided >= 30:
-        text += (
-            f" On the smaller slice where our number and the close differed by at least "
-            f"{SPREAD_EDGE_POINTS:.1f} points ({flagged.decided} decided games): "
-            f"hit {flagged.hit_rate * 100:.1f}%, profit {flagged.roi * 100:.1f}% of the stake. "
-            "A smaller slice is easier to overread."
-        )
-    if result.overs.hit_rate is not None and result.overs.roi is not None:
-        text += (
-            f" The same style of test on totals, betting over or under at -110, hit "
-            f"{result.overs.hit_rate * 100:.1f}% and returned {result.overs.roi * 100:.1f}% of the stake."
-        )
-    return has_edge, " ".join(text.split())
+    text += (
+        "Closing-line value is unavailable: the historical file has only the closing number, "
+        "not the number from earlier in the week, so no past game counts as a bet that beat the close. "
+        "No betting signal is shown until at least 200 scored bets beat the close "
+        "with the low end of the range above zero."
+    )
+    return " ".join(text.split())
 
 
 def current_ratings(
