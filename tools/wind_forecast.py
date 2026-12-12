@@ -1,8 +1,11 @@
 """Does a pre-kickoff forecast explain closing-line misses?
 
 Open-Meteo previous_day1 supplies wind and temperature at the kickoff hour
-and precipitation over the next four hours. Replay requires publication
-or receipt by the cutoff for each valid hour. The served chance changes only
+and precipitation over the next four hours. Open-Meteo states no
+publication time, so replay trusts only responses saved before kickoff:
+each valid hour counts once a receipt is in hand by the cutoff. A
+retractable roof counts as open or closed only from a saved decision
+received by the cutoff. The served chance changes only
 when that forecast beats the closing line on Brier score and log loss in
 both 2025 and 2026. Otherwise it is context.
 
@@ -38,6 +41,12 @@ WINDOW_HOURS = 4
 MIN_TRAIN = 30
 MIN_TEST = 30
 USER_AGENT = 'Coach/1.0 (https://github.com/AddversitY/coach)'
+# Shared by this report and tools/feature_gate.py, under model/.cache.
+RECEIPT_DIR = 'forecast-receipts'
+ROOF_DECISIONS = 'roof-decisions.json'
+# previous_day1 reaches about two days ahead; collect while a day-ahead
+# cutoff is still in the future.
+FETCH_DAYS_AHEAD = 2
 
 
 def _clip(chance):
@@ -172,25 +181,85 @@ def _timestamp(value):
     return stamp if stamp.tzinfo else None
 
 
-def replay_roof(game, cutoff_hours):
-    """nflverse dome/outdoors are fixed. Open/closed are game decisions."""
-    roof = str(game.get('roof') or '').strip().lower()
-    if roof in {'dome', 'outdoors'}:
-        return roof
-    confirmed = _timestamp(game.get('roof_confirmed_at'))
-    if roof not in {'open', 'closed'} or not confirmed or cutoff_hours is None:
-        return 'unavailable'
+def replay_cutoff(value):
+    """Hours before kickoff. A negative or non-finite cutoff would admit
+    evidence received after kickoff, so it is rejected, not clamped."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
+        raise ValueError(f'replay cutoff must be a finite number of hours >= 0, got {value!r}')
+    return value
+
+
+def receipt_store(cache):
+    """The one directory both entry points read and write."""
+    return Path(cache) / RECEIPT_DIR
+
+
+def _kickoff(game):
     try:
         kickoff = clock_time.fromisoformat(game.get('gametime') or '')
         start = _utc_hour(game.get('date') or game.get('gameday'), kickoff.hour)
     except (ValueError, TypeError):
+        return None
+    return start + timedelta(minutes=kickoff.minute)
+
+
+def load_roof_decisions(store):
+    """Roof receipts by game: roof, recordedAt (our clock at receipt), source."""
+    try:
+        records = json.loads((Path(store) / ROOF_DECISIONS).read_text())
+    except (OSError, ValueError):
+        return {}
+    decisions = {}
+    for record in records if isinstance(records, list) else []:
+        if isinstance(record, dict) and record.get('roof') in {'open', 'closed'} and record.get('source'):
+            decisions.setdefault(record.get('game_id'), []).append(record)
+    return decisions
+
+
+def record_roof_decision(store, game_id, roof, source):
+    """Save a team or league roof announcement as it is read. The receipt
+    time is the only timestamp trusted; an announcement cannot be backdated."""
+    if roof not in {'open', 'closed'} or not game_id or not source:
+        raise ValueError('need a game id, open or closed, and the announcement source')
+    path = Path(store) / ROOF_DECISIONS
+    path.parent.mkdir(parents=True, exist_ok=True)
+    records = _snapshots(path)
+    record = {'game_id': game_id, 'roof': roof, 'source': source,
+              'recordedAt': datetime.now(timezone.utc).isoformat()}
+    records.append(record)
+    path.write_text(json.dumps(records, indent=1))
+    return record
+
+
+def replay_roof(game, cutoff_hours, decisions=None):
+    """nflverse dome/outdoors are fixed. Its open/closed (or blank, before
+    the decision) is recorded after the fact, so a retractable roof needs
+    a saved decision received by the cutoff."""
+    roof = str(game.get('roof') or '').strip().lower()
+    if roof in {'dome', 'outdoors'}:
+        return roof
+    if cutoff_hours is None:
         return 'unavailable'
-    cutoff = start + timedelta(minutes=kickoff.minute, hours=-cutoff_hours)
-    return roof if confirmed <= cutoff else 'unavailable'
+    cutoff_hours = replay_cutoff(cutoff_hours)
+    kickoff = _kickoff(game)
+    if kickoff is None:
+        return 'unavailable'
+    cutoff = kickoff - timedelta(hours=cutoff_hours)
+    latest = decided = None
+    for record in (decisions or {}).get(game.get('game_id'), []):
+        received = _timestamp(record.get('recordedAt'))
+        if received and received <= cutoff and (latest is None or received > latest):
+            latest, decided = received, record['roof']
+    return decided or 'unavailable'
 
 
-def _receipts(cache, lat, lon):
-    return Path(cache) / 'receipts-v4' / f'{lat:.4f}_{lon:.4f}'
+def forecast_roof(game, forecast):
+    """The roof the forecast was replayed under, else the fixed schedule roof."""
+    return (forecast or {}).get('roof') or replay_roof(game, None)
+
+
+def _receipts(store, lat, lon):
+    return Path(store) / f'{lat:.4f}_{lon:.4f}'
 
 
 def _snapshots(path):
@@ -203,13 +272,9 @@ def _snapshots(path):
     return [record for record in records if isinstance(record, dict)]
 
 
-def _fetch(lat, lon, start, end, cache):
-    key = f'previous-day-utc-v4_{lat:.4f}_{lon:.4f}_{start}_{end}.json'
-    path = cache / key
-    # Current and future UTC dates can still be filling in.
-    historical = end < datetime.now(timezone.utc).date().isoformat()
-    if historical and path.exists():
-        return json.loads(path.read_text())
+def _fetch(lat, lon, start, end, store):
+    """One pregame request, saved as a receipt. Open-Meteo states no
+    publication time, so fetchedAt is the only availability evidence."""
     query = urllib.parse.urlencode({
         'latitude': lat, 'longitude': lon, 'start_date': start, 'end_date': end,
         'hourly': ','.join([*FIELDS.values(), SHOWERS]), 'precipitation_unit': 'mm',
@@ -218,39 +283,27 @@ def _fetch(lat, lon, start, end, cache):
     request = urllib.request.Request(f'{FORECAST}?{query}', headers={'User-Agent': USER_AGENT})
     with urllib.request.urlopen(request, timeout=40) as response:
         payload = json.loads(response.read().decode())
-    # The response itself proves availability only as of receipt. Never
-    # backdate an archive download to the nominal previous_day1 run.
     payload['fetchedAt'] = datetime.now(timezone.utc).isoformat()
-    if historical:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(payload))
+    # Keep the earlier receipt when nothing changed; append when a refresh
+    # fills a gap so each replay sees what had arrived by its cutoff.
+    path = _receipts(store, lat, lon) / f'{start}_{end}.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    snapshots = _snapshots(path)
+    if snapshots and all(snapshots[-1].get(key) == payload.get(key) for key in ('hourly', 'utc_offset_seconds')):
+        payload = snapshots[-1]
     else:
-        # Preserve the earlier response when a refresh fills a gap. Tomorrow
-        # this date may be part of a much larger historical request.
-        path = _receipts(cache, lat, lon) / f'{start}_{end}.json'
-        path.parent.mkdir(parents=True, exist_ok=True)
-        snapshots = _snapshots(path)
-        if snapshots and all(snapshots[-1].get(key) == payload.get(key)
-                             for key in ('hourly', 'utc_offset_seconds', 'availableAt')):
-            payload = snapshots[-1]
-        else:
-            snapshots.append(payload)
-            path.write_text(json.dumps(snapshots))
+        snapshots.append(payload)
+        path.write_text(json.dumps(snapshots))
     time.sleep(0.25)
     return payload
 
 
 def _index(payload):
-    """Index UTC hours. A saved snapshot can include publication evidence
-    keyed by valid hour in availableAt, covering the values in that row.
-    """
+    """Index UTC hours. Every row is available as of the receipt time."""
     if (payload or {}).get('utc_offset_seconds', 0) != 0:
         return {}
     hourly = (payload or {}).get('hourly') or {}
     times = hourly.get('time') or []
-    published = (payload or {}).get('availableAt')
-    if not isinstance(published, dict):
-        published = {}
     indexed = {}
     for i, stamp in enumerate(times):
         def cell(key):
@@ -268,25 +321,32 @@ def _index(payload):
             row['rain'] = None
         else:
             row['rain'] += showers
-        row['availableAt'] = published.get(stamp, payload.get('fetchedAt'))
+        row['availableAt'] = payload.get('fetchedAt')
         indexed[stamp] = row
     return indexed
 
 
-def _saved_hours(cache, point):
+def stack(snapshots):
+    """Every saved receipt of every valid hour."""
     saved = {}
-    for path in _receipts(cache, *point).glob('*.json'):
-        for snapshot in _snapshots(path):
-            for stamp, row in _index(snapshot).items():
-                saved.setdefault(stamp, []).append(row)
+    for snapshot in snapshots:
+        for stamp, row in _index(snapshot).items():
+            saved.setdefault(stamp, []).append(row)
     return saved
 
 
-def kickoff_forecast(indexed, day, hour, *, minute=0, require_wind=False, cutoff_hours=0, saved=None):
-    """Use only forecasts available at least cutoff_hours before scheduled kickoff.
+def _saved_hours(store, point):
+    return stack([snapshot for path in sorted(_receipts(store, *point).glob('*.json'))
+                  for snapshot in _snapshots(path)])
 
-    leadHours measures time from verified availability to kickoff.
+
+def kickoff_forecast(saved, day, hour, *, minute=0, require_wind=False, cutoff_hours=0):
+    """Use only receipts in hand at least cutoff_hours before scheduled kickoff.
+
+    `saved` maps a UTC valid hour to its receipts. leadHours measures time
+    from receipt to kickoff.
     """
+    cutoff_hours = replay_cutoff(cutoff_hours)
     if hour is None or not day:
         return None
     start = _utc_hour(day, hour)
@@ -296,10 +356,12 @@ def kickoff_forecast(indexed, day, hour, *, minute=0, require_wind=False, cutoff
 
     def at(valid):
         stamp = valid.strftime('%Y-%m-%dT%H:%M')
-        rows = [indexed.get(stamp), *(saved or {}).get(stamp, [])]
         latest = selected = None
-        for row in rows:
-            available = _timestamp(row.get('availableAt')) if row else None
+        for row in saved.get(stamp, []):
+            # The provider returns null rows for runs it does not have yet.
+            if all(row.get(name) is None for name in FIELDS):
+                continue
+            available = _timestamp(row.get('availableAt'))
             if available and available <= cutoff and (latest is None or available > latest):
                 latest, selected = available, row
         if latest is None:
@@ -331,48 +393,47 @@ def kickoff_forecast(indexed, day, hour, *, minute=0, require_wind=False, cutoff
     }
 
 
-def load_forecasts(games, cache, *, fetch=True, cutoff_hours=0):
-    """Group regular-season games by venue. Never fall back to observed weather."""
+def load_forecasts(games, store, *, fetch=True, cutoff_hours=0):
+    """Save receipts for games that have not kicked off, then replay every
+    game from saved receipts. A download after kickoff is never evidence,
+    and observed weather is never a fallback."""
+    cutoff_hours = replay_cutoff(cutoff_hours)
+    store = Path(store)
+    decisions = load_roof_decisions(store)
+    now = datetime.now(timezone.utc)
+    horizon = now + timedelta(days=FETCH_DAYS_AHEAD)
     groups = {}
-    now = datetime.now(EASTERN)
-    today_utc = now.astimezone(timezone.utc).date()
     for game in games:
         point = STADIUMS.get(game.get('stadium'))
         day = game.get('date')
-        if not open_roof(replay_roof(game, cutoff_hours)) or not point or not day or day > now.date():
+        kickoff = _kickoff(game) if day else None
+        if not point or kickoff is None:
             continue
-        try:
-            kickoff = clock_time.fromisoformat(game.get('gametime') or '')
-        except (TypeError, ValueError):
-            continue
-        groups.setdefault(point, []).append((game['game_id'], day, kickoff))
-
-    def pull(point, start, end):
-        if not fetch or start > end:
-            return {}
-        try:
-            return _index(_fetch(*point, start.isoformat(), end.isoformat(), Path(cache)))
-        except (OSError, ValueError):
-            return {}
+        groups.setdefault(point, []).append((game, kickoff))
 
     forecasts = {}
     failed = 0
     for point, rows in groups.items():
-        saved = _saved_hours(cache, point)
-        anchors = [_utc_hour(day, kickoff.hour) for _, day, kickoff in rows]
-        start = min(anchors).date()
-        end = (max(anchors) + timedelta(hours=WINDOW_HOURS)).date()
-        # Keep today's request separate so an outage cannot discard history.
-        indexed = pull(point, start, min(end, today_utc - timedelta(days=1)))
-        if end >= today_utc:
-            indexed.update(pull(point, max(start, today_utc), end))
-        if not indexed and not saved and fetch:
-            failed += 1
-        for game_id, day, kickoff in rows:
-            reading = kickoff_forecast(indexed, day, kickoff.hour, minute=kickoff.minute,
-                                       cutoff_hours=cutoff_hours, saved=saved)
+        # A retractable roof may be decided after the day-ahead receipt.
+        upcoming = [kickoff for game, kickoff in rows
+                    if now < kickoff <= horizon and str(game.get('roof') or '').strip().lower() != 'dome']
+        if fetch and upcoming:
+            first = min(upcoming) - timedelta(minutes=min(upcoming).minute)
+            last = max(upcoming) + timedelta(hours=WINDOW_HOURS)
+            try:
+                _fetch(*point, first.date().isoformat(), last.date().isoformat(), store)
+            except (OSError, ValueError):
+                failed += 1
+        saved = _saved_hours(store, point)
+        for game, kickoff in rows:
+            roof = replay_roof(game, cutoff_hours, decisions)
+            if not open_roof(roof):
+                continue
+            local = kickoff.astimezone(EASTERN)
+            reading = kickoff_forecast(saved, local.date(), local.hour, minute=local.minute,
+                                       cutoff_hours=cutoff_hours)
             if reading:
-                forecasts[game_id] = reading
+                forecasts[game['game_id']] = {**reading, 'roof': roof}
     return forecasts, failed
 
 
@@ -386,7 +447,7 @@ def count_weather(bucket, forecast, neutral):
 
 def _outdoor_wind(game, forecasts):
     forecast = forecasts.get(game.get('game_id'), {})
-    if open_roof(replay_roof(game, forecast.get('cutoffHours'))):
+    if open_roof(forecast_roof(game, forecast)):
         return forecast.get('wind')
     return None
 
@@ -517,8 +578,10 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
 
 
 def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True, *, cutoff_hours=0):
+    cutoff_hours = replay_cutoff(cutoff_hours)
+    store = receipt_store(cache)
     schedule = _load_schedule(schedule_path)
-    games = []
+    games, upcoming = [], []
     today = datetime.now(EASTERN).date()
     for row in schedule:
         if row.get('game_type') != 'REG' or row.get('season') not in {'2024', '2025', '2026'}:
@@ -527,11 +590,11 @@ def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True, *,
             day = date.fromisoformat(row.get('gameday') or '')
         except ValueError:
             day = None
-        if day and day > today:
-            continue
-        games.append({**row, 'date': day})
-    forecasts, failed = load_forecasts(games, cache, fetch=fetch, cutoff_hours=cutoff_hours)
-    roofs = {game['game_id']: replay_roof(game, cutoff_hours) for game in games}
+        (upcoming if day and day > today else games).append({**row, 'date': day})
+    # Upcoming games are loaded only so their day-ahead receipts get saved.
+    forecasts, failed = load_forecasts(games + upcoming, store, fetch=fetch, cutoff_hours=cutoff_hours)
+    decisions = load_roof_decisions(store)
+    roofs = {game['game_id']: replay_roof(game, cutoff_hours, decisions) for game in games}
     seasons = {}
     for game in games:
         bucket = seasons.setdefault(game['season'], {'games': 0})
@@ -544,7 +607,7 @@ def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True, *,
                and row.get('total_line') and row.get('home_score')]
     coverage = {
         'outdoorGamesWithAClosingTotal': len(outdoor),
-        'gamesWithAPreviousDayForecast': len(forecasts),
+        'gamesWithAPreviousDayForecast': sum(game['game_id'] in forecasts for game in games),
         'stadiumsSkipped': failed,
         'bySeason': seasons,
     }
@@ -560,8 +623,15 @@ def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True, *,
     return report
 
 
-def main():
+def main(argv=None):
     root = Path(__file__).resolve().parents[1]
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ['record-roof']:
+        if len(argv) != 4:
+            print('usage: wind_forecast.py record-roof GAME_ID open|closed SOURCE_URL', file=sys.stderr)
+            return 2
+        print(json.dumps(record_roof_decision(receipt_store(root / 'model' / '.cache'), *argv[1:])))
+        return 0
     schedule = root / 'model' / '.cache' / 'games.csv'
     if not schedule.exists():
         schedule.parent.mkdir(parents=True, exist_ok=True)
@@ -570,7 +640,7 @@ def main():
             schedule,
         )
     raw = Path('/cursor/stores/store-007196c2-0690-4d6f-bc64-c5a888d555a2/endzone-raw')
-    report = measure(schedule, root / 'model' / '.cache' / 'forecast-weather', raw_dir=raw, closes_path=root / 'assets' / 'prop-closes.json')
+    report = measure(schedule, root / 'model' / '.cache', raw_dir=raw, closes_path=root / 'assets' / 'prop-closes.json')
     out = root / 'assets' / 'wind-forecast.json'
     out.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'passes': report['passesBothSeasons'], 'totals': report['totals'], 'passing': report['passingYards'], 'fieldGoals': report['fieldGoals']}, indent=2))
