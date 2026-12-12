@@ -1,8 +1,8 @@
 """Does a pre-kickoff forecast explain closing-line misses?
 
-The weather is the Open-Meteo previous-day forecast for the kickoff hour:
-the model run from about a day earlier, not the archive and not the wind
-recorded after the game. A dome stays out. The served chance changes only
+Open-Meteo previous_day1 supplies wind and temperature at the kickoff hour
+and precipitation over the next four hours. Each forecast is relative to
+its own valid hour. A dome stays out. The served chance changes only
 when that forecast beats the closing line on Brier score and log loss in
 both 2025 and 2026. Otherwise it is context.
 
@@ -18,7 +18,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, time as clock_time, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'model'))
@@ -156,36 +156,37 @@ def forecast_context(wind, temp, rain, roof=None):
     )
 
 
-def _hour(gametime):
-    text = str(gametime or '')
-    if len(text) < 2 or not text[:2].isdigit():
-        return None
-    hour = int(text[:2])
-    if hour > 23:
-        return None
-    return hour
+def _utc_hour(day, hour):
+    """nflverse gives Eastern wall time. Resolve the offset on the game date."""
+    local = datetime.fromisoformat(f'{day}T{hour:02d}:00').replace(tzinfo=EASTERN)
+    return local.astimezone(timezone.utc)
 
 
 def _fetch(lat, lon, start, end, cache):
-    key = f'previous-day-v2_{lat:.4f}_{lon:.4f}_{start}_{end}.json'
+    key = f'previous-day-utc-v3_{lat:.4f}_{lon:.4f}_{start}_{end}.json'
     path = cache / key
     if path.exists():
         return json.loads(path.read_text())
     query = urllib.parse.urlencode({
         'latitude': lat, 'longitude': lon, 'start_date': start, 'end_date': end,
         'hourly': ','.join(FIELDS.values()), 'precipitation_unit': 'mm',
-        'temperature_unit': 'fahrenheit', 'wind_speed_unit': 'mph', 'timezone': EASTERN.key,
+        'temperature_unit': 'fahrenheit', 'wind_speed_unit': 'mph', 'timezone': 'UTC',
     })
     request = urllib.request.Request(f'{FORECAST}?{query}', headers={'User-Agent': USER_AGENT})
     with urllib.request.urlopen(request, timeout=40) as response:
         payload = json.loads(response.read().decode())
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(payload))
+    # Tomorrow's previous_day1 hours can still be filling in during game day.
+    if end <= datetime.now(timezone.utc).date().isoformat():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload))
     time.sleep(0.25)
     return payload
 
 
 def _index(payload):
+    """Open-Meteo returns offset-free UTC stamps for timezone=UTC."""
+    if (payload or {}).get('utc_offset_seconds', 0) != 0:
+        return {}
     hourly = (payload or {}).get('hourly') or {}
     times = hourly.get('time') or []
     indexed = {}
@@ -203,43 +204,63 @@ def _index(payload):
     return indexed
 
 
-def kickoff_forecast(indexed, day, hour, *, require_wind=True):
-    """Kickoff mph and F, then rain/precipitation (mm) and snowfall (cm) over four hours."""
+def kickoff_forecast(indexed, day, hour, *, minute=0, require_wind=True, cutoff_hours=0):
+    """Use only forecasts available at least cutoff_hours before scheduled kickoff.
+
+    leadHours maps each UTC valid hour to its previous_day1 lead relative to
+    kickoff. These are nominal offsets, not exact model initialization times.
+    """
     if hour is None or not day:
         return None
-    stamp = f'{day}T{hour:02d}:00'
-    reading = indexed.get(stamp)
+    start = _utc_hour(day, hour)
+    kickoff = start + timedelta(minutes=minute)
+    cutoff = kickoff - timedelta(hours=cutoff_hours)
+    leads = {}
+
+    def at(valid):
+        # previous_day1 is relative to each valid hour, even within one game.
+        as_of = valid - timedelta(days=1)
+        leads[valid.isoformat(timespec='minutes')] = (kickoff - as_of).total_seconds() / 3600
+        if as_of > cutoff:
+            return None
+        return indexed.get(valid.strftime('%Y-%m-%dT%H:%M'))
+
+    reading = at(start)
     if not reading or (require_wind and reading.get('wind') is None):
         return None
-    start = datetime.fromisoformat(stamp)
-    window = [indexed.get((start + timedelta(hours=i)).isoformat(timespec='minutes'))
-              for i in range(WINDOW_HOURS)]
+    # Accumulation timestamps mark interval ends. The anchor covers pregame.
+    window = [at(start + timedelta(hours=i)) for i in range(1, WINDOW_HOURS + 1)]
 
     def total(name):
-        values = [row.get(name) for row in window if row]
+        values = [row.get(name) if row else None for row in window]
         return None if None in values else round(sum(values), 2)
 
     return {
         'wind': reading.get('wind'), 'temp': reading.get('temp'),
         'rain': total('rain'), 'snow': total('snow'), 'precip': total('precip'),
         'source': 'open-meteo-previous-day',
-        'forecastHour': start.replace(tzinfo=EASTERN).isoformat(timespec='minutes'),
-        'leadHours': 24,
+        'forecastHour': start.isoformat(timespec='minutes'),
+        'leadHours': leads,
+        'cutoffHours': cutoff_hours,
         'windowHours': sum(row is not None for row in window),
     }
 
 
-def load_forecasts(games, cache, *, fetch=True):
+def load_forecasts(games, cache, *, fetch=True, cutoff_hours=0):
     """Group regular-season games by venue. Never fall back to observed weather."""
     groups = {}
-    today = datetime.now(EASTERN).date()
+    now = datetime.now(EASTERN)
+    today_utc = now.astimezone(timezone.utc).date()
     for game in games:
         point = STADIUMS.get(game.get('stadium'))
-        hour = _hour(game.get('gametime'))
         day = game.get('date')
-        if not open_roof(game.get('roof')) or not point or not day or day > today or hour is None:
+        if not open_roof(game.get('roof')) or not point or not day or day > now.date():
             continue
-        groups.setdefault(point, []).append((game['game_id'], day, hour))
+        try:
+            kickoff = clock_time.fromisoformat(game.get('gametime') or '')
+        except (TypeError, ValueError):
+            continue
+        groups.setdefault(point, []).append((game['game_id'], day, kickoff))
 
     def pull(point, start, end):
         if not fetch or start > end:
@@ -252,21 +273,20 @@ def load_forecasts(games, cache, *, fetch=True):
     forecasts = {}
     failed = 0
     for point, rows in groups.items():
-        start = min(day for _, day, _ in rows)
-        end = max(day + timedelta(days=(hour + WINDOW_HOURS - 1) // 24) for _, day, hour in rows)
+        anchors = [_utc_hour(day, kickoff.hour) for _, day, kickoff in rows]
+        start = min(anchors).date()
+        end = (max(anchors) + timedelta(hours=WINDOW_HOURS)).date()
         # Keep today's request separate so an outage cannot discard history.
-        indexed = pull(point, start, min(end, today - timedelta(days=1)))
-        if end >= today:
-            indexed.update(pull(point, today, today))
+        indexed = pull(point, start, min(end, today_utc - timedelta(days=1)))
+        if end >= today_utc:
+            indexed.update(pull(point, max(start, today_utc), end))
         if not indexed and fetch:
             failed += 1
-        for game_id, day, hour in rows:
-            reading = kickoff_forecast(indexed, day, hour, require_wind=False)
+        for game_id, day, kickoff in rows:
+            reading = kickoff_forecast(indexed, day, kickoff.hour, minute=kickoff.minute,
+                                       require_wind=False, cutoff_hours=cutoff_hours)
             if not reading:
                 continue
-            # A partial sum cannot stand in for a full game window.
-            if reading['windowHours'] < WINDOW_HOURS:
-                reading['rain'] = reading['snow'] = reading['precip'] = None
             if any(reading[name] is not None for name in FIELDS):
                 forecasts[game_id] = reading
     return forecasts, failed
@@ -407,7 +427,7 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
     return rows
 
 
-def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True):
+def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True, *, cutoff_hours=0):
     schedule = _load_schedule(schedule_path)
     games = []
     today = datetime.now(EASTERN).date()
@@ -421,7 +441,7 @@ def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True):
         if day and day > today:
             continue
         games.append({**row, 'date': day})
-    forecasts, failed = load_forecasts(games, cache, fetch=fetch)
+    forecasts, failed = load_forecasts(games, cache, fetch=fetch, cutoff_hours=cutoff_hours)
     seasons = {}
     for game in games:
         bucket = seasons.setdefault(game['season'], {'games': 0})
@@ -441,7 +461,8 @@ def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True):
     report = build_report(totals, passing, coverage)
     report['forecastUnits'] = {'wind': 'mph', 'temp': 'F', 'rain': 'mm', 'snow': 'cm', 'precip': 'mm'}
     unavailable = dict.fromkeys(FIELDS)
-    unavailable.update(source='unavailable', forecastHour=None, leadHours=None, windowHours=None)
+    unavailable.update(source='unavailable', forecastHour=None, leadHours=None,
+                       cutoffHours=cutoff_hours, windowHours=None)
     report['forecasts'] = {
         game['game_id']: forecasts.get(game['game_id'], unavailable)
         for game in games if open_roof(game.get('roof'))

@@ -504,9 +504,11 @@ def load_plays(cache: Path) -> tuple[dict, dict]:
     return bundled, flags
 
 
-def load_forecasts(games: list[dict], cache: Path) -> dict:
-    """Previous-day forecast at kickoff. A miss stays missing. Domes are not fetched."""
-    forecasts, failed = wind_forecast.load_forecasts(games, cache / "forecast-previous-day")
+def load_forecasts(games: list[dict], cache: Path, *, cutoff_hours=0) -> dict:
+    """The close uses kickoff. Earlier replays can require a longer lead."""
+    forecasts, failed = wind_forecast.load_forecasts(
+        games, cache / "forecast-previous-day", cutoff_hours=cutoff_hours
+    )
     print(f"Previous-day forecasts: {len(forecasts)} games, {failed} stadiums skipped", flush=True)
     return forecasts
 
@@ -633,6 +635,7 @@ def build_rows(games, plays, snaps, reports, forecasts):
             snowCm=forecast.get("snow"),
             forecastHour=forecast.get("forecastHour"),
             leadHours=forecast.get("leadHours"),
+            cutoffHours=forecast.get("cutoffHours"),
         )
         played = game["home_score"] is not None and game["away_score"] is not None
         if played and game["season"] in coverage:
@@ -682,6 +685,7 @@ def build_rows(games, plays, snaps, reports, forecasts):
             "weather_source": recorded["weather"]["source"],
             "weather_forecast_hour": forecast.get("forecastHour"),
             "weather_lead_hours": forecast.get("leadHours"),
+            "weather_cutoff_hours": forecast.get("cutoffHours"),
         }
         feature_row.update(_prices(game) if played else {})
         return feature_row, recorded, played
