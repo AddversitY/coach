@@ -59,7 +59,6 @@ from nfl_model_v2 import (
     TOTAL_CAP,
     TOTAL_SIGMA,
     LiveQb,
-    adopt_v2,
     assemble_v2,
     differs_helped,
     has_betting_edge,
@@ -67,7 +66,7 @@ from nfl_model_v2 import (
     walk_forward_v2,
 )
 from gate_math import TEST_SEASONS, season_scores_json
-from paired_scores import PREGAME_INPUTS_CHECKED, paired_report, release_evidence, report_json
+from paired_scores import paired_report, release_evidence, report_json
 from weather import historical_weather
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -763,7 +762,7 @@ def version_two(schedule, games, v1) -> dict:
     forecasts = upcoming_forecasts(extra, CACHE / "weather")
     required = _required_slate(schedule, forecasts, snaps, detailed_outs, live)
     scales = result.scales
-    summary = v2_plain(result, adopted, helped)
+    summary = v2_plain(result, adopted, helped) + PAIRED_LABEL
     block = {
         "adopted": adopted,
         "hasEdge": edge,
@@ -887,33 +886,28 @@ def published_v2_adopted(path: Path = OUTPUT) -> bool:
     return bool(((document or {}).get("v2") or {}).get("adopted") is True)
 
 
-def choose_version(
-    v1, v2, incumbent_v2: bool, pregame_checked: bool = PREGAME_INPUTS_CHECKED
-) -> tuple[bool, dict, dict]:
+# Added to the version 2 summary so the paired numbers are not read as a release pass.
+PAIRED_LABEL = (
+    " The game-by-game comparison of version 1 and version 2 is retrospective, "
+    "not release evidence: release evidence is unavailable until a replay checks "
+    "that each game's inputs were known before kickoff, so the game cards keep the "
+    "version already on them."
+)
+
+
+def choose_version(v1, v2, incumbent_v2: bool) -> tuple[bool, dict, dict]:
     """(adopted, paired report, release evidence) for the game cards.
 
-    The version on the cards changes only when the season scores ask for a
-    switch and the paired release evidence passes too: the challenger beats
-    the incumbent in each test season, on identical decided games, for both
-    the spread and the total. Anything missing, failing or unchecked keeps
-    the incumbent.
+    Only the paired games are read: identical decided games, scored without
+    rounding. Season scores built from different games play no part. Release
+    evidence is unavailable while the paired scores are retrospective, so the
+    incumbent stays and the paired numbers are reported alongside.
     """
-    aggregate = adopt_v2(
-        v1_brier=v1.brier,
-        v1_log_loss=v1.log_loss,
-        v2_brier=v2.brier,
-        v2_log_loss=v2.log_loss,
-        games=v2.brier_count,
-        v1_seasons=season_scores_json(v1.season_scores),
-        v2_seasons=season_scores_json(v2.season_scores),
-        incumbent_v2=incumbent_v2,
-    )
     paired = paired_report(v1.game_predictions, v2.game_predictions)
-    release = release_evidence(paired, incumbent_v2, pregame_checked)
-    switch = aggregate != incumbent_v2 and release["passes"] is True
+    release = release_evidence(paired, incumbent_v2)
+    switch = release["passes"] is True
     adopted = (not incumbent_v2) if switch else bool(incumbent_v2)
-    release = {**release, "seasonScoresAskForSwitch": aggregate != incumbent_v2, "switched": switch}
-    return adopted, paired, release
+    return adopted, paired, {**release, "switched": switch}
 
 
 def print_paired(report: dict, release: dict | None = None) -> None:
@@ -949,13 +943,23 @@ def print_paired(report: dict, release: dict | None = None) -> None:
     )
     if release is not None:
         markets = ", ".join(
-            f"{market} {info['status']}" for market, info in (release.get("markets") or {}).items()
+            f"{market} {_better_text(info['challengerBetter'])}"
+            for market, info in ((release.get("retrospective") or {}).get("markets") or {}).items()
         )
         print(
-            f"Release evidence: {release['status']} ({release['challenger']} against "
-            f"{release['incumbent']}{'; ' + markets if markets else ''}). {release['reason']} "
+            f"Retrospective paired result ({release['challenger']} against "
+            f"{release['incumbent']}, not a release pass): {markets or 'unavailable'}"
+        )
+        print(
+            f"Release evidence: {release['status']}. {release['reason']} "
             f"Switched: {release.get('switched', False)}"
         )
+
+
+def _better_text(value) -> str:
+    if value is None:
+        return "unavailable"
+    return "better in each season" if value else "not better in each season"
 
 
 def _se_text(value) -> str:
@@ -1009,9 +1013,11 @@ def walk_forward_block(
             "A switch between version 1 and version 2 on the game cards needs the new one's "
             "Brier score and log loss to be strictly lower than the current one's in each of "
             f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count. "
-            "The switch also needs the same win on identical decided games, paired game by game, "
-            "for both the spread and the total, with inputs checked as known before kickoff. "
-            "Missing evidence keeps the current version."
+            "The switch is decided on identical decided games only, paired game by game, "
+            "for both the spread and the total, and needs a replay that checks each game's "
+            "inputs were known before kickoff. That replay does not exist yet, so the paired "
+            "scores are a retrospective comparison, release evidence is unavailable, and the "
+            "current version stays."
         ),
     }
     if paired is not None:
