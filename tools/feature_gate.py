@@ -305,6 +305,7 @@ def load_schedule(path: Path) -> list[dict]:
                     "over_odds": _finite(row.get("over_odds")),
                     "under_odds": _finite(row.get("under_odds")),
                     "roof": row.get("roof") or "",
+                    "roof_confirmed_at": row.get("roof_confirmed_at"),
                     "stadium": row.get("stadium") or "",
                     "gametime": row.get("gametime") or "",
                 }
@@ -510,6 +511,11 @@ def load_forecasts(games: list[dict], cache: Path, *, cutoff_hours=0) -> dict:
         games, cache / "forecast-previous-day", cutoff_hours=cutoff_hours
     )
     print(f"Previous-day forecasts: {len(forecasts)} games, {failed} stadiums skipped", flush=True)
+    # A confirmed closure has no forecast, but the projection still needs
+    # the replay cutoff to distinguish it from a later roof decision.
+    for game in games:
+        if wind_forecast.replay_roof(game, cutoff_hours) == "closed":
+            forecasts[game["game_id"]] = {"cutoffHours": cutoff_hours}
     return forecasts
 
 
@@ -610,13 +616,16 @@ def build_rows(games, plays, snaps, reports, forecasts):
         stadium = STADIUMS.get(game["stadium"])
         game_lon = None if stadium is None else stadium[1]
         zones = travel_zones(game_lon, home_lon.get(game["away"]))
-        forecast = forecasts.get(game["game_id"], {}) if open_roof(game["roof"]) else {}
+        forecast = forecasts.get(game["game_id"], {})
+        roof = wind_forecast.replay_roof(game, forecast.get("cutoffHours"))
+        if not open_roof(roof):
+            forecast = {}
         wind, temp, precip = forecast.get("wind"), forecast.get("temp"), forecast.get("precip")
         recorded = record_game(
             game_id=game["game_id"],
             home=game["home"],
             away=game["away"],
-            roof=game["roof"],
+            roof=roof,
             wind=wind,
             temp=temp,
             precip=precip,
