@@ -36,10 +36,17 @@ import csv
 import io
 import json
 import math
+import sys
 import urllib.request
 from datetime import date, datetime, time, timezone
+from itertools import groupby
 from pathlib import Path
 from zoneinfo import ZoneInfo
+
+# The optional offline experiment shares the trainer's venue lookup and gate.
+MODEL_DIR = str(Path(__file__).resolve().parents[1] / 'model')
+if MODEL_DIR not in sys.path:
+    sys.path.append(MODEL_DIR)
 
 SCHEMA = 'coach-accuracy-scorecard-v1'
 EASTERN = ZoneInfo('America/New_York')
@@ -504,6 +511,7 @@ def schedule_from_csv(text):
             clock=row.get('gametime'),
         )
         if played:
+            played['venue'] = (row.get('game_id'), row.get('stadium'), row.get('location') or '')
             games.append(played)
     return games
 
@@ -570,6 +578,8 @@ def merge_schedule(primary, fallback):
                 merged[key] = dict(game)
             elif current['date'] != game['date'] and game['home_score'] is not None:
                 merged[key] = dict(game)
+            if game.get('venue'):
+                merged[key]['venue'] = game['venue']
             if merged[key].get('kickoff') is None:
                 merged[key]['kickoff'] = current.get('kickoff') or game.get('kickoff')
     return list(merged.values())
@@ -816,10 +826,11 @@ def _consensus(pairs):
     return {'line': best, 'chance': chance, 'source': 'books'}
 
 
-def _margin_residual(bits, schedule, away, home, kickoff_day):
+def _margin_residual(bits, schedule, away, home, kickoff_day, travel=None):
     home_rest = rest_points(_rest_days(schedule, home, kickoff_day))
     away_rest = rest_points(_rest_days(schedule, away, kickoff_day))
-    travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
+    if travel is None:
+        travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
     # Quarterback and injuries stay zero: those snapshots were not saved.
     # Weather stays zero: no pre-kickoff forecast was saved for the total.
     parts = scale_and_cap(
@@ -997,7 +1008,8 @@ def _close_for(verified, stored, saved, kickoff, market):
     return None, None
 
 
-def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None):
+def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None,
+               *, travel_by_game=None, unrounded=False):
     """Graded game lines and the weeks still waiting on a result.
 
     ``no_fit``, when given, collects (season, week, market) for finished
@@ -1048,7 +1060,8 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
             ('h2h', NAMES[home], NAMES[away], False),
         )
         day = final.get('date') or (eastern_day(kickoff) if kickoff else None)
-        residual, total_residual = _margin_residual(bits, schedule, away, home, day)
+        travel = None if travel_by_game is None else travel_by_game.get(key, 0.0)
+        residual, total_residual = _margin_residual(bits, schedule, away, home, day, travel)
         for market, _left, _right, _lined in specs:
             if not finished:
                 if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):
@@ -1095,7 +1108,7 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
                 'week': week,
                 'family': market,
                 'market': market,
-                'coach': _round(coach),
+                'coach': coach if unrounded else _round(coach),
                 'book': _round(agreed['chance']),
                 'result': result,
                 'frozen': True,
@@ -1619,6 +1632,57 @@ def build_from_files(
     return card
 
 
+def _venue_travel(schedule):
+    """Experimental travel from earlier home sites to this week's venues."""
+    # Keep the ordinary scorecard free of trainer dependencies.
+    from build_features import travel_venue
+
+    bases = {}
+    travel = {}
+    games = _result_index(schedule)
+    for _, slate in groupby(sorted(games), key=lambda key: key[:2]):
+        updates = {}
+        for key in slate:
+            away, home = key[2:]
+            venue = games[key].get('venue')
+            lon, home_site = travel_venue(*venue) if venue else (None, False)
+            travel[key] = travel_points(bases.get(away), lon)
+            if home_site:
+                updates[home] = lon
+        bases.update(updates)
+    return travel
+
+
+def travel_experiment(schedule, model, official, now):
+    """Replay the saved weekly fits twice, changing only the travel input."""
+    travel = _venue_travel(schedule)
+    from gate_math import TEST_SEASONS, beats_main_each_season, brier, log_loss
+
+    report = {market: {'main': {}, 'candidate': {}} for market in ('spreads', 'h2h')}
+    for season in TEST_SEASONS:
+        paired = None
+        for name, inputs in (('main', None), ('candidate', travel)):
+            lines, _ = game_lines([], schedule, model, now, official, season,
+                                  travel_by_game=inputs, unrounded=True)
+            decided = [r for r in lines if r['market'] in report and r['result'] != 'push'
+                       and r['outOfSample'] and r['closeSource'] == CLOSE_NFLVERSE]
+            games = [(r['id'], r['result']) for r in decided]
+            if paired is not None and games != paired:
+                raise ValueError('Travel comparison requires identical decided games')
+            paired = games
+            for market, scores in report.items():
+                rows = [r for r in decided if r['market'] == market]
+                y = [r['result'] for r in rows]
+                p = [r['coach'] for r in rows]
+                scores[name][season] = (
+                    dict(n=len(y), brier=brier(y, p), logLoss=log_loss(y, p))
+                    if rows else {'n': 0, 'status': 'unavailable'}
+                )
+    for scores in report.values():
+        scores['passed'] = beats_main_each_season(scores['candidate'], scores['main'])
+    return report
+
+
 def main():
     parser = argparse.ArgumentParser(description='Build the weekly accuracy scorecard')
     parser.add_argument('--history', default='assets/price-history.json')
@@ -1630,7 +1694,16 @@ def main():
     parser.add_argument('--live-props', default='assets/prop-pricing.json')
     parser.add_argument('--output', default='assets/accuracy-scorecard.json')
     parser.add_argument('--no-fetch', action='store_true')
+    parser.add_argument('--travel-experiment', action='store_true',
+                        help='Compare international travel offline without writing a scorecard')
     args = parser.parse_args()
+    if args.travel_experiment:
+        schedule = schedule_from_csv(Path(__file__).with_name('nfl-games-source.csv').read_text(encoding='utf-8'))
+        report = travel_experiment(schedule, load_json(args.model), load_json(args.closing_lines),
+                                   datetime.now(timezone.utc))
+        print('A comparison, not a pick.')
+        print(json.dumps(report, indent=2))
+        return
     card = build_from_files(
         history_path=args.history,
         results_path=args.history_results,

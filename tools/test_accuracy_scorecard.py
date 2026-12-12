@@ -1,19 +1,30 @@
+import io
 import json
 import unittest
 from datetime import datetime, timezone
+from pathlib import Path
 from unittest.mock import patch
+
+import pandas as pd
 
 from accuracy_scorecard import (
     _saved_agreed,
+    _venue_travel,
     apply_platt,
     build_from_files,
     build_scorecard,
     fallback_closes,
+    game_lines,
     no_vig,
     schedule_from_csv,
     sentence,
     shifted_probability,
+    travel_experiment,
 )
+from build_features import _lookup, attach_longitudes, contexts_for
+from nfl_model import ScheduleGame
+from nfl_model_v2 import assemble_v2
+from weather import STADIUMS
 
 
 NOW = datetime(2026, 11, 21, 22, tzinfo=timezone.utc)
@@ -507,6 +518,62 @@ def model_with(folds):
     built = model()
     built['v2']['walkForward'] = {'folds': folds}
     return built
+
+
+class TravelExperimentTests(unittest.TestCase):
+    schedule = """game_id,season,week,gameday,away_team,home_team,stadium,location,game_type
+road,2026,3,2026-09-27,JAX,DEN,Empower Field at Mile High,Home,REG
+buf,2026,1,2026-09-13,NE,BUF,Highmark Stadium,Home,REG
+home,2026,1,2026-09-13,MIA,JAX,EverBank Stadium,Home,REG
+london,2026,2,2026-09-20,BUF,JAX,Wembley Stadium,Neutral,REG
+future,2026,4,2026-10-04,MIA,JAX,EverBank Stadium,Home,REG
+"""
+
+    def test_trainer_and_scorecard_agree_before_and_after_wembley(self):
+        games = schedule_from_csv(self.schedule)
+        travel = _venue_travel(games)
+        frame = pd.read_csv(io.StringIO(self.schedule))
+        frame['played_on'] = pd.to_datetime(frame.gameday).dt.date
+        extra = _lookup(frame)
+        schedule = [
+            ScheduleGame(r.season, r.week, r.played_on, r.game_id, r.home_team, r.away_team,
+                         24, 17, -3.5, 44.5, 7, 7, True, 0, 0)
+            for r in frame.itertuples()
+        ]
+        contexts = attach_longitudes(contexts_for(schedule, extra, {}), extra, Path('.'), venue_travel=True)
+        rows, _ = assemble_v2(contexts, [], [], [])
+        for row in rows:
+            info = extra[row.game_id]
+            self.assertEqual(row.travel_margin, travel[row.season, row.week, info['away'], info['home']])
+
+        road = travel[2026, 3, 'JAX', 'DEN']
+        fit = fold((2026, 1))
+        fit['scales']['travel'] = 1
+        saved = model_with([fit])
+        closes = official(week=3, away='JAX', home='DEN')
+
+        def predictions(schedule):
+            return game_lines([], schedule, saved, NOW, closes, 2026,
+                              travel_by_game=_venue_travel(schedule), unrounded=True)[0]
+
+        lines = predictions(games)
+        spread = next(row for row in lines if row['market'] == 'spreads')
+        self.assertAlmostEqual(spread['coach'], shifted_probability(0.5, road, 13))
+        games[-1]['venue'] = ('future', 'Lumen Field', 'Home')
+        saved['v2']['teams']['JAX'] = {'homeLon': STADIUMS['Lumen Field'][1]}
+        self.assertEqual(predictions(games), lines)
+
+    def test_gate_excludes_pushes_and_keeps_the_unrounded_chance(self):
+        games = schedule_from_csv(self.schedule)
+        fit = fold((2026, 1))
+        fit['scales']['travel'] = 1
+        closes = official(week=2, away='BUF', home='JAX', spreadLine=7)
+        report = travel_experiment(games, model_with([fit]), closes, NOW)
+        self.assertEqual(report['spreads']['candidate'][2026]['n'], 0)
+        self.assertEqual(report['h2h']['main'][2026]['n'], 1)
+        chance = shifted_probability(no_vig(1.5, 2.7), 1, 13)
+        self.assertAlmostEqual(report['h2h']['candidate'][2026]['brier'], (1 - chance) ** 2, places=14)
+        self.assertFalse(report['h2h']['passed'])
 
 
 class OutOfSampleTests(unittest.TestCase):

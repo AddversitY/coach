@@ -6,6 +6,7 @@ No Odds API call. Weather comes from model/weather.py.
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -20,7 +21,7 @@ from nfl_model_v2 import (
     SnapAppearance,
     no_vig_probability,
 )
-from weather import forecast_games, historical_weather, open_roof
+from weather import STADIUMS, forecast_games, historical_weather, open_roof
 
 FIRST_SEASON = 2014
 
@@ -184,6 +185,7 @@ def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
             "home_qb_name": "" if pd.isna(getattr(row, "home_qb_name", None)) else str(row.home_qb_name),
             "away_qb_name": "" if pd.isna(getattr(row, "away_qb_name", None)) else str(row.away_qb_name),
             "roof": "" if pd.isna(getattr(row, "roof", None)) else str(row.roof),
+            "location": str(getattr(row, "location", "")),
             "stadium": "" if pd.isna(getattr(row, "stadium", None)) else str(row.stadium),
             "temp": _finite(getattr(row, "temp", None)),
             "wind": _finite(getattr(row, "wind", None)),
@@ -250,8 +252,49 @@ def contexts_for(schedule_games, extra: dict[str, dict], weather: dict) -> list[
     return rows
 
 
-def attach_longitudes(contexts: list[GameContext], extra: dict[str, dict], cache: Path) -> list[GameContext]:
+# The saved nflverse schedule labels these games Neutral but lists domestic
+# stadiums. Use the venues announced before the season, without geocoding.
+# https://media.nfl.com/news-and-releases/international/nfl-announces-schedule-for-2025-international-games
+_INTERNATIONAL_2025 = {
+    "2025_01_KC_LAC": "Arena Corinthians",
+    "2025_04_MIN_PIT": "Croke Park",
+    "2025_05_MIN_CLE": "Tottenham Hotspur Stadium",
+    "2025_06_DEN_NYJ": "Tottenham Hotspur Stadium",
+    "2025_07_LA_JAX": "Wembley Stadium",
+    "2025_10_ATL_IND": "Olympic Stadium Berlin",
+    "2025_11_WAS_MIA": "Bernabeu",
+}
+_INTERNATIONAL_STADIUMS = {
+    *_INTERNATIONAL_2025.values(), "Allianz Arena", "Azteca Stadium", "Deutsche Bank Park",
+    "FC Bayern Munich Stadium", "Maracana Stadium", "Melbourne Cricket Ground",
+    "Stade de France", "Tottenham Stadium", "Twickenham Stadium",
+}
+
+
+def travel_venue(game_id: str, stadium: str, location: str) -> tuple[float | None, bool]:
+    """Return the game longitude and whether it can establish a home base."""
+    name = _INTERNATIONAL_2025.get(game_id, stadium)
+    if name == "Estadio Banorte":  # nflverse MEX00 under both names
+        name = "Azteca Stadium"
+    point = STADIUMS.get(name)
+    if point is None:
+        return None, False
+    # Even an international site marked Home cannot change a team's base.
+    return point[1], (location or "").strip().lower() == "home" and name not in _INTERNATIONAL_STADIUMS
+
+
+def attach_longitudes(
+    contexts: list[GameContext], extra: dict[str, dict], cache: Path, *, venue_travel: bool = False
+) -> list[GameContext]:
     from weather import stadium_point
+
+    if venue_travel:
+        updated = []
+        for game in contexts:
+            info = extra.get(game.game_id) or {}
+            lon, home_site = travel_venue(game.game_id, info.get("stadium", ""), info.get("location", ""))
+            updated.append(replace(game, game_lon=lon, home_site=home_site))
+        return updated
 
     points: dict[str, float] = {}
     for info in extra.values():
@@ -260,38 +303,10 @@ def attach_longitudes(contexts: list[GameContext], extra: dict[str, dict], cache
         found = stadium_point(info["stadium"], cache)
         if found is not None:
             points[info["stadium"]] = found[1]
-    updated = []
-    for game in contexts:
-        info = extra.get(game.game_id) or {}
-        lon = points.get(info.get("stadium") or "")
-        updated.append(
-            GameContext(
-                season=game.season,
-                week=game.week,
-                game_id=game.game_id,
-                home=game.home,
-                away=game.away,
-                regular=game.regular,
-                margin=game.margin,
-                total_points=game.total_points,
-                market_margin=game.market_margin,
-                market_total=game.market_total,
-                market_cover=game.market_cover,
-                market_over=game.market_over,
-                home_qb_id=game.home_qb_id,
-                away_qb_id=game.away_qb_id,
-                home_qb_name=game.home_qb_name,
-                away_qb_name=game.away_qb_name,
-                home_rest=game.home_rest,
-                away_rest=game.away_rest,
-                open_roof=game.open_roof,
-                wind=game.wind,
-                temp_f=game.temp_f,
-                precip=game.precip,
-                game_lon=lon,
-            )
-        )
-    return updated
+    return [
+        replace(game, game_lon=points.get(extra.get(game.game_id, {}).get("stadium")), home_site=True)
+        for game in contexts
+    ]
 
 
 def weather_rows(extra: dict[str, dict], kept: set[str]) -> list[dict]:

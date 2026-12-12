@@ -835,6 +835,7 @@ class GameContext:
     temp_f: float | None
     precip: float | None
     game_lon: float | None
+    home_site: bool = True  # Incumbent treats every designated home game as a base.
 
 
 @dataclass(frozen=True)
@@ -1017,7 +1018,7 @@ def assemble_v2(
                 last_starter[game.home] = game.home_qb_id
             if game.away_qb_id:
                 last_starter[game.away] = game.away_qb_id
-            if game.game_lon is not None:
+            if game.home_site and game.game_lon is not None:
                 team_lon[game.home] = game.game_lon
         for row in snap_by_week.get((season, week), []):
             key_name = norm_name(row.name)

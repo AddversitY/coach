@@ -1,7 +1,9 @@
 """Version 2 of Coach's Line. No downloads."""
 
 import unittest
+from pathlib import Path
 
+from build_features import attach_longitudes, travel_venue
 from nfl_model_v2 import (
     ADOPTION_MIN_GAMES,
     GameContext,
@@ -30,6 +32,7 @@ from nfl_model_v2 import (
     weather_total_points,
 )
 from nfl_model import ScoreLine
+from weather import STADIUMS
 
 
 def _game(**overrides) -> V2Game:
@@ -243,6 +246,46 @@ class RecalibrationTest(unittest.TestCase):
 
 
 class NoLookaheadTest(unittest.TestCase):
+    def test_wembley_does_not_move_the_home_base_for_the_next_road_game(self):
+        games = [
+            _context(game_id="home", home="JAX", away="MIA"),
+            _context(game_id="buf", home="BUF", away="NE"),
+            _context(game_id="london", week=2, home="JAX", away="BUF"),
+            _context(game_id="road", week=3, home="DEN", away="JAX"),
+        ]
+        sites = {
+            "home": {"stadium": "EverBank Stadium", "location": "Home"},
+            "buf": {"stadium": "Highmark Stadium", "location": "Home"},
+            "london": {"stadium": "Wembley Stadium", "location": "Neutral"},
+            "road": {"stadium": "Empower Field at Mile High", "location": "Home"},
+        }
+
+        def replay():
+            contexts = attach_longitudes(games, sites, Path("."), venue_travel=True)
+            return assemble_v2(contexts, [], [], [])
+
+        rows, live = replay()
+        base = STADIUMS["EverBank Stadium"][1]
+        self.assertEqual(live.teams["JAX"].home_lon, base)
+        self.assertEqual(rows[2].travel_margin, 1.0)
+        denver = STADIUMS["Empower Field at Mile High"][1]
+        self.assertEqual(rows[3].travel_margin, travel_margin_points(base, denver))
+        self.assertGreater(rows[3].travel_margin, -1.0)
+        before = walk_forward_v2(rows, min_train=2).predictions
+        self.assertEqual(len(before), 2)
+        games.append(_context(game_id="future", week=4, home="JAX"))
+        sites["future"] = {"stadium": "Lumen Field", "location": "Home"}
+        later, moved = replay()
+        self.assertNotEqual(moved.teams["JAX"].home_lon, base)
+        self.assertEqual(walk_forward_v2(later, min_train=2).predictions[:2], before)
+
+    def test_designated_home_and_missing_venues_do_not_establish_a_base(self):
+        self.assertEqual(travel_venue("g", "Wembley Stadium", "Home"), (STADIUMS["Wembley Stadium"][1], False))
+        self.assertEqual(travel_venue("g", "Ford Field", "Neutral"), (STADIUMS["Ford Field"][1], False))
+        self.assertEqual(travel_venue("g", "unknown", "Home"), (None, False))
+        self.assertEqual(travel_venue("2025_07_LA_JAX", "TIAA Bank Stadium", "Neutral"),
+                         (STADIUMS["Wembley Stadium"][1], False))
+
     def test_a_later_week_does_not_change_an_earlier_prediction(self):
         rows = []
         for week in range(1, 21):
