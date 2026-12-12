@@ -14,7 +14,6 @@ from nfl_model_v2 import (
     apply_platt,
     assemble_v2,
     choose_quarterback,
-    differs_helped,
     fit_platt,
     injury_points,
     names_match,
@@ -406,15 +405,6 @@ class AdoptionTest(unittest.TestCase):
         self.assertEqual(tuple(final["trainedThrough"]), (2026, 18))
         self.assertAlmostEqual(final["coverCalibration"]["slope"], result.cover_platt[1])
         self.assertAlmostEqual(final["scales"]["travel"], result.scales.travel)
-
-    def test_a_small_or_losing_slice_does_not_get_the_differs_mark(self):
-        thin = ScoreLine(wins=20, losses=10, pushes=0)
-        self.assertFalse(differs_helped(thin))
-        losing = ScoreLine(wins=100, losses=120, pushes=0)
-        self.assertFalse(differs_helped(losing))
-        # 120 wins and 80 losses is 60%, which clears 52.4%, and the profit is positive.
-        helped = ScoreLine(wins=120, losses=80, pushes=0)
-        self.assertTrue(differs_helped(helped))
 
     def test_projection_uses_only_the_scales_it_is_given(self):
         from nfl_model_v2 import V2Scales

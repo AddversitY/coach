@@ -22,7 +22,6 @@ import numpy as np
 
 from gate_math import TEST_SEASONS, beats_main_each_season
 from nfl_model import (
-    BREAK_EVEN_RATE,
     SPREAD_EDGE_POINTS,
     GamePrediction,
     ScoreLine,
@@ -55,8 +54,6 @@ PLATT_SLOPE_MIN = 0.25
 PLATT_SLOPE_MAX = 1.5
 # Version 2 is adopted only when both scores are strictly better on this many games.
 ADOPTION_MIN_GAMES = 1000
-# The "differs" slice has to clear this many decided games before it can be shown.
-DIFFERS_MIN_DECIDED = 200
 PRIOR_DROPBACKS = 200.0
 
 # Points lost if a player who takes every snap at that position is out.
@@ -761,22 +758,6 @@ def _params_entry(season, week, trained_through, train_games, scales, cover, tot
     }
 
 
-def differs_helped(flagged: ScoreLine, min_decided: int = DIFFERS_MIN_DECIDED) -> bool:
-    """True only when moving off the market beat a -110 price on a large slice."""
-    if flagged.decided < min_decided or flagged.hit_rate is None or flagged.roi is None:
-        return False
-    return flagged.roi > 0 and flagged.hit_rate > BREAK_EVEN_RATE
-
-
-def has_betting_edge(primary: ScoreLine) -> bool:
-    """Same bar as version 1: profit, and a hit rate that clears luck on this sample."""
-    if primary.hit_rate is None or primary.roi is None or primary.decided == 0:
-        return False
-    standard_error = (primary.hit_rate * (1.0 - primary.hit_rate) / primary.decided) ** 0.5
-    clear = primary.roi > 0 and primary.hit_rate > BREAK_EVEN_RATE + 2.0 * standard_error
-    return bool(clear)
-
-
 def adopt_v2(
     *,
     v1_brier: float | None,
@@ -1201,9 +1182,11 @@ def v2_plain(result: V2Result, adopted: bool, release: dict | None = None) -> st
     text = (
         "This is a comparison of two forecasts, not a pick. "
         f"Version 2 was tested on {primary.games} regular-season games from {season_text}, "
-        "one week at a time. Its chance starts at the closing line. "
-        "Only earlier weeks can move it, and only for a quarterback change, "
-        "outs weighted by snaps, weather on an open roof, and rest or travel. "
+        "one week at a time. Its chance starts at the closing line and moves only for a "
+        "quarterback change, outs weighted by snaps, weather on an open roof, and rest or "
+        "travel. Earlier weeks set how far each of those moves it and the recalibration; "
+        "the test game's own inputs include its eventual starting quarterbacks and weather "
+        "recorded after kickoff. "
     )
     if result.brier is not None and result.log_loss is not None:
         text += (
@@ -1227,7 +1210,9 @@ def v2_plain(result: V2Result, adopted: bool, release: dict | None = None) -> st
     text += (
         "These scores are retrospective, not release evidence. Version 2's past games use "
         + "; ".join(HINDSIGHT_INPUTS)
-        + ". A game card made before kickoff would not have had all of that. "
+        + ". Version 1's past games use injury-report Out counts whose publication time "
+        "was never checked against kickoff. "
+        "A game card made before kickoff would not have had all of that. "
     )
     shown = "version 2" if adopted else "version 1"
     if release.get("switched"):

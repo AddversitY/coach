@@ -60,12 +60,10 @@ from nfl_model_v2 import (
     TOTAL_SIGMA,
     LiveQb,
     assemble_v2,
-    differs_helped,
-    has_betting_edge,
     v2_plain,
     walk_forward_v2,
 )
-from gate_math import MIN_SEASON, TEST_SEASONS, season_scores_json
+from gate_math import MIN_SEASON, SIGNAL_BETS, TEST_SEASONS, decide_signal, season_scores_json
 from paired_scores import distinct_pairs, paired_report, release_evidence, report_json
 from weather import historical_weather
 
@@ -373,6 +371,26 @@ def upcoming_outs(schedule: pd.DataFrame, outs: pd.DataFrame) -> dict[str, float
     return {row.team: float(row.players_out) for row in slate.itertuples(index=False)}
 
 
+def signal_flags(evidence: dict | None = None) -> dict:
+    """``hasEdge`` and ``differsHelped`` for the published report.
+
+    Each flag is on only when gate_math.decide_signal promotes it: at least
+    SIGNAL_BETS scored bets that beat the close, with the low end of the
+    closing-line-value range above zero. ``evidence`` maps a flag name to
+    ``{"scoredBets": int, "clvLow": float}``. Hit rates and returns at -110 are
+    never read. The nflverse history has only the closing number, so training
+    has no such evidence and passes None: both flags stay off.
+    """
+    evidence = evidence or {}
+    flags = {}
+    for name in ("hasEdge", "differsHelped"):
+        item = evidence.get(name) or {}
+        flags[name] = (
+            decide_signal(item.get("scoredBets"), item.get("clvLow"), SIGNAL_BETS) == "promoted"
+        )
+    return flags
+
+
 def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dict:
     ratings = current_ratings(team_games, as_of)
     out_counts = upcoming_outs(schedule_frame, outs)
@@ -407,7 +425,8 @@ def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dic
     teams.sort(key=lambda team: team["strengthPoints"], reverse=True)
     for rank, team in enumerate(teams, start=1):
         team["rank"] = rank
-    has_edge, summary = plain_english(result)
+    summary = plain_english(result)
+    has_edge = signal_flags()["hasEdge"]
     favorite_rate = (
         None
         if result.favorite_decided == 0
@@ -459,8 +478,6 @@ def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dic
                 "earlier weeks. Same-week games are not used. The split is not random."
             ),
             "seasons": result.seasons,
-            "stake": "1.10 staked to win 1.00, the usual -110 price",
-            "breakEvenHitRate": _round(110 / 210),
             "games": result.primary.games,
             "decided": result.primary.decided,
             "wins": result.primary.wins,
@@ -493,8 +510,8 @@ def build_document(team_games, schedule_frame, outs, result, as_of: date) -> dic
             "flagged": {
                 **_score_json(result.flagged),
                 "rule": (
-                    f"Bet only when our number and the closing number differ by "
-                    f"{SPREAD_EDGE_POINTS:.1f} points or more."
+                    f"Games where our number and the closing number differed by "
+                    f"{SPREAD_EDGE_POINTS:.1f} points or more. A comparison, not a pick."
                 ),
             },
             "totals": _score_json(result.overs),
@@ -719,8 +736,9 @@ def version_two(schedule, games, v1, incumbent_v2: bool) -> dict:
     v2_seasons = season_scores_json(result.season_scores)
     adopted, paired, release = choose_version(v1, result, incumbent_v2=incumbent_v2)
     print_paired(paired, release)
-    helped = differs_helped(result.flagged)
-    edge = has_betting_edge(result.primary)
+    flags = signal_flags()
+    helped = flags["differsHelped"]
+    edge = flags["hasEdge"]
     future = [
         info
         for info in extra.values()
@@ -806,8 +824,6 @@ def version_two(schedule, games, v1, incumbent_v2: bool) -> dict:
                 "Scales and the recalibration use only earlier weeks. Same-week games are not used."
             ),
             "seasons": result.seasons,
-            "stake": "1.10 staked to win 1.00, the usual -110 price",
-            "breakEvenHitRate": _round(110 / 210),
             "games": result.primary.games,
             "decided": result.primary.decided,
             "wins": result.primary.wins,
