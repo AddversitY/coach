@@ -49,6 +49,11 @@ from gate_math import MIN_SEASON, TEST_SEASONS, beats_main_each_season
 from nfl_model import bernoulli_log_loss
 
 MARKETS = ("spread", "total")
+# The moneyline (research only, ideas/CONSENSUS.md IDEA 3). It is paired only
+# when a caller asks for it; the defaults above are unchanged. A moneyline has
+# no line, so it pairs on both original prices and their source instead.
+MONEYLINE = "h2h"
+KNOWN_MARKETS = ("spread", "total", MONEYLINE)
 BOOTSTRAP_DRAWS = 2000
 BOOTSTRAP_SEED = 20251
 # The first NFL season. A season key below this, or a week below 1, is broken.
@@ -117,8 +122,18 @@ def _finite(value) -> bool:
         return False
 
 
-def invalid_reason(row) -> str | None:
-    """Why one forecast cannot be paired, or None when it can."""
+def _american(value) -> bool:
+    """An original American price: finite, not True or False, and at least 100 either way."""
+    return _finite(value) and abs(float(value)) >= 100.0
+
+
+def invalid_reason(row, markets=MARKETS) -> str | None:
+    """Why one forecast cannot be paired, or None when it can.
+
+    ``markets`` lists the markets this pairing reads (spread and total by
+    default). Only a moneyline may have no line, and it must have none; it
+    needs both original American prices and their source instead.
+    """
     season, week = _season_week(row)
     if season is None:
         return "bad_season"
@@ -126,9 +141,20 @@ def invalid_reason(row) -> str | None:
         return "bad_week"
     if not str(getattr(row, "game_id", "") or "").strip():
         return "missing_game_id"
-    if getattr(row, "market", None) not in MARKETS:
+    market = getattr(row, "market", None)
+    if market not in markets or market not in KNOWN_MARKETS:
         return "unknown_market"
-    if not _finite(getattr(row, "line", None)):
+    if market == MONEYLINE:
+        if getattr(row, "line", None) is not None:
+            return "line_on_moneyline"
+        if not _american(getattr(row, "home_price", None)) or not _american(
+            getattr(row, "away_price", None)
+        ):
+            return "missing_price"
+        source = getattr(row, "source", None)
+        if not isinstance(source, str) or not source.strip():
+            return "missing_source"
+    elif not _finite(getattr(row, "line", None)):
         return "missing_line"
     probability = getattr(row, "probability", None)
     if not _finite(probability) or not 0.0 <= float(probability) <= 1.0:
@@ -149,7 +175,7 @@ def _entry(key, side: str, reason: str | None = None) -> dict:
     return out
 
 
-def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
+def _index(rows: Iterable, side: str, excluded: list[dict], markets=MARKETS) -> tuple[dict, set]:
     """Valid forecasts by key, and the keys that were thrown out.
 
     Invalid rows and every copy of a duplicate key are excluded.
@@ -157,7 +183,7 @@ def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
     found: dict[tuple, list] = {}
     dropped: set = set()
     for row in rows:
-        reason = invalid_reason(row)
+        reason = invalid_reason(row, markets)
         key = _key(row)
         if reason is not None:
             excluded.append(_entry(key, side, reason))
@@ -175,21 +201,45 @@ def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
     return kept, dropped
 
 
-def _line(row) -> float:
-    """The closing line as a float, with -0.0 read as 0.0.
+def _line(row) -> float | None:
+    """The closing line as a float, with -0.0 read as 0.0. None for a moneyline.
 
     Both versions record a spread as the home betting number (negative means
     the home team lays points), so only the sign of zero needs normalizing.
     Two lines pair only when they are then exactly equal.
     """
+    if getattr(row, "market", None) == MONEYLINE:
+        return None
     return float(row.line) + 0.0
 
 
-def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
-    """Pair two lists of forecasts. Returns pairs, pushes, unmatched and excluded rows."""
+def _price(value) -> float | None:
+    return None if value is None else float(value) + 0.0
+
+
+def _snapshot(row) -> tuple:
+    """Both original prices, their source and the cutoff, as one comparable tuple.
+
+    Spreads and totals leave all four None, so they pair exactly as before.
+    """
+    return (
+        _price(getattr(row, "home_price", None)),
+        _price(getattr(row, "away_price", None)),
+        getattr(row, "source", None),
+        getattr(row, "cutoff", None),
+    )
+
+
+def pair_predictions(main: Iterable, candidate: Iterable, markets=MARKETS) -> dict:
+    """Pair two lists of forecasts. Returns pairs, pushes, unmatched and excluded rows.
+
+    ``markets`` defaults to spread and total. Pass ``KNOWN_MARKETS`` or
+    ``("h2h",)`` to pair moneylines, which must agree on both original prices,
+    their source and the cutoff.
+    """
     excluded: list[dict] = []
-    left, left_dropped = _index(main, "main", excluded)
-    right, right_dropped = _index(candidate, "candidate", excluded)
+    left, left_dropped = _index(main, "main", excluded, markets)
+    right, right_dropped = _index(candidate, "candidate", excluded, markets)
     pairs: list[dict] = []
     pushes: list[dict] = []
     unmatched: list[dict] = []
@@ -210,6 +260,16 @@ def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
         if _line(a) != _line(b):
             excluded.append(_entry(key, "both", "line_mismatch"))
             continue
+        snap_a, snap_b = _snapshot(a), _snapshot(b)
+        if snap_a[:2] != snap_b[:2]:
+            excluded.append(_entry(key, "both", "price_mismatch"))
+            continue
+        if snap_a[2] != snap_b[2]:
+            excluded.append(_entry(key, "both", "source_mismatch"))
+            continue
+        if snap_a[3] != snap_b[3]:
+            excluded.append(_entry(key, "both", "cutoff_mismatch"))
+            continue
         if (a.outcome is None) != (b.outcome is None) or (
             a.outcome is not None and float(a.outcome) != float(b.outcome)
         ):
@@ -226,6 +286,8 @@ def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
             "main": float(a.probability),
             "candidate": float(b.probability),
         }
+        if market == MONEYLINE:
+            row["homePrice"], row["awayPrice"], row["source"], row["cutoff"] = snap_a
         (pushes if a.outcome is None else pairs).append(row)
     return {"pairs": pairs, "pushes": pushes, "unmatched": unmatched, "excluded": excluded}
 
@@ -309,16 +371,21 @@ def paired_report(
     draws: int = BOOTSTRAP_DRAWS,
     seed: int = BOOTSTRAP_SEED,
     required_seasons=TEST_SEASONS,
+    markets=MARKETS,
 ) -> dict:
-    """Season-by-season paired scores for both markets.
+    """Season-by-season paired scores for each market in ``markets``.
 
-    Every season in ``required_seasons`` is reported for every market, and so
-    is any other season with a pair or a push. A season with no scored pair
-    is ``unavailable``, never left out.
+    ``markets`` defaults to spread and total; pass ``("h2h",)`` for the
+    moneyline. Every season in ``required_seasons`` is reported for every
+    market, and so is any other season with a pair or a push. A season with
+    no scored pair is ``unavailable``, never left out.
     """
-    paired = pair_predictions(main, candidate)
+    wanted = tuple(markets)
+    paired = pair_predictions(main, candidate, wanted)
     markets: dict[str, dict] = {}
-    for index, market in enumerate(MARKETS):
+    for market in wanted:
+        # A market keeps its own bootstrap stream whatever else is asked for.
+        index = KNOWN_MARKETS.index(market) if market in KNOWN_MARKETS else len(KNOWN_MARKETS)
         rows = [row for row in paired["pairs"] if row["market"] == market]
         push_rows = [row for row in paired["pushes"] if row["market"] == market]
         seasons = sorted(
@@ -355,6 +422,12 @@ def paired_report(
             "Paired by season, week, game ID and market. A pair needs the same closing "
             "line and the same result in both versions. Differences are candidate minus "
             "main. Standard errors resample whole weeks."
+            + (
+                " A moneyline has no line: a pair needs the same two original prices, "
+                "the same source and the same cutoff, and a tie is a push."
+                if MONEYLINE in wanted
+                else ""
+            )
         ),
         "bootstrap": {"draws": int(draws), "seed": int(seed), "unit": "week"},
         "markets": markets,

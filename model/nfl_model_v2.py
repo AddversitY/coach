@@ -15,6 +15,7 @@ shape were chosen before the backtest. They are not searched.
 from __future__ import annotations
 
 import math
+import numbers
 from dataclasses import dataclass, field
 from typing import Sequence
 
@@ -134,6 +135,74 @@ def no_vig_probability(american: float, other_american: float) -> float | None:
     if side is None or other is None or side + other <= 0:
         return None
     return side / (side + other)
+
+
+# Power de-vig (research only, ideas/CONSENSUS.md IDEA 3). Not served: no
+# card, scorecard row or published file reads it until it passes the gate.
+POWER_BISECTION_STEPS = 200
+POWER_MAX_DOUBLINGS = 64
+
+
+def _american(value) -> float | None:
+    """A finite American price as a float. True, False and text are refused."""
+    if value is None or isinstance(value, bool) or not isinstance(value, numbers.Real):
+        return None
+    number = float(value)
+    return number if math.isfinite(number) else None
+
+
+def power_home_probability(home_odds, away_odds) -> tuple[float, float] | None:
+    """Home and away win chances with the fee removed by the power method.
+
+    ``h`` and ``a`` are the raw implied chances of the two American prices
+    (``implied_probability``). The exponent ``k > 0`` solves
+    ``h**k + a**k = 1`` by deterministic bisection; the upper bound doubles
+    until the root is bracketed. Returns ``(h**k, a**k)``, or None for a
+    missing side, a malformed price (``|odds| < 100``, not a number, not
+    finite) or a chance that is not strictly between 0 and 1.
+
+    No travel, injury, spread-implied chance, fitted weight or calibration
+    is added. A comparison, not a pick.
+    """
+    home_price = _american(home_odds)
+    away_price = _american(away_odds)
+    if home_price is None or away_price is None:
+        return None
+    h = implied_probability(home_price)
+    a = implied_probability(away_price)
+    if h is None or a is None:
+        return None
+    if not (math.isfinite(h) and math.isfinite(a) and 0.0 < h < 1.0 and 0.0 < a < 1.0):
+        return None
+    if h + a == 1.0:
+        return h, a
+
+    def excess(k: float) -> float:
+        return h**k + a**k - 1.0
+
+    low, high = 0.0, 1.0
+    doublings = 0
+    while excess(high) > 0.0:
+        low = high
+        high *= 2.0
+        doublings += 1
+        if doublings > POWER_MAX_DOUBLINGS:
+            return None
+    for _ in range(POWER_BISECTION_STEPS):
+        middle = 0.5 * (low + high)
+        if middle <= low or middle >= high:
+            break
+        if excess(middle) > 0.0:
+            low = middle
+        else:
+            high = middle
+    k = 0.5 * (low + high)
+    if not math.isfinite(k) or k <= 0.0:
+        return None
+    home, away = h**k, a**k
+    if not (math.isfinite(home) and math.isfinite(away) and 0.0 < home < 1.0 and 0.0 < away < 1.0):
+        return None
+    return home, away
 
 
 def position_weight(position: str) -> float:

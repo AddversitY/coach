@@ -830,10 +830,17 @@ def _consensus(pairs):
     return {'line': best, 'chance': chance, 'source': 'books'}
 
 
-def _margin_residual(bits, schedule, away, home, kickoff_day):
+def _margin_residual(bits, schedule, away, home, kickoff_day, home_lons=None):
+    """Rest and travel points for one game, scaled and capped as version 2 does.
+
+    ``home_lons`` (team to home longitude) replaces the published final
+    team map when given, so a replay can use home grounds known before the
+    game's week. The live scorecard leaves it None and is unchanged.
+    """
+    lons = bits['lon'] if home_lons is None else home_lons
     home_rest = rest_points(_rest_days(schedule, home, kickoff_day))
     away_rest = rest_points(_rest_days(schedule, away, kickoff_day))
-    travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
+    travel = travel_points(lons.get(away), lons.get(home))
     # Quarterback and injuries stay zero: those snapshots were not saved.
     # Weather stays zero: no pre-kickoff forecast was saved for the total.
     parts = scale_and_cap(
@@ -887,12 +894,20 @@ def official_markets(document, season):
         )
         if total is not None and chance is not None:
             markets['totals'] = {'line': total, 'chance': chance, 'source': CLOSE_NFLVERSE}
-        chance = no_vig(
-            american_to_decimal(row.get('homeMoneyline')),
-            american_to_decimal(row.get('awayMoneyline')),
-        )
+        home_price = _num(row.get('homeMoneyline'))
+        away_price = _num(row.get('awayMoneyline'))
+        chance = no_vig(american_to_decimal(home_price), american_to_decimal(away_price))
         if chance is not None:
-            markets['h2h'] = {'line': None, 'chance': chance, 'source': CLOSE_NFLVERSE}
+            # Both original prices are kept from the same row, before the
+            # proportional no-vig step, so a later reader never has to
+            # rebuild them from a rounded chance.
+            markets['h2h'] = {
+                'line': None,
+                'chance': chance,
+                'source': CLOSE_NFLVERSE,
+                'homePrice': home_price,
+                'awayPrice': away_price,
+            }
         found[(int(season), week, away, home)] = {
             'home_score': _score(row.get('homeScore')),
             'away_score': _score(row.get('awayScore')),

@@ -759,19 +759,29 @@ def _total_row(game: RatedGame, total_intercept: float, total_scale: float) -> d
 class GamePrediction:
     """One walk-forward forecast, kept so two versions can be paired game by game.
 
-    ``market`` is ``spread`` or ``total``. ``line`` is the home betting number
-    for a spread (negative means the home team lays points) and the closing
-    number for a total. ``probability`` is the home-cover or over chance.
-    ``outcome`` is 1.0, 0.0, or None for a push.
+    ``market`` is ``spread``, ``total`` or ``h2h`` (moneyline). ``line`` is
+    the home betting number for a spread (negative means the home team lays
+    points), the closing number for a total, and None for a moneyline.
+    ``probability`` is the home-cover, over or home-win chance. ``outcome`` is
+    1.0, 0.0, or None for a push (a tie on a moneyline).
+
+    ``home_price`` and ``away_price`` are the two original American prices
+    from one snapshot, ``source`` names that snapshot's source and ``cutoff``
+    its receipt time (ISO text) when known. A moneyline forecast needs both
+    prices and a source; spreads and totals leave them None as before.
     """
 
     season: int
     week: int
     game_id: str
     market: str
-    line: float
+    line: float | None
     outcome: float | None
     probability: float
+    home_price: float | None = None
+    away_price: float | None = None
+    source: str | None = None
+    cutoff: str | None = None
 
 
 @dataclass
