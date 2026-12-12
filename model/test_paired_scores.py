@@ -14,6 +14,7 @@ from paired_scores import (
     gate_blocks,
     pair_predictions,
     paired_report,
+    release_evidence,
     report_json,
     week_bootstrap,
 )
@@ -140,6 +141,52 @@ class PairingTest(unittest.TestCase):
         )
 
 
+    def test_fractional_week_is_refused_not_truncated(self):
+        # int(1.9) is 1, which would pair this with the real week 1 game.
+        paired = pair_predictions([_p("G", week=1)], [_p("G", week=1.9)])
+        self.assertEqual(paired["pairs"], [])
+        self.assertEqual(
+            [(r["side"], r["reason"], r["week"]) for r in paired["excluded"]],
+            [("candidate", "bad_week", None)],
+        )
+        self.assertEqual([(r["side"], r["week"]) for r in paired["unmatched"]], [("main", 1)])
+
+    def test_broken_season_and_week_keys_are_excluded_without_crashing(self):
+        broken = [
+            _p("inf_week", week=float("inf")),
+            _p("nan_week", week=float("nan")),
+            _p("zero_week", week=0),
+            _p("text_week", week="1"),
+            _p("bool_week", week=True),
+            _p("neg_season", season=-2025),
+            _p("inf_season", season=float("-inf")),
+            _p("frac_season", season=2025.5),
+        ]
+        good = [replace(row, season=2025, week=1) for row in broken]
+        paired = pair_predictions(broken, good)
+        self.assertEqual(paired["pairs"], [])
+        reasons = sorted((r["gameId"], r["reason"]) for r in paired["excluded"] if r["side"] == "main")
+        self.assertEqual(
+            reasons,
+            [
+                ("bool_week", "bad_week"),
+                ("frac_season", "bad_season"),
+                ("inf_season", "bad_season"),
+                ("inf_week", "bad_week"),
+                ("nan_week", "bad_week"),
+                ("neg_season", "bad_season"),
+                ("text_week", "bad_week"),
+                ("zero_week", "bad_week"),
+            ],
+        )
+        # The full report, bootstrap included, still runs and stays strict JSON.
+        report = paired_report(broken + _season(2025, seed=2), good + _season(2025, seed=2))
+        self.assertEqual(report["markets"]["spread"]["seasons"]["2025"]["status"], "scored")
+        json.dumps(report_json(report), allow_nan=False)
+        # A whole-number float is the same week.
+        self.assertEqual(len(pair_predictions([_p("G", week=3.0)], [_p("G", week=3)])["pairs"]), 1)
+
+
 class ScoreTest(unittest.TestCase):
     def test_identical_predictions_give_zero_differences(self):
         rows = _season(2025, push_every=4) + _season(2026, seed=1, push_every=5)
@@ -199,11 +246,35 @@ class ScoreTest(unittest.TestCase):
 
     def test_a_season_of_only_pushes_is_unavailable(self):
         report = paired_report([_p("P", 0.6, outcome=None)], [_p("P", 0.7, outcome=None)])
+        block = report["markets"]["spread"]["seasons"]["2025"]
         self.assertEqual(
-            report["markets"]["spread"]["seasons"]["2025"],
-            {"n": 0, "pushes": 1, "status": "unavailable"},
+            {k: block[k] for k in ("status", "n", "pushes", "unmatched", "excluded")},
+            {"status": "unavailable", "n": 0, "pushes": 1, "unmatched": 0, "excluded": 0},
         )
         self.assertEqual(gate_blocks(report), ({}, {}))
+
+    def test_a_test_season_with_zero_overlap_is_reported_unavailable(self):
+        # Equal game counts in 2026, but not one shared game.
+        main = _season(2025, seed=1) + [_p(f"m{i}", season=2026, week=1 + i % 9) for i in range(90)]
+        candidate = _season(2025, seed=1) + [_p(f"c{i}", season=2026, week=1 + i % 9) for i in range(90)]
+        candidate.append(replace(_season(2026, weeks=1, per_week=1)[0], game_id="m0", line=-9.5))
+        report = paired_report(main, candidate)
+        for market in ("spread", "total"):
+            self.assertEqual(sorted(report["markets"][market]["seasons"]), ["2025", "2026"])
+        spread_2026 = report["markets"]["spread"]["seasons"]["2026"]
+        self.assertEqual(spread_2026["status"], "unavailable")
+        self.assertEqual((spread_2026["n"], spread_2026["unmatched"], spread_2026["excluded"]), (0, 179, 1))
+        self.assertEqual(report["markets"]["spread"]["seasons"]["2025"]["status"], "scored")
+        # No total forecasts at all: both seasons say so.
+        for season in ("2025", "2026"):
+            self.assertEqual(report["markets"]["total"]["seasons"][season]["status"], "unavailable")
+        published = report_json(report)
+        self.assertIsNone(published["markets"]["spread"]["seasons"]["2026"].get("candidate"))
+        self.assertEqual(published["markets"]["spread"]["seasons"]["2026"]["status"], "unavailable")
+        json.dumps(published, allow_nan=False)
+        candidate_blocks, main_blocks = gate_blocks(report)
+        self.assertNotIn("2026", candidate_blocks)
+        self.assertFalse(beats_main_each_season(candidate_blocks, main_blocks))
 
     def test_gate_reads_the_paired_blocks(self):
         main = _season(2025, seed=5) + _season(2026, seed=6)
@@ -227,6 +298,48 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual(published["unmatchedBySeason"], {"2024": 1, "2025": 1})
         self.assertEqual([r["gameId"] for r in published["unmatched"]], ["only_v1_2025"])
         self.assertIn("2024", published["markets"]["spread"]["seasons"])
+
+
+def _both_markets(season, seed, sharp=False):
+    rows = _season(season, seed=seed) + [
+        replace(r, market="total", line=44.5) for r in _season(season, seed=seed + 50)
+    ]
+    if sharp:
+        rows = [replace(r, probability=0.9 if r.outcome == 1.0 else 0.1) for r in rows]
+    return rows
+
+
+class ReleaseEvidenceTest(unittest.TestCase):
+    def setUp(self):
+        self.v1 = _both_markets(2025, 1) + _both_markets(2026, 2)
+        self.sharp = _both_markets(2025, 1, sharp=True) + _both_markets(2026, 2, sharp=True)
+
+    def test_unavailable_until_pregame_inputs_are_checked(self):
+        report = paired_report(self.v1, self.sharp)
+        self.assertEqual(report["kind"], "retrospective")
+        release = release_evidence(report, incumbent_v2=False)
+        self.assertEqual((release["status"], release["passes"]), ("unavailable", False))
+        self.assertIn("Retrospective", release["reason"])
+        self.assertFalse(release["pregameInputsChecked"])
+
+    def test_both_markets_must_win_in_both_seasons(self):
+        report = paired_report(self.v1, self.sharp)
+        self.assertTrue(release_evidence(report, False, pregame_checked=True)["passes"])
+        # The incumbent v2 is kept: v1 does not beat it.
+        self.assertFalse(release_evidence(report, True, pregame_checked=True)["passes"])
+        # Spread wins, total does not: the served version sets both, so no switch.
+        spread_only = [r if r.market == "spread" else self.v1[i] for i, r in enumerate(self.sharp)]
+        release = release_evidence(paired_report(self.v1, spread_only), False, pregame_checked=True)
+        self.assertEqual(release["status"], "failed")
+        self.assertEqual(release["markets"]["spread"]["status"], "passed")
+        self.assertEqual(release["markets"]["total"]["status"], "failed")
+
+    def test_a_missing_season_is_unavailable_and_does_not_pass(self):
+        only_2025 = [r for r in self.sharp if r.season == 2025]
+        release = release_evidence(paired_report(self.v1, only_2025), False, pregame_checked=True)
+        self.assertEqual((release["status"], release["passes"]), ("unavailable", False))
+        self.assertEqual(release["markets"]["spread"]["unavailableSeasons"], [2026])
+        self.assertEqual(release_evidence(None, False, pregame_checked=True)["status"], "unavailable")
 
 
 def _shared_games():
@@ -295,7 +408,11 @@ class WalkForwardRecordsTest(unittest.TestCase):
         v2_2025 = second.season_scores[2025]
         self.assertAlmostEqual(block["candidate"]["brier"], v2_2025[0] / v2_2025[1])
 
-    def test_a_same_week_result_does_not_change_that_weeks_forecasts(self):
+    def test_a_same_week_final_score_does_not_change_that_weeks_forecasts(self):
+        # This only checks that a week's own results are not fit on. The rows
+        # are built before the walk, so it cannot catch an input that was not
+        # known before kickoff (eventual starters, rain after kickoff). That is
+        # why the paired scores are a retrospective comparison for now.
         rated, v2 = _shared_games()
         target = ("2025_06_3",)
         changed_rated = [

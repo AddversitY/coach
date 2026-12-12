@@ -6,28 +6,39 @@ and keeps a pair only when both versions saw the same closing line and the
 same result. Everything else is reported, not dropped silently:
 
 * unmatched: a forecast only one version made;
-* excluded: a duplicate key, a blank or broken row, or a line or result that
-  differs between the two versions;
+* excluded: a duplicate key, a blank or broken row (including a season or
+  week that is not a whole number in range), or a line or result that differs
+  between the two versions;
 * pushes: matched games with no cover or over result. They carry no Brier or
   log-loss score.
+
+Every market reports both test seasons. A season with no usable pair says
+``unavailable`` with its push, unmatched and excluded counts, instead of
+disappearing from the report.
 
 Differences are candidate minus main, so a negative number means the
 candidate's error was lower. Standard errors come from a bootstrap that
 resamples whole weeks, because games in one week share news and weather.
 The draws use a fixed seed, so the same input gives the same numbers.
 
-This is a comparison of two forecasts, not a pick. It does not decide which
-version ships; that rule stays in nfl_model_v2.adopt_v2.
+This is a comparison of two forecasts, not a pick.
+
+Retrospective only, for now. Version 2's historical rows use the eventual
+starting quarterbacks without a pregame timestamp, and archived rain that
+includes hours after kickoff. Until both inputs are checked as known before
+kickoff (``PREGAME_INPUTS_CHECKED``), ``release_evidence`` reports the release
+evidence as unavailable, and the version on the game cards does not change.
 """
 
 from __future__ import annotations
 
 import math
+import numbers
 from typing import Iterable
 
 import numpy as np
 
-from gate_math import TEST_SEASONS
+from gate_math import TEST_SEASONS, beats_main_each_season
 from nfl_model import bernoulli_log_loss
 
 MARKETS = ("spread", "total")
@@ -35,10 +46,56 @@ MARKETS = ("spread", "total")
 TOLERANCE = 1e-6
 BOOTSTRAP_DRAWS = 2000
 BOOTSTRAP_SEED = 20251
+# The first NFL season. A season key below this, or a week below 1, is broken.
+FIRST_SEASON = 1920
+
+# The pregame input checks the release gate waits for. Version 2's history
+# uses (1) the eventual starting quarterbacks, with no timestamp showing they
+# were known before kickoff, and (2) archived rain summed over hours after
+# kickoff. Until both are checked, the paired scores are a retrospective
+# comparison and cannot authorize a switch.
+PREGAME_INPUTS_CHECKED = False
+PREGAME_INPUTS = (
+    "Starting quarterbacks known before kickoff, with a timestamp",
+    "Weather taken from hours before kickoff only",
+)
+RETROSPECTIVE = (
+    "Retrospective comparison, not release evidence. Version 2's history uses the "
+    "eventual starting quarterbacks without a pregame timestamp and archived rain that "
+    "includes hours after kickoff."
+)
 
 
-def _key(row) -> tuple[int, int, str, str]:
-    return (int(row.season), int(row.week), str(row.game_id), str(row.market))
+def _whole(value) -> int | None:
+    """A season or week as an int, or None when it is not a whole finite number.
+
+    ``int()`` would turn week 1.9 into week 1 and raise on infinity, so a
+    fractional, infinite, boolean or text value is refused instead.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, numbers.Integral):
+        return int(value)
+    if isinstance(value, numbers.Real):
+        number = float(value)
+        if math.isfinite(number) and number.is_integer():
+            return int(number)
+    return None
+
+
+def _season_week(row) -> tuple[int | None, int | None]:
+    season = _whole(getattr(row, "season", None))
+    week = _whole(getattr(row, "week", None))
+    if season is not None and season < FIRST_SEASON:
+        season = None
+    if week is not None and week < 1:
+        week = None
+    return season, week
+
+
+def _key(row) -> tuple:
+    season, week = _season_week(row)
+    return (season, week, str(getattr(row, "game_id", "") or ""), str(getattr(row, "market", "") or ""))
 
 
 def _finite(value) -> bool:
@@ -50,9 +107,10 @@ def _finite(value) -> bool:
 
 def invalid_reason(row) -> str | None:
     """Why one forecast cannot be paired, or None when it can."""
-    try:
-        int(row.season), int(row.week)
-    except (AttributeError, TypeError, ValueError):
+    season, week = _season_week(row)
+    if season is None:
+        return "bad_season"
+    if week is None:
         return "bad_week"
     if not str(getattr(row, "game_id", "") or "").strip():
         return "missing_game_id"
@@ -86,15 +144,12 @@ def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
     dropped: set = set()
     for row in rows:
         reason = invalid_reason(row)
+        key = _key(row)
         if reason is not None:
-            try:
-                key = _key(row)
-            except (AttributeError, TypeError, ValueError):
-                key = (None, None, str(getattr(row, "game_id", "")), str(getattr(row, "market", "")))
             excluded.append(_entry(key, side, reason))
             dropped.add(key)
             continue
-        found.setdefault(_key(row), []).append(row)
+        found.setdefault(key, []).append(row)
     kept = {}
     for key, group in found.items():
         if len(group) > 1:
@@ -206,33 +261,57 @@ def _season_block(rows: list[dict], pushes: int, draws: int, seed) -> dict:
     }
 
 
+def _count(rows: list[dict], market: str, season: int) -> int:
+    return sum(1 for row in rows if row.get("market") == market and row.get("season") == season)
+
+
 def paired_report(
     main: Iterable,
     candidate: Iterable,
     draws: int = BOOTSTRAP_DRAWS,
     seed: int = BOOTSTRAP_SEED,
+    required_seasons=TEST_SEASONS,
 ) -> dict:
-    """Season-by-season paired scores for every market both versions forecast."""
+    """Season-by-season paired scores for both markets.
+
+    Every season in ``required_seasons`` is reported for every market, and so
+    is any other season with a pair or a push. A season with no scored pair
+    is ``unavailable``, never left out.
+    """
     paired = pair_predictions(main, candidate)
     markets: dict[str, dict] = {}
     for index, market in enumerate(MARKETS):
         rows = [row for row in paired["pairs"] if row["market"] == market]
         push_rows = [row for row in paired["pushes"] if row["market"] == market]
-        seasons = sorted({row["season"] for row in rows} | {row["season"] for row in push_rows})
+        seasons = sorted(
+            {row["season"] for row in rows}
+            | {row["season"] for row in push_rows}
+            | {int(season) for season in required_seasons}
+        )
         blocks = {}
         for season in seasons:
             scored = [row for row in rows if row["season"] == season]
-            pushes = sum(1 for row in push_rows if row["season"] == season)
+            counts = {
+                "pushes": sum(1 for row in push_rows if row["season"] == season),
+                "unmatched": _count(paired["unmatched"], market, season),
+                "excluded": _count(paired["excluded"], market, season),
+            }
             if not scored:
-                blocks[str(season)] = {"n": 0, "pushes": pushes, "status": "unavailable"}
+                blocks[str(season)] = {
+                    "status": "unavailable",
+                    "reason": "No game was decided and paired in both versions.",
+                    "n": 0,
+                    **counts,
+                }
                 continue
             # Each season and market has its own stream, so adding a season
             # does not change another season's standard errors.
-            block = _season_block(scored, pushes, draws, [int(seed), int(season), index])
-            blocks[str(season)] = {"status": "scored", **block}
-        if blocks:
-            markets[market] = {"seasons": blocks}
+            block = _season_block(scored, counts["pushes"], draws, [int(seed), int(season), index])
+            blocks[str(season)] = {"status": "scored", **block, **counts}
+        markets[market] = {"seasons": blocks}
     return {
+        "kind": "retrospective",
+        "label": RETROSPECTIVE,
         "method": (
             "Paired by season, week, game ID and market. A pair needs the same closing "
             "line and the same result in both versions. Differences are candidate minus "
@@ -249,7 +328,8 @@ def paired_report(
 def gate_blocks(report: dict, market: str = "spread") -> tuple[dict, dict]:
     """(candidate, main) season blocks in the shape gate_math.beats_main_each_season reads.
 
-    Both sides are scored on exactly the same games, so the gate compares like with like.
+    Both sides are scored on exactly the same games, so the gate compares like
+    with like. The scores are the unrounded ones in ``report``.
     """
     candidate: dict[str, dict] = {}
     main: dict[str, dict] = {}
@@ -259,6 +339,81 @@ def gate_blocks(report: dict, market: str = "spread") -> tuple[dict, dict]:
         candidate[season] = {"n": block["n"], **block["candidate"]}
         main[season] = {"n": block["n"], **block["main"]}
     return candidate, main
+
+
+def release_evidence(
+    report: dict | None,
+    incumbent_v2: bool,
+    pregame_checked: bool = PREGAME_INPUTS_CHECKED,
+    seasons=TEST_SEASONS,
+) -> dict:
+    """Whether the paired games let the version on the game cards change.
+
+    ``report`` has version 1 as main and version 2 as candidate. The
+    challenger is whichever version is not on the cards. It passes only when
+    it beats the incumbent with gate_math.beats_main_each_season on the
+    unrounded paired scores in every season in ``seasons``, for the spread and
+    for the total: the served version sets both, so one market cannot carry
+    the other. Missing evidence keeps the incumbent.
+
+    ``status`` is ``passed``, ``failed`` or ``unavailable``. Until the pregame
+    input checks are in place it is always ``unavailable``.
+    """
+    incumbent = "v2" if incumbent_v2 else "v1"
+    challenger = "v1" if incumbent_v2 else "v2"
+    out = {
+        "incumbent": incumbent,
+        "challenger": challenger,
+        "seasons": [int(season) for season in seasons],
+        "markets": {},
+        "pregameInputs": list(PREGAME_INPUTS),
+        "pregameInputsChecked": bool(pregame_checked),
+    }
+    if not pregame_checked:
+        return {
+            **out,
+            "status": "unavailable",
+            "passes": False,
+            "reason": RETROSPECTIVE + " The pregame input checks are not in place yet.",
+        }
+    if not report:
+        return {**out, "status": "unavailable", "passes": False, "reason": "No paired report."}
+    missing = False
+    passes = True
+    for market in MARKETS:
+        v2_blocks, v1_blocks = gate_blocks(report, market)
+        blocks = (report.get("markets") or {}).get(market, {}).get("seasons", {})
+        unavailable = [
+            int(season)
+            for season in seasons
+            if (blocks.get(str(season)) or {}).get("status") != "scored"
+        ]
+        if incumbent_v2:
+            wins = beats_main_each_season(v1_blocks, v2_blocks, seasons)
+        else:
+            wins = beats_main_each_season(v2_blocks, v1_blocks, seasons)
+        if unavailable:
+            status = "unavailable"
+            missing = True
+        else:
+            status = "passed" if wins else "failed"
+        passes = passes and wins and not unavailable
+        out["markets"][market] = {"status": status, "unavailableSeasons": unavailable}
+    if passes:
+        return {**out, "status": "passed", "passes": True, "reason": f"{challenger} beat {incumbent} on paired games."}
+    if missing:
+        return {
+            **out,
+            "status": "unavailable",
+            "passes": False,
+            "reason": "A required season has no paired decided games, so the incumbent stays.",
+        }
+    return {
+        **out,
+        "status": "failed",
+        "passes": False,
+        "reason": f"{challenger} did not beat {incumbent} in every season and market, so the incumbent stays.",
+    }
 
 
 def report_json(report: dict, seasons=TEST_SEASONS, places: int = 6) -> dict:
@@ -285,6 +440,8 @@ def report_json(report: dict, seasons=TEST_SEASONS, places: int = 6) -> dict:
         return dict(sorted(counts.items()))
 
     return {
+        "kind": report.get("kind", "retrospective"),
+        "label": report.get("label", RETROSPECTIVE),
         "method": report["method"],
         "bootstrap": report["bootstrap"],
         "markets": rounded(report["markets"]),
