@@ -216,6 +216,45 @@ class ScorecardTests(unittest.TestCase):
                 self.assertEqual(card, previous)
             previous = card
 
+    def test_replayed_export_rows_score_once_on_a_fresh_build(self):
+        log = self.logged()
+        now = KICK + timedelta(days=2)
+        prop_pricing.update_log(log, [], now=now, stats=self.stats(260))
+        props, chances = accuracy_scorecard.add_live_props([], [], log)
+        replayed_props, replayed_chances = accuracy_scorecard.add_live_props(props, chances, log)
+        params = dict(closes=[], schedule=[], model={}, previous=None, now=now, season=2026)
+        expected = accuracy_scorecard.build_scorecard(**params, props=props, chances=chances)
+        self.assertEqual(expected['propScoresBySeason']['2026']['sampleCount'], 1)
+        self.assertEqual(
+            accuracy_scorecard.build_scorecard(**params, props=replayed_props, chances=replayed_chances),
+            expected,
+        )
+
+    def test_dart_forecast_uses_the_only_close_when_only_prop_pricing_export_has_one(self):
+        log = self.logged()
+        now = KICK + timedelta(days=2)
+        prop_pricing.update_log(log, [], now=now, stats=self.stats(260))
+        [live_close] = log['scorecard']['closes']
+        # Shape written by test/export_prop_chances_test.dart from PropLine.
+        # Its prior describes the original PropLine close.
+        saved = {
+            'season': 2026, 'week': 13, 'playerId': '00-0033357',
+            'metric': 'passing_yards', 'line': live_close['line'],
+            'prior': 0.49, 'team': 'SF', 'opponent': 'SEA', 'coach': 0.57,
+        }
+        props, chances = accuracy_scorecard.add_live_props([], [saved], log)
+        params = dict(closes=[], schedule=[], model={}, previous=None, now=now, season=2026)
+        card = accuracy_scorecard.build_scorecard(**params, props=props, chances=chances)
+        [row] = card['lines']
+        self.assertEqual((row['source'], row['closeSource']), ('served-prop', 'prop-pricing'))
+        self.assertEqual((row['coach'], row['book']), (saved['coach'], live_close['prior']))
+
+        other_close = {**live_close, 'eventId': 'other-event'}
+        ambiguous = accuracy_scorecard.build_scorecard(**params, props=[*props, other_close], chances=chances)
+        [row] = ambiguous['lines']
+        self.assertEqual(row['source'], 'one-hour-consensus')
+        self.assertEqual(row['book'], live_close['prior'])
+
     def test_partial_week_stats_only_settle_games_with_box_scores(self):
         stats = self.stats(260)
         stats['rows'][0]['team'] = 'LAR'

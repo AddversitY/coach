@@ -11,12 +11,12 @@ import 'package:odds_edge/domain/prop_projection.dart';
 import 'package:odds_edge/domain/prop_specialist.dart';
 import 'package:odds_edge/domain/unit_ratings.dart';
 
-/// Writes the served prop chance for each saved close.
+/// Reconstructs Coach's prop chance at each saved close.
 ///
 /// Run with EXPORT_SCORECARD=1. The ordinary suite skips the file write.
-/// The chance is the one the card serves when a real no-vig price exists:
-/// the lognormal projection with recency weighting, pooled slightly toward
-/// that price. A player the projection cannot score is left out.
+/// This is an in-sample comparison using the closing price and the blend
+/// weight fitted on this sample. A player the projection cannot score is
+/// left out.
 void main() {
   test('export served prop chances', () {
     if (Platform.environment['EXPORT_SCORECARD'] != '1') return;
@@ -94,7 +94,7 @@ void main() {
     File('assets/prop-served-chances.json').writeAsStringSync(
       '${jsonEncode({
         'schema': 'coach-prop-served-chances-v1',
-        'notice': 'Served prop chance at the saved no-vig close. A missing player is omitted. This is not a pick.',
+        'notice': 'Retrospective, in-sample prop chances using saved closing prices and a blend weight fitted on the same sample. This is a comparison, not a pick.',
         'rows': chances,
       })}\n',
     );

@@ -114,7 +114,7 @@ class AccuracyScorecardTests(unittest.TestCase):
         # No walk-forward block in this model file: say in-sample plainly.
         self.assertIn('treat them as in-sample', card['closeSourceNote'])
         self.assertIn('(as of 2026-12-03)', card['closeSourceNote'])
-        self.assertEqual(card['sampleStatus'], 'in-sample-pending-refit')
+        self.assertEqual(card['gameSampleStatus'], 'in-sample-pending-refit')
         self.assertIn('not a pick', card['notice'])
         with patch('accuracy_scorecard.load_json', side_effect=lambda path: model() if path == 'model' else {}):
             card = build_from_files(
@@ -128,9 +128,14 @@ class AccuracyScorecardTests(unittest.TestCase):
         self.assertNotIn('in-sample', card['closeSourceNote'])
         self.assertIn('walk-forward backtest', card['notice'])
         self.assertIn('not a pick', card['notice'])
-        self.assertEqual(card['sampleStatus'], 'out-of-sample')
+        self.assertNotIn('sampleStatus', card)
+        self.assertEqual(card['gameSampleStatus'], 'out-of-sample')
         self.assertEqual(card['sample']['spreads'], 'out-of-sample: weights fit only on earlier weeks')
-        self.assertEqual(card['sample']['props'], 'served before kickoff')
+        self.assertIn('retrospective, in-sample', card['sample']['props'])
+        self.assertIn('blend weight fitted on the same sample', card['sample']['props'])
+        self.assertIn('one hour before kickoff', card['sample']['one-hour-consensus'])
+        self.assertIn('retrospective, in-sample', card['notice'])
+        self.assertIn('one hour before kickoff', card['notice'])
 
     def test_zero_residual_leaves_the_market_before_calibration(self):
         self.assertAlmostEqual(shifted_probability(0.62, 0, 13), 0.62)
@@ -281,12 +286,15 @@ class AccuracyScorecardTests(unittest.TestCase):
         self.assertEqual(week['coachCloser'], 0)
         self.assertAlmostEqual(week['bookBrier'], 0.25)
         self.assertAlmostEqual(week['coachBrier'], 0.64)
+        self.assertIn('prop scores are in-sample and use closing prices', week['sentence'])
+        self.assertIn('prop scores are in-sample and use closing prices', card['seasonToDate']['sentence'])
         scores = card['propScoresBySeason']
         self.assertEqual(scores['2025'], {'status': 'unavailable', 'sampleCount': 0, 'markets': {}})
         self.assertEqual(scores['2026']['sampleCount'], 1)
         [served] = scores['2026']['markets']['passing_yards']
         self.assertEqual(served['source'], 'served-prop')
         self.assertEqual(served['closeSource'], 'propline')
+        self.assertEqual(served['sample'], card['sample']['props'])
         self.assertEqual(served['sampleCount'], 1)
         self.assertAlmostEqual(served['brier'], 0.64)
         self.assertAlmostEqual(served['logLoss'], -math.log(0.20), places=6)
@@ -340,6 +348,7 @@ class AccuracyScorecardTests(unittest.TestCase):
         scores = {group['source']: group for group in season['markets']['receptions']}
         self.assertEqual(scores['served-prop']['sampleCount'], 1)
         self.assertEqual(scores['one-hour-consensus']['sampleCount'], 1)
+        self.assertEqual(scores['one-hour-consensus']['sample'], card['sample']['one-hour-consensus'])
         self.assertEqual(scores['one-hour-consensus']['pushes'], 1)
         self.assertEqual(scores['one-hour-consensus']['brier'], 0.36)
         self.assertAlmostEqual(scores['one-hour-consensus']['logLoss'], -math.log(0.40), places=6)
@@ -655,7 +664,7 @@ class OutOfSampleTests(unittest.TestCase):
         card = self.card([])
         self.assertEqual(card['lines'], [])
         self.assertEqual(card['seasonToDate']['reason'], 'no-fit')
-        self.assertEqual(card['sampleStatus'], 'out-of-sample')
+        self.assertEqual(card['gameSampleStatus'], 'out-of-sample')
 
     def test_the_newest_fit_before_the_week_is_used(self):
         # Through Week 8 pulls the chance down; through Week 9 leaves it alone;
@@ -859,7 +868,7 @@ class OutOfSampleTests(unittest.TestCase):
         )
         self.assertTrue(card['lines'])
         self.assertTrue(all(row['coach'] == 0.41 for row in card['lines']))
-        self.assertEqual(card['sampleStatus'], 'in-sample-pending-refit')
+        self.assertEqual(card['gameSampleStatus'], 'in-sample-pending-refit')
         self.assertIn('in-sample', card['notice'])
         fresh = build_scorecard(
             closes=week10_closes(), schedule=[game(24, 17)], model=legacy,

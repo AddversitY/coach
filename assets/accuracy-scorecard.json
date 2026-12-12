@@ -1,16 +1,17 @@
 {
   "schema": "coach-accuracy-scorecard-v1",
   "propPairingVersion": 1,
-  "updatedAt": "2026-12-12T10:16:18.676376Z",
+  "updatedAt": "2026-12-12T12:17:29.545333Z",
   "season": 2026,
-  "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. Game lines are a walk-forward backtest: each game is graded with weights fit only on earlier weeks (the model design itself was set in November 2026), using rest and travel only. A week with no saved close, or no fit from earlier weeks, is unavailable. Prop scores by season list Coach forecasts and one-hour sportsbook consensus separately. This is a comparison, not a pick.",
-  "sampleStatus": "out-of-sample",
+  "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. Game lines are a walk-forward backtest: each game is graded with weights fit only on earlier weeks (the model design itself was set in November 2026), using rest and travel only. A week with no saved close, or no fit from earlier weeks, is unavailable. Coach's prop scores are retrospective, in-sample comparisons using closing prices and a blend weight fitted on the same sample. The prop tables also score the no-vig sportsbook consensus as of one hour before kickoff. This is a comparison, not a pick.",
+  "gameSampleStatus": "out-of-sample",
   "modelAsOf": "2026-12-10",
   "sample": {
     "spreads": "out-of-sample: weights fit only on earlier weeks",
     "totals": "out-of-sample: weights fit only on earlier weeks",
     "h2h": "out-of-sample: weights fit only on earlier weeks",
-    "props": "served before kickoff"
+    "props": "retrospective, in-sample comparison using closing prices and a blend weight fitted on the same sample",
+    "one-hour-consensus": "no-vig sportsbook consensus as of one hour before kickoff"
   },
   "leanNote": "Spreads and totals only: the side Coach's chance put above 50%, graded at the closing line. On a spread the no-vig close is usually near 50%, so this is mostly the small nudges and the calibration. It is not a betting record (a -110 price needs about 52.4% to break even). This is a comparison, not a pick.",
   "closeSourceNote": "Each game line says where its close came from: nflverse (the official closing line and prices) or a saved pre-kickoff snapshot of the books, used only when that snapshot was taken within 180 minutes of kickoff. Game chances are Coach's Line version 2 worked out from the close after the game, with rest and travel only (quarterback, injury and weather nudges are zero because those pre-kickoff inputs were not saved). They are out of sample: the nudge weights and calibration for each game come from the walk-forward fit for that game's week, which saw only earlier weeks. Each game line lists trainedThrough, the last week its fit was allowed to see. A game with no such fit is not graded. This is a backtest of a design chosen in November 2026, not a record of live forecasts.",
@@ -22488,7 +22489,7 @@
         }
       },
       "status": "scored",
-      "sentence": "Week 2 Coach and the books were equally accurate: 0.250 (lower is better). Log loss was 0.693 for both. 478 lines. Coach was closer on 235 and the books on 232. They matched on 11. This compares chances with the closing price. It is not a pick.",
+      "sentence": "Week 2 Coach and the books were equally accurate: 0.250 (lower is better). Log loss was 0.693 for both. 478 lines. Coach was closer on 235 and the books on 232. They matched on 11. Coach's prop scores are in-sample and use closing prices. This compares chances with the closing price. It is not a pick.",
       "season": 2026,
       "week": 2,
       "reason": "no-result",
@@ -22569,7 +22570,7 @@
         }
       },
       "status": "scored",
-      "sentence": "Week 3 the books were slightly more accurate: 0.251 vs 0.252 (lower is better). Log loss was 0.696 for both. 495 lines. Coach was closer on 256 and the books on 227. They matched on 12. This compares chances with the closing price. It is not a pick.",
+      "sentence": "Week 3 the books were slightly more accurate: 0.251 vs 0.252 (lower is better). Log loss was 0.696 for both. 495 lines. Coach was closer on 256 and the books on 227. They matched on 12. Coach's prop scores are in-sample and use closing prices. This compares chances with the closing price. It is not a pick.",
       "season": 2026,
       "week": 3,
       "reason": "no-result",
@@ -23609,7 +23610,7 @@
       }
     },
     "status": "scored",
-    "sentence": "This season the books were slightly more accurate: 0.245 vs 0.246 (lower is better). Log loss was 0.684 for both. 1453 lines. Coach was closer on 684 and the books on 655. They matched on 114. Later weeks with a saved close are still waiting on a final result. This compares chances with the closing price. It is not a pick.",
+    "sentence": "This season the books were slightly more accurate: 0.245 vs 0.246 (lower is better). Log loss was 0.684 for both. 1453 lines. Coach was closer on 684 and the books on 655. They matched on 114. Coach's prop scores are in-sample and use closing prices. Later weeks with a saved close are still waiting on a final result. This compares chances with the closing price. It is not a pick.",
     "closeSources": {
       "nflverse": 582,
       "propline": 879
@@ -23629,6 +23630,7 @@
           {
             "source": "one-hour-consensus",
             "closeSource": "prop-pricing",
+            "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
             "sampleCount": 1,
             "pushes": 0,
@@ -23642,6 +23644,7 @@
           {
             "source": "one-hour-consensus",
             "closeSource": "prop-pricing",
+            "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
             "sampleCount": 1,
             "pushes": 0,
@@ -23655,6 +23658,7 @@
           {
             "source": "one-hour-consensus",
             "closeSource": "prop-pricing",
+            "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
             "sampleCount": 2,
             "pushes": 0,
@@ -23668,6 +23672,7 @@
           {
             "source": "served-prop",
             "closeSource": "propline",
+            "sample": "retrospective, in-sample comparison using closing prices and a blend weight fitted on the same sample",
             "status": "scored",
             "sampleCount": 61,
             "pushes": 0,
@@ -23681,6 +23686,7 @@
           {
             "source": "one-hour-consensus",
             "closeSource": "prop-pricing",
+            "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
             "sampleCount": 8,
             "pushes": 0,
@@ -23692,6 +23698,7 @@
           {
             "source": "served-prop",
             "closeSource": "propline",
+            "sample": "retrospective, in-sample comparison using closing prices and a blend weight fitted on the same sample",
             "status": "scored",
             "sampleCount": 330,
             "pushes": 0,
@@ -23705,6 +23712,7 @@
           {
             "source": "one-hour-consensus",
             "closeSource": "prop-pricing",
+            "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
             "sampleCount": 12,
             "pushes": 0,
@@ -23716,6 +23724,7 @@
           {
             "source": "served-prop",
             "closeSource": "propline",
+            "sample": "retrospective, in-sample comparison using closing prices and a blend weight fitted on the same sample",
             "status": "scored",
             "sampleCount": 320,
             "pushes": 0,
@@ -23729,6 +23738,7 @@
           {
             "source": "one-hour-consensus",
             "closeSource": "prop-pricing",
+            "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
             "sampleCount": 4,
             "pushes": 0,
@@ -23742,6 +23752,7 @@
           {
             "source": "one-hour-consensus",
             "closeSource": "prop-pricing",
+            "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
             "sampleCount": 4,
             "pushes": 0,
@@ -23753,6 +23764,7 @@
           {
             "source": "served-prop",
             "closeSource": "propline",
+            "sample": "retrospective, in-sample comparison using closing prices and a blend weight fitted on the same sample",
             "status": "scored",
             "sampleCount": 168,
             "pushes": 0,
