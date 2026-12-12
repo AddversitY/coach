@@ -13,12 +13,19 @@ import wind_forecast as wind
 
 
 def snowy_night():
-    return {'hourly': {
+    return {'availableAt': {
+        '2025-12-31T22:00': '2025-12-30T22:00Z',
+        '2025-12-31T23:00': '2025-12-30T23:30Z',
+        '2026-01-01T00:00': '2025-12-31T00:00Z',
+        '2026-01-01T01:00': '2025-12-31T01:00Z',
+        '2026-01-01T02:00': '2025-12-31T02:00Z',
+    }, 'hourly': {
         'time': ['2025-12-31T22:00', '2025-12-31T23:00',
                  '2026-01-01T00:00', '2026-01-01T01:00', '2026-01-01T02:00'],
         'temperature_2m_previous_day1': [32, 31, 30, 29, 28],
         'wind_speed_10m_previous_day1': [12, 15, 20, 8, 3],
         'rain_previous_day1': [9, 0, 0, 0, 0],
+        'showers_previous_day1': [0] * 5,
         'snowfall_previous_day1': [0, 0.1, 0.2, 0.3, 0.4],
         'precipitation_previous_day1': [9, 0.4, 0.6, 0.5, 0.5],
         'temperature_2m': [70] * 5, 'wind_speed_10m': [30] * 5,
@@ -29,10 +36,13 @@ def snowy_night():
 class WindForecastTests(unittest.TestCase):
     def test_one_utc_response_matches_eastern_kickoffs_across_dst(self):
         games = [
-            {'game_id': name, 'date': day, 'gametime': '13:00', 'roof': 'open', 'stadium': 'Lambeau Field'}
+            {'game_id': name, 'date': day, 'gametime': '13:00', 'roof': 'outdoors', 'stadium': 'Lambeau Field'}
             for name, day in [('fall', date(2025, 9, 7)), ('winter', date(2025, 12, 7))]
         ]
-        payload = {'hourly': {
+        payload = {'availableAt': {
+            '2025-09-07T17:00': '2025-09-07T16:00Z',
+            '2025-12-07T18:00': '2025-12-07T17:00Z',
+        }, 'hourly': {
             'time': ['2025-09-07T17:00', '2025-09-07T18:00', '2025-12-07T17:00', '2025-12-07T18:00'],
             'wind_speed_10m_previous_day1': [12, 30, 40, 15],
         }}
@@ -46,14 +56,15 @@ class WindForecastTests(unittest.TestCase):
 
     def test_same_day_request_reaches_final_interval_at_utc_midnight(self):
         games = [
-            {'game_id': name, 'date': day, 'gametime': '15:00', 'roof': 'open', 'stadium': 'Lambeau Field'}
+            {'game_id': name, 'date': day, 'gametime': '15:00', 'roof': 'outdoors', 'stadium': 'Lambeau Field'}
             for name, day in [('old', date(2025, 12, 7)), ('today', date(2025, 12, 31))]
         ]
-        history = {'hourly': {'time': ['2025-12-07T20:00'], 'wind_speed_10m_previous_day1': [7]}}
-        current = {'hourly': {
+        history = {'fetchedAt': '2025-12-07T19:00Z', 'hourly': {'time': ['2025-12-07T20:00'], 'wind_speed_10m_previous_day1': [7]}}
+        current = {'fetchedAt': '2025-12-31T17:00Z', 'hourly': {
             'time': ['2025-12-31T20:00', '2025-12-31T21:00', '2025-12-31T22:00',
                      '2025-12-31T23:00', '2026-01-01T00:00'],
             'rain_previous_day1': [9, 0, 1, 2, 4],
+            'showers_previous_day1': [0] * 5,
         }}
         with (
             patch.object(wind, 'datetime', wraps=datetime) as clock,
@@ -69,7 +80,7 @@ class WindForecastTests(unittest.TestCase):
 
     def test_late_eastern_kickoff_refetches_incomplete_next_utc_day(self):
         game = {'game_id': 'night', 'date': date(2025, 12, 31), 'gametime': '22:15',
-                'roof': 'open', 'stadium': 'Lambeau Field'}
+                'roof': 'outdoors', 'stadium': 'Lambeau Field'}
         payload = snowy_night()
         payload['hourly']['time'] = [f'2026-01-01T0{hour}:00' for hour in range(3, 8)]
         complete = json.dumps(payload).encode()
@@ -90,6 +101,39 @@ class WindForecastTests(unittest.TestCase):
             self.assertEqual(query['start_date'], ['2026-01-01'])
             self.assertEqual(query['end_date'], ['2026-01-01'])
 
+    def test_current_utc_date_refreshes_missing_snow_and_records_receipt(self):
+        game = {'game_id': 'day', 'date': date(2025, 12, 31), 'gametime': '13:00',
+                'roof': 'outdoors', 'stadium': 'Lambeau Field'}
+        hourly = snowy_night()['hourly']
+        hourly['time'] = [f'2025-12-31T{hour}:00' for hour in range(18, 23)]
+        complete = json.dumps({'hourly': hourly}).encode()
+        hourly['snowfall_previous_day1'][-1] = None
+        with (
+            TemporaryDirectory() as directory,
+            patch.object(wind.time, 'sleep'),
+            patch.object(wind, 'datetime', wraps=datetime) as clock,
+            patch.object(wind.urllib.request, 'urlopen') as fetch,
+        ):
+            fetch.return_value.__enter__.return_value.read.side_effect = [
+                json.dumps({'hourly': hourly}).encode(), complete,
+            ]
+            for hour, expected in [(9, None), (11, 1)]:
+                clock.now.side_effect = datetime(2025, 12, 31, hour, tzinfo=wind.EASTERN).astimezone
+                forecasts, _ = wind.load_forecasts([game], Path(directory))
+                self.assertEqual(forecasts['day']['snow'], expected)
+                self.assertEqual(forecasts['day']['leadHours']['2025-12-31T18:00+00:00'], 13 - hour)
+            self.assertEqual(fetch.call_count, 2)
+            # Replaying after the game must use the receipt available then.
+            clock.now.side_effect = datetime(2026, 1, 1, 9, tzinfo=wind.EASTERN).astimezone
+            for cutoff, expected in [(5, None), (3, None), (2, 1)]:
+                forecasts, _ = wind.load_forecasts([game], Path(directory), fetch=False, cutoff_hours=cutoff)
+                if cutoff == 5:
+                    self.assertNotIn('day', forecasts)
+                else:
+                    self.assertEqual(forecasts['day']['snow'], expected)
+                    self.assertEqual(forecasts['day']['wind'], 12)
+            self.assertEqual(fetch.call_count, 2)
+
     def test_non_utc_response_is_not_matched_to_utc_kickoff(self):
         payload = snowy_night()
         payload['utc_offset_seconds'] = -18000
@@ -108,13 +152,86 @@ class WindForecastTests(unittest.TestCase):
         at_cutoff = wind.kickoff_forecast(indexed, '2025-12-31', 17, minute=15, cutoff_hours=20.25)
         self.assertEqual(at_cutoff['precip'], 2)
 
+    def test_nominal_day_old_run_published_after_cutoff_is_unavailable(self):
+        payload = snowy_night()
+        payload['availableAt']['2025-12-31T22:00'] = '2025-12-31T00:30Z'
+        indexed = wind._index(payload)
+        self.assertIsNone(wind.kickoff_forecast(indexed, '2025-12-31', 17, cutoff_hours=24))
+        reading = wind.kickoff_forecast(indexed, '2025-12-31', 17, cutoff_hours=21.5)
+        self.assertEqual(reading['wind'], 12)
+        self.assertEqual(reading['leadHours']['2025-12-31T22:00+00:00'], 21.5)
+        del payload['availableAt']
+        for receipt in (None, 'bad', '2025-12-30T21:00', '2026-01-01T00:00Z'):
+            with self.subTest(receipt=receipt):
+                payload['fetchedAt'] = receipt
+                self.assertIsNone(wind.kickoff_forecast(wind._index(payload), '2025-12-31', 17))
+
+    def test_later_roof_decision_cannot_change_earlier_replay(self):
+        with TemporaryDirectory() as directory, patch.object(wind, '_fetch', return_value=snowy_night()) as fetch:
+            path = Path(directory) / 'games.csv'
+
+            def replay(roof, confirmed):
+                path.write_text(
+                    'game_id,season,week,game_type,roof,roof_confirmed_at,stadium,gameday,gametime,'
+                    'home_score,away_score,home_team,away_team,total_line\n'
+                    f'game,2025,18,REG,{roof},{confirmed},Lucas Oil Stadium,2025-12-31,17:15,20,10,IND,HOU,40\n'
+                )
+                report = wind.measure(path, Path(directory), cutoff_hours=24)
+                games = feature_gate.load_schedule(path)
+                forecasts = feature_gate.load_forecasts(games, Path(directory), cutoff_hours=24)
+                rows, _, coverage, _ = feature_gate.walk_games(games, {}, {}, {}, forecasts, [])
+                self.assertEqual(report['coverage']['bySeason']['2025']['weatherByVariable'],
+                                 coverage[2025]['weatherByVariable'])
+                return report, rows, coverage[2025]
+
+            late = '2025-12-31T15:00:00-05:00'
+            earlier = replay('open', late)
+            self.assertEqual(earlier, replay('closed', late))
+            self.assertEqual(earlier, replay('closed', ''))
+            self.assertEqual(earlier[0]['forecasts']['game']['source'], 'unavailable')
+            self.assertEqual(earlier[2]['weatherUnavailable'], 1)
+            on_time = '2025-12-30T17:15:00-05:00'
+            self.assertEqual(replay('closed', on_time)[2]['weatherNeutral'], 1)
+            fetch.assert_not_called()
+            self.assertEqual(replay('open', on_time)[1][0]['weather_wind'], 12)
+
+    def test_missing_kickoff_row_keeps_all_four_precipitation_intervals(self):
+        payload = snowy_night()
+        for series in payload['hourly'].values():
+            series.pop(0)
+        with TemporaryDirectory() as directory, patch.object(wind, '_fetch', return_value=payload):
+            path = Path(directory) / 'games.csv'
+            path.write_text(
+                'game_id,season,week,game_type,roof,stadium,gameday,gametime\n'
+                'night,2025,18,REG,outdoors,Lambeau Field,2025-12-31,17:15\n'
+            )
+            report = wind.measure(path, Path(directory))
+        reading = report['forecasts']['night']
+        self.assertEqual(reading['windowHours'], 4)
+        self.assertEqual((reading['rain'], reading['snow'], reading['precip']), (0, 1, 2))
+        counts = report['coverage']['bySeason']['2025']['weatherByVariable']
+        self.assertEqual({key for key, count in counts.items() if count['unavailable']}, {'wind', 'temp'})
+
+    def test_showers_are_rain_but_missing_showers_do_not_mean_zero(self):
+        payload = snowy_night()
+        hourly = payload['hourly']
+        hourly['showers_previous_day1'] = [9, 0.2, 0.5, 0.1, 0.7]
+        hourly['snowfall_previous_day1'] = [0] * 5
+        hourly['precipitation_previous_day1'] = hourly['showers_previous_day1'].copy()
+        reading = wind.kickoff_forecast(wind._index(payload), '2025-12-31', 17)
+        self.assertEqual((reading['rain'], reading['snow'], reading['precip']), (1.5, 0, 1.5))
+        hourly['showers_previous_day1'][2] = None
+        reading = wind.kickoff_forecast(wind._index(payload), '2025-12-31', 17)
+        self.assertIsNone(reading['rain'])
+        self.assertEqual(reading['precip'], 1.5)
+
     def test_previous_day_snow_is_separate_from_rain_across_midnight(self):
         with TemporaryDirectory() as directory, patch.object(wind.urllib.request, 'urlopen') as fetch:
             path = Path(directory) / 'games.csv'
             path.write_text(
                 'game_id,season,week,game_type,roof,stadium,gameday,gametime,wind,temp\n'
-                'night,2025,18,REG, Open ,Lambeau Field,2025-12-31,17:15,35,60\n'
-                'indoor,2025,18,REG,closed,Ford Field,2025-12-31,17:15,40,50\n'
+                'night,2025,18,REG, Outdoors ,Lambeau Field,2025-12-31,17:15,35,60\n'
+                'indoor,2025,18,REG,dome,Ford Field,2025-12-31,17:15,40,50\n'
             )
             fetch.return_value.__enter__.return_value.read.return_value = json.dumps(snowy_night()).encode()
             with patch.object(wind.time, 'sleep'):
@@ -125,7 +242,7 @@ class WindForecastTests(unittest.TestCase):
             self.assertEqual(query['timezone'], ['UTC'])
             self.assertEqual(set(query['hourly'][0].split(',')), {
                 'temperature_2m_previous_day1', 'wind_speed_10m_previous_day1',
-                'rain_previous_day1', 'snowfall_previous_day1', 'precipitation_previous_day1',
+                'rain_previous_day1', 'showers_previous_day1', 'snowfall_previous_day1', 'precipitation_previous_day1',
             })
         reading = report['forecasts']['night']
         self.assertEqual((reading['wind'], reading['temp']), (12, 32))
@@ -133,7 +250,7 @@ class WindForecastTests(unittest.TestCase):
         self.assertEqual(reading['forecastHour'], '2025-12-31T22:00+00:00')
         self.assertEqual(reading['leadHours'], {
             '2025-12-31T22:00+00:00': 24.25,
-            '2025-12-31T23:00+00:00': 23.25,
+            '2025-12-31T23:00+00:00': 22.75,
             '2026-01-01T00:00+00:00': 22.25,
             '2026-01-01T01:00+00:00': 21.25,
             '2026-01-01T02:00+00:00': 20.25,
@@ -150,8 +267,8 @@ class WindForecastTests(unittest.TestCase):
             path = Path(directory) / 'games.csv'
             path.write_text(
                 'game_id,season,game_type,roof,stadium,gameday,gametime,wind,temp\n'
-                'short,2025,REG,open,Lambeau Field,2025-12-31,17:15,35,60\n'
-                'missing,2025,REG,open,Unknown,2025-12-31,17:15,35,60\n'
+                'short,2025,REG,outdoors,Lambeau Field,2025-12-31,17:15,35,60\n'
+                'missing,2025,REG,outdoors,Unknown,2025-12-31,17:15,35,60\n'
             )
             report = wind.measure(path, Path(directory))
         short = report['forecasts']['short']
@@ -166,10 +283,11 @@ class WindForecastTests(unittest.TestCase):
     def test_missing_forecast_cells_never_use_observations_or_total_precipitation(self):
         for missing in (None, [], [0, 0, None, 0, 0], [0, 0, float('nan'), 0, 0]):
             with self.subTest(missing=missing):
-                hourly = snowy_night()['hourly']
+                payload = snowy_night()
+                hourly = payload['hourly']
                 hourly['snowfall_previous_day1'] = missing
                 del hourly['rain_previous_day1']
-                reading = wind.kickoff_forecast(wind._index({'hourly': hourly}), '2025-12-31', 17)
+                reading = wind.kickoff_forecast(wind._index(payload), '2025-12-31', 17)
                 self.assertIsNone(reading['snow'])
                 self.assertIsNone(reading['rain'])
                 self.assertEqual(reading['precip'], 2)
@@ -184,7 +302,7 @@ class WindForecastTests(unittest.TestCase):
                 'game_id,season,week,game_type,roof,stadium,gameday,gametime,home_score,away_score,home_team,away_team,wind,temp\n'
                 'partial,2025,18,REG,outdoors,Lambeau Field,2025-12-31,17:15,20,10,GB,CHI,35,60\n'
                 'dome,2025,18,REG,dome,Ford Field,2025-12-31,17:15,17,14,DET,MIN,40,50\n'
-                'absent,2026,1,REG,open,Lambeau Field,2026-09-13,13:00,17,10,GB,MIN,10,70\n'
+                'absent,2026,1,REG,outdoors,Lambeau Field,2026-09-13,13:00,17,10,GB,MIN,10,70\n'
             )
             games = feature_gate.load_schedule(path)
             forecasts = feature_gate.load_forecasts(games, Path(directory))
@@ -227,7 +345,9 @@ class WindForecastTests(unittest.TestCase):
             '2025-09-07T20:00': {'wind': 18, 'temp': 55, 'rain': 0.4},
             '2025-09-07T21:00': {'wind': 20, 'temp': 54, 'rain': 0.1},
         }
-        self.assertIsNone(wind.kickoff_forecast(indexed, '2025-09-07', 13))
+        for reading in indexed.values():
+            reading['availableAt'] = '2025-09-07T13:00Z'
+        self.assertIsNone(wind.kickoff_forecast(indexed, '2025-09-07', 13, require_wind=True))
         reading = wind.kickoff_forecast(indexed, '2025-09-07', 16)
         self.assertEqual(reading['wind'], 18)
         self.assertIsNone(reading['rain'])  # One interval cannot represent the whole game.
