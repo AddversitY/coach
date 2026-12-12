@@ -464,8 +464,19 @@ double _injurySide(List<V2PlayerWeight> players, String team, List<String> outs)
   return math.min(injuryTeamCap, total);
 }
 
+/// Research only (ideas/CONSENSUS.md IDEA 1, Variant A). When every total
+/// nudge sums to zero, the over chance is the two-sided no-vig price itself,
+/// with no shift and no recalibration. Off until it passes the walk-forward
+/// gate on verified pregame evidence. Points never change. Mirrors
+/// model/nfl_model_v2.py over_probability_asof(variant="fallback").
+const totalFallbackCandidate = false;
+
 /// The line for one game. [marketMargin] is the home side's expected margin
 /// (the home spread with the sign flipped). Positive nudges favor the home team.
+///
+/// [totalFallback] and [marketOverNoVig] are the research branch above. A
+/// null [marketOverNoVig] means the two-sided price is missing, so the
+/// branch leaves the over chance unavailable instead of reading 0.5.
 LineBreakdown projectVersion2({
   required V2Scales scales,
   required PlattFit cover,
@@ -487,6 +498,8 @@ LineBreakdown projectVersion2({
   required int? homeRest,
   required int? awayRest,
   InjuryReport? injuries,
+  bool totalFallback = totalFallbackCandidate,
+  double? marketOverNoVig,
 }) {
   final homeTeam = teams[home];
   final awayTeam = teams[away];
@@ -552,6 +565,7 @@ LineBreakdown projectVersion2({
   ];
   final finalMargin = marketMargin + spreadParts.fold<double>(0, (sum, part) => sum + part);
   double? finalTotal;
+  var totalNudgeSum = 0.0;
   var totalNudges = <LineNudge>[];
   if (marketTotal != null) {
     final open = forecast?.openRoof ?? false;
@@ -580,16 +594,22 @@ LineBreakdown projectVersion2({
       LineNudge(label: 'Injuries', points: totalParts[1]),
       LineNudge(label: 'Quarterback', points: totalParts[2]),
     ];
-    finalTotal = marketTotal + totalParts.fold<double>(0, (sum, part) => sum + part);
+    totalNudgeSum = totalParts.fold<double>(0, (sum, part) => sum + part);
+    finalTotal = marketTotal + totalNudgeSum;
   }
   final homeCover = cover.apply(
     shiftedProbability(marketCover, finalMargin - marketMargin, sigma),
   );
-  final over = finalTotal == null || marketTotal == null
-      ? null
-      : totalFit.apply(
-          shiftedProbability(marketOver, finalTotal - marketTotal, totalSigma),
-        );
+  final double? over;
+  if (finalTotal == null || marketTotal == null) {
+    over = null;
+  } else if (totalFallback && totalNudgeSum == 0) {
+    over = marketOverNoVig;
+  } else {
+    over = totalFit.apply(
+      shiftedProbability(marketOver, finalTotal - marketTotal, totalSigma),
+    );
+  }
   return LineBreakdown(
     marketSource: marketSource,
     marketMargin: finalMargin - spread.fold<double>(0, (sum, nudge) => sum + nudge.points),

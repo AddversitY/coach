@@ -793,6 +793,143 @@ def adopt_v2(
     return beats_main_each_season(v2_seasons, v1_seasons, seasons)
 
 
+# ---------------------------------------------------------------------------
+# Research only: totals candidates from ideas/CONSENSUS.md IDEA 1.
+#
+# Neither variant is read by walk_forward_v2, train.py, the scorecard or the
+# app. They stay off until one beats main with model/gate_math.py
+# beats_main_each_season on verified pregame evidence.
+#
+# * "fallback" (Variant A): when every usable total adjustment sums to zero,
+#   serve the two-sided no-vig over chance exactly, with no shift, clip or
+#   recalibration. Otherwise keep main's over chance.
+# * "forecast_weather" (Variant B): the no-vig over chance plus one fitted
+#   log-odds term on the previous-day forecast weather points, market
+#   coefficient fixed at one, no intercept, no recalibration, no QB or
+#   injury term.
+# ---------------------------------------------------------------------------
+
+TOTAL_VARIANTS = ("fallback", "forecast_weather")
+# The variant live predictions use. None: main, unchanged.
+TOTAL_CANDIDATE: str | None = None
+TOTAL_INPUTS = ("weather", "injury", "qb")
+
+
+def total_adjustments(game: V2Game, scales: V2Scales) -> list[float]:
+    """Main's scaled and capped total nudges for one game: weather, injury, QB."""
+    return scale_and_cap(total_parts(game), scales.total_vector(), TOTAL_CAP)
+
+
+def fit_forecast_weather(train_y, train_p, train_x, min_train: int | None = None) -> dict | None:
+    """One log-odds coefficient on forecast weather points, fit on earlier rows only.
+
+    ``train_x`` is divided by its training standard deviation, with no mean
+    subtraction, and the market log-odds stay fixed at one. None when there
+    are fewer than ``min_train`` (gate_math.MIN_TRAIN) usable rows or the
+    scale or the fit is not a finite number.
+    """
+    from gate_math import MIN_TRAIN, RIDGE, fit_offset
+
+    floor = MIN_TRAIN if min_train is None else int(min_train)
+    rows = []
+    for y, p, x in zip(train_y, train_p, train_x):
+        try:
+            y, p, x = float(y), float(p), float(x)
+        except (TypeError, ValueError):
+            continue
+        if y not in (0.0, 1.0) or not (0.0 < p < 1.0) or not math.isfinite(x):
+            continue
+        rows.append((y, p, x))
+    if len(rows) < floor:
+        return None
+    ys = np.asarray([row[0] for row in rows], dtype=float)
+    ps = np.asarray([row[1] for row in rows], dtype=float)
+    xs = np.asarray([row[2] for row in rows], dtype=float)
+    sd = float(np.std(xs))
+    if not math.isfinite(sd) or sd < 1e-8:
+        return None
+    beta = fit_offset(ys, ps, (xs / sd).reshape(-1, 1), ridge=RIDGE)
+    coefficient = float(beta[0])
+    if not math.isfinite(coefficient):
+        return None
+    return {"beta": coefficient, "sd": sd, "n": len(rows)}
+
+
+def over_probability_asof(
+    over_odds,
+    under_odds,
+    *,
+    variant: str,
+    main_probability: float | None = None,
+    adjustments: Sequence[float] | None = None,
+    unavailable: Sequence[str] = (),
+    weather_x: float | None = None,
+    weather_fit: dict | None = None,
+) -> tuple[float | None, str]:
+    """A research over chance and why it took that value. Not served.
+
+    ``p`` is ``no_vig_probability(over_odds, under_odds)``. A missing or broken
+    price gives ``(None, "price_unavailable")``: the 0.5 stand-in main uses is
+    never read here.
+
+    ``fallback``: ``adjustments`` are main's scaled and capped total nudges
+    and ``unavailable`` names the inputs main had to read as zero. When the
+    usable nudges sum to exactly zero, ``p`` comes back untouched, labeled
+    ``zero_adjustment`` when every input was there and
+    ``zero_with_unavailable_inputs`` when one was missing. Otherwise main's
+    chance is kept (``main``).
+
+    ``forecast_weather``: ``weather_x`` is ``weather_total_points`` of the
+    pregame forecast and ``weather_fit`` comes from ``fit_forecast_weather``
+    on earlier weeks. A missing forecast, a zero input, or no valid fit gives
+    ``p`` exactly.
+    """
+    if variant not in TOTAL_VARIANTS:
+        raise ValueError(f"unknown totals variant {variant!r}")
+    try:
+        over = float(over_odds)
+        under = float(under_odds)
+    except (TypeError, ValueError):
+        return None, "price_unavailable"
+    p = no_vig_probability(over, under)
+    if p is None or not math.isfinite(p) or not 0.0 < p < 1.0:
+        return None, "price_unavailable"
+    if variant == "fallback":
+        if adjustments is None:
+            return None, "adjustments_unavailable"
+        values = [float(value) for value in adjustments]
+        if not all(math.isfinite(value) for value in values):
+            return None, "adjustments_unavailable"
+        if sum(values) == 0.0:
+            return p, "zero_with_unavailable_inputs" if unavailable else "zero_adjustment"
+        if main_probability is None or not math.isfinite(float(main_probability)):
+            return None, "main_unavailable"
+        return float(main_probability), "main"
+    if weather_x is None:
+        return p, "weather_unavailable"
+    try:
+        x = float(weather_x)
+    except (TypeError, ValueError):
+        return p, "weather_unavailable"
+    if not math.isfinite(x):
+        return p, "weather_unavailable"
+    if x == 0.0:
+        return p, "zero_weather"
+    if not weather_fit:
+        return p, "no_fit"
+    try:
+        beta = float(weather_fit["beta"])
+        sd = float(weather_fit["sd"])
+    except (KeyError, TypeError, ValueError):
+        return p, "no_fit"
+    if not math.isfinite(beta) or not math.isfinite(sd) or sd < 1e-8:
+        return p, "no_fit"
+    from gate_math import logit as array_logit, sigmoid
+
+    moved = float(sigmoid(array_logit(p) + beta * x / sd))
+    return moved, "weather"
+
+
 def norm_name(name: str) -> str:
     text = (name or "").lower().replace("'", "").replace("’", "").replace(".", " ")
     text = text.replace("-", " ")

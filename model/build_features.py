@@ -365,3 +365,72 @@ def weather_counts(weather: dict) -> dict[str, int]:
     for reading in weather.values():
         counts[reading.source] = counts.get(reading.source, 0) + 1
     return counts
+
+
+def forecast_total_asof(games: list[dict], cache: Path, cutoffs: dict) -> dict[str, dict]:
+    """Previous-day forecast weather points for the total, as known at each cutoff.
+
+    Research only (ideas/CONSENSUS.md IDEA 1, Variant B). ``games`` are
+    nflverse schedule rows (``game_id``, ``gameday`` or ``date``,
+    ``gametime``, ``stadium``, ``roof``). ``cutoffs`` maps a game ID to the
+    prediction cutoff, a timezone-aware datetime strictly before kickoff. A
+    game without one has no forecast here: its timing cannot be checked.
+
+    Receipts are read from the saved store with ``fetch=False``; nothing is
+    downloaded and observed weather is never a fallback. A game is kept only
+    with previous-day wind, temperature and a complete four-hour
+    precipitation total, under an open roof that was known by the cutoff, and
+    only when every receipt used arrived by the cutoff. The value ``x`` is
+    ``weather_total_points(wind, temp, precip, True)``.
+    """
+    from datetime import datetime, timezone
+
+    tools = Path(__file__).resolve().parents[1] / "tools"
+    if str(tools) not in sys.path:
+        sys.path.insert(0, str(tools))
+    from nfl_model_v2 import weather_total_points
+    from wind_forecast import WINDOW_HOURS, _kickoff, load_forecasts, receipt_store
+
+    groups: dict[float, list[dict]] = {}
+    for game in games:
+        game_id = str(game.get("game_id") or "")
+        cutoff = cutoffs.get(game_id)
+        if not game_id or not isinstance(cutoff, datetime) or cutoff.tzinfo is None:
+            continue
+        row = dict(game)
+        row.setdefault("date", row.get("gameday"))
+        if isinstance(row.get("date"), date):
+            row["date"] = row["date"].isoformat()
+        kickoff = _kickoff(row)
+        if kickoff is None or not cutoff < kickoff:
+            continue
+        hours = (kickoff - cutoff.astimezone(timezone.utc)).total_seconds() / 3600.0
+        groups.setdefault(hours, []).append(row)
+
+    found: dict[str, dict] = {}
+    store = receipt_store(cache)
+    for hours, rows in sorted(groups.items()):
+        forecasts, _failed = load_forecasts(rows, store, fetch=False, cutoff_hours=hours)
+        for row in rows:
+            reading = forecasts.get(row["game_id"])
+            if not reading:
+                continue
+            wind, temp, precip = reading.get("wind"), reading.get("temp"), reading.get("precip")
+            if wind is None or temp is None or precip is None:
+                continue
+            if int(reading.get("windowHours") or 0) != WINDOW_HOURS:
+                continue
+            leads = list((reading.get("leadHours") or {}).values())
+            if len(leads) != WINDOW_HOURS + 1 or any(lead < hours for lead in leads):
+                continue
+            found[row["game_id"]] = {
+                "x": weather_total_points(wind, temp, precip, True),
+                "wind": wind,
+                "temp": temp,
+                "precip": precip,
+                "roof": reading.get("roof"),
+                "cutoffHours": hours,
+                "leadHours": reading.get("leadHours"),
+                "source": reading.get("source"),
+            }
+    return found

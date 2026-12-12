@@ -830,7 +830,22 @@ def _consensus(pairs):
     return {'line': best, 'chance': chance, 'source': 'books'}
 
 
-def _margin_residual(bits, schedule, away, home, kickoff_day):
+# Research only (ideas/CONSENSUS.md IDEA 1, Variant A). When every usable
+# total adjustment sums to zero, grade the no-vig total exactly instead of
+# shifting and recalibrating it. Off until it passes
+# model/gate_math.py beats_main_each_season on verified pregame evidence.
+TOTAL_FALLBACK_CANDIDATE = False
+# The total inputs this scorecard cannot read: no snapshot was saved.
+SCORECARD_UNAVAILABLE_TOTAL_INPUTS = ('weather', 'injury', 'qb')
+
+
+def _margin_residual(bits, schedule, away, home, kickoff_day, unavailable=None):
+    """Margin and total residuals in points.
+
+    ``unavailable``, when a list is given, receives the total inputs that
+    were read as zero because they were not saved, so a missing input is
+    never mistaken for a measured zero.
+    """
     home_rest = rest_points(_rest_days(schedule, home, kickoff_day))
     away_rest = rest_points(_rest_days(schedule, away, kickoff_day))
     travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
@@ -842,6 +857,8 @@ def _margin_residual(bits, schedule, away, home, kickoff_day):
         bits['marginCap'],
     )
     total_parts = scale_and_cap([0.0, 0.0, 0.0], bits['totalScales'], bits['totalCap'])
+    if unavailable is not None:
+        unavailable.extend(SCORECARD_UNAVAILABLE_TOTAL_INPUTS)
     return sum(parts), sum(total_parts)
 
 
@@ -1011,14 +1028,23 @@ def _close_for(verified, stored, saved, kickoff, market):
     return None, None
 
 
-def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None):
+def game_lines(
+    closes, schedule, model, now, official=None, season=None, no_fit=None,
+    total_fallback=None,
+):
     """Graded game lines and the weeks still waiting on a result.
 
     ``no_fit``, when given, collects (season, week, market) for finished
     games that have a usable close but no walk-forward fit from before their
     week. Those are
     left ungraded rather than graded by a fit that already saw them.
+
+    ``total_fallback`` (default ``TOTAL_FALLBACK_CANDIDATE``, off) is the
+    research branch for the total: with a zero total residual the Coach
+    chance is the no-vig close itself. Points are never changed.
     """
+    if total_fallback is None:
+        total_fallback = TOTAL_FALLBACK_CANDIDATE
     legacy = not has_walk_forward(model)
     folds = _fold_bits(model)
     published = _model_bits(model) if legacy else None
@@ -1062,7 +1088,10 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
             ('h2h', NAMES[home], NAMES[away], False),
         )
         day = final.get('date') or (eastern_day(kickoff) if kickoff else None)
-        residual, total_residual = _margin_residual(bits, schedule, away, home, day)
+        total_unavailable = []
+        residual, total_residual = _margin_residual(
+            bits, schedule, away, home, day, unavailable=total_unavailable
+        )
         for market, _left, _right, _lined in specs:
             if not finished:
                 if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):
@@ -1089,11 +1118,14 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
                     result = 'push'
                 else:
                     result = 1 if total > 0 else 0
-                coach = apply_platt(
-                    shifted_probability(agreed['chance'], total_residual, bits['totalSigma']),
-                    bits['total'][0],
-                    bits['total'][1],
-                )
+                if total_fallback and total_residual == 0.0:
+                    coach = agreed['chance']
+                else:
+                    coach = apply_platt(
+                        shifted_probability(agreed['chance'], total_residual, bits['totalSigma']),
+                        bits['total'][0],
+                        bits['total'][1],
+                    )
             else:
                 if home_score == away_score:
                     result = 'push'
@@ -1118,6 +1150,12 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
                 'trainedThrough': None if legacy else list(bits['trainedThrough']),
                 'closeSource': close_source,
             }
+            if total_fallback and market == 'totals':
+                row['totalFallback'] = (
+                    ('zeroWithUnavailableInputs' if total_unavailable else 'zeroAdjustment')
+                    if total_residual == 0.0
+                    else 'main'
+                )
             if close_source == CLOSE_SAVED:
                 row['closeBook'] = agreed.get('source')
                 row['closeMinutesBeforeKickoff'] = agreed.get('minutes')

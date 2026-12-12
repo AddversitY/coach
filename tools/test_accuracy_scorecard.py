@@ -4,12 +4,15 @@ import unittest
 from datetime import datetime, timezone
 from unittest.mock import patch
 
+import accuracy_scorecard
 from accuracy_scorecard import (
+    _margin_residual,
     _saved_agreed,
     apply_platt,
     build_from_files,
     build_scorecard,
     fallback_closes,
+    game_lines,
     no_vig,
     schedule_from_csv,
     sentence,
@@ -876,6 +879,37 @@ class OutOfSampleTests(unittest.TestCase):
         )
         self.assertTrue(all(row['outOfSample'] is False for row in fresh['lines']))
         self.assertTrue(all(row['source'] == 'served-v2' for row in fresh['lines']))
+
+
+
+class TotalFallbackCandidateTests(unittest.TestCase):
+    """IDEA 1 Variant A: research branch, off by default. Points never change."""
+
+    def lines(self, **kwargs):
+        built = model()
+        built['v2']['walkForward'] = {'folds': [fold((2026, 9), intercept=0.3, slope=0.9)]}
+        closes = [close('totals', 'Over', 1.80, 44.5), close('totals', 'Under', 2.05, 44.5)]
+        rows, _ = game_lines(closes, [game(24, 17)], built, NOW, season=2026, **kwargs)
+        return next(row for row in rows if row['family'] == 'totals')
+
+    def test_the_branch_is_off_by_default(self):
+        self.assertFalse(accuracy_scorecard.TOTAL_FALLBACK_CANDIDATE)
+        row = self.lines()
+        self.assertNotAlmostEqual(row['coach'], row['book'], places=4)
+        self.assertNotIn('totalFallback', row)
+
+    def test_on_it_grades_the_no_vig_total_and_names_the_missing_inputs(self):
+        row = self.lines(total_fallback=True)
+        self.assertEqual(row['coach'], row['book'])
+        self.assertEqual(row['totalFallback'], 'zeroWithUnavailableInputs')
+
+    def test_the_residual_reports_unsaved_total_inputs_as_unavailable(self):
+        bits = accuracy_scorecard._model_bits(model())
+        missing = []
+        residual, total = _margin_residual(bits, [game(24, 17)], 'BUF', 'KC', None, unavailable=missing)
+        self.assertEqual(total, 0.0)
+        self.assertEqual(missing, ['weather', 'injury', 'qb'])
+        self.assertEqual(_margin_residual(bits, [game(24, 17)], 'BUF', 'KC', None), (residual, total))
 
 
 if __name__ == '__main__':

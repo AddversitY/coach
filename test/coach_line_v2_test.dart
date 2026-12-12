@@ -258,4 +258,84 @@ void main() {
     expect(line.total.first.points, lessThan(0));
     expect(line.finalTotal, lessThan(41.5));
   });
+
+  group('IDEA 1 total fallback (research only, off by default)', () {
+    LineBreakdown quietTotal({bool? fallback, double? noVig}) {
+      const scales = V2Scales(
+        qb: 1,
+        injury: 1,
+        rest: 1,
+        travel: 1,
+        weather: 1,
+        injuryTotal: 1,
+        qbTotal: 1,
+      );
+      const fit = PlattFit(intercept: 0.3, slope: 0.9);
+      if (fallback == null) {
+        return projectVersion2(
+          scales: scales,
+          cover: fit,
+          totalFit: fit,
+          sigma: 13,
+          totalSigma: 13,
+          marginCap: 4,
+          totalCap: 6,
+          teams: const {},
+          players: const [],
+          forecasts: const [],
+          home: 'GB',
+          away: 'MIN',
+          marketMargin: 2.5,
+          marketTotal: 43.5,
+          marketCover: 0.5,
+          marketOver: 0.53,
+          marketSource: 'Books',
+          homeRest: 7,
+          awayRest: 7,
+          marketOverNoVig: noVig,
+        );
+      }
+      return projectVersion2(
+        scales: scales,
+        cover: fit,
+        totalFit: fit,
+        sigma: 13,
+        totalSigma: 13,
+        marginCap: 4,
+        totalCap: 6,
+        teams: const {},
+        players: const [],
+        forecasts: const [],
+        home: 'GB',
+        away: 'MIN',
+        marketMargin: 2.5,
+        marketTotal: 43.5,
+        marketCover: 0.5,
+        marketOver: 0.53,
+        marketSource: 'Books',
+        homeRest: 7,
+        awayRest: 7,
+        totalFallback: fallback,
+        marketOverNoVig: noVig,
+      );
+    }
+
+    test('off by default: the over chance is recalibrated as before', () {
+      expect(totalFallbackCandidate, isFalse);
+      final line = quietTotal(noVig: 0.53);
+      expect(line.overChance, closeTo(applyPlatt(0.53, 0.3, 0.9), 1e-12));
+      expect(line.finalTotal, closeTo(43.5, 1e-9));
+    });
+
+    test('on with zero nudges: the no-vig over chance exactly', () {
+      final line = quietTotal(fallback: true, noVig: 0.53);
+      expect(line.overChance, 0.53);
+      expect(line.finalTotal, closeTo(43.5, 1e-9));
+    });
+
+    test('on with a missing price: unavailable, not 0.5', () {
+      final line = quietTotal(fallback: true);
+      expect(line.overChance, isNull);
+    });
+  });
 }
