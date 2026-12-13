@@ -2219,6 +2219,51 @@
     "priceAt": "2026-12-13T02:13:25.990945Z",
     "player": ""
    }
+  },
+  {
+   "away": "KC",
+   "home": "CIN",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "angle": "slow book (totals)",
+   "staleBook": "draftkings",
+   "movedBooks": [
+    "ballybet",
+    "betrivers"
+   ],
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 49.5,
+    "book": "draftkings",
+    "decimal": 1.91,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NO",
+   "home": "CAR",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "angle": "slow book (spreads)",
+   "staleBook": "betrivers",
+   "movedBooks": [
+    "ballybet",
+    "draftkings",
+    "fanduel"
+   ],
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New Orleans Saints",
+    "line": 6.5,
+    "book": "betrivers",
+    "decimal": 1.85,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
+    "player": ""
+   }
   }
  ],
  "backtest": {
@@ -3147,29 +3192,29 @@
   {
    "book": "ballybet",
    "market": "spreads",
-   "moves": 29,
-   "medianHoursToMatch": 20.42,
-   "neverMatched": 14
+   "moves": 32,
+   "medianHoursToMatch": 22.85,
+   "neverMatched": 17
   },
   {
    "book": "ballybet",
    "market": "totals",
-   "moves": 38,
-   "medianHoursToMatch": 17.03,
+   "moves": 36,
+   "medianHoursToMatch": 17.56,
    "neverMatched": 14
   },
   {
    "book": "betmgm",
    "market": "spreads",
-   "moves": 26,
-   "medianHoursToMatch": 31.64,
-   "neverMatched": 17
+   "moves": 25,
+   "medianHoursToMatch": 57.81,
+   "neverMatched": 18
   },
   {
    "book": "betmgm",
    "market": "totals",
-   "moves": 14,
-   "medianHoursToMatch": 12.2,
+   "moves": 15,
+   "medianHoursToMatch": 13.27,
    "neverMatched": 9
   },
   {
@@ -3182,44 +3227,44 @@
   {
    "book": "betrivers",
    "market": "totals",
-   "moves": 37,
-   "medianHoursToMatch": 16.16,
-   "neverMatched": 15
+   "moves": 33,
+   "medianHoursToMatch": 16.88,
+   "neverMatched": 13
   },
   {
    "book": "draftkings",
    "market": "spreads",
-   "moves": 33,
+   "moves": 37,
    "medianHoursToMatch": 37.59,
+   "neverMatched": 21
+  },
+  {
+   "book": "draftkings",
+   "market": "totals",
+   "moves": 35,
+   "medianHoursToMatch": 11.35,
    "neverMatched": 17
   },
   {
-   "book": "draftkings",
-   "market": "totals",
-   "moves": 33,
-   "medianHoursToMatch": 10.51,
-   "neverMatched": 16
-  },
-  {
    "book": "espnbet",
    "market": "spreads",
-   "moves": 30,
-   "medianHoursToMatch": 14.91,
-   "neverMatched": 18
+   "moves": 32,
+   "medianHoursToMatch": 14.11,
+   "neverMatched": 20
   },
   {
    "book": "espnbet",
    "market": "totals",
-   "moves": 28,
+   "moves": 30,
    "medianHoursToMatch": 47.7,
-   "neverMatched": 18
+   "neverMatched": 20
   },
   {
    "book": "fanduel",
    "market": "spreads",
-   "moves": 44,
-   "medianHoursToMatch": 37.59,
-   "neverMatched": 25
+   "moves": 47,
+   "medianHoursToMatch": 33.37,
+   "neverMatched": 27
   },
   {
    "book": "fanduel",
@@ -3231,16 +3276,16 @@
   {
    "book": "fliff",
    "market": "spreads",
-   "moves": 20,
+   "moves": 17,
    "medianHoursToMatch": 7.68,
-   "neverMatched": 15
+   "neverMatched": 14
   },
   {
    "book": "fliff",
    "market": "totals",
-   "moves": 24,
+   "moves": 22,
    "medianHoursToMatch": 5.57,
-   "neverMatched": 21
+   "neverMatched": 20
   },
   {
    "book": "hardrockbet",
@@ -3252,16 +3297,16 @@
   {
    "book": "hardrockbet",
    "market": "totals",
-   "moves": 18,
+   "moves": 19,
    "medianHoursToMatch": 22.66,
-   "neverMatched": 9
+   "neverMatched": 10
   },
   {
    "book": "pinnacle",
    "market": "spreads",
-   "moves": 31,
-   "medianHoursToMatch": 27.24,
-   "neverMatched": 21
+   "moves": 34,
+   "medianHoursToMatch": 31.64,
+   "neverMatched": 23
   },
   {
    "book": "pinnacle",
@@ -3272,6 +3317,52 @@
   }
  ],
  "current": [
+  {
+   "away": "KC",
+   "home": "CIN",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "angle": "slow book (totals)",
+   "staleBook": "draftkings",
+   "movedBooks": [
+    "ballybet",
+    "betrivers"
+   ],
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 49.5,
+    "book": "draftkings",
+    "decimal": 1.91,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "IND",
+   "home": "PHI",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "angle": "slow book (totals)",
+   "staleBook": "fanduel",
+   "movedBooks": [
+    "ballybet",
+    "betrivers",
+    "draftkings",
+    "espnbet"
+   ],
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 42.5,
+    "book": "fanduel",
+    "decimal": 1.88,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
+    "player": ""
+   }
+  },
   {
    "away": "LAC",
    "home": "LV",
@@ -3286,15 +3377,15 @@
     "hardrockbet",
     "pinnacle"
    ],
-   "checkedAt": "2026-12-13T02:54:13.934847Z",
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
    "bet": {
     "market": "spreads",
     "side": "away",
     "outcome": "Los Angeles Chargers",
     "line": 3.5,
     "book": "ballybet",
-    "decimal": 1.77,
-    "priceAt": "2026-12-13T02:13:25.990945Z",
+    "decimal": 1.8,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
     "player": ""
    }
   },
@@ -3308,7 +3399,7 @@
     "betrivers",
     "draftkings"
    ],
-   "checkedAt": "2026-12-13T02:54:13.934847Z",
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -3316,7 +3407,53 @@
     "line": -2.5,
     "book": "ballybet",
     "decimal": 1.81,
-    "priceAt": "2026-12-13T02:13:25.990945Z",
+    "priceAt": "2026-12-13T16:33:51.239216Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "TB",
+   "home": "BAL",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "angle": "slow book (spreads)",
+   "staleBook": "betmgm",
+   "movedBooks": [
+    "ballybet",
+    "betrivers",
+    "pinnacle"
+   ],
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Baltimore Ravens",
+    "line": -2.0,
+    "book": "betmgm",
+    "decimal": 1.89,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NO",
+   "home": "CAR",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "angle": "slow book (spreads)",
+   "staleBook": "betrivers",
+   "movedBooks": [
+    "ballybet",
+    "draftkings",
+    "fanduel"
+   ],
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New Orleans Saints",
+    "line": 6.5,
+    "book": "betrivers",
+    "decimal": 1.85,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
     "player": ""
    }
   },
@@ -3330,15 +3467,15 @@
     "ballybet",
     "draftkings"
    ],
-   "checkedAt": "2026-12-13T02:54:13.934847Z",
+   "checkedAt": "2026-12-13T17:40:47.058685Z",
    "bet": {
     "market": "totals",
     "side": "over",
     "outcome": "Over",
     "line": 44.5,
     "book": "betrivers",
-    "decimal": 1.85,
-    "priceAt": "2026-12-13T02:13:25.990945Z",
+    "decimal": 1.89,
+    "priceAt": "2026-12-13T16:33:51.239216Z",
     "player": ""
    }
   }
