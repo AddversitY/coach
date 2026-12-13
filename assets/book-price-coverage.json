@@ -1,12 +1,12 @@
 {
   "schema": "coach-book-price-coverage-v1",
-  "updatedAt": "2026-12-10T08:32:12.766538Z",
+  "updatedAt": "2026-12-13T02:15:06.216072Z",
   "store": "Normalized prices are in the gitignored file backend/data/book-props.json, kept between runs by the GitHub Actions cache. The Worker durable object keeps the latest snapshot when BOOK_PROPS_INGEST_SECRET is set. Raw book payloads are not stored. This public file has counts only.",
   "consensusAdopted": false,
   "consensusReason": "Two-sided closes are unavailable for 2025 and 2026.",
-  "games": 26,
-  "prices": 18324,
-  "closes": 9262,
+  "games": 27,
+  "prices": 15412,
+  "closes": 11543,
   "books": [
     {
       "book": "betmgm",
@@ -20,18 +20,18 @@
     {
       "book": "betrivers",
       "status": "ok",
-      "prices": 3729,
-      "closes": 1980,
-      "matchedPlayers": 382,
-      "unmatchedPlayers": 34
+      "prices": 3108,
+      "closes": 2544,
+      "matchedPlayers": 419,
+      "unmatchedPlayers": 31
     },
     {
       "book": "bovada",
       "status": "ok",
-      "prices": 8740,
-      "closes": 3320,
-      "matchedPlayers": 546,
-      "unmatchedPlayers": 25
+      "prices": 6851,
+      "closes": 3866,
+      "matchedPlayers": 551,
+      "unmatchedPlayers": 20
     },
     {
       "book": "caesars",
@@ -72,10 +72,10 @@
     {
       "book": "fanduel",
       "status": "ok",
-      "prices": 4287,
-      "closes": 2794,
-      "matchedPlayers": 621,
-      "unmatchedPlayers": 22
+      "prices": 3159,
+      "closes": 2905,
+      "matchedPlayers": 629,
+      "unmatchedPlayers": 19
     },
     {
       "book": "hardrock",
@@ -89,79 +89,675 @@
     {
       "book": "pinnacle",
       "status": "ok",
-      "prices": 1568,
-      "closes": 1168,
-      "matchedPlayers": 211,
+      "prices": 2294,
+      "closes": 2228,
+      "matchedPlayers": 277,
       "unmatchedPlayers": 2
     }
   ],
   "markets": {
-    "player_pass_yds": {
-      "market": "player_pass_yds",
-      "prices": 1329,
-      "closes": 324
-    },
-    "player_reception_yds": {
-      "market": "player_reception_yds",
-      "prices": 4634,
-      "closes": 2014
-    },
-    "player_receptions": {
-      "market": "player_receptions",
-      "prices": 2268,
-      "closes": 1552
-    },
-    "player_rush_attempts": {
-      "market": "player_rush_attempts",
-      "prices": 342,
-      "closes": 246
-    },
-    "player_rush_yds": {
-      "market": "player_rush_yds",
-      "prices": 2156,
-      "closes": 916
-    },
-    "player_anytime_td": {
-      "market": "player_anytime_td",
-      "prices": 4539,
-      "closes": 2220
-    },
-    "player_longest_reception": {
-      "market": "player_longest_reception",
-      "prices": 1368,
-      "closes": 870
-    },
-    "player_longest_rush": {
-      "market": "player_longest_rush",
-      "prices": 548,
-      "closes": 350
-    },
     "player_pass_attempts": {
       "market": "player_pass_attempts",
-      "prices": 334,
-      "closes": 218
-    },
-    "player_pass_completions": {
-      "market": "player_pass_completions",
-      "prices": 210,
-      "closes": 140
+      "prices": 321,
+      "closes": 309
     },
     "player_pass_tds": {
       "market": "player_pass_tds",
-      "prices": 486,
-      "closes": 322
+      "prices": 438,
+      "closes": 422
+    },
+    "player_pass_yds": {
+      "market": "player_pass_yds",
+      "prices": 1084,
+      "closes": 420
+    },
+    "player_reception_yds": {
+      "market": "player_reception_yds",
+      "prices": 3952,
+      "closes": 2548
+    },
+    "player_rush_yds": {
+      "market": "player_rush_yds",
+      "prices": 1800,
+      "closes": 1160
+    },
+    "player_anytime_td": {
+      "market": "player_anytime_td",
+      "prices": 3563,
+      "closes": 2550
+    },
+    "player_longest_reception": {
+      "market": "player_longest_reception",
+      "prices": 1120,
+      "closes": 1084
+    },
+    "player_longest_rush": {
+      "market": "player_longest_rush",
+      "prices": 446,
+      "closes": 434
+    },
+    "player_pass_completions": {
+      "market": "player_pass_completions",
+      "prices": 216,
+      "closes": 208
+    },
+    "player_receptions": {
+      "market": "player_receptions",
+      "prices": 1996,
+      "closes": 1942
+    },
+    "player_rush_attempts": {
+      "market": "player_rush_attempts",
+      "prices": 366,
+      "closes": 360
     },
     "player_field_goals": {
       "market": "player_field_goals",
-      "prices": 102,
-      "closes": 82
-    },
-    "player_kicking_points": {
-      "market": "player_kicking_points",
-      "prices": 8,
-      "closes": 8
+      "prices": 110,
+      "closes": 106
     }
   },
-  "unmappedMarketLabels": [],
+  "unmappedMarketLabels": [
+    {
+      "label": "betrivers: First Half",
+      "count": 989
+    },
+    {
+      "label": "betrivers: Point Spread - Including Overtime",
+      "count": 784
+    },
+    {
+      "label": "betrivers: 1st Half",
+      "count": 499
+    },
+    {
+      "label": "betrivers: Total Points - Including Overtime",
+      "count": 370
+    },
+    {
+      "label": "betrivers: 2nd Half Including Overtime",
+      "count": 336
+    },
+    {
+      "label": "betrivers: 1st TD Scorer - Inc. OT",
+      "count": 230
+    },
+    {
+      "label": "betrivers: Player to score a touchdown in the 1st half",
+      "count": 230
+    },
+    {
+      "label": "betrivers: 2+ Touchdown To Be Scored By The Player - Including Overtime",
+      "count": 191
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 1",
+      "count": 155
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 2",
+      "count": 107
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 3",
+      "count": 107
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 4",
+      "count": 107
+    },
+    {
+      "label": "pinnacle: Touchdowns",
+      "count": 95
+    },
+    {
+      "label": "betrivers: Quarter 1",
+      "count": 78
+    },
+    {
+      "label": "bovada: Moneyline",
+      "count": 70
+    },
+    {
+      "label": "bovada: Point Spread",
+      "count": 70
+    },
+    {
+      "label": "bovada: Total",
+      "count": 70
+    },
+    {
+      "label": "betrivers: 3+ Touchdown To Be Scored By The Player - Including Overtime",
+      "count": 68
+    },
+    {
+      "label": "fanduel: Moneyline",
+      "count": 65
+    },
+    {
+      "label": "fanduel: Spread",
+      "count": 65
+    },
+    {
+      "label": "fanduel: Total Points",
+      "count": 65
+    },
+    {
+      "label": "bovada: Winning Margin",
+      "count": 42
+    },
+    {
+      "label": "bovada: Dynamic Winning Margin",
+      "count": 42
+    },
+    {
+      "label": "bovada: Total Points Range",
+      "count": 42
+    },
+    {
+      "label": "bovada: To Win and Allow 0 Points",
+      "count": 42
+    },
+    {
+      "label": "bovada: Odd/Even Total Points",
+      "count": 42
+    },
+    {
+      "label": "bovada: Correct Score Range",
+      "count": 42
+    },
+    {
+      "label": "bovada: Both teams to score 10 or more points?",
+      "count": 41
+    },
+    {
+      "label": "bovada: Spread",
+      "count": 28
+    },
+    {
+      "label": "bovada: Total Points",
+      "count": 28
+    },
+    {
+      "label": "bovada: Total Touchdowns",
+      "count": 28
+    },
+    {
+      "label": "bovada: First Scoring Play",
+      "count": 28
+    },
+    {
+      "label": "bovada: Both Teams To Score",
+      "count": 28
+    },
+    {
+      "label": "bovada: Both teams to score 14 or more points?",
+      "count": 28
+    },
+    {
+      "label": "bovada: Both teams to score 17 or more points?",
+      "count": 28
+    },
+    {
+      "label": "bovada: Both teams to score 7 or more points?",
+      "count": 28
+    },
+    {
+      "label": "bovada: Double Chance",
+      "count": 28
+    },
+    {
+      "label": "betrivers: Player to make an Interception - Including Overtime",
+      "count": 28
+    },
+    {
+      "label": "betrivers: Total Interceptions Thrown by the Player - Including Overtime",
+      "count": 26
+    },
+    {
+      "label": "fanduel: Player to Catch a Pass",
+      "count": 26
+    },
+    {
+      "label": "fanduel: To Score 2+ Touchdowns",
+      "count": 26
+    },
+    {
+      "label": "pinnacle: Interceptions",
+      "count": 26
+    },
+    {
+      "label": "betrivers: Total Yards of Longest Completed Pass by the Player - Including Overtime",
+      "count": 23
+    },
+    {
+      "label": "betrivers: 2+ Touchdown Passes By The Player - Including Overtime",
+      "count": 22
+    },
+    {
+      "label": "fanduel: To Score a TD",
+      "count": 22
+    },
+    {
+      "label": "betrivers: 3+ Touchdown Passes By The Player - Including Overtime",
+      "count": 21
+    },
+    {
+      "label": "betrivers: Total Passing & Rushing Yards by the Player - Including Overtime",
+      "count": 20
+    },
+    {
+      "label": "betrivers: Player to have at least 0.5 Sacks - Including Overtime",
+      "count": 19
+    },
+    {
+      "label": "betrivers: Team To Be Leading At The End Of Every Quarter",
+      "count": 18
+    },
+    {
+      "label": "betrivers: 250+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 18
+    },
+    {
+      "label": "betrivers: 225+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 17
+    },
+    {
+      "label": "betrivers: 2nd Half - Including Overtime",
+      "count": 16
+    },
+    {
+      "label": "bovada: First Touchdown Scorer",
+      "count": 14
+    },
+    {
+      "label": "bovada: Player to Score 2 or More Touchdowns",
+      "count": 14
+    },
+    {
+      "label": "bovada: Player to Score 3 or More Touchdowns",
+      "count": 14
+    },
+    {
+      "label": "bovada: First Drive Specials",
+      "count": 14
+    },
+    {
+      "label": "bovada: First Drive Parlays",
+      "count": 14
+    },
+    {
+      "label": "bovada: First Team To Score",
+      "count": 14
+    },
+    {
+      "label": "bovada: Both teams to score 13 or more points?",
+      "count": 14
+    },
+    {
+      "label": "bovada: Both teams to score 21 or more points?",
+      "count": 14
+    },
+    {
+      "label": "bovada: Both teams to score 24 or more points?",
+      "count": 14
+    },
+    {
+      "label": "bovada: Both teams to score 27 or more points?",
+      "count": 14
+    },
+    {
+      "label": "bovada: Both teams to score 30 or more points?",
+      "count": 14
+    },
+    {
+      "label": "bovada: Half Time / Full Time",
+      "count": 14
+    },
+    {
+      "label": "bovada: Will the game go to Overtime?",
+      "count": 14
+    },
+    {
+      "label": "bovada: Correct Score",
+      "count": 14
+    },
+    {
+      "label": "bovada: Squares Game (Fixed Odds)",
+      "count": 14
+    },
+    {
+      "label": "bovada: Squares Game Any Quarter (Fixed Odds)",
+      "count": 14
+    },
+    {
+      "label": "bovada: Both teams to score 34 or more points?",
+      "count": 13
+    },
+    {
+      "label": "bovada: Requested Specials",
+      "count": 13
+    },
+    {
+      "label": "bovada: Player Stats Specials",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Moneyline - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: First Scoring Play - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Any Quarter to End Scoreless",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Team to Score 1st Touchdown - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: End of Quarter 4",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Result at end of Quarter 4",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Total Points Odd/Even - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Each Team to Score a Touchdown and Field Goal in Each Half",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Winning Margin Bands - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Winning Margin - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Total Successful Field Goals - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: 14UP Early Payout",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Total Touchdowns - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "fanduel: Most Passing Yards",
+      "count": 13
+    },
+    {
+      "label": "fanduel: Passing",
+      "count": 13
+    },
+    {
+      "label": "fanduel: To Score 3+ Touchdowns",
+      "count": 13
+    },
+    {
+      "label": "fanduel: Anytime 2nd Half TD Scorer",
+      "count": 13
+    },
+    {
+      "label": "fanduel: First Touchdown Scorer",
+      "count": 13
+    },
+    {
+      "label": "fanduel: Touchdowns",
+      "count": 13
+    },
+    {
+      "label": "fanduel: Last Touchdown Scorer",
+      "count": 13
+    },
+    {
+      "label": "fanduel: 1st Touchdown Scorer",
+      "count": 13
+    },
+    {
+      "label": "fanduel: Anytime 1st Half TD Scorer",
+      "count": 13
+    },
+    {
+      "label": "fanduel: 4th Quarter Both Teams to Score",
+      "count": 13
+    },
+    {
+      "label": "fanduel: 4th Quarter Winner (3-Way)",
+      "count": 13
+    },
+    {
+      "label": "fanduel: 4th Quarter Total",
+      "count": 13
+    },
+    {
+      "label": "fanduel: 4th Quarter Spread",
+      "count": 13
+    },
+    {
+      "label": "fanduel: 4th Quarter Winner",
+      "count": 13
+    },
+    {
+      "label": "bovada: Half and Quarter Game Specials",
+      "count": 12
+    },
+    {
+      "label": "bovada: Game Specials",
+      "count": 12
+    },
+    {
+      "label": "betrivers: To go into Overtime",
+      "count": 12
+    },
+    {
+      "label": "betrivers: Total Yards of Longest Successful Field Goal (void if no Successful Field Goal) ",
+      "count": 12
+    },
+    {
+      "label": "betrivers: 200+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 12
+    },
+    {
+      "label": "fanduel: Most Rushing Yards",
+      "count": 12
+    },
+    {
+      "label": "fanduel: Rushing",
+      "count": 12
+    },
+    {
+      "label": "fanduel: Receiving",
+      "count": 12
+    },
+    {
+      "label": "fanduel: Most Receiving Yards",
+      "count": 11
+    },
+    {
+      "label": "betrivers: Total Points by Detroit Lions - Including Overtime",
+      "count": 10
+    },
+    {
+      "label": "betrivers: First to 45 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 40 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: To Win The Game Or Lose In Overtime",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 5 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 10 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: To Win Or Score 30+ Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 20 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 50 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 30 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First Touchdown Type",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 25 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 35 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: First to 15 Points",
+      "count": 9
+    },
+    {
+      "label": "betrivers: Last Touchdown type",
+      "count": 9
+    },
+    {
+      "label": "betrivers: 275+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 9
+    },
+    {
+      "label": "betrivers: Total Points by New Orleans Saints - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Carolina Panthers - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: 4+ Touchdown Passes By The Player - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Houston Texans - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Washington Commanders - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: 300+ Passing & Rushing Yards By The Player - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Cleveland Browns - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Indianapolis Colts - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Philadelphia Eagles - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Tennessee Titans - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Tampa Bay Buccaneers - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Baltimore Ravens - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: 1+ Touchdown Passes By The Player - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Denver Broncos - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by New York Jets - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Las Vegas Raiders - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Los Angeles Chargers - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Seattle Seahawks - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "bovada: Shedeur Sanders (CLE)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Bo Nix (DEN)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Anthony Richardson (IND)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Joe Milton III (PHI)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Joe Burrow (CIN)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Patrick Mahomes (KC)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Baker Mayfield (TB)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Cam Ward (TEN)",
+      "count": 7
+    },
+    {
+      "label": "bovada: Fernando Mendoza (LV)",
+      "count": 7
+    }
+  ],
   "notice": "A price that is not in the private store is unavailable. The no-vig consensus is not on the card. This is a comparison, not a pick."
 }
