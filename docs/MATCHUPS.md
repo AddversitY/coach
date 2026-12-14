@@ -146,3 +146,19 @@ Practice participation without a game status is not called an inactive designati
 - nflverse schedules, team stats, player stats, injuries and snap counts, CC BY 4.0, via the generator and `assets/nfl-matchup.json`.
 - nflverse trades, CC BY 4.0, in `assets/nfl-trades.json`. A pick with no player name is left out.
 - NFL game books and Colts.com trade recaps are not in the free files. They are not quoted. The public ESPN transactions list returned no rows.
+
+## Line movement retest (December 14, 2026)
+
+This asked whether the way a line moved makes Coach's game chance more accurate. It does not. The served chance is unchanged, and `LINE_MOVEMENT_CANDIDATE` in `model/line_movement_retest.py` stays off. This is a comparison, not a pick.
+
+Main is the game chance the weekly scorecard grades: version 2 from the nflverse close, with a fit trained only on earlier weeks. The replay matched all 574 graded 2026 game rows in `assets/accuracy-scorecard.json`. The candidate adds one fitted term per market for the open-to-close move, using the `model/gate_math.py` fit, week by week. Opens and closes come from ESPN's public odds API (logged out, no key). They are cached locally and not committed. The gate is `beats_main_each_season`: Brier and log loss both strictly lower in 2025 and in 2026.
+
+| Market | 2025 n | 2025 Brier, main / with move | 2025 log loss, main / with move | 2026 n | 2026 Brier, main / with move | 2026 log loss, main / with move | Passes |
+| --- | ---: | --- | --- | ---: | --- | --- | --- |
+| Spread | 268 | 0.2502 / 0.2518 | 0.6935 / 0.6968 | 187 | 0.2494 / 0.2497 | 0.6920 / 0.6926 | No |
+| Total | 270 | 0.2514 / 0.2510 | 0.6960 / 0.6951 | 194 | 0.2510 / 0.2540 | 0.6952 / 0.7013 | No |
+| Moneyline | 257 | 0.2113 / 0.2124 | 0.6076 / 0.6100 | 193 | 0.2118 / 0.2126 | 0.6122 / 0.6142 | No |
+
+The total was a little better in 2025 and worse in 2026. ESPN's 2026 "open" is DraftKings with no time stamp and looks like an early look-ahead line. Using only ESPN BET's weekly openers (2024 through 2025 week 12) leaves 2026 unavailable, so that version cannot pass either.
+
+Late moves could not be tested. Coach's time-stamped snapshots start on November 19, 2026. 2025 has none at any checkpoint. In 2026, the number of graded games with a snapshot at the checkpoint and an earlier one to move from is 14 at T-24h, 9 at T-6h, 8 at T-3h, 1 at T-90m, 1 at T-30m and 7 at T-10m. Prop movement is unavailable: there are no 2025 prop prices, and no saved 2026 prop side has two price times. A shuffled-moves placebo moved season scores by as much as the real moves did. The full tables and leakage checks are in `research/line-movement-retest/results.json`.
