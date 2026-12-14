@@ -31,16 +31,22 @@ committed). ESPN gives no time stamp. ESPN BET posted weekly openers from
 look-ahead line, not a weekly opener, so a second variant uses ESPN BET opens
 only.
 
-When the prediction is made at kickoff, the open-to-close move is already
-known. It is used to predict the game result, never to predict the closing
-line itself. A feature that needs the closing line is never scored against
-the close as a target.
+Exploratory only. The target is the game result. The nflverse close sets
+the grading threshold and main's input, and the ESPN open-to-close move is
+the candidate's input. Nothing predicts the close or closing-line value.
+ESPN gives no time stamp for its open or close, so it is not verified that
+either was available by kickoff. A loss or a shuffled placebo cannot settle
+that. The ESPN comparison is therefore reported as exploratory, and the
+timing-verified result for 2025 and 2026 is unavailable.
 
 Checkpoints (T-24h, T-6h, T-3h, T-90m, T-30m, T-10m)
     Only Coach's saved price snapshots (assets/price-history.json) have time
-    stamps. They start on 2026-11-19. A game has a checkpoint when a saved
-    game-line snapshot was taken no later than the checkpoint and no more
-    than ``window_minutes`` before it. A missing checkpoint stays missing.
+    stamps. They start on 2026-11-19. A snapshot time counts only where a
+    book quoted both sides of a game market (both teams, or over and under at
+    one line). A game has a checkpoint when such a snapshot was taken no
+    later than the checkpoint and no more than ``window_minutes`` before it.
+    It has a move only when the same book and market also quoted both sides
+    at an earlier time. A missing checkpoint stays missing.
 
 Gate
     ``gate_math.beats_main_each_season``: strictly lower Brier and log loss
@@ -335,7 +341,9 @@ def season_blocks(scored, seasons=TEST_SEASONS):
             'n': len(mine),
             'brier': brier(y, [row['candidate'] for row in mine]),
             'logLoss': log_loss(y, [row['candidate'] for row in mine]),
-            'meanBeta': float(np.mean([row['beta'] for row in mine])),
+            # Mean over scored games, so a fold with more games counts more.
+            # gate_math's meanBeta is a plain mean over folds instead.
+            'meanBetaGameWeighted': float(np.mean([row['beta'] for row in mine])),
         }
         main[str(season)] = {
             'n': len(mine),
@@ -393,6 +401,40 @@ def shuffled_within_week(rows, value, seed=PLACEBO_SEED):
     return out
 
 
+GATE_MATH_FIELDS = ('n', 'folds', 'brier', 'brierBaseline', 'logLoss', 'logLossBaseline')
+
+
+def matches_score_column(official, candidate, main, folds, tolerance=1e-12):
+    """True when every gate-math number this report relies on equals score_column's.
+
+    Checks, per test season, the scored count, Brier and log loss for both
+    the candidate and main, and the full fold list (test week, newest
+    training week, training size).
+    """
+    if [dict(fold) for fold in official.get('folds') or []] != [dict(fold) for fold in folds]:
+        return False
+    for season in TEST_SEASONS:
+        block = official['seasons'].get(str(season)) or {}
+        mine, base = candidate.get(str(season)), main.get(str(season))
+        if block.get('status') == 'unavailable' or block.get('n', 0) == 0:
+            if mine is not None:
+                return False
+            continue
+        if mine is None or base is None:
+            return False
+        if block['n'] != mine['n'] or block['n'] != base['n']:
+            return False
+        pairs = (
+            (block['brier'], mine['brier']),
+            (block['brierBaseline'], base['brier']),
+            (block['logLoss'], mine['logLoss']),
+            (block['logLossBaseline'], base['logLoss']),
+        )
+        if any(abs(left - right) >= tolerance for left, right in pairs):
+            return False
+    return True
+
+
 def run_market(rows, market, *, label):
     mine = [row for row in rows if row['market'] == market]
     scored, folds = walk_forward_rows(mine, 'move', 'base', 'y')
@@ -411,15 +453,7 @@ def run_market(rows, market, *, label):
             block['bootstrap'] = week_bootstrap(scored, season)
             block['meetsMinSeason'] = block['candidate']['n'] >= MIN_SEASON
         seasons[str(season)] = block
-    matches = all(
-        (official['seasons'][str(s)].get('status') == 'unavailable' and str(s) not in candidate)
-        or (
-            str(s) in candidate
-            and abs(official['seasons'][str(s)]['brier'] - candidate[str(s)]['brier']) < 1e-12
-            and abs(official['seasons'][str(s)]['brierBaseline'] - main[str(s)]['brier']) < 1e-12
-        )
-        for s in TEST_SEASONS
-    )
+    matches = matches_score_column(official, candidate, main, folds)
     leaks = [fold for fold in folds if fold['maxTrainKey'] >= fold['testKey']]
     test_rows = [row for row in mine if row['season'] in TEST_SEASONS and finite(row.get('move'))]
     late_fit = [
@@ -441,6 +475,7 @@ def run_market(rows, market, *, label):
         'seasons': seasons,
         'beatsMainEachSeason': bool(verdict),
         'matchesGateMathScoreColumn': bool(matches),
+        'matchesGateMathScoreColumnFields': list(GATE_MATH_FIELDS),
         'folds': len(folds),
         'foldsTrainedOnSameOrLaterWeek': len(leaks),
         'mainForecastsFitOnSameOrLaterWeek': len(late_fit),
@@ -510,13 +545,40 @@ def _season_of(kickoff):
     return kickoff.year if kickoff.month >= 3 else kickoff.year - 1
 
 
-def snapshot_times(observations, kickoffs, markets=GAME_MARKETS):
-    """Per game: sorted snapshot times strictly before the scheduled kickoff.
+def two_sided(market, quotes):
+    """True when one book's quotes at one time cover both sides of a game market.
 
-    The kickoff is the schedule's, not the feed's, because the feed's start
-    time drifts once a game begins.
+    Two different outcomes with a usable price. Totals need the same line on
+    both sides, and spreads need mirror lines (home -3 and away +3).
     """
-    games = {}
+    priced = [
+        (outcome, line) for outcome, line, decimal in quotes
+        if outcome and finite(decimal) and float(decimal) > 1.0
+    ]
+    for index, (left, left_line) in enumerate(priced):
+        for right, right_line in priced[index + 1:]:
+            if left == right:
+                continue
+            if market == 'h2h':
+                return True
+            if not finite(left_line) or not finite(right_line):
+                continue
+            if market == 'totals' and abs(float(left_line) - float(right_line)) < 1e-9:
+                return True
+            if market == 'spreads' and abs(float(left_line) + float(right_line)) < 1e-9:
+                return True
+    return False
+
+
+def snapshot_times(observations, kickoffs, markets=GAME_MARKETS):
+    """Per game: times strictly before the scheduled kickoff with a two-sided quote.
+
+    ``times`` holds every such time. ``quotes`` maps (book, market) to the
+    times that book quoted both sides of that market, so a move can be read
+    from one book and market at two times. The kickoff is the schedule's,
+    not the feed's, because the feed's start time drifts once a game begins.
+    """
+    raw = {}
     for row in observations or []:
         market = row.get('market')
         if market not in markets:
@@ -535,10 +597,25 @@ def snapshot_times(observations, kickoffs, markets=GAME_MARKETS):
             continue
         if at >= kickoff:
             continue
-        bucket = games.setdefault((season, week, away, home), {'kickoff': kickoff, 'final': final, 'times': set()})
-        bucket['times'].add(at)
-    for bucket in games.values():
-        bucket['times'] = sorted(bucket['times'])
+        key = (season, week, away, home)
+        raw.setdefault(key, {'kickoff': kickoff, 'final': final, 'quotes': {}})
+        raw[key]['quotes'].setdefault((row.get('book'), market, at), []).append(
+            (row.get('outcome'), row.get('line'), row.get('decimal'))
+        )
+    games = {}
+    for key, bucket in raw.items():
+        paired = {}
+        for (book, market, at), quotes in bucket['quotes'].items():
+            if two_sided(market, quotes):
+                paired.setdefault((book, market), set()).add(at)
+        if not paired:
+            continue
+        games[key] = {
+            'kickoff': bucket['kickoff'],
+            'final': bucket['final'],
+            'times': sorted({at for times in paired.values() for at in times}),
+            'quotes': {pair: sorted(times) for pair, times in paired.items()},
+        }
     return games
 
 
@@ -554,8 +631,26 @@ def checkpoint_snapshot(times, kickoff, minutes):
     return chosen
 
 
+def paired_earlier(bucket, chosen):
+    """(book, market, earlier time) pairs quoted both sides at ``chosen`` and earlier."""
+    found = []
+    for (book, market), times in sorted((bucket.get('quotes') or {}).items(), key=lambda item: str(item[0])):
+        if chosen not in times:
+            continue
+        earlier = [at for at in times if at < chosen]
+        if earlier:
+            found.append((book, market, earlier[-1]))
+    return found
+
+
 def checkpoint_coverage(games, seasons=(2025, 2026)):
-    """Games with a snapshot at each checkpoint, and with an earlier one to move from."""
+    """Games with a two-sided snapshot at each checkpoint, and a same-book move.
+
+    A move needs one book and market with two-sided quotes both at the
+    chosen snapshot and at an earlier time. The violation count checks only
+    the selected snapshots: the chosen one must not be after the checkpoint,
+    and its paired earlier one must be before it.
+    """
     table = {}
     violations = 0
     for name, minutes in CHECKPOINTS:
@@ -571,13 +666,15 @@ def checkpoint_coverage(games, seasons=(2025, 2026)):
                 if chosen.timestamp() > bucket['kickoff'].timestamp() - minutes * 60:
                     violations += 1
                 have += 1
-                if any(at < chosen for at in bucket['times']):
+                pairs = paired_earlier(bucket, chosen)
+                violations += sum(1 for _book, _market, earlier in pairs if earlier >= chosen)
+                if pairs:
                     move += 1
                     if bucket['final']:
                         graded += 1
             per[str(season)] = {
                 'gamesWithCheckpoint': have,
-                'gamesWithEarlierSnapshot': move,
+                'gamesWithSameBookMarketEarlierQuote': move,
                 'gamesWithMoveAndResult': graded,
             }
         table[name] = per
@@ -607,7 +704,12 @@ def prop_snapshot_coverage(observations, seasons=(2025, 2026)):
 
 
 def prop_log_counts(asset_dir):
-    """Logged prop alerts that saved an earlier price and a close chance."""
+    """Logged prop alerts, and how many carry a scored closing-line comparison.
+
+    ``prop-pricing`` saves ``closeChance`` and ``clv``. ``prop-consensus`` and
+    ``prop-crossline`` save ``clv`` against the book consensus. A comparison
+    counts when one of those is a number. No alert log stores a game result.
+    """
     out = {}
     for name in ('prop-pricing', 'prop-consensus', 'prop-crossline'):
         path = Path(asset_dir) / f'{name}.json'
@@ -622,14 +724,53 @@ def prop_log_counts(asset_dir):
             if kickoff is None:
                 continue
             season = str(_season_of(kickoff))
-            block = by_season.setdefault(season, {'alerts': 0, 'withClose': 0, 'withGradedResult': 0})
+            block = by_season.setdefault(season, {
+                'alerts': 0, 'withScoredCloseComparison': 0, 'withGradedResult': 0,
+            })
             block['alerts'] += 1
-            bet = alert.get('bet') or alert
-            if finite(alert.get('closeChance')) or finite(bet.get('closeChance')) or alert.get('clvStatus') == 'scored':
-                block['withClose'] += 1
+            bet = alert.get('bet') if isinstance(alert.get('bet'), dict) else {}
+            if (
+                finite(alert.get('clv')) or finite(alert.get('closeChance'))
+                or finite(bet.get('closeChance')) or alert.get('clvStatus') == 'scored'
+            ):
+                block['withScoredCloseComparison'] += 1
             if any(key in alert for key in ('result', 'won', 'outcomeResult')):
                 block['withGradedResult'] += 1
         out[name] = by_season
+    return out
+
+
+def prop_pricing_scorecard_counts(asset_dir):
+    """``prop-pricing.json`` scorecard rows: one-hour chance, closing chance, result.
+
+    ``coach`` is the no-vig consensus one hour before kickoff, ``prior`` the
+    closing consensus at the same line, ``actual`` the final stat. Counted
+    only. These rows cover 2026, so they cannot meet a two-season gate.
+    """
+    path = Path(asset_dir) / 'prop-pricing.json'
+    try:
+        rows = json.loads(path.read_text()).get('scorecardRows') or []
+    except (OSError, ValueError):
+        return 'unavailable'
+    out = {}
+    for row in rows:
+        season = row.get('season')
+        if season is None:
+            continue
+        block = out.setdefault(str(season), {
+            'rows': 0, 'withOneHourChance': 0, 'withCloseChance': 0, 'withFinalResult': 0,
+            'withAllThree': 0, 'allThreeAndOneHourDiffersFromClose': 0,
+        })
+        block['rows'] += 1
+        hour, close = finite(row.get('coach')), finite(row.get('prior'))
+        final = row.get('resultStatus') == 'final' and finite(row.get('actual'))
+        block['withOneHourChance'] += hour
+        block['withCloseChance'] += close
+        block['withFinalResult'] += final
+        if hour and close and final:
+            block['withAllThree'] += 1
+            if abs(float(row['coach']) - float(row['prior'])) > 1e-12:
+                block['allThreeAndOneHourDiffersFromClose'] += 1
     return out
 
 
@@ -643,6 +784,9 @@ def build_report(*, espn_doc, official, model, history, schedule, kickoffs, now,
     for label, verified_only in (('allEspnOpens', False), ('espnBetOpensOnly', True)):
         rows = build_game_rows(espn, graded, verified_only=verified_only)
         variants[label] = {market: run_market(rows, market, label=label) for market in MARKETS}
+        for block in variants[label].values():
+            block['timing'] = 'unverified'
+            block['role'] = 'exploratory'
     rows = build_game_rows(espn, graded)
     placebo = {}
     for market in MARKETS:
@@ -681,6 +825,12 @@ def build_report(*, espn_doc, official, model, history, schedule, kickoffs, now,
             for label, markets in variants.items()
         },
         'allMarketsPass': required_pass,
+        'espnComparison': 'exploratory: ESPN gives no time stamp for its open or close, so availability by kickoff is not verified',
+        'timingVerifiedResult': {
+            '2025': 'unavailable',
+            '2026': 'unavailable',
+            'reason': 'no time-stamped open and close for enough games; ESPN has no time stamps and Coach snapshots start 2026-11-19',
+        },
         'gate': 'model/gate_math.py beats_main_each_season, seasons 2025 and 2026, min 80 per season',
         'main': 'tools/accuracy_scorecard.game_lines: Coach Line v2 from the nflverse close, walk-forward fit per week',
         'mainGradedRows': main_counts,
@@ -689,13 +839,27 @@ def build_report(*, espn_doc, official, model, history, schedule, kickoffs, now,
         'espnCloseAgreement': close_agreement_detail(espn, official),
         'checkpointCoverage': coverage,
         'checkpointWindow': 'latest snapshot at or before the checkpoint, at most max(10, checkpoint/2) minutes older',
-        'checkpointTimestampViolations': violations,
+        'checkpointPairing': 'a move needs the same book and market quoting both sides at the chosen snapshot and at an earlier time',
+        'selectedSnapshotTimestampViolations': violations,
         'snapshotGames': {
             str(season): sum(1 for key in snapshots if key[0] == season) for season in TEST_SEASONS
+        },
+        'snapshotGamesByWeek': {
+            str(season): {
+                str(week): sum(1 for key in snapshots if key[:2] == (season, week))
+                for week in sorted({key[1] for key in snapshots if key[0] == season})
+            }
+            for season in TEST_SEASONS
         },
         'snapshotFirstAt': min((min(b['times']) for b in snapshots.values() if b['times']), default=None),
         'propSnapshotCoverage': prop_snapshot_coverage(history.get('observations')),
         'propAlertLogs': prop_log_counts(asset_dir),
+        'propPricingScorecardRows': prop_pricing_scorecard_counts(asset_dir),
+        'propGate': {
+            '2025': 'unavailable',
+            '2026': 'unavailable',
+            'reason': 'no 2025 prop prices; the 2026 rows are counted, not scored against a two-season gate',
+        },
         'variants': variants,
         'placeboShuffledWithinWeek': placebo,
     }

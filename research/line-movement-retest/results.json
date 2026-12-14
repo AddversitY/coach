@@ -15,6 +15,12 @@
     }
   },
   "allMarketsPass": false,
+  "espnComparison": "exploratory: ESPN gives no time stamp for its open or close, so availability by kickoff is not verified",
+  "timingVerifiedResult": {
+    "2025": "unavailable",
+    "2026": "unavailable",
+    "reason": "no time-stamped open and close for enough games; ESPN has no time stamps and Coach snapshots start 2026-11-19"
+  },
   "gate": "model/gate_math.py beats_main_each_season, seasons 2025 and 2026, min 80 per season",
   "main": "tools/accuracy_scorecard.game_lines: Coach Line v2 from the nflverse close, walk-forward fit per week",
   "mainGradedRows": {
@@ -98,81 +104,92 @@
     "T-24h": {
       "2025": {
         "gamesWithCheckpoint": 0,
-        "gamesWithEarlierSnapshot": 0,
+        "gamesWithSameBookMarketEarlierQuote": 0,
         "gamesWithMoveAndResult": 0
       },
       "2026": {
         "gamesWithCheckpoint": 14,
-        "gamesWithEarlierSnapshot": 14,
+        "gamesWithSameBookMarketEarlierQuote": 14,
         "gamesWithMoveAndResult": 14
       }
     },
     "T-6h": {
       "2025": {
         "gamesWithCheckpoint": 0,
-        "gamesWithEarlierSnapshot": 0,
+        "gamesWithSameBookMarketEarlierQuote": 0,
         "gamesWithMoveAndResult": 0
       },
       "2026": {
         "gamesWithCheckpoint": 9,
-        "gamesWithEarlierSnapshot": 9,
+        "gamesWithSameBookMarketEarlierQuote": 9,
         "gamesWithMoveAndResult": 9
       }
     },
     "T-3h": {
       "2025": {
         "gamesWithCheckpoint": 0,
-        "gamesWithEarlierSnapshot": 0,
+        "gamesWithSameBookMarketEarlierQuote": 0,
         "gamesWithMoveAndResult": 0
       },
       "2026": {
         "gamesWithCheckpoint": 8,
-        "gamesWithEarlierSnapshot": 8,
+        "gamesWithSameBookMarketEarlierQuote": 8,
         "gamesWithMoveAndResult": 8
       }
     },
     "T-90m": {
       "2025": {
         "gamesWithCheckpoint": 0,
-        "gamesWithEarlierSnapshot": 0,
+        "gamesWithSameBookMarketEarlierQuote": 0,
         "gamesWithMoveAndResult": 0
       },
       "2026": {
         "gamesWithCheckpoint": 1,
-        "gamesWithEarlierSnapshot": 1,
+        "gamesWithSameBookMarketEarlierQuote": 1,
         "gamesWithMoveAndResult": 1
       }
     },
     "T-30m": {
       "2025": {
         "gamesWithCheckpoint": 0,
-        "gamesWithEarlierSnapshot": 0,
+        "gamesWithSameBookMarketEarlierQuote": 0,
         "gamesWithMoveAndResult": 0
       },
       "2026": {
         "gamesWithCheckpoint": 1,
-        "gamesWithEarlierSnapshot": 1,
+        "gamesWithSameBookMarketEarlierQuote": 1,
         "gamesWithMoveAndResult": 1
       }
     },
     "T-10m": {
       "2025": {
         "gamesWithCheckpoint": 0,
-        "gamesWithEarlierSnapshot": 0,
+        "gamesWithSameBookMarketEarlierQuote": 0,
         "gamesWithMoveAndResult": 0
       },
       "2026": {
         "gamesWithCheckpoint": 7,
-        "gamesWithEarlierSnapshot": 7,
+        "gamesWithSameBookMarketEarlierQuote": 7,
         "gamesWithMoveAndResult": 7
       }
     }
   },
   "checkpointWindow": "latest snapshot at or before the checkpoint, at most max(10, checkpoint/2) minutes older",
-  "checkpointTimestampViolations": 0,
+  "checkpointPairing": "a move needs the same book and market quoting both sides at the chosen snapshot and at an earlier time",
+  "selectedSnapshotTimestampViolations": 0,
   "snapshotGames": {
     "2025": 0,
     "2026": 73
+  },
+  "snapshotGamesByWeek": {
+    "2025": {},
+    "2026": {
+      "11": 12,
+      "12": 16,
+      "13": 14,
+      "14": 15,
+      "15": 16
+    }
   },
   "snapshotFirstAt": "2026-11-19T19:00:40.254493Z",
   "propSnapshotCoverage": {
@@ -189,24 +206,39 @@
     "prop-pricing": {
       "2026": {
         "alerts": 3,
-        "withClose": 3,
+        "withScoredCloseComparison": 3,
         "withGradedResult": 0
       }
     },
     "prop-consensus": {
       "2026": {
         "alerts": 11,
-        "withClose": 0,
+        "withScoredCloseComparison": 11,
         "withGradedResult": 0
       }
     },
     "prop-crossline": {
       "2026": {
         "alerts": 13,
-        "withClose": 0,
+        "withScoredCloseComparison": 8,
         "withGradedResult": 0
       }
     }
+  },
+  "propPricingScorecardRows": {
+    "2026": {
+      "rows": 43,
+      "withOneHourChance": 43,
+      "withCloseChance": 36,
+      "withFinalResult": 32,
+      "withAllThree": 32,
+      "allThreeAndOneHourDiffersFromClose": 32
+    }
+  },
+  "propGate": {
+    "2025": "unavailable",
+    "2026": "unavailable",
+    "reason": "no 2025 prop prices; the 2026 rows are counted, not scored against a two-season gate"
   },
   "variants": {
     "allEspnOpens": {
@@ -230,7 +262,7 @@
               "n": 268,
               "brier": 0.25181162722133893,
               "logLoss": 0.6967779527586105,
-              "meanBeta": -0.014746599498951556
+              "meanBetaGameWeighted": -0.014746599498951556
             },
             "main": {
               "n": 268,
@@ -252,7 +284,7 @@
               "n": 187,
               "brier": 0.24974320269975794,
               "logLoss": 0.692649509843408,
-              "meanBeta": 0.04038645880644988
+              "meanBetaGameWeighted": 0.04038645880644988
             },
             "main": {
               "n": 187,
@@ -272,9 +304,19 @@
         },
         "beatsMainEachSeason": false,
         "matchesGateMathScoreColumn": true,
+        "matchesGateMathScoreColumnFields": [
+          "n",
+          "folds",
+          "brier",
+          "brierBaseline",
+          "logLoss",
+          "logLossBaseline"
+        ],
         "folds": 32,
         "foldsTrainedOnSameOrLaterWeek": 0,
-        "mainForecastsFitOnSameOrLaterWeek": 0
+        "mainForecastsFitOnSameOrLaterWeek": 0,
+        "timing": "unverified",
+        "role": "exploratory"
       },
       "totals": {
         "label": "allEspnOpens",
@@ -296,7 +338,7 @@
               "n": 270,
               "brier": 0.25095748223711545,
               "logLoss": 0.69506666240272,
-              "meanBeta": -0.1266389925795887
+              "meanBetaGameWeighted": -0.1266389925795887
             },
             "main": {
               "n": 270,
@@ -318,7 +360,7 @@
               "n": 194,
               "brier": 0.2540256840718481,
               "logLoss": 0.7012739609935446,
-              "meanBeta": -0.04543593875114901
+              "meanBetaGameWeighted": -0.04543593875114901
             },
             "main": {
               "n": 194,
@@ -338,9 +380,19 @@
         },
         "beatsMainEachSeason": false,
         "matchesGateMathScoreColumn": true,
+        "matchesGateMathScoreColumnFields": [
+          "n",
+          "folds",
+          "brier",
+          "brierBaseline",
+          "logLoss",
+          "logLossBaseline"
+        ],
         "folds": 32,
         "foldsTrainedOnSameOrLaterWeek": 0,
-        "mainForecastsFitOnSameOrLaterWeek": 0
+        "mainForecastsFitOnSameOrLaterWeek": 0,
+        "timing": "unverified",
+        "role": "exploratory"
       },
       "h2h": {
         "label": "allEspnOpens",
@@ -362,7 +414,7 @@
               "n": 257,
               "brier": 0.2124389566595624,
               "logLoss": 0.6100110260476069,
-              "meanBeta": 0.056708759148575906
+              "meanBetaGameWeighted": 0.056708759148575906
             },
             "main": {
               "n": 257,
@@ -384,7 +436,7 @@
               "n": 193,
               "brier": 0.21260170597887423,
               "logLoss": 0.6141877188334133,
-              "meanBeta": 0.03615080312266924
+              "meanBetaGameWeighted": 0.03615080312266924
             },
             "main": {
               "n": 193,
@@ -404,9 +456,19 @@
         },
         "beatsMainEachSeason": false,
         "matchesGateMathScoreColumn": true,
+        "matchesGateMathScoreColumnFields": [
+          "n",
+          "folds",
+          "brier",
+          "brierBaseline",
+          "logLoss",
+          "logLossBaseline"
+        ],
         "folds": 32,
         "foldsTrainedOnSameOrLaterWeek": 0,
-        "mainForecastsFitOnSameOrLaterWeek": 0
+        "mainForecastsFitOnSameOrLaterWeek": 0,
+        "timing": "unverified",
+        "role": "exploratory"
       }
     },
     "espnBetOpensOnly": {
@@ -430,7 +492,7 @@
               "n": 176,
               "brier": 0.2521561836451812,
               "logLoss": 0.6974685198871003,
-              "meanBeta": -0.01726423745161862
+              "meanBetaGameWeighted": -0.01726423745161862
             },
             "main": {
               "n": 176,
@@ -454,9 +516,19 @@
         },
         "beatsMainEachSeason": false,
         "matchesGateMathScoreColumn": true,
+        "matchesGateMathScoreColumnFields": [
+          "n",
+          "folds",
+          "brier",
+          "brierBaseline",
+          "logLoss",
+          "logLossBaseline"
+        ],
         "folds": 12,
         "foldsTrainedOnSameOrLaterWeek": 0,
-        "mainForecastsFitOnSameOrLaterWeek": 0
+        "mainForecastsFitOnSameOrLaterWeek": 0,
+        "timing": "unverified",
+        "role": "exploratory"
       },
       "totals": {
         "label": "espnBetOpensOnly",
@@ -478,7 +550,7 @@
               "n": 177,
               "brier": 0.2498234011347314,
               "logLoss": 0.6927830319387542,
-              "meanBeta": -0.13982601190561425
+              "meanBetaGameWeighted": -0.13982601190561425
             },
             "main": {
               "n": 177,
@@ -502,9 +574,19 @@
         },
         "beatsMainEachSeason": false,
         "matchesGateMathScoreColumn": true,
+        "matchesGateMathScoreColumnFields": [
+          "n",
+          "folds",
+          "brier",
+          "brierBaseline",
+          "logLoss",
+          "logLossBaseline"
+        ],
         "folds": 12,
         "foldsTrainedOnSameOrLaterWeek": 0,
-        "mainForecastsFitOnSameOrLaterWeek": 0
+        "mainForecastsFitOnSameOrLaterWeek": 0,
+        "timing": "unverified",
+        "role": "exploratory"
       },
       "h2h": {
         "label": "espnBetOpensOnly",
@@ -526,7 +608,7 @@
               "n": 176,
               "brier": 0.20819602690054204,
               "logLoss": 0.6036077579285446,
-              "meanBeta": 0.07211974153536317
+              "meanBetaGameWeighted": 0.07211974153536317
             },
             "main": {
               "n": 176,
@@ -550,9 +632,19 @@
         },
         "beatsMainEachSeason": false,
         "matchesGateMathScoreColumn": true,
+        "matchesGateMathScoreColumnFields": [
+          "n",
+          "folds",
+          "brier",
+          "brierBaseline",
+          "logLoss",
+          "logLossBaseline"
+        ],
         "folds": 12,
         "foldsTrainedOnSameOrLaterWeek": 0,
-        "mainForecastsFitOnSameOrLaterWeek": 0
+        "mainForecastsFitOnSameOrLaterWeek": 0,
+        "timing": "unverified",
+        "role": "exploratory"
       }
     }
   },
@@ -577,7 +669,7 @@
             "n": 268,
             "brier": 0.25020434347578807,
             "logLoss": 0.693561567541144,
-            "meanBeta": -0.07502205529307414
+            "meanBetaGameWeighted": -0.07502205529307414
           },
           "main": {
             "n": 268,
@@ -599,7 +691,7 @@
             "n": 187,
             "brier": 0.2529113675201607,
             "logLoss": 0.6990253480802954,
-            "meanBeta": -0.06506034482039451
+            "meanBetaGameWeighted": -0.06506034482039451
           },
           "main": {
             "n": 187,
@@ -619,6 +711,14 @@
       },
       "beatsMainEachSeason": false,
       "matchesGateMathScoreColumn": true,
+      "matchesGateMathScoreColumnFields": [
+        "n",
+        "folds",
+        "brier",
+        "brierBaseline",
+        "logLoss",
+        "logLossBaseline"
+      ],
       "folds": 32,
       "foldsTrainedOnSameOrLaterWeek": 0,
       "mainForecastsFitOnSameOrLaterWeek": 0
@@ -643,7 +743,7 @@
             "n": 270,
             "brier": 0.2522984022161556,
             "logLoss": 0.6977572936257449,
-            "meanBeta": -0.047739126412736824
+            "meanBetaGameWeighted": -0.047739126412736824
           },
           "main": {
             "n": 270,
@@ -665,7 +765,7 @@
             "n": 194,
             "brier": 0.252019044337493,
             "logLoss": 0.6971992863818243,
-            "meanBeta": 0.01030719454637919
+            "meanBetaGameWeighted": 0.01030719454637919
           },
           "main": {
             "n": 194,
@@ -685,6 +785,14 @@
       },
       "beatsMainEachSeason": false,
       "matchesGateMathScoreColumn": true,
+      "matchesGateMathScoreColumnFields": [
+        "n",
+        "folds",
+        "brier",
+        "brierBaseline",
+        "logLoss",
+        "logLossBaseline"
+      ],
       "folds": 32,
       "foldsTrainedOnSameOrLaterWeek": 0,
       "mainForecastsFitOnSameOrLaterWeek": 0
@@ -709,7 +817,7 @@
             "n": 257,
             "brier": 0.21366767868566275,
             "logLoss": 0.6123972319113805,
-            "meanBeta": 0.11132276071943424
+            "meanBetaGameWeighted": 0.11132276071943424
           },
           "main": {
             "n": 257,
@@ -731,7 +839,7 @@
             "n": 193,
             "brier": 0.20934759130680233,
             "logLoss": 0.6062525054389641,
-            "meanBeta": -0.0691762834911453
+            "meanBetaGameWeighted": -0.0691762834911453
           },
           "main": {
             "n": 193,
@@ -751,6 +859,14 @@
       },
       "beatsMainEachSeason": false,
       "matchesGateMathScoreColumn": true,
+      "matchesGateMathScoreColumnFields": [
+        "n",
+        "folds",
+        "brier",
+        "brierBaseline",
+        "logLoss",
+        "logLossBaseline"
+      ],
       "folds": 32,
       "foldsTrainedOnSameOrLaterWeek": 0,
       "mainForecastsFitOnSameOrLaterWeek": 0

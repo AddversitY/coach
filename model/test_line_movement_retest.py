@@ -112,6 +112,26 @@ class WalkForwardTest(unittest.TestCase):
             self.assertAlmostEqual(block['logLoss'], candidate[season]['logLoss'], places=12)
             self.assertAlmostEqual(block['brierBaseline'], main[season]['brier'], places=12)
             self.assertAlmostEqual(block['logLossBaseline'], main[season]['logLoss'], places=12)
+            self.assertIn('meanBetaGameWeighted', candidate[season])
+        self.assertTrue(lm.matches_score_column(official, candidate, main, _folds))
+
+    def test_gate_math_check_catches_each_field(self):
+        rows = _rows(signal=0.2)
+        scored, folds = lm.walk_forward_rows(rows, 'move', 'base', 'y')
+        candidate, main = lm.season_blocks(scored)
+        official = score_column(rows, 'move', 'base', 'y')
+        self.assertTrue(lm.matches_score_column(official, candidate, main, folds))
+        for target, field, bump in (
+            (candidate, 'n', 1), (main, 'n', 1), (candidate, 'brier', 1e-9),
+            (main, 'brier', 1e-9), (candidate, 'logLoss', 1e-9), (main, 'logLoss', 1e-9),
+        ):
+            target['2026'][field] += bump
+            self.assertFalse(lm.matches_score_column(official, candidate, main, folds), field)
+            target['2026'][field] -= bump
+        self.assertFalse(lm.matches_score_column(official, candidate, main, folds[:-1]))
+        moved = [dict(fold) for fold in folds]
+        moved[0]['nTrain'] += 1
+        self.assertFalse(lm.matches_score_column(official, candidate, main, moved))
 
     def test_folds_never_see_the_test_week(self):
         _scored, folds = lm.walk_forward_rows(_rows(), 'move', 'base', 'y')
@@ -185,26 +205,63 @@ class CheckpointTest(unittest.TestCase):
         self.assertEqual(lm.window_minutes(10), 10.0)
         self.assertEqual(lm.window_minutes(1440), 720.0)
 
+    @staticmethod
+    def _quote(at, market='spreads', book='fanduel', kickoff='2026-11-29T18:00:00Z', lines=(-3.5, 3.5),
+               outcomes=('Los Angeles Rams', 'Arizona Cardinals')):
+        return [
+            {'market': market, 'book': book, 'at': at, 'kickoff': kickoff, 'away': 'ARI', 'home': 'LA',
+             'outcome': outcome, 'line': line, 'decimal': 1.91}
+            for outcome, line in zip(outcomes, lines)
+        ]
+
     def test_snapshot_times_drop_rows_at_or_after_kickoff(self):
         kickoffs = {(2026, 'ARI', 'LAR'): (12, self.kickoff, True)}
-        rows = [
-            {'market': 'spreads', 'at': '2026-11-29T15:00:00Z', 'kickoff': '2026-11-29T18:00:00Z', 'away': 'ARI', 'home': 'LA'},
-            {'market': 'spreads', 'at': '2026-11-29T18:01:00Z', 'kickoff': '2026-11-29T18:05:00Z', 'away': 'ARI', 'home': 'LA'},
-            {'market': 'player_pass_yds', 'at': '2026-11-29T15:00:00Z', 'kickoff': '2026-11-29T18:00:00Z', 'away': 'ARI', 'home': 'LA'},
-        ]
+        rows = (
+            self._quote('2026-11-29T15:00:00Z')
+            + self._quote('2026-11-29T18:01:00Z', kickoff='2026-11-29T18:05:00Z')
+            + [{'market': 'player_pass_yds', 'at': '2026-11-29T15:00:00Z', 'kickoff': '2026-11-29T18:00:00Z',
+                'away': 'ARI', 'home': 'LA', 'outcome': 'Over', 'line': 200.5, 'decimal': 1.9}]
+        )
         games = lm.snapshot_times(rows, kickoffs)
         self.assertEqual(list(games), [(2026, 12, 'ARI', 'LAR')])
         self.assertEqual(len(games[(2026, 12, 'ARI', 'LAR')]['times']), 1)
 
+    def test_one_sided_quote_is_not_a_snapshot(self):
+        kickoffs = {(2026, 'ARI', 'LAR'): (12, self.kickoff, True)}
+        one_side = self._quote('2026-11-29T15:00:00Z')[:1]
+        mismatched = self._quote('2026-11-29T16:00:00Z', market='totals', lines=(44.5, 45.5), outcomes=('Over', 'Under'))
+        self.assertEqual(lm.snapshot_times(one_side + mismatched, kickoffs), {})
+        self.assertTrue(lm.two_sided('totals', [('Over', 44.5, 1.9), ('Under', 44.5, 1.9)]))
+        self.assertFalse(lm.two_sided('spreads', [('A', -3.5, 1.9), ('B', -3.5, 1.9)]))
+        self.assertTrue(lm.two_sided('h2h', [('A', None, 1.5), ('B', None, 2.6)]))
+
+    def test_move_needs_same_book_and_market(self):
+        kickoffs = {(2026, 'ARI', 'LAR'): (12, self.kickoff, True)}
+        early = self._quote('2026-11-29T14:00:00Z', book='draftkings')
+        late = self._quote('2026-11-29T15:00:00Z', book='fanduel')
+        games = lm.snapshot_times(early + late, kickoffs)
+        table, violations = lm.checkpoint_coverage(games)
+        self.assertEqual(violations, 0)
+        self.assertEqual(table['T-3h']['2026']['gamesWithCheckpoint'], 1)
+        self.assertEqual(table['T-3h']['2026']['gamesWithSameBookMarketEarlierQuote'], 0)
+        games = lm.snapshot_times(early + late + self._quote('2026-11-29T13:00:00Z', book='fanduel'), kickoffs)
+        table, violations = lm.checkpoint_coverage(games)
+        self.assertEqual(violations, 0)
+        self.assertEqual(table['T-3h']['2026']['gamesWithSameBookMarketEarlierQuote'], 1)
+        self.assertEqual(table['T-3h']['2026']['gamesWithMoveAndResult'], 1)
+
     def test_coverage_counts_and_no_violations(self):
+        pair = ('fanduel', 'spreads')
         games = {
-            (2026, 12, 'ARI', 'LAR'): {'kickoff': self.kickoff, 'final': True, 'times': self._times(2000, 190)},
-            (2026, 12, 'BUF', 'KC'): {'kickoff': self.kickoff, 'final': False, 'times': self._times(185)},
+            (2026, 12, 'ARI', 'LAR'): {'kickoff': self.kickoff, 'final': True, 'times': self._times(2000, 190),
+                                       'quotes': {pair: self._times(2000, 190)}},
+            (2026, 12, 'BUF', 'KC'): {'kickoff': self.kickoff, 'final': False, 'times': self._times(185),
+                                      'quotes': {pair: self._times(185)}},
         }
         table, violations = lm.checkpoint_coverage(games)
         self.assertEqual(violations, 0)
         self.assertEqual(table['T-3h']['2026'], {
-            'gamesWithCheckpoint': 2, 'gamesWithEarlierSnapshot': 1, 'gamesWithMoveAndResult': 1,
+            'gamesWithCheckpoint': 2, 'gamesWithSameBookMarketEarlierQuote': 1, 'gamesWithMoveAndResult': 1,
         })
         self.assertEqual(table['T-3h']['2025']['gamesWithCheckpoint'], 0)
         self.assertEqual(table['T-10m']['2026']['gamesWithCheckpoint'], 0)
@@ -221,6 +278,37 @@ class CheckpointTest(unittest.TestCase):
         out = lm.prop_snapshot_coverage(rows)
         self.assertEqual(out['2026'], {'propSidesPriced': 2, 'propSidesWithTwoOrMoreTimes': 1})
         self.assertEqual(out['2025'], {'propSidesPriced': 0, 'propSidesWithTwoOrMoreTimes': 0})
+
+
+class PropLogTest(unittest.TestCase):
+    def test_counts_clv_and_scorecard_rows(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            kickoff = '2026-11-29T18:00:00Z'
+            (base / 'prop-consensus.json').write_text(json.dumps({'alerts': [
+                {'kickoff': kickoff, 'clv': 0.1, 'bet': {'fairChance': 0.4}},
+                {'kickoff': kickoff, 'clv': None, 'bet': {}},
+            ]}))
+            (base / 'prop-pricing.json').write_text(json.dumps({
+                'alerts': [{'kickoff': kickoff, 'closeChance': 0.5, 'clv': -0.02, 'clvStatus': 'scored'}],
+                'scorecardRows': [
+                    {'season': 2026, 'coach': 0.51, 'prior': 0.50, 'actual': 30, 'resultStatus': 'final'},
+                    {'season': 2026, 'coach': 0.5, 'prior': 0.5, 'actual': 3, 'resultStatus': 'final'},
+                    {'season': 2026, 'coach': 0.5, 'prior': None, 'actual': None, 'resultStatus': 'unavailable'},
+                ],
+            }))
+            logs = lm.prop_log_counts(base)
+            self.assertEqual(logs['prop-consensus']['2026']['withScoredCloseComparison'], 1)
+            self.assertEqual(logs['prop-pricing']['2026']['withScoredCloseComparison'], 1)
+            self.assertEqual(logs['prop-crossline'], 'unavailable')
+            rows = lm.prop_pricing_scorecard_counts(base)['2026']
+            self.assertEqual(rows, {
+                'rows': 3, 'withOneHourChance': 3, 'withCloseChance': 2, 'withFinalResult': 2,
+                'withAllThree': 2, 'allThreeAndOneHourDiffersFromClose': 1,
+            })
 
 
 class DefaultOffTest(unittest.TestCase):
