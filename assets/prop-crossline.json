@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 8,
-      "mean": 0.0287,
-      "low": -0.0916,
-      "high": 0.1744
+      "n": 11,
+      "mean": 0.0294,
+      "low": -0.0608,
+      "high": 0.1343
     },
     "passes": false,
-    "reason": "only 8 scored bets; 200 are needed",
+    "reason": "only 11 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 8,
-          "mean": 0.0287,
-          "low": -0.0913,
-          "high": 0.1773
+          "n": 11,
+          "mean": 0.0294,
+          "low": -0.0606,
+          "high": 0.1368
         },
         "passes": false,
-        "reason": "only 8 scored bets; 200 are needed"
+        "reason": "only 11 scored bets; 200 are needed"
       }
     }
   },
@@ -527,7 +527,9 @@
         "books": 3,
         "edge": 0.1651,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.1126,
+      "clvReference": "book consensus"
     },
     {
       "away": "CHI",
@@ -583,7 +585,9 @@
         "books": 3,
         "edge": 0.1032,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.043,
+      "clvReference": "book consensus"
     },
     {
       "away": "CHI",
@@ -612,69 +616,54 @@
         "edge": 0.0673,
         "source": "cross-line"
       }
+    },
+    {
+      "away": "BUF",
+      "home": "GB",
+      "kickoff": "2026-12-14T01:20:00Z",
+      "player": "Josh Allen",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 28.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-14T07:00:32.528426Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 28.5,
+        "book": "bovada",
+        "decimal": 2.4,
+        "priceAt": "2026-12-14T01:06:43.084Z",
+        "player": "Josh Allen",
+        "fairChance": 0.4307,
+        "books": 3,
+        "edge": 0.0338,
+        "source": "cross-line"
+      },
+      "clv": -0.0617,
+      "clvReference": "book consensus"
     }
   ],
   "current": [
     {
       "book": "bovada",
-      "player": "Kyle Monangai",
+      "player": "Josh Allen",
       "market": "player_rush_yds",
       "outcome": "Under",
-      "line": 72.5,
+      "line": 28.5,
       "decimal": 2.4,
-      "fairChance": 0.4855,
+      "fairChance": 0.4307,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-13T16:16:47.857Z",
-      "away": "CHI",
-      "home": "MIA",
-      "kickoff": "2026-12-13T18:00:00Z"
-    },
-    {
-      "book": "fanduel",
-      "player": "Kyle Monangai",
-      "market": "player_rush_yds",
-      "outcome": "Over",
-      "line": 62.5,
-      "decimal": 1.884956,
-      "fairChance": 0.6164,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-12T21:36:50.108Z",
-      "away": "CHI",
-      "home": "MIA",
-      "kickoff": "2026-12-13T18:01:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Kyle Monangai",
-      "market": "player_rush_yds",
-      "outcome": "Under",
-      "line": 82.5,
-      "decimal": 1.87,
-      "fairChance": 0.59,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-13T16:16:47.857Z",
-      "away": "CHI",
-      "home": "MIA",
-      "kickoff": "2026-12-13T18:00:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Kyle Monangai",
-      "market": "player_rush_yds",
-      "outcome": "Under",
-      "line": 92.5,
-      "decimal": 1.555556,
-      "fairChance": 0.6861,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-13T16:16:47.857Z",
-      "away": "CHI",
-      "home": "MIA",
-      "kickoff": "2026-12-13T18:00:00Z"
+      "at": "2026-12-14T01:06:43.084Z",
+      "away": "BUF",
+      "home": "GB",
+      "kickoff": "2026-12-14T01:20:00Z"
     }
   ],
-  "checkedAt": "2026-12-13T16:35:50.718644Z"
+  "checkedAt": "2026-12-14T07:00:32.528426Z"
 }

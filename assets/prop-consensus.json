@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 11,
-      "mean": 0.0345,
-      "low": -0.0063,
-      "high": 0.075
+      "n": 12,
+      "mean": 0.0261,
+      "low": -0.0128,
+      "high": 0.0682
     },
     "passes": false,
-    "reason": "only 11 scored bets; 200 are needed",
+    "reason": "only 12 scored bets; 200 are needed",
     "byAngle": {
       "prop-consensus": {
         "clv": {
-          "n": 11,
-          "mean": 0.0345,
-          "low": -0.0076,
-          "high": 0.075
+          "n": 12,
+          "mean": 0.0261,
+          "low": -0.0141,
+          "high": 0.0669
         },
         "passes": false,
-        "reason": "only 11 scored bets; 200 are needed"
+        "reason": "only 12 scored bets; 200 are needed"
       }
     }
   },
@@ -344,8 +344,51 @@
       },
       "clv": -0.0451,
       "clvReference": "pinnacle"
+    },
+    {
+      "away": "LAC",
+      "home": "LV",
+      "kickoff": "2026-12-13T21:05:00Z",
+      "player": "Justin Herbert",
+      "market": "player_pass_tds",
+      "side": "over",
+      "line": 1.5,
+      "book": "betrivers",
+      "angle": "prop-consensus",
+      "signal": "prop-consensus",
+      "checkedAt": "2026-12-14T07:00:32.206624Z",
+      "bet": {
+        "market": "player_pass_tds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "betrivers",
+        "decimal": 2.4,
+        "priceAt": "2026-12-13T20:52:51.793Z",
+        "player": "Justin Herbert",
+        "fairChance": 0.474,
+        "consensusBooks": 3,
+        "edge": 0.1377
+      },
+      "clv": -0.0656,
+      "clvReference": "book consensus"
     }
   ],
-  "current": [],
-  "checkedAt": "2026-12-13T16:35:50.423346Z"
+  "current": [
+    {
+      "book": "betrivers",
+      "player": "Justin Herbert",
+      "market": "player_pass_tds",
+      "outcome": "Over",
+      "line": 1.5,
+      "decimal": 2.4,
+      "fairChance": 0.474,
+      "books": 3,
+      "at": "2026-12-13T20:52:51.793Z",
+      "away": "LAC",
+      "home": "LV",
+      "kickoff": "2026-12-13T21:05:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-14T07:00:32.206624Z"
 }
