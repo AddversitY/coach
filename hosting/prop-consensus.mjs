@@ -29,7 +29,7 @@ const BOOK_NAMES = {
 };
 
 export function isPropQuestion(question) {
-  return /\b(props?|yards|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?|longest|tackles?|attempts?)\b/i.test(String(question || ''));
+  return /\b(props?|yards|yds|rec|receiving|completions?|receptions?|catches|carries|rush(?:ing)?|pass(?:ing|es)?|touchdowns?|anytime|tds?|kicker|kicking|field goals?|longest|tackles?|attempts?)\b/i.test(String(question || ''));
 }
 
 /** Lowercase words only, so "St. Brown" and "St Brown" or "D.J." and "DJ" match. */
@@ -242,7 +242,7 @@ export function marketFromQuestion(question) {
   if ((text.includes('touchdown') || /\btds?\b/.test(text)) && /\b(rush|rushing|receiving|reception)\b/.test(text)) {
     return /\brush/.test(text) ? 'player_rush_tds' : 'player_reception_tds';
   }
-  if (/\b(reception|receiving) (yards|yds)\b/.test(text)) return 'player_reception_yds';
+  if (/\b(rec|reception|receiving) (yards|yds)\b/.test(text)) return 'player_reception_yds';
   if ((text.includes('reception') || /\bcatch(es)?\b/.test(text)) && !text.includes('yard')) return 'player_receptions';
   if (text.includes('receiving')) return 'player_reception_yds';
   if ((text.includes('rush') && text.includes('attempt')) || /\bcarr(y|ies)\b/.test(text)) return 'player_rush_attempts';

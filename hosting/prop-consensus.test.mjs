@@ -60,3 +60,13 @@ test('a grade question is not a price comparison', () => {
   assert.equal(asksPropComparison('Brock Purdy passing yards', ['Brock Purdy']), true);
   assert.equal(asksPropComparison('best prop prices', []), true);
 });
+
+test('shorthand receiving yards and completions are prop questions on their own market', () => {
+  for (const question of ['Brock Purdy rec yds over 241.5', 'Brock Purdy receiving yds over 241.5', 'Brock Purdy completions over 241.5']) {
+    assert.equal(asksPropComparison(question, ['Brock Purdy']), true, question);
+    // The saved passing-yards price on the same number is another market.
+    assert.match(answerPropConsensus(priced, question, [], record), /^Best price vs other books: unavailable\. No saved price for this prop\./, question);
+  }
+  const receiving = priced.map(item => ({...item, market: 'player_reception_yds'}));
+  assert.equal(answerPropConsensus(receiving, 'Brock Purdy rec yds over 241.5', [], record), flagged);
+});

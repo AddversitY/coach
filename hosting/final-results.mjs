@@ -8,7 +8,7 @@ export function scoreboardFinals(raw,targets,now,url){
  for(const event of targets){
   const id=event.id.match(/^nflverse:(20\d{2})_\d{2}_([A-Z]+)_([A-Z]+)$/);if(!id)continue;
   const candidates=raw.events.filter(r=>Number(r.season?.year)===Number(id[1])&&r.competitions?.length===1&&Math.abs(Date.parse(r.date)-Date.parse(event.startsAt))<=5*60000);
-  const matching=candidates.filter(r=>{const c=r.competitions[0];return c.status?.type?.completed===true&&c.status.type.state==='post'&&c.competitors?.length===2&&c.competitors.some(t=>t.homeAway==='home'&&club(t.team?.abbreviation)===id[3])&&c.competitors.some(t=>t.homeAway==='away'&&club(t.team?.abbreviation)===id[2]);});
+  const matching=candidates.filter(r=>{const c=r.competitions[0];return c.status?.type?.completed===true&&c.status.type.state==='post'&&c.competitors?.length===2&&c.competitors.some(t=>t.homeAway==='home'&&club(t.team?.abbreviation)===club(id[3]))&&c.competitors.some(t=>t.homeAway==='away'&&club(t.team?.abbreviation)===club(id[2]));});
   if(matching.length!==1)continue;
   const c=matching[0].competitions[0],score=side=>Number(c.competitors.find(t=>t.homeAway===side).score),homeScore=score('home'),awayScore=score('away');
   if(![homeScore,awayScore].every(n=>Number.isInteger(n)&&n>=0&&n<=100)||c.competitors.some(t=>t.score==null||t.score==='')||now<Date.parse(event.startsAt))continue;
