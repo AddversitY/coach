@@ -11,6 +11,14 @@ test('only exact dated, completed game identities can supply final scores',()=>{
   const r=raw();mutate(r);assert.equal(scoreboardFinals(r,[event],now,'https://example.test').length,0);
  }
 });
+test('a Rams game saved under the nflverse code LA matches the scoreboard code LAR',()=>{
+ const rams={...event,id:'nflverse:2026_13_KC_LA'},r=raw();
+ r.events[0].competitions[0].competitors[0].team.abbreviation='LAR';r.events[0].competitions[0].competitors[1].team.abbreviation='KC';
+ const result=scoreboardFinals(r,[rams],now,'https://example.test');
+ assert.equal(result.length,1);assert.equal(result[0].eventId,rams.id);assert.equal(result[0].homeScore,27);
+ r.events[0].competitions[0].competitors[0].team.abbreviation='LAC';
+ assert.equal(scoreboardFinals(r,[rams],now,'https://example.test').length,0);
+});
 test('final collection caches each capture scope, preserves old finals on failure and never fetches future games',async()=>{
  let calls=0;const fetch=async()=>{calls++;return raw();};
  const first=await collectFinals([event],null,now,fetch);assert.equal(calls,1);assert.equal(first.results.length,1);
