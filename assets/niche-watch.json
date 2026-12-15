@@ -25619,7 +25619,9 @@
     "priceAt": "2026-12-14T07:00:01.380307Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Bhayshul Tuten"
-   }
+   },
+   "clv": -0.065,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25641,7 +25643,9 @@
     "priceAt": "2026-12-14T01:00:46.164Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Brian Thomas Jr."
-   }
+   },
+   "clv": -0.055,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25663,7 +25667,9 @@
     "priceAt": "2026-12-14T01:04:42.001Z",
     "kickoff": "2026-12-15T01:16:00Z",
     "player": "Brian Thomas Jr."
-   }
+   },
+   "clv": -0.1169,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25685,7 +25691,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "DK Metcalf"
-   }
+   },
+   "clv": -0.0833,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25707,7 +25715,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Germie Bernard"
-   }
+   },
+   "clv": -0.0551,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25729,7 +25739,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Germie Bernard"
-   }
+   },
+   "clv": -0.0353,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25751,7 +25763,9 @@
     "priceAt": "2026-12-14T01:00:46.164Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Josh Cameron"
-   }
+   },
+   "clv": -0.0733,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25773,7 +25787,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Josh Cameron"
-   }
+   },
+   "clv": -0.0739,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25795,7 +25811,9 @@
     "priceAt": "2026-12-14T07:00:01.380307Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Mason Rudolph"
-   }
+   },
+   "clv": -0.0983,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25817,7 +25835,9 @@
     "priceAt": "2026-12-14T01:00:46.164Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Michael Pittman"
-   }
+   },
+   "clv": -0.0525,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25839,7 +25859,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Nate Boerkircher"
-   }
+   },
+   "clv": -0.0656,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25861,7 +25883,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Nate Boerkircher"
-   }
+   },
+   "clv": -0.0322,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25883,7 +25907,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Rico Dowdle"
-   }
+   },
+   "clv": -0.0219,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25905,7 +25931,9 @@
     "priceAt": "2026-12-14T07:00:01.380307Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Rico Dowdle"
-   }
+   },
+   "clv": -0.0875,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25927,7 +25955,9 @@
     "priceAt": "2026-12-14T01:04:42.001Z",
     "kickoff": "2026-12-15T01:16:00Z",
     "player": "Travis Hunter"
-   }
+   },
+   "clv": -0.0614,
+   "clvReference": "book consensus"
   },
   {
    "away": "PIT",
@@ -25949,7 +25979,9 @@
     "priceAt": "2026-12-14T00:56:39.920Z",
     "kickoff": "2026-12-15T01:15:00Z",
     "player": "Travis Hunter"
-   }
+   },
+   "clv": -0.1213,
+   "clvReference": "book consensus"
   },
   {
    "away": "SF",
@@ -26270,367 +26302,35 @@
     "kickoff": "2026-12-21T01:20:00Z",
     "player": ""
    }
+  },
+  {
+   "away": "BAL",
+   "home": "PIT",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
+   "angle": "late season: team out of the race (approx.), its side",
+   "side": "home",
+   "player": "",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Pittsburgh Steelers",
+    "line": -3.0,
+    "book": "draftkings",
+    "decimal": 1.98,
+    "priceAt": "2026-12-14T07:00:01.380307Z",
+    "kickoff": "2026-12-20T18:00:00Z",
+    "player": ""
+   }
   }
  ],
- "checkedAt": "2026-12-14T07:53:33.889871Z",
+ "checkedAt": "2026-12-15T05:06:54.461148Z",
  "current": [
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Bhayshul Tuten",
-   "market": "player_rush_yds",
-   "splitRatio": 0.828,
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 50.5,
-    "book": "hardrockbet",
-    "decimal": 1.87,
-    "priceAt": "2026-12-14T07:00:01.380307Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Bhayshul Tuten"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "over",
-   "player": "Brian Thomas Jr.",
-   "market": "player_reception_yds",
-   "splitRatio": 1.244,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 14.5,
-    "book": "betrivers",
-    "decimal": 1.88,
-    "priceAt": "2026-12-14T01:00:46.164Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Brian Thomas Jr."
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "over",
-   "player": "Brian Thomas Jr.",
-   "market": "player_receptions",
-   "splitRatio": 1.174,
-   "bet": {
-    "market": "player_receptions",
-    "side": "over",
-    "outcome": "Over",
-    "line": 1.5,
-    "book": "fanduel",
-    "decimal": 1.980392,
-    "priceAt": "2026-12-14T01:04:42.001Z",
-    "kickoff": "2026-12-15T01:16:00Z",
-    "player": "Brian Thomas Jr."
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "over",
-   "player": "DK Metcalf",
-   "market": "player_reception_yds",
-   "splitRatio": 1.134,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 40.5,
-    "book": "bovada",
-    "decimal": 1.833333,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "DK Metcalf"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Germie Bernard",
-   "market": "player_reception_yds",
-   "splitRatio": 0.838,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 19.5,
-    "book": "bovada",
-    "decimal": 1.909091,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Germie Bernard"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Germie Bernard",
-   "market": "player_receptions",
-   "splitRatio": 0.853,
-   "bet": {
-    "market": "player_receptions",
-    "side": "under",
-    "outcome": "Under",
-    "line": 2.5,
-    "book": "bovada",
-    "decimal": 1.741,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Germie Bernard"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Josh Cameron",
-   "market": "player_reception_yds",
-   "splitRatio": 0.806,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 37.5,
-    "book": "betrivers",
-    "decimal": 1.89,
-    "priceAt": "2026-12-14T01:00:46.164Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Josh Cameron"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Josh Cameron",
-   "market": "player_receptions",
-   "splitRatio": 0.848,
-   "bet": {
-    "market": "player_receptions",
-    "side": "under",
-    "outcome": "Under",
-    "line": 3.5,
-    "book": "bovada",
-    "decimal": 1.606061,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Josh Cameron"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Mason Rudolph",
-   "market": "player_rush_yds",
-   "splitRatio": 0.848,
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 5.5,
-    "book": "espnbet",
-    "decimal": 1.77,
-    "priceAt": "2026-12-14T07:00:01.380307Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Mason Rudolph"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "over",
-   "player": "Michael Pittman",
-   "market": "player_reception_yds",
-   "splitRatio": 1.124,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 12.5,
-    "book": "betrivers",
-    "decimal": 1.88,
-    "priceAt": "2026-12-14T01:00:46.164Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Michael Pittman"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Nate Boerkircher",
-   "market": "player_reception_yds",
-   "splitRatio": 0.817,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 10.5,
-    "book": "bovada",
-    "decimal": 1.833333,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Nate Boerkircher"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "under",
-   "player": "Nate Boerkircher",
-   "market": "player_receptions",
-   "splitRatio": 0.846,
-   "bet": {
-    "market": "player_receptions",
-    "side": "under",
-    "outcome": "Under",
-    "line": 1.5,
-    "book": "bovada",
-    "decimal": 1.454545,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Nate Boerkircher"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split outdoors",
-   "side": "under",
-   "player": "Rico Dowdle",
-   "market": "player_reception_yds",
-   "splitRatio": 0.877,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 7.5,
-    "book": "bovada",
-    "decimal": 1.909091,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Rico Dowdle"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "over",
-   "player": "Rico Dowdle",
-   "market": "player_rush_yds",
-   "splitRatio": 1.146,
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 28.5,
-    "book": "betrivers",
-    "decimal": 1.85,
-    "priceAt": "2026-12-14T07:00:01.380307Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Rico Dowdle"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "over",
-   "player": "Travis Hunter",
-   "market": "player_reception_yds",
-   "splitRatio": 1.254,
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 14.5,
-    "book": "fanduel",
-    "decimal": 1.877193,
-    "priceAt": "2026-12-14T01:04:42.001Z",
-    "kickoff": "2026-12-15T01:16:00Z",
-    "player": "Travis Hunter"
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: own split on grass",
-   "side": "over",
-   "player": "Travis Hunter",
-   "market": "player_receptions",
-   "splitRatio": 1.223,
-   "bet": {
-    "market": "player_receptions",
-    "side": "over",
-    "outcome": "Over",
-    "line": 1.5,
-    "book": "bovada",
-    "decimal": 1.625,
-    "priceAt": "2026-12-14T00:56:39.920Z",
-    "kickoff": "2026-12-15T01:15:00Z",
-    "player": "Travis Hunter"
-   }
-  },
   {
    "away": "SF",
    "home": "LAC",
    "kickoff": "2026-12-18T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: dome or closed roof, over",
    "side": "over",
    "player": "",
@@ -26650,7 +26350,7 @@
    "away": "SF",
    "home": "LAC",
    "kickoff": "2026-12-18T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -26670,7 +26370,7 @@
    "away": "SF",
    "home": "LAC",
    "kickoff": "2026-12-18T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "short week: Thursday, under",
    "side": "under",
    "player": "",
@@ -26690,7 +26390,7 @@
    "away": "SF",
    "home": "LAC",
    "kickoff": "2026-12-18T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "short week: Thursday, home side",
    "side": "away",
    "player": "",
@@ -26710,7 +26410,7 @@
    "away": "SF",
    "home": "LAC",
    "kickoff": "2026-12-18T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "revenge: head coach against his former team, his side",
    "side": "away",
    "player": "",
@@ -26730,7 +26430,7 @@
    "away": "SF",
    "home": "LAC",
    "kickoff": "2026-12-18T01:15:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "late season: team out of the race (approx.), its side",
    "side": "away",
    "player": "",
@@ -26750,7 +26450,7 @@
    "away": "SEA",
    "home": "PHI",
    "kickoff": "2026-12-19T22:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "late season: team out of the race (approx.), its side",
    "side": "away",
    "player": "",
@@ -26770,7 +26470,7 @@
    "away": "CHI",
    "home": "BUF",
    "kickoff": "2026-12-20T01:20:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -26790,7 +26490,7 @@
    "away": "CHI",
    "home": "BUF",
    "kickoff": "2026-12-20T01:20:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: freezing (32F or colder), under",
    "side": "under",
    "player": "",
@@ -26810,16 +26510,16 @@
    "away": "CHI",
    "home": "BUF",
    "kickoff": "2026-12-20T01:20:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "kicker: wind or cold, kicking points under",
    "side": "under",
    "player": "BUF kicker",
    "market": "player_kicking_points",
    "weather": {
-    "windMph": 3.7,
-    "gustMph": 4.9,
+    "windMph": 5.4,
+    "gustMph": 19.7,
     "rainMm": 0.0,
-    "tempF": 28.4
+    "tempF": 29.1
    },
    "noPrice": "no free price for this market yet"
   },
@@ -26827,16 +26527,16 @@
    "away": "CHI",
    "home": "BUF",
    "kickoff": "2026-12-20T01:20:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "kicker: wind or cold, kicking points under",
    "side": "under",
    "player": "CHI kicker",
    "market": "player_kicking_points",
    "weather": {
-    "windMph": 3.7,
-    "gustMph": 4.9,
+    "windMph": 5.4,
+    "gustMph": 19.7,
     "rainMm": 0.0,
-    "tempF": 28.4
+    "tempF": 29.1
    },
    "noPrice": "no free price for this market yet"
   },
@@ -26844,27 +26544,7 @@
    "away": "MIA",
    "home": "GB",
    "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "venue: freezing (32F or colder), under",
-   "side": "under",
-   "player": "",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 43.5,
-    "book": "draftkings",
-    "decimal": 1.92,
-    "priceAt": "2026-12-14T07:00:01.380307Z",
-    "kickoff": "2026-12-20T18:00:00Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "MIA",
-   "home": "GB",
-   "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "late season: team out of the race (approx.), its side",
    "side": "home",
    "player": "",
@@ -26881,44 +26561,10 @@
    }
   },
   {
-   "away": "MIA",
-   "home": "GB",
-   "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "kicker: wind or cold, kicking points under",
-   "side": "under",
-   "player": "GB kicker",
-   "market": "player_kicking_points",
-   "weather": {
-    "windMph": 6.2,
-    "gustMph": 10.5,
-    "rainMm": 0.0,
-    "tempF": 30.2
-   },
-   "noPrice": "no free price for this market yet"
-  },
-  {
-   "away": "MIA",
-   "home": "GB",
-   "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
-   "angle": "kicker: wind or cold, kicking points under",
-   "side": "under",
-   "player": "MIA kicker",
-   "market": "player_kicking_points",
-   "weather": {
-    "windMph": 6.2,
-    "gustMph": 10.5,
-    "rainMm": 0.0,
-    "tempF": 30.2
-   },
-   "noPrice": "no free price for this market yet"
-  },
-  {
    "away": "JAX",
    "home": "HOU",
    "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -26938,7 +26584,7 @@
    "away": "JAX",
    "home": "HOU",
    "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "late season: team out of the race (approx.), its side",
    "side": "away",
    "player": "",
@@ -26958,7 +26604,7 @@
    "away": "CLE",
    "home": "NYG",
    "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -26975,10 +26621,64 @@
    }
   },
   {
+   "away": "BAL",
+   "home": "PIT",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
+   "angle": "late season: team out of the race (approx.), its side",
+   "side": "home",
+   "player": "",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Pittsburgh Steelers",
+    "line": -3.0,
+    "book": "draftkings",
+    "decimal": 1.98,
+    "priceAt": "2026-12-14T07:00:01.380307Z",
+    "kickoff": "2026-12-20T18:00:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NO",
+   "home": "TB",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
+   "angle": "kicker: wind or cold, kicking points under",
+   "side": "under",
+   "player": "TB kicker",
+   "market": "player_kicking_points",
+   "weather": {
+    "windMph": 16.4,
+    "gustMph": 25.5,
+    "rainMm": 0.0,
+    "tempF": 56.9
+   },
+   "noPrice": "no free price for this market yet"
+  },
+  {
+   "away": "NO",
+   "home": "TB",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
+   "angle": "kicker: wind or cold, kicking points under",
+   "side": "under",
+   "player": "NO kicker",
+   "market": "player_kicking_points",
+   "weather": {
+    "windMph": 16.4,
+    "gustMph": 25.5,
+    "rainMm": 0.0,
+    "tempF": 56.9
+   },
+   "noPrice": "no free price for this market yet"
+  },
+  {
    "away": "ATL",
    "home": "WAS",
    "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "revenge: head coach against his former team, his side",
    "side": "away",
    "player": "",
@@ -26998,7 +26698,7 @@
    "away": "ATL",
    "home": "WAS",
    "kickoff": "2026-12-20T18:00:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "late season: team out of the race (approx.), its side",
    "side": "home",
    "player": "",
@@ -27018,7 +26718,7 @@
    "away": "DAL",
    "home": "LA",
    "kickoff": "2026-12-20T21:25:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: dome or closed roof, over",
    "side": "over",
    "player": "",
@@ -27038,7 +26738,7 @@
    "away": "DAL",
    "home": "LA",
    "kickoff": "2026-12-20T21:25:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -27058,7 +26758,7 @@
    "away": "DAL",
    "home": "LA",
    "kickoff": "2026-12-20T21:25:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "late season: team out of the race (approx.), its side",
    "side": "home",
    "player": "",
@@ -27078,7 +26778,7 @@
    "away": "DEN",
    "home": "LV",
    "kickoff": "2026-12-20T21:25:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: dome or closed roof, over",
    "side": "over",
    "player": "",
@@ -27098,7 +26798,7 @@
    "away": "DEN",
    "home": "LV",
    "kickoff": "2026-12-20T21:25:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "late season: team out of the race (approx.), its side",
    "side": "away",
    "player": "",
@@ -27118,7 +26818,7 @@
    "away": "DET",
    "home": "MIN",
    "kickoff": "2026-12-21T01:20:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: dome or closed roof, over",
    "side": "over",
    "player": "",
@@ -27138,7 +26838,7 @@
    "away": "DET",
    "home": "MIN",
    "kickoff": "2026-12-21T01:20:00Z",
-   "checkedAt": "2026-12-14T07:53:33.889871Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
    "angle": "venue: artificial turf, over",
    "side": "under",
    "player": "",
@@ -27153,14 +26853,48 @@
     "kickoff": "2026-12-21T01:20:00Z",
     "player": ""
    }
+  },
+  {
+   "away": "NE",
+   "home": "KC",
+   "kickoff": "2026-12-22T01:15:00Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
+   "angle": "kicker: wind or cold, kicking points under",
+   "side": "under",
+   "player": "KC kicker",
+   "market": "player_kicking_points",
+   "weather": {
+    "windMph": 19.4,
+    "gustMph": 47.6,
+    "rainMm": 0.0,
+    "tempF": 55.1
+   },
+   "noPrice": "no free price for this market yet"
+  },
+  {
+   "away": "NE",
+   "home": "KC",
+   "kickoff": "2026-12-22T01:15:00Z",
+   "checkedAt": "2026-12-15T05:06:54.461148Z",
+   "angle": "kicker: wind or cold, kicking points under",
+   "side": "under",
+   "player": "NE kicker",
+   "market": "player_kicking_points",
+   "weather": {
+    "windMph": 19.4,
+    "gustMph": 47.6,
+    "rainMm": 0.0,
+    "tempF": 55.1
+   },
+   "noPrice": "no free price for this market yet"
   }
  ],
  "summary": {
   "clv": {
-   "n": 999,
-   "mean": -0.0537,
-   "low": -0.0562,
-   "high": -0.051
+   "n": 1015,
+   "mean": -0.0539,
+   "low": -0.0564,
+   "high": -0.0514
   },
   "passes": false,
   "reason": "closing line value is not clearly above zero",
@@ -27287,10 +27021,10 @@
    },
    "venue: own split on grass": {
     "clv": {
-     "n": 272,
-     "mean": -0.0568,
-     "low": -0.0616,
-     "high": -0.0515
+     "n": 287,
+     "mean": -0.0576,
+     "low": -0.0623,
+     "high": -0.0528
     },
     "passes": false,
     "reason": "closing line value is not clearly above zero"
@@ -27307,13 +27041,13 @@
    },
    "venue: own split outdoors": {
     "clv": {
-     "n": 191,
-     "mean": -0.0453,
-     "low": -0.0517,
+     "n": 192,
+     "mean": -0.0452,
+     "low": -0.0515,
      "high": -0.0398
     },
     "passes": false,
-    "reason": "only 191 scored bets; 200 are needed"
+    "reason": "only 192 scored bets; 200 are needed"
    },
    "venue: visiting player at Denver altitude": {
     "clv": {
