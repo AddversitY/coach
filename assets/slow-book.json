@@ -8244,6 +8244,14 @@
  "follow": [
   {
    "book": "ballybet",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "ballybet",
    "market": "spreads",
    "reference": "consensus",
    "moves": 21,
@@ -8308,6 +8316,14 @@
   },
   {
    "book": "betrivers",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": 0.1,
+   "stillOpen": 0
+  },
+  {
+   "book": "betrivers",
    "market": "spreads",
    "reference": "consensus",
    "moves": 19,
@@ -8348,6 +8364,14 @@
   },
   {
    "book": "draftkings",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 2,
+   "medianHours": null,
+   "stillOpen": 2
+  },
+  {
+   "book": "draftkings",
    "market": "spreads",
    "reference": "consensus",
    "moves": 16,
@@ -8377,6 +8401,14 @@
    "moves": 2,
    "medianHours": 6.3,
    "stillOpen": 1
+  },
+  {
+   "book": "espnbet",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 2,
+   "medianHours": null,
+   "stillOpen": 2
   },
   {
    "book": "espnbet",
@@ -8508,52 +8540,6 @@
   }
  ],
  "current": [
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": -6.0,
-   "new": -6.5,
-   "movedAt": "2026-12-07T22:43:06.141453Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Jacksonville Jaguars",
-    "line": -6.0,
-    "book": "betmgm",
-    "decimal": 1.91,
-    "priceAt": "2026-12-14T07:00:01.380307Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "PIT",
-   "home": "JAX",
-   "kickoff": "2026-12-15T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "draftkings",
-   "reference": "consensus",
-   "old": -6.0,
-   "new": -6.5,
-   "movedAt": "2026-12-07T22:43:06.141453Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Jacksonville Jaguars",
-    "line": -6.0,
-    "book": "draftkings",
-    "decimal": 1.89,
-    "priceAt": "2026-12-14T07:00:01.380307Z",
-    "player": ""
-   }
-  },
   {
    "away": "JAX",
    "home": "HOU",
