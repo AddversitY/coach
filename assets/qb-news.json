@@ -353,16 +353,6 @@
  ],
  "starters": [
   {
-   "team": "MIA",
-   "player": "Ollie Gordon II",
-   "group": "RB",
-   "rating": 71,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-15T12:03Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 1.13
-  },
-  {
    "team": "GB",
    "player": "Karl Brooks",
    "group": "DL",
@@ -383,12 +373,32 @@
    "expectedLineMovePoints": 0.31
   },
   {
+   "team": "MIA",
+   "player": "Ollie Gordon II",
+   "group": "RB",
+   "rating": 71,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T16:39Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.31
+  },
+  {
    "team": "DET",
    "player": "Jahmyr Gibbs",
    "group": "RB",
    "rating": 99,
    "status": "Questionable",
    "reportedAt": "2026-12-15T14:21Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.31
+  },
+  {
+   "team": "TB",
+   "player": "Bucky Irving",
+   "group": "RB",
+   "rating": 94,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T17:51Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -447,8 +457,8 @@
    "player": "Sauce Gardner",
    "group": "CB",
    "rating": 61,
-   "status": "Out",
-   "reportedAt": "2026-12-14T21:59Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-16T16:34Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -461,6 +471,26 @@
    "reportedAt": "2026-12-14T20:19Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "CLE",
+   "player": "Jared Verse",
+   "group": "DL",
+   "rating": 93,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T18:00Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "CLE",
+   "player": "Maliek Collins",
+   "group": "DL",
+   "rating": 98,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T18:01Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
   },
   {
    "team": "WAS",
@@ -568,7 +598,7 @@
    "group": "WR",
    "rating": 82,
    "status": "Questionable",
-   "reportedAt": "2026-12-15T12:03Z",
+   "reportedAt": "2026-12-16T18:04Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -639,6 +669,26 @@
    "rating": 79,
    "status": "Questionable",
    "reportedAt": "2026-12-15T12:03Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "CLE",
+   "player": "Tytus Howard",
+   "group": "OL",
+   "rating": 45,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T18:01Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "CLE",
+   "player": "Elgton Jenkins",
+   "group": "OL",
+   "rating": 81,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T18:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -905,12 +955,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-16T07:28:40.318859Z"
+  "checkedAt": "2026-12-16T18:17:24.733296Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-16T07:28:40.318859Z",
+   "loggedAt": "2026-12-16T18:17:24.733296Z",
    "team": "ATL",
    "starter": "Michael Penix Jr.",
    "status": "Injured Reserve",
