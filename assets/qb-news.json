@@ -403,16 +403,6 @@
    "expectedLineMovePoints": 0.31
   },
   {
-   "team": "CHI",
-   "player": "D'Andre Swift",
-   "group": "RB",
-   "rating": 85,
-   "status": "Questionable",
-   "reportedAt": "2026-12-15T12:03Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
-  },
-  {
    "team": "PIT",
    "player": "Mason McCormick",
    "group": "OL",
@@ -447,8 +437,8 @@
    "player": "Brandon Cisse",
    "group": "CB",
    "rating": 70,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-14T19:51Z",
+   "status": "Out",
+   "reportedAt": "2026-12-15T19:55Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -488,7 +478,7 @@
    "group": "DL",
    "rating": 79,
    "status": "Questionable",
-   "reportedAt": "2026-12-15T12:03Z",
+   "reportedAt": "2026-12-16T02:11Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -498,7 +488,17 @@
    "group": "DL",
    "rating": 95,
    "status": "Questionable",
-   "reportedAt": "2026-12-13T20:58Z",
+   "reportedAt": "2026-12-16T00:59Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "PHI",
+   "player": "Jalen Carter",
+   "group": "DL",
+   "rating": 92,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T00:51Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -533,6 +533,16 @@
    "expectedLineMovePoints": 0.13
   },
   {
+   "team": "PHI",
+   "player": "Darius Cooper",
+   "group": "WR",
+   "rating": 61,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T00:44Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
    "team": "MIA",
    "player": "Caleb Douglas",
    "group": "WR",
@@ -548,7 +558,7 @@
    "group": "WR",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-15T12:03Z",
+   "reportedAt": "2026-12-16T01:14Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -587,8 +597,8 @@
    "player": "Devin Bush",
    "group": "LB",
    "rating": 93,
-   "status": "Out",
-   "reportedAt": "2026-12-14T16:27Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-15T22:18Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -598,7 +608,7 @@
    "group": "LB",
    "rating": 52,
    "status": "Out",
-   "reportedAt": "2026-12-14T20:46Z",
+   "reportedAt": "2026-12-15T15:42Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -678,7 +688,17 @@
    "group": "OL",
    "rating": 67,
    "status": "Questionable",
-   "reportedAt": "2026-12-15T12:03Z",
+   "reportedAt": "2026-12-16T02:12Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "SEA",
+   "player": "Quenton Nelson",
+   "group": "OL",
+   "rating": 89,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T02:03Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -689,6 +709,16 @@
    "rating": 58,
    "status": "Questionable",
    "reportedAt": "2026-12-15T00:43Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "PHI",
+   "player": "Drew Kendall",
+   "group": "OL",
+   "rating": 47,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T00:24Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -738,7 +768,7 @@
    "group": "TE",
    "rating": 94,
    "status": "Out",
-   "reportedAt": "2026-12-14T16:29Z",
+   "reportedAt": "2026-12-15T19:44Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -750,26 +780,6 @@
    "status": "Out",
    "reportedAt": "2026-12-14T21:25Z",
    "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "PHI",
-   "player": "Dallas Goedert",
-   "group": "TE",
-   "rating": 91,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-15T12:03Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "NE",
-   "player": "Marcus Jones",
-   "group": "CB",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-12-11T04:53Z",
-   "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
   {
@@ -788,7 +798,7 @@
    "group": "CB",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-15T00:31Z",
+   "reportedAt": "2026-12-15T22:42Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -798,7 +808,7 @@
    "group": "LB",
    "rating": 95,
    "status": "Questionable",
-   "reportedAt": "2026-12-15T12:03Z",
+   "reportedAt": "2026-12-16T00:33Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -809,6 +819,16 @@
    "rating": 69,
    "status": "Questionable",
    "reportedAt": "2026-12-14T20:04Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.03
+  },
+  {
+   "team": "PHI",
+   "player": "Jihaad Campbell",
+   "group": "LB",
+   "rating": 44,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T00:48Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -843,6 +863,16 @@
    "expectedLineMovePoints": 0.03
   },
   {
+   "team": "PHI",
+   "player": "Dallas Goedert",
+   "group": "TE",
+   "rating": 91,
+   "status": "Questionable",
+   "reportedAt": "2026-12-16T01:10Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.02
+  },
+  {
    "team": "NYG",
    "player": "Jevon Holland",
    "group": "S",
@@ -875,12 +905,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-15T15:38:26.325968Z"
+  "checkedAt": "2026-12-16T07:28:40.318859Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-15T15:38:26.325968Z",
+   "loggedAt": "2026-12-16T07:28:40.318859Z",
    "team": "ATL",
    "starter": "Michael Penix Jr.",
    "status": "Injured Reserve",
