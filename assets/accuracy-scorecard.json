@@ -1,7 +1,7 @@
 {
   "schema": "coach-accuracy-scorecard-v1",
   "propPairingVersion": 1,
-  "updatedAt": "2026-12-15T03:30:34.892169Z",
+  "updatedAt": "2026-12-16T00:11:42.469719Z",
   "season": 2026,
   "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. Game lines are a walk-forward backtest: each game is graded with weights fit only on earlier weeks (the model design itself was set in November 2026), using rest and travel only. A week with no saved close, or no fit from earlier weeks, is unavailable. Coach's prop scores are retrospective, in-sample comparisons using closing prices and a blend weight fitted on the same sample. The prop tables also score the no-vig sportsbook consensus as of one hour before kickoff. This is a comparison, not a pick.",
   "gameSampleStatus": "out-of-sample",
@@ -22514,6 +22514,60 @@
       "closeSource": "nflverse"
     },
     {
+      "id": "game:2026:14:PIT:JAX:h2h:ml",
+      "season": 2026,
+      "week": 14,
+      "family": "h2h",
+      "market": "h2h",
+      "coach": 0.691015,
+      "book": 0.691015,
+      "result": 1,
+      "frozen": true,
+      "source": "walk-forward-v2",
+      "outOfSample": true,
+      "trainedThrough": [
+        2026,
+        13
+      ],
+      "closeSource": "nflverse"
+    },
+    {
+      "id": "game:2026:14:PIT:JAX:spreads:-5.5",
+      "season": 2026,
+      "week": 14,
+      "family": "spreads",
+      "market": "spreads",
+      "coach": 0.486599,
+      "book": 0.49673,
+      "result": 1,
+      "frozen": true,
+      "source": "walk-forward-v2",
+      "outOfSample": true,
+      "trainedThrough": [
+        2026,
+        13
+      ],
+      "closeSource": "nflverse"
+    },
+    {
+      "id": "game:2026:14:PIT:JAX:totals:37.5",
+      "season": 2026,
+      "week": 14,
+      "family": "totals",
+      "market": "totals",
+      "coach": 0.482384,
+      "book": 0.49455,
+      "result": 0,
+      "frozen": true,
+      "source": "walk-forward-v2",
+      "outOfSample": true,
+      "trainedThrough": [
+        2026,
+        13
+      ],
+      "closeSource": "nflverse"
+    },
+    {
       "id": "game:2026:14:TB:BAL:h2h:ml",
       "season": 2026,
       "week": 14,
@@ -22980,6 +23034,19 @@
       "market": "receptions",
       "probability": 0.436867,
       "book": 0.439442,
+      "result": 1,
+      "frozen": true,
+      "source": "one-hour-consensus",
+      "closeSource": "prop-pricing"
+    },
+    {
+      "id": "prop:2026:14:00-0040129:receptions:3.5",
+      "season": 2026,
+      "week": 14,
+      "family": "props",
+      "market": "receptions",
+      "probability": 0.56753,
+      "book": 0.56753,
       "result": 1,
       "frozen": true,
       "source": "one-hour-consensus",
@@ -24082,60 +24149,60 @@
       }
     },
     {
-      "picks": 42,
+      "picks": 45,
       "pushes": 0,
-      "coachCloser": 10,
-      "bookCloser": 25,
-      "same": 7,
+      "coachCloser": 11,
+      "bookCloser": 26,
+      "same": 8,
       "waiting": 0,
-      "coachBrier": 0.229735,
-      "bookBrier": 0.226501,
-      "coachLogLoss": 0.646765,
-      "bookLogLoss": 0.640079,
+      "coachBrier": 0.227569,
+      "bookBrier": 0.224586,
+      "coachLogLoss": 0.642501,
+      "bookLogLoss": 0.636331,
       "families": {
         "spreads": {
-          "picks": 14,
+          "picks": 15,
           "pushes": 0,
           "coachCloser": 5,
-          "bookCloser": 9,
-          "same": 0,
-          "waiting": 0,
-          "coachBrier": 0.254155,
-          "bookBrier": 0.251057,
-          "coachLogLoss": 0.701459,
-          "bookLogLoss": 0.69526,
-          "leanHits": 5,
-          "leanMisses": 9,
-          "leanHitRate": 0.357143,
-          "status": "scored"
-        },
-        "totals": {
-          "picks": 14,
-          "pushes": 0,
-          "coachCloser": 4,
           "bookCloser": 10,
           "same": 0,
           "waiting": 0,
-          "coachBrier": 0.255095,
-          "bookBrier": 0.250048,
-          "coachLogLoss": 0.70335,
-          "bookLogLoss": 0.693245,
-          "leanHits": 6,
+          "coachBrier": 0.254783,
+          "bookBrier": 0.251205,
+          "coachLogLoss": 0.702716,
+          "bookLogLoss": 0.695556,
+          "leanHits": 5,
+          "leanMisses": 10,
+          "leanHitRate": 0.333333,
+          "status": "scored"
+        },
+        "totals": {
+          "picks": 15,
+          "pushes": 0,
+          "coachCloser": 5,
+          "bookCloser": 10,
+          "same": 0,
+          "waiting": 0,
+          "coachBrier": 0.253601,
+          "bookBrier": 0.249683,
+          "coachLogLoss": 0.700361,
+          "bookLogLoss": 0.692515,
+          "leanHits": 7,
           "leanMisses": 8,
-          "leanHitRate": 0.428571,
+          "leanHitRate": 0.466667,
           "status": "scored"
         },
         "h2h": {
-          "picks": 14,
+          "picks": 15,
           "pushes": 0,
           "coachCloser": 1,
           "bookCloser": 6,
-          "same": 7,
+          "same": 8,
           "waiting": 0,
-          "coachBrier": 0.179956,
-          "bookBrier": 0.178399,
-          "coachLogLoss": 0.535486,
-          "bookLogLoss": 0.531732,
+          "coachBrier": 0.174324,
+          "bookBrier": 0.172871,
+          "coachLogLoss": 0.524427,
+          "bookLogLoss": 0.520922,
           "status": "scored"
         },
         "props": {
@@ -24149,16 +24216,16 @@
           "bookBrier": null,
           "coachLogLoss": null,
           "bookLogLoss": null,
-          "status": "pending"
+          "status": "unavailable"
         }
       },
       "status": "scored",
-      "sentence": "Week 14 the books were slightly more accurate: 0.227 vs 0.230 (lower is better). Log loss was 0.640 vs 0.647, books first. 42 lines. Coach was closer on 10 and the books on 25. They matched on 7. Priced props are still waiting on a final result. This compares chances with the closing price. It is not a pick.",
+      "sentence": "Week 14 the books were slightly more accurate: 0.225 vs 0.228 (lower is better). Log loss was 0.636 vs 0.643, books first. 45 lines. Coach was closer on 11 and the books on 26. They matched on 8. Priced props are unavailable. This compares chances with the closing price. It is not a pick.",
       "season": 2026,
       "week": 14,
       "reason": "no-result",
       "closeSources": {
-        "nflverse": 42
+        "nflverse": 45
       }
     },
     {
@@ -24241,60 +24308,60 @@
     }
   ],
   "seasonToDate": {
-    "picks": 1492,
+    "picks": 1495,
     "pushes": 8,
-    "coachCloser": 693,
-    "bookCloser": 679,
-    "same": 120,
+    "coachCloser": 694,
+    "bookCloser": 680,
+    "same": 121,
     "waiting": 0,
-    "coachBrier": 0.245291,
-    "bookBrier": 0.245022,
-    "coachLogLoss": 0.683032,
-    "bookLogLoss": 0.682485,
+    "coachBrier": 0.245195,
+    "bookBrier": 0.244927,
+    "coachLogLoss": 0.682831,
+    "bookLogLoss": 0.682287,
     "families": {
       "spreads": {
-        "picks": 200,
+        "picks": 201,
         "pushes": 7,
         "coachCloser": 102,
-        "bookCloser": 98,
+        "bookCloser": 99,
         "same": 0,
         "waiting": 0,
-        "coachBrier": 0.249682,
-        "bookBrier": 0.249448,
-        "coachLogLoss": 0.692511,
-        "bookLogLoss": 0.692044,
+        "coachBrier": 0.249751,
+        "bookBrier": 0.249468,
+        "coachLogLoss": 0.692649,
+        "bookLogLoss": 0.692082,
         "leanHits": 105,
-        "leanMisses": 95,
-        "leanHitRate": 0.525,
+        "leanMisses": 96,
+        "leanHitRate": 0.522388,
         "status": "scored"
       },
       "totals": {
-        "picks": 207,
+        "picks": 208,
         "pushes": 0,
-        "coachCloser": 95,
+        "coachCloser": 96,
         "bookCloser": 112,
         "same": 0,
         "waiting": 0,
-        "coachBrier": 0.25131,
-        "bookBrier": 0.250115,
-        "coachLogLoss": 0.695772,
-        "bookLogLoss": 0.693377,
-        "leanHits": 101,
+        "coachBrier": 0.251221,
+        "bookBrier": 0.250088,
+        "coachLogLoss": 0.695593,
+        "bookLogLoss": 0.693324,
+        "leanHits": 102,
         "leanMisses": 106,
-        "leanHitRate": 0.487923,
+        "leanHitRate": 0.490385,
         "status": "scored"
       },
       "h2h": {
-        "picks": 206,
+        "picks": 207,
         "pushes": 1,
         "coachCloser": 36,
         "bookCloser": 50,
-        "same": 120,
+        "same": 121,
         "waiting": 0,
-        "coachBrier": 0.210106,
-        "bookBrier": 0.209627,
-        "coachLogLoss": 0.608064,
-        "bookLogLoss": 0.60691,
+        "coachBrier": 0.209552,
+        "bookBrier": 0.209076,
+        "coachLogLoss": 0.606912,
+        "bookLogLoss": 0.605764,
         "status": "scored"
       },
       "props": {
@@ -24312,9 +24379,9 @@
       }
     },
     "status": "scored",
-    "sentence": "This season Coach and the books were equally accurate: 0.245 (lower is better). Log loss was 0.682 vs 0.683, books first. 1492 lines. Coach was closer on 693 and the books on 679. They matched on 120. Coach's prop scores are in-sample and use closing prices. Later weeks with a saved close are still waiting on a final result. This compares chances with the closing price. It is not a pick.",
+    "sentence": "This season Coach and the books were equally accurate: 0.245 (lower is better). Log loss was 0.682 vs 0.683, books first. 1495 lines. Coach was closer on 694 and the books on 680. They matched on 121. Coach's prop scores are in-sample and use closing prices. Later weeks with a saved close are still waiting on a final result. This compares chances with the closing price. It is not a pick.",
     "closeSources": {
-      "nflverse": 621,
+      "nflverse": 624,
       "propline": 879
     }
   },
@@ -24326,7 +24393,7 @@
     },
     "2026": {
       "status": "scored",
-      "sampleCount": 911,
+      "sampleCount": 912,
       "markets": {
         "pass_attempts": [
           {
@@ -24416,12 +24483,12 @@
             "closeSource": "prop-pricing",
             "sample": "no-vig sportsbook consensus as of one hour before kickoff",
             "status": "scored",
-            "sampleCount": 12,
+            "sampleCount": 13,
             "pushes": 0,
-            "brier": 0.245872,
-            "logLoss": 0.684758,
-            "closeBrier": 0.239565,
-            "closeLogLoss": 0.671323
+            "brier": 0.241346,
+            "logLoss": 0.675658,
+            "closeBrier": 0.235524,
+            "closeLogLoss": 0.663257
           },
           {
             "source": "served-prop",

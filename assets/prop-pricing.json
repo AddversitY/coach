@@ -1124,7 +1124,7 @@
    "prior": 0.495111,
    "closeBooks": 3,
    "actual": null,
-   "resultStatus": "waiting"
+   "resultStatus": "unavailable"
   },
   {
    "eventId": "nflverse:2026_14_LAC_LV",
@@ -1141,7 +1141,7 @@
    "prior": 0.560558,
    "closeBooks": 2,
    "actual": null,
-   "resultStatus": "waiting"
+   "resultStatus": "unavailable"
   },
   {
    "eventId": "nflverse:2026_14_NO_CAR",
@@ -1158,7 +1158,7 @@
    "prior": 0.494939,
    "closeBooks": 2,
    "actual": null,
-   "resultStatus": "waiting"
+   "resultStatus": "unavailable"
   },
   {
    "eventId": "nflverse:2026_14_NO_CAR",
@@ -1175,7 +1175,7 @@
    "prior": 0.630545,
    "closeBooks": 2,
    "actual": null,
-   "resultStatus": "waiting"
+   "resultStatus": "unavailable"
   },
   {
    "eventId": "nflverse:2026_14_TB_BAL",
@@ -1225,13 +1225,13 @@
    "coachBooks": 2,
    "prior": 0.56753,
    "closeBooks": 2,
-   "actual": null,
-   "resultStatus": "waiting"
+   "actual": 5,
+   "resultStatus": "final"
   }
  ],
  "schema": "coach-prop-pricing-v1",
  "signal": "prop-pricing",
- "checkedAt": "2026-12-15T03:30:32.880182Z",
+ "checkedAt": "2026-12-16T00:11:39.901984Z",
  "notice": "A comparison of saved prop prices with the no-vig consensus of at least 2 books, taken one hour before kickoff. A book on another line is moved onto the line with a fitted curve, or left out. Not a pick. Listed when a price pays more than a fair payout at that chance.",
  "rule": {
   "minBooks": 2,
@@ -1803,74 +1803,10 @@
    {
     "season": 2026,
     "week": 14,
-    "playerId": "00-0040727",
-    "metric": "receiving_yards",
-    "line": 29.5,
-    "actual": null,
-    "prior": 0.495111,
-    "consensus": 0.495111,
-    "pinnacle": null,
-    "books": 3,
-    "stale": 0,
-    "source": "prop-pricing",
-    "player": "Tre Harris",
-    "eventId": "nflverse:2026_14_LAC_LV"
-   },
-   {
-    "season": 2026,
-    "week": 14,
-    "playerId": "00-0040727",
-    "metric": "receptions",
-    "line": 2.5,
-    "actual": null,
-    "prior": 0.560558,
-    "consensus": 0.560558,
-    "pinnacle": null,
-    "books": 2,
-    "stale": 0,
-    "source": "prop-pricing",
-    "player": "Tre Harris",
-    "eventId": "nflverse:2026_14_LAC_LV"
-   },
-   {
-    "season": 2026,
-    "week": 14,
-    "playerId": "00-0031610",
-    "metric": "receiving_yards",
-    "line": 22.5,
-    "actual": null,
-    "prior": 0.494939,
-    "consensus": 0.494939,
-    "pinnacle": null,
-    "books": 2,
-    "stale": 0,
-    "source": "prop-pricing",
-    "player": "Darren Waller",
-    "eventId": "nflverse:2026_14_NO_CAR"
-   },
-   {
-    "season": 2026,
-    "week": 14,
-    "playerId": "00-0031610",
-    "metric": "receptions",
-    "line": 1.5,
-    "actual": null,
-    "prior": 0.630545,
-    "consensus": 0.630545,
-    "pinnacle": null,
-    "books": 2,
-    "stale": 0,
-    "source": "prop-pricing",
-    "player": "Darren Waller",
-    "eventId": "nflverse:2026_14_NO_CAR"
-   },
-   {
-    "season": 2026,
-    "week": 14,
     "playerId": "00-0040129",
     "metric": "receptions",
     "line": 3.5,
-    "actual": null,
+    "actual": 5,
     "prior": 0.56753,
     "consensus": 0.56753,
     "pinnacle": null,
@@ -2265,54 +2201,6 @@
     "prior": 0.469828,
     "player": "Rhamondre Stevenson",
     "eventId": "nflverse:2026_14_MIN_NE"
-   },
-   {
-    "season": 2026,
-    "week": 14,
-    "playerId": "00-0040727",
-    "metric": "receiving_yards",
-    "line": 29.5,
-    "coach": 0.495111,
-    "source": "prop-pricing",
-    "prior": 0.495111,
-    "player": "Tre Harris",
-    "eventId": "nflverse:2026_14_LAC_LV"
-   },
-   {
-    "season": 2026,
-    "week": 14,
-    "playerId": "00-0040727",
-    "metric": "receptions",
-    "line": 2.5,
-    "coach": 0.560558,
-    "source": "prop-pricing",
-    "prior": 0.560558,
-    "player": "Tre Harris",
-    "eventId": "nflverse:2026_14_LAC_LV"
-   },
-   {
-    "season": 2026,
-    "week": 14,
-    "playerId": "00-0031610",
-    "metric": "receiving_yards",
-    "line": 22.5,
-    "coach": 0.494939,
-    "source": "prop-pricing",
-    "prior": 0.494939,
-    "player": "Darren Waller",
-    "eventId": "nflverse:2026_14_NO_CAR"
-   },
-   {
-    "season": 2026,
-    "week": 14,
-    "playerId": "00-0031610",
-    "metric": "receptions",
-    "line": 1.5,
-    "coach": 0.630545,
-    "source": "prop-pricing",
-    "prior": 0.630545,
-    "player": "Darren Waller",
-    "eventId": "nflverse:2026_14_NO_CAR"
    },
    {
     "season": 2026,
