@@ -1,7 +1,7 @@
 {
   "schema": "coach-accuracy-scorecard-v1",
   "propPairingVersion": 1,
-  "updatedAt": "2026-12-17T01:45:59.126764Z",
+  "updatedAt": "2026-12-17T08:18:24.217522Z",
   "season": 2026,
   "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. Game lines are a walk-forward backtest: each game is graded with weights fit only on earlier weeks (the model design itself was set in November 2026), using rest and travel only. A week with no saved close, or no fit from earlier weeks, is unavailable. Coach's prop scores are retrospective, in-sample comparisons using closing prices and a blend weight fitted on the same sample. The prop tables also score the no-vig sportsbook consensus as of one hour before kickoff. This is a comparison, not a pick.",
   "gameSampleStatus": "out-of-sample",
