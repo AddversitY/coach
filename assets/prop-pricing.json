@@ -381,7 +381,357 @@
    "clvStatus": "scored"
   }
  ],
- "closes": {},
+ "closes": {
+  "nflverse:2026_15_SF_LAC": {
+   "nflverse:2026_15_SF_LAC|player_pass_tds|Brock Purdy": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       2.5,
+       0.397436
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.394317
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_pass_tds|Justin Herbert": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.392857
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.382039
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_pass_yds|Brock Purdy": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       262.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       260.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_pass_yds|Justin Herbert": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       229.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       220.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|Christian McCaffrey": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       33.5,
+       0.502674
+      ],
+      [
+       99.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       33.5,
+       0.5
+      ],
+      [
+       100.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|David Njoku": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       23.5,
+       0.505348
+      ]
+     ],
+     "fanduel": [
+      [
+       23.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|Deebo Samuel Sr.": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       38.5,
+       0.497326
+      ],
+      [
+       52.5,
+       0.497326
+      ]
+     ],
+     "fanduel": [
+      [
+       39.5,
+       0.5
+      ],
+      [
+       52.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|George Kittle": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       55.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       55.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|Keenan Allen": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       36.5,
+       0.505348
+      ]
+     ],
+     "fanduel": [
+      [
+       35.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|Ladd McConkey": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       66.5,
+       0.502674
+      ]
+     ],
+     "fanduel": [
+      [
+       66.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|Mike Evans": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       55.5,
+       0.497326
+      ]
+     ],
+     "fanduel": [
+      [
+       53.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|Omarion Hampton": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       9.5,
+       0.486631
+      ],
+      [
+       67.5,
+       0.505348
+      ]
+     ],
+     "fanduel": [
+      [
+       8.5,
+       0.5
+      ],
+      [
+       67.5,
+       0.49795
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_reception_yds|Quentin Johnston": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       46.5,
+       0.502674
+      ]
+     ],
+     "fanduel": [
+      [
+       45.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_rush_yds|Brock Purdy": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       18.5,
+       0.505348
+      ]
+     ],
+     "fanduel": [
+      [
+       17.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_rush_yds|Christian McCaffrey": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       63.5,
+       0.494652
+      ]
+     ],
+     "fanduel": [
+      [
+       61.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_rush_yds|Deebo Samuel Sr.": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       6.5,
+       0.513369
+      ]
+     ],
+     "fanduel": [
+      [
+       8.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_rush_yds|Justin Herbert": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       26.5,
+       0.494652
+      ]
+     ],
+     "fanduel": [
+      [
+       24.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_rush_yds|Kaelon Black": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       31.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       32.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_15_SF_LAC|player_rush_yds|Omarion Hampton": {
+    "at": "2026-12-17T19:12:42.602000Z",
+    "books": {
+     "betrivers": [
+      [
+       55.5,
+       0.502674
+      ]
+     ],
+     "fanduel": [
+      [
+       54.5,
+       0.5
+      ]
+     ]
+    }
+   }
+  }
+ },
  "scorecardRows": [
   {
    "eventId": "nflverse:2026_13_BUF_NE",
@@ -1236,7 +1586,7 @@
  ],
  "schema": "coach-prop-pricing-v1",
  "signal": "prop-pricing",
- "checkedAt": "2026-12-17T15:19:20.187670Z",
+ "checkedAt": "2026-12-17T19:55:15.868451Z",
  "notice": "A comparison of saved prop prices with the no-vig consensus of at least 2 books, taken one hour before kickoff. A book on another line is moved onto the line with a fitted curve, or left out. Not a pick. Listed when a price pays more than a fair payout at that chance.",
  "rule": {
   "minBooks": 2,
