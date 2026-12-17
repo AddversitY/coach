@@ -646,8 +646,95 @@
       },
       "clv": -0.0617,
       "clvReference": "book consensus"
+    },
+    {
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "player": "Christian McCaffrey",
+      "market": "player_reception_yds",
+      "side": "over",
+      "line": 42.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-17T23:30:07.404965Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 42.5,
+        "book": "bovada",
+        "decimal": 2.45,
+        "priceAt": "2026-12-17T21:56:45.901Z",
+        "player": "Christian McCaffrey",
+        "fairChance": 0.4606,
+        "books": 3,
+        "edge": 0.1285,
+        "source": "cross-line"
+      }
+    },
+    {
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "player": "Deebo Samuel Sr.",
+      "market": "player_reception_yds",
+      "side": "over",
+      "line": 50.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-17T23:30:07.404965Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 50.5,
+        "book": "bovada",
+        "decimal": 2.45,
+        "priceAt": "2026-12-17T21:56:45.901Z",
+        "player": "Deebo Samuel Sr.",
+        "fairChance": 0.4597,
+        "books": 3,
+        "edge": 0.1263,
+        "source": "cross-line"
+      }
     }
   ],
-  "current": [],
-  "checkedAt": "2026-12-17T19:55:15.485156Z"
+  "current": [
+    {
+      "book": "bovada",
+      "player": "Christian McCaffrey",
+      "market": "player_reception_yds",
+      "outcome": "Over",
+      "line": 42.5,
+      "decimal": 2.45,
+      "fairChance": 0.4606,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-17T21:56:45.901Z",
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Deebo Samuel Sr.",
+      "market": "player_reception_yds",
+      "outcome": "Over",
+      "line": 50.5,
+      "decimal": 2.45,
+      "fairChance": 0.4597,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-17T21:56:45.901Z",
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-17T23:30:07.404965Z"
 }

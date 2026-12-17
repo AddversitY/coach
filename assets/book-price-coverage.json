@@ -1,12 +1,12 @@
 {
   "schema": "coach-book-price-coverage-v1",
-  "updatedAt": "2026-12-17T19:54:58.816162Z",
+  "updatedAt": "2026-12-17T23:29:49.237129Z",
   "store": "Normalized prices are in the gitignored file backend/data/book-props.json, kept between runs by the GitHub Actions cache. The Worker durable object keeps the latest snapshot when BOOK_PROPS_INGEST_SECRET is set. Raw book payloads are not stored. This public file has counts only.",
   "consensusAdopted": false,
   "consensusReason": "Two-sided closes are unavailable for 2025 and 2026.",
-  "games": 16,
-  "prices": 15532,
-  "closes": 6816,
+  "games": 15,
+  "prices": 15685,
+  "closes": 6594,
   "books": [
     {
       "book": "betmgm",
@@ -20,16 +20,16 @@
     {
       "book": "betrivers",
       "status": "ok",
-      "prices": 3151,
-      "closes": 1474,
-      "matchedPlayers": 361,
-      "unmatchedPlayers": 20
+      "prices": 2941,
+      "closes": 1372,
+      "matchedPlayers": 335,
+      "unmatchedPlayers": 17
     },
     {
       "book": "bovada",
       "status": "ok",
-      "prices": 6735,
-      "closes": 2240,
+      "prices": 7020,
+      "closes": 2242,
       "matchedPlayers": 390,
       "unmatchedPlayers": 13
     },
@@ -72,9 +72,9 @@
     {
       "book": "fanduel",
       "status": "ok",
-      "prices": 3228,
-      "closes": 1704,
-      "matchedPlayers": 542,
+      "prices": 3290,
+      "closes": 1658,
+      "matchedPlayers": 527,
       "unmatchedPlayers": 13
     },
     {
@@ -89,78 +89,78 @@
     {
       "book": "pinnacle",
       "status": "ok",
-      "prices": 2418,
-      "closes": 1398,
-      "matchedPlayers": 258,
+      "prices": 2434,
+      "closes": 1322,
+      "matchedPlayers": 242,
       "unmatchedPlayers": 2
     }
   ],
   "markets": {
-    "player_reception_yds": {
-      "market": "player_reception_yds",
-      "prices": 4035,
-      "closes": 1511
-    },
-    "player_receptions": {
-      "market": "player_receptions",
-      "prices": 2050,
-      "closes": 1182
-    },
-    "player_rush_yds": {
-      "market": "player_rush_yds",
-      "prices": 1876,
-      "closes": 714
-    },
-    "player_field_goals": {
-      "market": "player_field_goals",
-      "prices": 112,
-      "closes": 62
-    },
-    "player_pass_attempts": {
-      "market": "player_pass_attempts",
-      "prices": 328,
-      "closes": 184
-    },
-    "player_pass_completions": {
-      "market": "player_pass_completions",
-      "prices": 220,
-      "closes": 124
-    },
-    "player_pass_tds": {
-      "market": "player_pass_tds",
-      "prices": 444,
-      "closes": 244
-    },
-    "player_pass_yds": {
-      "market": "player_pass_yds",
-      "prices": 1080,
-      "closes": 244
-    },
-    "player_rush_attempts": {
-      "market": "player_rush_attempts",
-      "prices": 408,
-      "closes": 234
-    },
     "player_anytime_td": {
       "market": "player_anytime_td",
-      "prices": 3397,
-      "closes": 1423
+      "prices": 3423,
+      "closes": 1398
     },
     "player_longest_reception": {
       "market": "player_longest_reception",
-      "prices": 1140,
-      "closes": 650
+      "prices": 1112,
+      "closes": 628
     },
     "player_longest_rush": {
       "market": "player_longest_rush",
       "prices": 442,
-      "closes": 244
+      "closes": 238
+    },
+    "player_pass_attempts": {
+      "market": "player_pass_attempts",
+      "prices": 324,
+      "closes": 176
+    },
+    "player_pass_tds": {
+      "market": "player_pass_tds",
+      "prices": 444,
+      "closes": 236
+    },
+    "player_pass_yds": {
+      "market": "player_pass_yds",
+      "prices": 1104,
+      "closes": 236
+    },
+    "player_reception_yds": {
+      "market": "player_reception_yds",
+      "prices": 4088,
+      "closes": 1454
+    },
+    "player_rush_yds": {
+      "market": "player_rush_yds",
+      "prices": 1916,
+      "closes": 684
+    },
+    "player_pass_completions": {
+      "market": "player_pass_completions",
+      "prices": 224,
+      "closes": 120
+    },
+    "player_receptions": {
+      "market": "player_receptions",
+      "prices": 2074,
+      "closes": 1138
+    },
+    "player_rush_attempts": {
+      "market": "player_rush_attempts",
+      "prices": 422,
+      "closes": 228
+    },
+    "player_field_goals": {
+      "market": "player_field_goals",
+      "prices": 112,
+      "closes": 58
     }
   },
   "unmappedMarketLabels": [
     {
       "label": "betrivers: First Half",
-      "count": 144
+      "count": 148
     },
     {
       "label": "bovada: Moneyline",
@@ -212,11 +212,11 @@
     },
     {
       "label": "bovada: Spread",
-      "count": 39
+      "count": 40
     },
     {
       "label": "bovada: Total Points",
-      "count": 39
+      "count": 40
     },
     {
       "label": "bovada: Total Touchdowns",
@@ -268,7 +268,7 @@
     },
     {
       "label": "pinnacle: Touchdowns",
-      "count": 22
+      "count": 21
     },
     {
       "label": "bovada: First Touchdown Scorer",
@@ -311,20 +311,36 @@
       "count": 16
     },
     {
+      "label": "bovada: Player to Score 3 or More Touchdowns",
+      "count": 14
+    },
+    {
       "label": "bovada: Both teams to score 34 or more points?",
       "count": 14
     },
     {
-      "label": "bovada: Player to Score 3 or More Touchdowns",
+      "label": "betrivers: 3+ Touchdown To Be Scored By The Player - Including Overtime",
+      "count": 13
+    },
+    {
+      "label": "betrivers: Player to make an Interception - Including Overtime",
       "count": 12
     },
     {
-      "label": "betrivers: 3+ Touchdown To Be Scored By The Player - Including Overtime",
-      "count": 12
+      "label": "bovada: First Drive Specials",
+      "count": 11
+    },
+    {
+      "label": "bovada: First Drive Parlays",
+      "count": 11
     },
     {
       "label": "betrivers: 1st Half",
       "count": 11
+    },
+    {
+      "label": "betrivers: Player to have at least 0.5 Sacks - Including Overtime",
+      "count": 9
     },
     {
       "label": "bovada: Brock Purdy (SF)",
@@ -344,10 +360,6 @@
     },
     {
       "label": "bovada: Malik Willis (MIA)",
-      "count": 7
-    },
-    {
-      "label": "betrivers: Player to make an Interception - Including Overtime",
       "count": 7
     },
     {
@@ -396,14 +408,6 @@
     },
     {
       "label": "bovada: San Francisco 49ers",
-      "count": 5
-    },
-    {
-      "label": "bovada: First Drive Specials",
-      "count": 5
-    },
-    {
-      "label": "bovada: First Drive Parlays",
       "count": 5
     },
     {
@@ -483,6 +487,10 @@
       "count": 5
     },
     {
+      "label": "bovada: Jacksonville Jaguars",
+      "count": 5
+    },
+    {
       "label": "bovada: C.J. Stroud (HOU)",
       "count": 5
     },
@@ -515,6 +523,14 @@
       "count": 5
     },
     {
+      "label": "bovada: Arizona Cardinals",
+      "count": 5
+    },
+    {
+      "label": "bovada: New York Jets",
+      "count": 5
+    },
+    {
       "label": "bovada: Kedon Slovis (ARI)",
       "count": 5
     },
@@ -532,6 +548,14 @@
     },
     {
       "label": "bovada: Kyren Williams (LAR)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Denver Broncos",
+      "count": 5
+    },
+    {
+      "label": "bovada: Las Vegas Raiders",
       "count": 5
     },
     {
@@ -555,6 +579,14 @@
       "count": 5
     },
     {
+      "label": "bovada: Kansas City Chiefs",
+      "count": 5
+    },
+    {
+      "label": "bovada: New England Patriots",
+      "count": 5
+    },
+    {
       "label": "bovada: Patrick Mahomes (KC)",
       "count": 5
     },
@@ -564,10 +596,6 @@
     },
     {
       "label": "bovada: Rhamondre Stevenson (NE)",
-      "count": 5
-    },
-    {
-      "label": "betrivers: Player to have at least 0.5 Sacks - Including Overtime",
       "count": 5
     },
     {
@@ -643,19 +671,11 @@
       "count": 4
     },
     {
-      "label": "bovada: Jacksonville Jaguars",
+      "label": "bovada: Savion Williams (GB)",
       "count": 4
     },
     {
       "label": "bovada: Travis Etienne (NOR)",
-      "count": 4
-    },
-    {
-      "label": "bovada: Arizona Cardinals",
-      "count": 4
-    },
-    {
-      "label": "bovada: New York Jets",
       "count": 4
     },
     {
@@ -672,14 +692,6 @@
     },
     {
       "label": "bovada: Javonte Williams (DAL)",
-      "count": 4
-    },
-    {
-      "label": "bovada: Denver Broncos",
-      "count": 4
-    },
-    {
-      "label": "bovada: Las Vegas Raiders",
       "count": 4
     },
     {
@@ -707,14 +719,6 @@
       "count": 4
     },
     {
-      "label": "bovada: Kansas City Chiefs",
-      "count": 4
-    },
-    {
-      "label": "bovada: New England Patriots",
-      "count": 4
-    },
-    {
       "label": "bovada: Tommy DeVito (NE)",
       "count": 4
     },
@@ -732,10 +736,6 @@
     },
     {
       "label": "bovada: Rico Dowdle (PIT)",
-      "count": 3
-    },
-    {
-      "label": "bovada: Savion Williams (GB)",
       "count": 3
     },
     {

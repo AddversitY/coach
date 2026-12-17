@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-17T19:55:11.799411Z",
+  "updatedAt": "2026-12-17T23:30:04.936123Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -122,8 +122,8 @@
       "high": 0.0253
     },
     "beatClose": 0.7525,
-    "logged": 166,
-    "waiting": 65,
+    "logged": 170,
+    "waiting": 69,
     "byGroup": {
       "game lines": {
         "n": 3,
@@ -3063,6 +3063,74 @@
         "edge": 0.0317,
         "pairedWith": "2026-12-17T19:54:44.912472Z",
         "source": "logged-out"
+      },
+      {
+        "at": "2026-12-17T23:29:31.242337Z",
+        "kickoff": "2026-12-18T01:15:00Z",
+        "away": "SF",
+        "home": "LAC",
+        "market": "h2h",
+        "player": "",
+        "side": "home",
+        "outcome": "Los Angeles Chargers",
+        "line": null,
+        "book": "betrivers",
+        "decimal": 5.4,
+        "fairChance": 0.2104,
+        "edge": 0.1361,
+        "pairedWith": "2026-12-17T23:29:31.242337Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-17T23:29:31.242337Z",
+        "kickoff": "2026-12-18T01:15:00Z",
+        "away": "SF",
+        "home": "LAC",
+        "market": "player_receptions",
+        "player": "charlie kolar",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "bovada",
+        "decimal": 2.5,
+        "fairChance": 0.4168,
+        "edge": 0.0421,
+        "pairedWith": "2026-12-17T23:29:31.242337Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-17T23:29:31.242337Z",
+        "kickoff": "2026-12-18T01:15:00Z",
+        "away": "SF",
+        "home": "LAC",
+        "market": "h2h",
+        "player": "",
+        "side": "home",
+        "outcome": "Los Angeles Chargers",
+        "line": null,
+        "book": "fanduel",
+        "decimal": 5.4,
+        "fairChance": 0.2104,
+        "edge": 0.1361,
+        "pairedWith": "2026-12-17T23:29:31.242337Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-17T23:29:31.242337Z",
+        "kickoff": "2026-12-18T01:15:00Z",
+        "away": "SF",
+        "home": "LAC",
+        "market": "player_receptions",
+        "player": "christian mccaffrey",
+        "side": "under",
+        "outcome": "Under",
+        "line": 3.5,
+        "book": "fanduel",
+        "decimal": 2.12,
+        "fairChance": 0.4848,
+        "edge": 0.0278,
+        "pairedWith": "2026-12-17T23:29:31.242337Z",
+        "source": "logged-out"
       }
     ]
   },
@@ -3169,7 +3237,7 @@
   },
   "flags": [
     {
-      "at": "2026-12-17T19:54:44.912472Z",
+      "at": "2026-12-17T23:29:31.242337Z",
       "kickoff": "2026-12-19T22:00:00Z",
       "away": "SEA",
       "home": "PHI",
@@ -3178,28 +3246,13 @@
       "side": "home",
       "outcome": "Philadelphia Eagles",
       "line": null,
-      "book": "fanduel",
-      "decimal": 6.9,
-      "fairChance": 0.1724,
-      "edge": 0.1893
+      "book": "ballybet",
+      "decimal": 6.75,
+      "fairChance": 0.1741,
+      "edge": 0.1752
     },
     {
-      "at": "2026-12-17T19:54:44.912472Z",
-      "kickoff": "2026-12-20T18:00:00Z",
-      "away": "MIA",
-      "home": "GB",
-      "market": "h2h",
-      "player": "",
-      "side": "away",
-      "outcome": "Miami Dolphins",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 8.5,
-      "fairChance": 0.1341,
-      "edge": 0.1395
-    },
-    {
-      "at": "2026-12-17T19:54:44.912472Z",
+      "at": "2026-12-17T23:29:31.242337Z",
       "kickoff": "2026-12-18T01:15:00Z",
       "away": "SF",
       "home": "LAC",
@@ -3209,54 +3262,24 @@
       "outcome": "Los Angeles Chargers",
       "line": null,
       "book": "ballybet",
-      "decimal": 5.6,
-      "fairChance": 0.1942,
-      "edge": 0.0874
+      "decimal": 5.4,
+      "fairChance": 0.2106,
+      "edge": 0.1373
     },
     {
-      "at": "2026-12-17T19:54:44.912472Z",
-      "kickoff": "2026-12-18T01:15:00Z",
-      "away": "SF",
-      "home": "LAC",
-      "market": "player_receptions",
-      "player": "Omarion Hampton",
-      "side": "under",
-      "outcome": "Under",
-      "line": 1.5,
-      "book": "espnbet",
-      "decimal": 2.15,
-      "fairChance": 0.483,
-      "edge": 0.0385
-    },
-    {
-      "at": "2026-12-17T19:54:44.912472Z",
-      "kickoff": "2026-12-20T21:05:00Z",
-      "away": "NYJ",
-      "home": "ARI",
-      "market": "h2h",
-      "player": "",
-      "side": "home",
-      "outcome": "Arizona Cardinals",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 3.2,
-      "fairChance": 0.3235,
-      "edge": 0.0353
-    },
-    {
-      "at": "2026-12-17T19:54:44.912472Z",
+      "at": "2026-12-17T23:29:31.242337Z",
       "kickoff": "2026-12-20T18:00:00Z",
-      "away": "NO",
-      "home": "TB",
+      "away": "MIA",
+      "home": "GB",
       "market": "h2h",
       "player": "",
       "side": "away",
-      "outcome": "New Orleans Saints",
+      "outcome": "Miami Dolphins",
       "line": null,
-      "book": "draftkings",
-      "decimal": 3.69,
-      "fairChance": 0.2774,
-      "edge": 0.0237
+      "book": "fanduel",
+      "decimal": 8.3,
+      "fairChance": 0.1347,
+      "edge": 0.1181
     }
   ]
 }
