@@ -1,6 +1,6 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-17T23:30:22.608025Z",
+  "updatedAt": "2026-12-18T02:40:56.620532Z",
   "propCloses": 2082,
   "realCloseGate": 1000,
   "sources": [
@@ -297,8 +297,8 @@
       "hits": 154,
       "pushes": 0,
       "chanceSum": 160.83258999999987,
-      "clvSum": 1.8407355872649316,
-      "clvCount": 131,
+      "clvSum": 1.957807794410668,
+      "clvCount": 136,
       "laterCount": 441,
       "laterClvSum": 4.628204102756205,
       "laterClvCount": 441,
@@ -314,19 +314,19 @@
       "hits": 167,
       "pushes": 16,
       "chanceSum": 188.57574000000022,
-      "clvSum": 0.09868334310571802,
-      "clvCount": 30,
+      "clvSum": 0.09660252688877602,
+      "clvCount": 32,
       "laterCount": 364,
       "laterClvSum": 0.6341092975699176,
       "laterClvCount": 123,
-      "clvLineMoved": 82,
+      "clvLineMoved": 85,
       "staleClose": 177
     },
     "totals": {
       "market": "totals",
       "label": "totals",
       "savedPrices": 7651,
-      "cards": 443,
+      "cards": 444,
       "graded": 340,
       "hits": 171,
       "pushes": 1,
@@ -336,7 +336,7 @@
       "laterCount": 374,
       "laterClvSum": 0.16467836645096534,
       "laterClvCount": 118,
-      "clvLineMoved": 89,
+      "clvLineMoved": 93,
       "staleClose": 169
     }
   },

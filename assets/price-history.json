@@ -1,6 +1,6 @@
 {
   "schema": "coach-price-history-v1",
-  "updatedAt": "2026-12-17T23:30:22.608025Z",
+  "updatedAt": "2026-12-18T02:40:56.620532Z",
   "retentionDays": 90,
   "notice": "Prices are observations Coach saved or read from a public logged-out sportsbook page. A missing book is unavailable. This is not a pick.",
   "sources": [
@@ -544955,6 +544955,21 @@
       "decimal": 1.99,
       "book": "draftkings",
       "chance": 0.497396,
+      "away": "CIN",
+      "home": "CAR",
+      "kickoff": "2026-12-20T18:00:00Z"
+    },
+    {
+      "at": "2026-12-17T23:29:31.242337Z",
+      "eventId": "nflverse:2026_15_CIN_CAR",
+      "market": "totals",
+      "player": "",
+      "side": "under",
+      "outcome": "Under",
+      "line": 56.5,
+      "decimal": 1.91,
+      "book": "hardrockbet",
+      "chance": 0.527035,
       "away": "CIN",
       "home": "CAR",
       "kickoff": "2026-12-20T18:00:00Z"

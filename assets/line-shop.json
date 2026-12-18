@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-17T23:30:04.936123Z",
+  "updatedAt": "2026-12-18T02:40:43.073561Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -12,15 +12,15 @@
     "gateMinBets": 200
   },
   "adopted": false,
-  "adoptedReason": "only 69 scored bets; 200 are needed",
+  "adoptedReason": "only 73 scored bets; 200 are needed",
   "live": {
     "clv": {
-      "n": 5,
-      "mean": 0.0452,
-      "low": 0.0026,
-      "high": 0.0849
+      "n": 6,
+      "mean": 0.1518,
+      "low": 0.0209,
+      "high": 0.3502
     },
-    "beatClose": 0.6,
+    "beatClose": 0.6667,
     "recent": [
       {
         "at": "2026-11-29T02:56:29.541343Z",
@@ -101,41 +101,57 @@
         "fairChance": 0.3931,
         "edge": 0.0221,
         "clv": -0.0053
+      },
+      {
+        "at": "2026-12-14T07:00:01.380307Z",
+        "kickoff": "2026-12-18T01:15:00Z",
+        "away": "SF",
+        "home": "LAC",
+        "market": "h2h",
+        "player": "",
+        "side": "home",
+        "outcome": "Los Angeles Chargers",
+        "line": null,
+        "book": "ballybet",
+        "decimal": 8.0,
+        "fairChance": 0.1432,
+        "edge": 0.1458,
+        "clv": 0.6849
       }
     ]
   },
   "combined": {
     "clv": {
-      "n": 69,
-      "mean": 0.0225,
-      "low": 0.0147,
-      "high": 0.0301
+      "n": 73,
+      "mean": 0.0314,
+      "low": 0.0172,
+      "high": 0.0499
     },
     "note": "Odds API snapshots plus logged-out book pages paired with the nearest Pinnacle snapshot."
   },
   "loggedOut": {
     "pairMinutes": 20,
     "clv": {
-      "n": 101,
-      "mean": 0.0197,
-      "low": 0.014,
-      "high": 0.0253
+      "n": 106,
+      "mean": 0.022,
+      "low": 0.0161,
+      "high": 0.0283
     },
-    "beatClose": 0.7525,
+    "beatClose": 0.7642,
     "logged": 170,
-    "waiting": 69,
+    "waiting": 64,
     "byGroup": {
       "game lines": {
-        "n": 3,
-        "mean": 0.0643,
-        "low": 0.0347,
-        "high": 0.0938
+        "n": 5,
+        "mean": 0.0972,
+        "low": 0.0602,
+        "high": 0.1349
       },
       "props": {
-        "n": 98,
+        "n": 101,
         "mean": 0.0183,
-        "low": 0.0133,
-        "high": 0.0233
+        "low": 0.0132,
+        "high": 0.0235
       }
     },
     "flags": [
@@ -2994,7 +3010,8 @@
         "fairChance": 0.1947,
         "edge": 0.0901,
         "pairedWith": "2026-12-17T19:54:44.912472Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.1782
       },
       {
         "at": "2026-12-17T19:54:44.912472Z",
@@ -3011,7 +3028,8 @@
         "fairChance": 0.513,
         "edge": 0.026,
         "pairedWith": "2026-12-17T19:54:44.912472Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.026
       },
       {
         "at": "2026-12-17T19:54:44.912472Z",
@@ -3028,7 +3046,8 @@
         "fairChance": 0.6313,
         "edge": 0.0258,
         "pairedWith": "2026-12-17T19:54:44.912472Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.007
       },
       {
         "at": "2026-12-17T19:54:44.912472Z",
@@ -3045,7 +3064,8 @@
         "fairChance": 0.5227,
         "edge": 0.0205,
         "pairedWith": "2026-12-17T19:54:44.912472Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0205
       },
       {
         "at": "2026-12-17T19:54:44.912472Z",
@@ -3062,7 +3082,8 @@
         "fairChance": 0.1947,
         "edge": 0.0317,
         "pairedWith": "2026-12-17T19:54:44.912472Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.1151
       },
       {
         "at": "2026-12-17T23:29:31.242337Z",
@@ -3250,21 +3271,6 @@
       "decimal": 6.75,
       "fairChance": 0.1741,
       "edge": 0.1752
-    },
-    {
-      "at": "2026-12-17T23:29:31.242337Z",
-      "kickoff": "2026-12-18T01:15:00Z",
-      "away": "SF",
-      "home": "LAC",
-      "market": "h2h",
-      "player": "",
-      "side": "home",
-      "outcome": "Los Angeles Chargers",
-      "line": null,
-      "book": "ballybet",
-      "decimal": 5.4,
-      "fairChance": 0.2106,
-      "edge": 0.1373
     },
     {
       "at": "2026-12-17T23:29:31.242337Z",

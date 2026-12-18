@@ -8580,7 +8580,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-17T19:54:44.912472Z",
     "player": ""
-   }
+   },
+   "clv": -0.0225,
+   "clvReference": "pinnacle"
   },
   {
    "away": "SEA",
@@ -9118,6 +9120,14 @@
  "follow": [
   {
    "book": "ballybet",
+   "market": "player_pass_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "ballybet",
    "market": "player_reception_yds",
    "reference": "consensus",
    "moves": 2,
@@ -9193,7 +9203,7 @@
    "market": "player_reception_yds",
    "reference": "consensus",
    "moves": 1,
-   "medianHours": 0.1,
+   "medianHours": 0.13,
    "stillOpen": 0
   },
   {
@@ -9232,9 +9242,9 @@
    "book": "draftkings",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 1,
+   "moves": 2,
    "medianHours": null,
-   "stillOpen": 1
+   "stillOpen": 2
   },
   {
    "book": "draftkings",
@@ -9876,20 +9886,20 @@
  ],
  "summary": {
   "clv": {
-   "n": 231,
-   "mean": -0.0493,
+   "n": 232,
+   "mean": -0.0491,
    "low": -0.0535,
-   "high": -0.0448
+   "high": -0.0447
   },
   "passes": false,
   "reason": "closing line value is not clearly above zero",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 231,
-     "mean": -0.0493,
+     "n": 232,
+     "mean": -0.0491,
      "low": -0.0537,
-     "high": -0.0449
+     "high": -0.045
     },
     "passes": false,
     "reason": "closing line value is not clearly above zero"

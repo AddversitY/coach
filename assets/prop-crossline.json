@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 11,
-      "mean": 0.0294,
-      "low": -0.0608,
-      "high": 0.1343
+      "n": 18,
+      "mean": 0.0049,
+      "low": -0.056,
+      "high": 0.0745
     },
     "passes": false,
-    "reason": "only 11 scored bets; 200 are needed",
+    "reason": "only 18 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 11,
-          "mean": 0.0294,
-          "low": -0.0606,
-          "high": 0.1368
+          "n": 18,
+          "mean": 0.0049,
+          "low": -0.0579,
+          "high": 0.0729
         },
         "passes": false,
-        "reason": "only 11 scored bets; 200 are needed"
+        "reason": "only 18 scored bets; 200 are needed"
       }
     }
   },
@@ -673,7 +673,9 @@
         "books": 3,
         "edge": 0.1285,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0364,
+      "clvReference": "book consensus"
     },
     {
       "away": "SF",
@@ -701,7 +703,159 @@
         "books": 3,
         "edge": 0.1263,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0812,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "player": "Christian McCaffrey",
+      "market": "player_reception_yds",
+      "side": "over",
+      "line": 44.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-18T02:40:45.547027Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 44.5,
+        "book": "bovada",
+        "decimal": 2.5,
+        "priceAt": "2026-12-18T01:02:44.813Z",
+        "player": "Christian McCaffrey",
+        "fairChance": 0.4574,
+        "books": 3,
+        "edge": 0.1436,
+        "source": "cross-line"
+      },
+      "clv": -0.0625,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "player": "Kaelon Black",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 25.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-18T02:40:45.547027Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 25.5,
+        "book": "bovada",
+        "decimal": 2.9,
+        "priceAt": "2026-12-18T01:02:44.813Z",
+        "player": "Kaelon Black",
+        "fairChance": 0.3674,
+        "books": 3,
+        "edge": 0.0653,
+        "source": "cross-line"
+      },
+      "clv": -0.0628,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "player": "Justin Herbert",
+      "market": "player_pass_yds",
+      "side": "under",
+      "line": 196.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-18T02:40:45.547027Z",
+      "bet": {
+        "market": "player_pass_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 196.5,
+        "book": "bovada",
+        "decimal": 3.15,
+        "priceAt": "2026-12-18T01:02:44.813Z",
+        "player": "Justin Herbert",
+        "fairChance": 0.3362,
+        "books": 3,
+        "edge": 0.0591,
+        "source": "cross-line"
+      },
+      "clv": -0.0604,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "player": "Deebo Samuel Sr.",
+      "market": "player_reception_yds",
+      "side": "over",
+      "line": 45.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-18T02:40:45.547027Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 45.5,
+        "book": "bovada",
+        "decimal": 2.2,
+        "priceAt": "2026-12-18T01:02:44.813Z",
+        "player": "Deebo Samuel Sr.",
+        "fairChance": 0.4738,
+        "books": 3,
+        "edge": 0.0423,
+        "source": "cross-line"
+      },
+      "clv": -0.0654,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z",
+      "player": "Justin Herbert",
+      "market": "player_pass_yds",
+      "side": "under",
+      "line": 206.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-18T02:40:45.547027Z",
+      "bet": {
+        "market": "player_pass_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 206.5,
+        "book": "bovada",
+        "decimal": 2.65,
+        "priceAt": "2026-12-18T01:02:44.813Z",
+        "player": "Justin Herbert",
+        "fairChance": 0.3914,
+        "books": 3,
+        "edge": 0.0371,
+        "source": "cross-line"
+      },
+      "clv": 0.1327,
+      "clvReference": "pinnacle"
     }
   ],
   "current": [
@@ -710,12 +864,12 @@
       "player": "Christian McCaffrey",
       "market": "player_reception_yds",
       "outcome": "Over",
-      "line": 42.5,
-      "decimal": 2.45,
-      "fairChance": 0.4606,
+      "line": 44.5,
+      "decimal": 2.5,
+      "fairChance": 0.4574,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-17T21:56:45.901Z",
+      "at": "2026-12-18T01:02:44.813Z",
       "away": "SF",
       "home": "LAC",
       "kickoff": "2026-12-18T01:15:00Z"
@@ -726,15 +880,75 @@
       "market": "player_reception_yds",
       "outcome": "Over",
       "line": 50.5,
-      "decimal": 2.45,
-      "fairChance": 0.4597,
+      "decimal": 2.5,
+      "fairChance": 0.4566,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-17T21:56:45.901Z",
+      "at": "2026-12-18T01:02:44.813Z",
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Kaelon Black",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 25.5,
+      "decimal": 2.9,
+      "fairChance": 0.3674,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-18T01:02:44.813Z",
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Justin Herbert",
+      "market": "player_pass_yds",
+      "outcome": "Under",
+      "line": 196.5,
+      "decimal": 3.15,
+      "fairChance": 0.3362,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-18T01:02:44.813Z",
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Deebo Samuel Sr.",
+      "market": "player_reception_yds",
+      "outcome": "Over",
+      "line": 45.5,
+      "decimal": 2.2,
+      "fairChance": 0.4738,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-18T01:02:44.813Z",
+      "away": "SF",
+      "home": "LAC",
+      "kickoff": "2026-12-18T01:15:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Justin Herbert",
+      "market": "player_pass_yds",
+      "outcome": "Under",
+      "line": 206.5,
+      "decimal": 2.65,
+      "fairChance": 0.3914,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-18T01:02:44.813Z",
       "away": "SF",
       "home": "LAC",
       "kickoff": "2026-12-18T01:15:00Z"
     }
   ],
-  "checkedAt": "2026-12-17T23:30:07.404965Z"
+  "checkedAt": "2026-12-18T02:40:45.547027Z"
 }
