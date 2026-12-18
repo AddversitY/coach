@@ -29735,62 +29735,328 @@
    "push": 0,
    "ev": -0.0122,
    "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_CIN_CAR",
+   "away": "CIN",
+   "home": "CAR",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "under",
+   "outcome": "Under",
+   "line": 56.5,
+   "book": "hardrockbet",
+   "decimal": 1.91,
+   "chance": 0.527035,
+   "push": 0,
+   "ev": 0.0066,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_CIN_CAR",
+   "away": "CIN",
+   "home": "CAR",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "under",
+   "outcome": "Under",
+   "line": 55.5,
+   "book": "draftkings",
+   "decimal": 1.99,
+   "chance": 0.497396,
+   "push": 0,
+   "ev": -0.0102,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_IND_TEN",
+   "away": "IND",
+   "home": "TEN",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 48,
+   "book": "betmgm",
+   "decimal": 1.93,
+   "chance": 0.49616,
+   "push": 0.028026,
+   "ev": -0.0144,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_IND_TEN",
+   "away": "IND",
+   "home": "TEN",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 47.5,
+   "book": "ballybet",
+   "decimal": 1.88,
+   "chance": 0.524186,
+   "push": 0,
+   "ev": -0.0145,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_NYJ_ARI",
+   "away": "NYJ",
+   "home": "ARI",
+   "kickoff": "2026-12-20T21:05:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 42.5,
+   "book": "fanduel",
+   "decimal": 1.87,
+   "chance": 0.534773,
+   "push": 0,
+   "ev": 0,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_NYJ_ARI",
+   "away": "NYJ",
+   "home": "ARI",
+   "kickoff": "2026-12-20T21:05:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 43.5,
+   "book": "draftkings",
+   "decimal": 1.98,
+   "chance": 0.502632,
+   "push": 0,
+   "ev": -0.0048,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_NYJ_ARI",
+   "away": "NYJ",
+   "home": "ARI",
+   "kickoff": "2026-12-20T21:05:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 43,
+   "book": "betmgm",
+   "decimal": 1.91,
+   "chance": 0.502632,
+   "push": 0.032141,
+   "ev": -0.0078,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_DET_MIN",
+   "away": "DET",
+   "home": "MIN",
+   "kickoff": "2026-12-21T01:20:00Z",
+   "market": "spreads",
+   "player": "",
+   "side": "home",
+   "outcome": "Minnesota Vikings",
+   "line": -4,
+   "book": "betmgm",
+   "decimal": 1.91,
+   "chance": 0.5,
+   "push": 0.035513,
+   "ev": -0.0095,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_15_DET_MIN",
+   "away": "DET",
+   "home": "MIN",
+   "kickoff": "2026-12-21T01:20:00Z",
+   "market": "spreads",
+   "player": "",
+   "side": "home",
+   "outcome": "Minnesota Vikings",
+   "line": -4.5,
+   "book": "draftkings",
+   "decimal": 1.98,
+   "chance": 0.5,
+   "push": 0,
+   "ev": -0.01,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_16_HOU_PHI",
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 41,
+   "book": "betmgm",
+   "decimal": 1.95,
+   "chance": 0.496063,
+   "push": 0.021605,
+   "ev": -0.0111,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_16_HOU_PHI",
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 40.5,
+   "book": "fanduel",
+   "decimal": 1.91,
+   "chance": 0.517668,
+   "push": 0,
+   "ev": -0.0113,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_16_GB_CHI",
+   "away": "GB",
+   "home": "CHI",
+   "kickoff": "2026-12-25T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 49,
+   "book": "betmgm",
+   "decimal": 1.93,
+   "chance": 0.506562,
+   "push": 0.031656,
+   "ev": 0.0093,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_16_GB_CHI",
+   "away": "GB",
+   "home": "CHI",
+   "kickoff": "2026-12-25T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 48.5,
+   "book": "fanduel",
+   "decimal": 1.87,
+   "chance": 0.538218,
+   "push": 0,
+   "ev": 0.0065,
+   "basis": "market_anchored"
+  },
+  {
+   "at": "2026-12-17T23:29:31.242337Z",
+   "loggedAt": "2026-12-18T09:23:45.191Z",
+   "eventId": "nflverse:2026_16_GB_CHI",
+   "away": "GB",
+   "home": "CHI",
+   "kickoff": "2026-12-25T18:00:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "over",
+   "outcome": "Over",
+   "line": 49.5,
+   "book": "espnbet",
+   "decimal": 1.95,
+   "chance": 0.506562,
+   "push": 0,
+   "ev": -0.0122,
+   "basis": "market_anchored"
   }
  ],
- "updatedAt": "2026-12-18T02:40:55.302336Z",
+ "updatedAt": "2026-12-18T09:23:46.034981Z",
  "notice": "Coach's top ranked rows for each upcoming game, saved with the price and time shown, then graded by closing line value. A record, not a pick.",
  "summary": {
   "all": {
-   "suggestions": 1178,
-   "rows": 1178,
-   "n": 318,
+   "suggestions": 1183,
+   "rows": 1183,
+   "n": 319,
    "clv": {
-    "n": 84,
-    "mean": 0.0059,
-    "low": -0.0209,
-    "high": 0.0353
+    "n": 81,
+    "mean": 0.0074,
+    "low": -0.0201,
+    "high": 0.0389
    },
    "clvPinnacle": {
-    "n": 82,
-    "mean": 0.0047,
-    "low": -0.0218,
-    "high": 0.0358
+    "n": 79,
+    "mean": 0.0061,
+    "low": -0.0221,
+    "high": 0.0391
    },
-   "beatClose": 0.4048,
+   "beatClose": 0.4074,
    "profitPerUnit": {
-    "n": 309,
-    "mean": -0.0487,
-    "low": -0.1502,
-    "high": 0.0503
+    "n": 315,
+    "mean": -0.0509,
+    "low": -0.1583,
+    "high": 0.0439
    },
    "passes": false,
-   "reason": "only 84 scored bets; 200 are needed"
+   "reason": "only 81 scored bets; 200 are needed"
   },
   "totals": {
-   "suggestions": 369,
-   "rows": 369,
-   "n": 105,
+   "suggestions": 371,
+   "rows": 371,
+   "n": 106,
    "clv": {
-    "n": 26,
-    "mean": -0.0207,
-    "low": -0.0347,
-    "high": -0.0073
+    "n": 25,
+    "mean": -0.0197,
+    "low": -0.0345,
+    "high": -0.0051
    },
    "clvPinnacle": {
-    "n": 26,
-    "mean": -0.0207,
-    "low": -0.0347,
-    "high": -0.0071
+    "n": 25,
+    "mean": -0.0197,
+    "low": -0.0333,
+    "high": -0.0035
    },
-   "beatClose": 0.3462,
+   "beatClose": 0.36,
    "profitPerUnit": {
-    "n": 104,
-    "mean": -0.0766,
-    "low": -0.2414,
-    "high": 0.0887
+    "n": 106,
+    "mean": -0.076,
+    "low": -0.2381,
+    "high": 0.0692
    },
    "passes": false,
-   "reason": "only 26 scored bets; 200 are needed"
+   "reason": "only 25 scored bets; 200 are needed"
   },
   "h2h": {
    "suggestions": 398,
@@ -29810,39 +30076,39 @@
    },
    "beatClose": 0.5161,
    "profitPerUnit": {
-    "n": 104,
-    "mean": -0.0339,
-    "low": -0.2362,
-    "high": 0.1651
+    "n": 106,
+    "mean": -0.0417,
+    "low": -0.2401,
+    "high": 0.148
    },
    "passes": false,
    "reason": "only 31 scored bets; 200 are needed"
   },
   "spreads": {
-   "suggestions": 402,
-   "rows": 402,
+   "suggestions": 405,
+   "rows": 405,
    "n": 103,
    "clv": {
-    "n": 23,
-    "mean": -0.0169,
-    "low": -0.0358,
-    "high": 0.0043
+    "n": 21,
+    "mean": -0.0161,
+    "low": -0.0362,
+    "high": 0.0068
    },
    "clvPinnacle": {
-    "n": 21,
-    "mean": -0.0241,
-    "low": -0.0409,
-    "high": -0.0046
+    "n": 19,
+    "mean": -0.024,
+    "low": -0.0424,
+    "high": -0.0008
    },
-   "beatClose": 0.3478,
+   "beatClose": 0.3333,
    "profitPerUnit": {
-    "n": 101,
-    "mean": -0.035,
+    "n": 103,
+    "mean": -0.0344,
     "low": -0.1962,
-    "high": 0.1278
+    "high": 0.1206
    },
    "passes": false,
-   "reason": "only 23 scored bets; 200 are needed"
+   "reason": "only 21 scored bets; 200 are needed"
   },
   "props": {
    "suggestions": 9,
@@ -29872,52 +30138,6 @@
   }
  },
  "recentGraded": [
-  {
-   "at": "2026-12-13T16:33:51.239216Z",
-   "loggedAt": "2026-12-13T16:35:59.012Z",
-   "eventId": "nflverse:2026_14_IND_PHI",
-   "away": "IND",
-   "home": "PHI",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "side": "under",
-   "outcome": "Under",
-   "line": 42.5,
-   "book": "fanduel",
-   "decimal": 1.88,
-   "chance": 0.523962,
-   "push": 0,
-   "ev": -0.015,
-   "basis": "market_anchored",
-   "clvPinnacle": -0.0098,
-   "clvMarket": -0.0452,
-   "result": "win",
-   "profit": 0.8799999999999999
-  },
-  {
-   "at": "2026-12-13T16:33:51.239216Z",
-   "loggedAt": "2026-12-13T16:35:59.012Z",
-   "eventId": "nflverse:2026_14_IND_PHI",
-   "away": "IND",
-   "home": "PHI",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "outcome": "Philadelphia Eagles",
-   "line": null,
-   "book": "espnbet",
-   "decimal": 1.67,
-   "chance": 0.570433,
-   "push": 0.030509,
-   "ev": -0.0169,
-   "basis": "market_anchored",
-   "clvPinnacle": -0.0062,
-   "clvMarket": -0.0174,
-   "result": "loss",
-   "profit": -1.0
-  },
   {
    "at": "2026-12-13T16:33:51.239216Z",
    "loggedAt": "2026-12-13T16:35:59.012Z",
@@ -30467,8 +30687,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.1238,
    "clvMarket": -0.091,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.1100000000000001
   },
   {
    "at": "2026-12-14T07:00:01.380307Z",
@@ -30490,8 +30710,54 @@
    "basis": "market_anchored",
    "clvPinnacle": 0.6849,
    "clvMarket": 0.4489,
-   "result": null,
-   "profit": null
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "at": "2026-12-14T07:00:01.380307Z",
+   "loggedAt": "2026-12-14T07:00:38.578Z",
+   "eventId": "nflverse:2026_15_SF_LAC",
+   "away": "SF",
+   "home": "LAC",
+   "kickoff": "2026-12-18T01:15:00Z",
+   "market": "spreads",
+   "player": "",
+   "side": "away",
+   "outcome": "San Francisco 49ers",
+   "line": -12,
+   "book": "betmgm",
+   "decimal": 1.91,
+   "chance": 0.5,
+   "push": 0.052866,
+   "ev": 0.0079,
+   "basis": "market_anchored",
+   "clvPinnacle": null,
+   "clvMarket": null,
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "at": "2026-12-14T07:00:01.380307Z",
+   "loggedAt": "2026-12-14T07:00:38.578Z",
+   "eventId": "nflverse:2026_15_SF_LAC",
+   "away": "SF",
+   "home": "LAC",
+   "kickoff": "2026-12-18T01:15:00Z",
+   "market": "totals",
+   "player": "",
+   "side": "under",
+   "outcome": "Under",
+   "line": 48,
+   "book": "betmgm",
+   "decimal": 1.89,
+   "chance": 0.5,
+   "push": 0.041146,
+   "ev": -0.0139,
+   "basis": "market_anchored",
+   "clvPinnacle": null,
+   "clvMarket": null,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -30513,8 +30779,8 @@
    "basis": "market_anchored",
    "clvPinnacle": 0.3479,
    "clvMarket": 0.1591,
-   "result": null,
-   "profit": null
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -30536,8 +30802,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0468,
    "clvMarket": -0.0021,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.8799999999999999
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -30559,8 +30825,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0431,
    "clvMarket": 0.0028,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.9299999999999999
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -30582,8 +30848,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0468,
    "clvMarket": -0.0021,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.8799999999999999
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -30605,8 +30871,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0431,
    "clvMarket": 0.0028,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.9299999999999999
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -30628,8 +30894,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0468,
    "clvMarket": -0.0021,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.8799999999999999
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -30651,8 +30917,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0431,
    "clvMarket": 0.0028,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.9299999999999999
   },
   {
    "at": "2026-12-17T19:54:44.912472Z",
@@ -30674,8 +30940,8 @@
    "basis": "market_anchored",
    "clvPinnacle": 0.1795,
    "clvMarket": 0.0142,
-   "result": null,
-   "profit": null
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "at": "2026-12-17T19:54:44.912472Z",
@@ -30697,8 +30963,8 @@
    "basis": "market_anchored",
    "clvPinnacle": 0.01,
    "clvMarket": -0.0071,
-   "result": null,
-   "profit": null
+   "result": "push",
+   "profit": 0.0
   },
   {
    "at": "2026-12-17T19:54:44.912472Z",
@@ -30720,8 +30986,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.06,
    "clvMarket": -0.0429,
-   "result": null,
-   "profit": null
+   "result": "push",
+   "profit": 0.0
   },
   {
    "at": "2026-12-17T23:29:31.242337Z",
@@ -30743,8 +31009,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.0075,
    "clvMarket": -0.0454,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.8700000000000001
   },
   {
    "at": "2026-12-17T23:29:31.242337Z",
@@ -30766,8 +31032,8 @@
    "basis": "market_anchored",
    "clvPinnacle": -0.063,
    "clvMarket": -0.018,
-   "result": null,
-   "profit": null
+   "result": "win",
+   "profit": 0.8899999999999999
   },
   {
    "at": "2026-12-17T23:29:31.242337Z",
@@ -30789,8 +31055,8 @@
    "basis": "market_anchored",
    "clvPinnacle": 0.0034,
    "clvMarket": -0.0444,
-   "result": null,
-   "profit": null
+   "result": "loss",
+   "profit": -1.0
   }
  ]
 }
