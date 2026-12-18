@@ -373,6 +373,16 @@
    "expectedLineMovePoints": 0.49
   },
   {
+   "team": "LAC",
+   "player": "Tre Harris",
+   "group": "WR",
+   "rating": 71,
+   "status": "Out",
+   "reportedAt": "2026-12-17T23:50Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.49
+  },
+  {
    "team": "MIA",
    "player": "Ollie Gordon II",
    "group": "RB",
@@ -593,6 +603,16 @@
    "expectedLineMovePoints": 0.15
   },
   {
+   "team": "SEA",
+   "player": "Jarran Reed",
+   "group": "DL",
+   "rating": 79,
+   "status": "Questionable",
+   "reportedAt": "2026-12-18T01:15Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
    "team": "CHI",
    "player": "Austin Booker",
    "group": "DL",
@@ -659,16 +679,6 @@
    "rating": 66,
    "status": "Questionable",
    "reportedAt": "2026-12-17T22:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "LAC",
-   "player": "Tre Harris",
-   "group": "WR",
-   "rating": 71,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T19:58Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -863,6 +873,16 @@
    "expectedLineMovePoints": 0.07
   },
   {
+   "team": "LV",
+   "player": "Trey Zuhn III",
+   "group": "OL",
+   "rating": 56,
+   "status": "Questionable",
+   "reportedAt": "2026-12-17T22:28Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
    "team": "PIT",
    "player": "Zach Frazier",
    "group": "OL",
@@ -898,7 +918,7 @@
    "group": "OL",
    "rating": 68,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T22:28Z",
+   "reportedAt": "2026-12-18T01:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -909,26 +929,6 @@
    "rating": 47,
    "status": "Questionable",
    "reportedAt": "2026-12-16T00:24Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "LAC",
-   "player": "Travis Burke",
-   "group": "OL",
-   "rating": 48,
-   "status": "Questionable",
-   "reportedAt": "2026-12-14T22:01Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "SF",
-   "player": "Dominick Puni",
-   "group": "OL",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T02:00Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1028,7 +1028,7 @@
    "group": "LB",
    "rating": 65,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T22:02Z",
+   "reportedAt": "2026-12-17T22:54Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1053,22 +1053,12 @@
    "expectedLineMovePoints": 0.03
   },
   {
-   "team": "SF",
-   "player": "Dre Greenlaw",
-   "group": "LB",
-   "rating": 77,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T01:11Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
    "team": "NO",
    "player": "Kaden Elliss",
    "group": "LB",
    "rating": 68,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T01:04Z",
+   "reportedAt": "2026-12-18T00:42Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1128,7 +1118,7 @@
    "group": "S",
    "rating": 96,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T22:06Z",
+   "reportedAt": "2026-12-17T22:58Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1185,7 +1175,7 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-17T22:30:26.645223Z"
+  "checkedAt": "2026-12-18T01:44:46.453539Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [],
