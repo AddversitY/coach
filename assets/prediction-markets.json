@@ -3448,145 +3448,9 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-18T07:19:49.286442Z"
+  "checkedAt": "2026-12-18T14:07:36.035937Z"
  },
- "current": [
-  {
-   "at": "2026-12-17T23:29:31.242337Z",
-   "kickoff": "2026-12-20T18:00:00Z",
-   "away": "JAX",
-   "home": "HOU",
-   "market": "spreads",
-   "player": "",
-   "side": "home",
-   "line": -2.5,
-   "book": "ballybet",
-   "decimal": 1.79,
-   "kalshiFair": 0.57,
-   "edge": 0.0203,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-17T23:29:31.242337Z",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "away": "SEA",
-   "home": "PHI",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "ballybet",
-   "decimal": 6.75,
-   "kalshiFair": 0.155,
-   "edge": 0.0462,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-17T23:29:31.242337Z",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "away": "SEA",
-   "home": "PHI",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "betrivers",
-   "decimal": 6.75,
-   "kalshiFair": 0.155,
-   "edge": 0.0462,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-17T23:29:31.242337Z",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "away": "CLE",
-   "home": "BAL",
-   "market": "h2h",
-   "player": "",
-   "side": "away",
-   "line": null,
-   "book": "draftkings",
-   "decimal": 2.09,
-   "kalshiFair": 0.495,
-   "edge": 0.0345,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-17T23:29:31.242337Z",
-   "kickoff": "2026-12-27T21:25:00Z",
-   "away": "SF",
-   "home": "KC",
-   "market": "h2h",
-   "player": "",
-   "side": "away",
-   "line": null,
-   "book": "draftkings",
-   "decimal": 1.72,
-   "kalshiFair": 0.595,
-   "edge": 0.0234,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-17T23:29:31.242337Z",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "away": "SEA",
-   "home": "PHI",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "fanduel",
-   "decimal": 6.7,
-   "kalshiFair": 0.155,
-   "edge": 0.0385,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-17T23:29:31.242337Z",
-   "kickoff": "2026-12-27T21:25:00Z",
-   "away": "SF",
-   "home": "KC",
-   "market": "h2h",
-   "player": "",
-   "side": "away",
-   "line": null,
-   "book": "fanduel",
-   "decimal": 1.74,
-   "kalshiFair": 0.595,
-   "edge": 0.0353,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-18T07:19:49.286442Z",
-   "kickoff": "2026-12-20T18:00:00Z",
-   "away": "MIA",
-   "home": "GB",
-   "market": "h2h",
-   "player": "",
-   "side": "away",
-   "line": null,
-   "book": "kalshi",
-   "decimal": 7.6923,
-   "booksFair": 0.1353,
-   "edge": 0.0404,
-   "kind": "Kalshi beats the books"
-  },
-  {
-   "at": "2026-12-18T07:19:49.286442Z",
-   "kickoff": "2026-12-27T01:00:00Z",
-   "away": "WAS",
-   "home": "MIN",
-   "market": "h2h",
-   "player": "",
-   "side": "away",
-   "line": null,
-   "book": "kalshi",
-   "decimal": 3.3333,
-   "booksFair": 0.308,
-   "edge": 0.0268,
-   "kind": "Kalshi beats the books"
-  }
- ],
+ "current": [],
  "summary": {
   "clv": {
    "n": 66,
@@ -3600,6 +3464,6 @@
  "notice": "Kalshi exchange prices next to sportsbook prices. Research, not a pick.",
  "lineSource": {
   "status": "ok",
-  "checkedAt": "2026-12-18T07:19:49.286442Z"
+  "checkedAt": "2026-12-18T14:07:36.035937Z"
  }
 }
