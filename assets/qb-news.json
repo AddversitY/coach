@@ -349,16 +349,60 @@
     "book": "draftkings",
     "decimal": 1.91
    }
+  },
+  {
+   "loggedAt": "2026-12-18T18:52:01.169213Z",
+   "team": "JAX",
+   "starter": "Trevor Lawrence",
+   "status": "Out",
+   "reportedAt": "2026-12-18T15:42Z",
+   "backup": null,
+   "starterRating": 88,
+   "backupRating": null,
+   "away": "JAX",
+   "home": "HOU",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "homeSpreadBeforeReport": -3.0,
+   "homeSpreadNow": -3.0,
+   "priceAt": "2026-12-17T23:29:31.242337Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Houston Texans",
+    "line": -2.5,
+    "book": "ballybet",
+    "decimal": 1.79
+   }
   }
  ],
  "starters": [
+  {
+   "team": "TB",
+   "player": "Bucky Irving",
+   "group": "RB",
+   "rating": 94,
+   "status": "Out",
+   "reportedAt": "2026-12-18T16:36Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 1.13
+  },
+  {
+   "team": "CLE",
+   "player": "Quinshon Judkins",
+   "group": "RB",
+   "rating": 86,
+   "status": "Out",
+   "reportedAt": "2026-12-18T18:30Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 1.13
+  },
   {
    "team": "GB",
    "player": "Karl Brooks",
    "group": "DL",
    "rating": 67,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-15T00:10Z",
+   "status": "Out",
+   "reportedAt": "2026-12-18T16:50Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -388,7 +432,7 @@
    "group": "RB",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T21:44Z",
+   "reportedAt": "2026-12-18T15:49Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -408,27 +452,7 @@
    "group": "RB",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T21:28Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
-  },
-  {
-   "team": "TB",
-   "player": "Bucky Irving",
-   "group": "RB",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T21:22Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
-  },
-  {
-   "team": "CLE",
-   "player": "Quinshon Judkins",
-   "group": "RB",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T18:07Z",
+   "reportedAt": "2026-12-18T17:40Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -491,6 +515,16 @@
    "reportedAt": "2026-12-12T23:12Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "BAL",
+   "player": "Nate Wiggins",
+   "group": "CB",
+   "rating": 69,
+   "status": "Out",
+   "reportedAt": "2026-12-18T18:38Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
   },
   {
    "team": "GB",
@@ -643,22 +677,12 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "CAR",
-   "player": "Derrick Brown",
-   "group": "DL",
-   "rating": 52,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T20:14Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "BAL",
    "player": "Zay Flowers",
    "group": "WR",
    "rating": 96,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T21:22Z",
+   "reportedAt": "2026-12-18T16:57Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -688,7 +712,7 @@
    "group": "WR",
    "rating": 82,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T17:21Z",
+   "reportedAt": "2026-12-18T16:59Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -698,7 +722,7 @@
    "group": "WR",
    "rating": 83,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T18:12Z",
+   "reportedAt": "2026-12-18T18:25Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -918,7 +942,7 @@
    "group": "OL",
    "rating": 68,
    "status": "Questionable",
-   "reportedAt": "2026-12-18T14:01Z",
+   "reportedAt": "2026-12-18T18:44Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -960,16 +984,6 @@
    "status": "Out",
    "reportedAt": "2026-12-17T20:58Z",
    "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "BAL",
-   "player": "Nate Wiggins",
-   "group": "CB",
-   "rating": 69,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T00:44Z",
-   "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
   {
@@ -1088,17 +1102,7 @@
    "group": "TE",
    "rating": 93,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T21:52Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
-  },
-  {
-   "team": "ATL",
-   "player": "Kyle Pitts",
-   "group": "TE",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T20:08Z",
+   "reportedAt": "2026-12-18T18:34Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -1175,10 +1179,35 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-18T14:07:33.424958Z"
+  "checkedAt": "2026-12-18T18:52:01.169213Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
- "current": [],
+ "current": [
+  {
+   "loggedAt": "2026-12-18T18:52:01.169213Z",
+   "team": "JAX",
+   "starter": "Trevor Lawrence",
+   "status": "Out",
+   "reportedAt": "2026-12-18T15:42Z",
+   "backup": null,
+   "starterRating": 88,
+   "backupRating": null,
+   "away": "JAX",
+   "home": "HOU",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "homeSpreadBeforeReport": -3.0,
+   "homeSpreadNow": -3.0,
+   "priceAt": "2026-12-17T23:29:31.242337Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Houston Texans",
+    "line": -2.5,
+    "book": "ballybet",
+    "decimal": 1.79
+   }
+  }
+ ],
  "summary": {
   "clv": {
    "n": 3,

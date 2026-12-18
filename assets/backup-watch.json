@@ -5463,7 +5463,7 @@
    "actual": 40
   }
  ],
- "checkedAt": "2026-12-18T14:07:34.175046Z",
+ "checkedAt": "2026-12-18T18:52:02.037430Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -5494,6 +5494,29 @@
    "eventId": null
   },
   {
+   "team": "JAX",
+   "group": "QB",
+   "out": [
+    {
+     "player": "Trevor Lawrence",
+     "status": "Out",
+     "reportedAt": "2026-12-18T15:42Z",
+     "rating": 88
+    }
+   ],
+   "backup": "Quinn Ewers",
+   "backupId": "00-0040234",
+   "backupRating": null,
+   "backupRecentSnaps": 0.19,
+   "projection": {
+    "player_pass_yds": 232.5,
+    "player_pass_attempts": 32.3,
+    "player_pass_completions": 20.8
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
    "team": "PHI",
    "group": "WR",
    "out": [
@@ -5511,6 +5534,29 @@
    "projection": {
     "player_reception_yds": 15.4,
     "player_receptions": 1.3
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "TB",
+   "group": "RB",
+   "out": [
+    {
+     "player": "Bucky Irving",
+     "status": "Out",
+     "reportedAt": "2026-12-18T16:36Z",
+     "rating": 94
+    }
+   ],
+   "backup": "Josh Williams",
+   "backupId": "00-0040429",
+   "backupRating": null,
+   "backupRecentSnaps": 0.14,
+   "projection": {
+    "player_rush_yds": 38.7,
+    "player_reception_yds": 12.8,
+    "player_receptions": 1.6
    },
    "prices": [],
    "eventId": null
