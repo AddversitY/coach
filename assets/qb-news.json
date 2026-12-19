@@ -392,7 +392,7 @@
    "group": "RB",
    "rating": 86,
    "status": "Out",
-   "reportedAt": "2026-12-18T18:30Z",
+   "reportedAt": "2026-12-18T17:14Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -402,7 +402,7 @@
    "group": "DL",
    "rating": 90,
    "status": "Out",
-   "reportedAt": "2026-12-18T21:50Z",
+   "reportedAt": "2026-12-19T01:22Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -532,7 +532,7 @@
    "group": "CB",
    "rating": 69,
    "status": "Out",
-   "reportedAt": "2026-12-18T18:38Z",
+   "reportedAt": "2026-12-18T22:43Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -552,7 +552,7 @@
    "group": "CB",
    "rating": 71,
    "status": "Out",
-   "reportedAt": "2026-12-17T01:05Z",
+   "reportedAt": "2026-12-19T00:26Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -652,7 +652,7 @@
    "group": "LB",
    "rating": 64,
    "status": "Out",
-   "reportedAt": "2026-12-18T19:04Z",
+   "reportedAt": "2026-12-19T00:27Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -683,6 +683,16 @@
    "rating": 50,
    "status": "Questionable",
    "reportedAt": "2026-12-17T21:40Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "KC",
+   "player": "Jaylon Moore",
+   "group": "OL",
+   "rating": 85,
+   "status": "Questionable",
+   "reportedAt": "2026-12-18T23:57Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -802,7 +812,7 @@
    "group": "LB",
    "rating": 69,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T00:57Z",
+   "reportedAt": "2026-12-19T00:21Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -812,7 +822,7 @@
    "group": "LB",
    "rating": 65,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T22:54Z",
+   "reportedAt": "2026-12-19T00:56Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -822,7 +832,7 @@
    "group": "LB",
    "rating": 60,
    "status": "Questionable",
-   "reportedAt": "2026-12-15T12:03Z",
+   "reportedAt": "2026-12-19T01:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -832,7 +842,7 @@
    "group": "LB",
    "rating": 68,
    "status": "Questionable",
-   "reportedAt": "2026-12-18T00:42Z",
+   "reportedAt": "2026-12-19T00:22Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -852,7 +862,7 @@
    "group": "S",
    "rating": 65,
    "status": "Questionable",
-   "reportedAt": "2026-12-17T20:18Z",
+   "reportedAt": "2026-12-18T22:55Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -862,7 +872,7 @@
    "group": "S",
    "rating": 53,
    "status": "Doubtful",
-   "reportedAt": "2026-12-18T21:17Z",
+   "reportedAt": "2026-12-19T01:08Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": -0.04
   },
@@ -879,12 +889,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-18T22:39:03.965138Z"
+  "checkedAt": "2026-12-19T01:42:07.371813Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-18T22:39:03.965138Z",
+   "loggedAt": "2026-12-19T01:42:07.371813Z",
    "team": "JAX",
    "starter": "Trevor Lawrence",
    "status": "Out",
@@ -896,15 +906,15 @@
    "home": "HOU",
    "kickoff": "2026-12-20T18:00:00Z",
    "homeSpreadBeforeReport": -3.0,
-   "homeSpreadNow": -3.0,
-   "priceAt": "2026-12-17T23:29:31.242337Z",
+   "homeSpreadNow": -3.75,
+   "priceAt": "2026-12-18T23:51:23.490102Z",
    "bet": {
     "market": "spreads",
     "side": "home",
     "outcome": "Houston Texans",
-    "line": -2.5,
-    "book": "ballybet",
-    "decimal": 1.79
+    "line": -3.5,
+    "book": "hardrockbet",
+    "decimal": 1.91
    }
   }
  ],
