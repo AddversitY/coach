@@ -9823,8 +9823,8 @@
    "book": "betrivers",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 14,
-   "medianHours": 35.42,
+   "moves": 15,
+   "medianHours": 48.0,
    "stillOpen": 2
   },
   {
@@ -9854,6 +9854,14 @@
   {
    "book": "draftkings",
    "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "draftkings",
+   "market": "player_rush_yds",
    "reference": "consensus",
    "moves": 1,
    "medianHours": null,
@@ -9941,6 +9949,14 @@
   },
   {
    "book": "fanduel",
+   "market": "player_rush_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "fanduel",
    "market": "spreads",
    "reference": "consensus",
    "moves": 18,
@@ -10021,29 +10037,6 @@
   }
  ],
  "current": [
-  {
-   "away": "SEA",
-   "home": "PHI",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "market": "player_rush_yds",
-   "player": "Zach Charbonnet",
-   "book": "hardrockbet",
-   "reference": "consensus",
-   "old": 71.5,
-   "new": 72.5,
-   "movedAt": "2026-12-19T01:00:44.358Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 71.5,
-    "book": "hardrockbet",
-    "decimal": 1.87,
-    "priceAt": "2026-12-18T23:51:23.490102Z",
-    "player": "Zach Charbonnet"
-   }
-  },
   {
    "away": "SEA",
    "home": "PHI",
