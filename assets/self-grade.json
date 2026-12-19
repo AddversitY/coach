@@ -1,7 +1,7 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-19T10:36:34.289914Z",
-  "propCloses": 2089,
+  "updatedAt": "2026-12-19T15:47:59.371322Z",
+  "propCloses": 2255,
   "realCloseGate": 1000,
   "sources": [
     {
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "340 new prices, 138 with a player id",
-      "checkedAt": "2026-12-19T04:52:03.572548Z"
+      "detail": "247 new prices, 91 with a player id",
+      "checkedAt": "2026-12-19T15:47:28.025593Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "375 new prices, 287 with a player id",
-      "checkedAt": "2026-12-19T04:52:02.766737Z"
+      "detail": "350 new prices, 255 with a player id",
+      "checkedAt": "2026-12-19T15:47:27.593462Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "131 new prices, 133 with a player id",
-      "checkedAt": "2026-12-19T04:52:04.086902Z"
+      "detail": "117 new prices, 117 with a player id",
+      "checkedAt": "2026-12-19T15:47:28.336028Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "154 new prices, 100 with a player id",
-      "checkedAt": "2026-12-19T04:52:04.622429Z"
+      "detail": "140 new prices, 86 with a player id",
+      "checkedAt": "2026-12-19T15:47:28.664873Z"
     },
     {
       "source": "the-odds-api",
@@ -72,15 +72,15 @@
     },
     {
       "source": "the-odds-api-dense",
-      "status": "ok",
-      "detail": "1164 game prices, 3 credits",
-      "checkedAt": "2026-12-18T23:51:53.239698Z"
+      "status": "unavailable",
+      "detail": "the monthly cap for this capture is spent",
+      "checkedAt": "2026-12-19T15:47:39.851080Z"
     },
     {
       "source": "the-odds-api-props",
       "status": "ok",
-      "detail": "213 player_reception_yds prices, 1 credits",
-      "checkedAt": "2026-12-19T04:52:16.645797Z"
+      "detail": "166 player_receptions prices, 1 credits",
+      "checkedAt": "2026-12-19T15:47:40.162287Z"
     }
   ],
   "markets": {
@@ -138,8 +138,8 @@
     "player_receptions": {
       "market": "player_receptions",
       "label": "reception props",
-      "savedPrices": 606,
-      "cards": 9,
+      "savedPrices": 772,
+      "cards": 12,
       "graded": 9,
       "hits": 2,
       "pushes": 0,
@@ -291,7 +291,7 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 7605,
+      "savedPrices": 7550,
       "cards": 536,
       "graded": 398,
       "hits": 155,
@@ -308,7 +308,7 @@
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 7655,
+      "savedPrices": 7600,
       "cards": 488,
       "graded": 381,
       "hits": 170,
@@ -325,7 +325,7 @@
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 7648,
+      "savedPrices": 7592,
       "cards": 480,
       "graded": 345,
       "hits": 175,
