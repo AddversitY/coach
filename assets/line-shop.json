@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-18T23:51:56.872624Z",
+  "updatedAt": "2026-12-19T04:52:19.203420Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0283
     },
     "beatClose": 0.7642,
-    "logged": 175,
-    "waiting": 69,
+    "logged": 178,
+    "waiting": 72,
     "byGroup": {
       "game lines": {
         "n": 5,
@@ -3237,6 +3237,57 @@
         "edge": 0.0224,
         "pairedWith": "2026-12-18T23:51:23.490102Z",
         "source": "logged-out"
+      },
+      {
+        "at": "2026-12-19T04:51:45.293923Z",
+        "kickoff": "2026-12-20T01:20:00Z",
+        "away": "CHI",
+        "home": "BUF",
+        "market": "player_reception_yds",
+        "player": "kalif raymond",
+        "side": "under",
+        "outcome": "Under",
+        "line": 29.5,
+        "book": "betrivers",
+        "decimal": 1.9,
+        "fairChance": 0.5384,
+        "edge": 0.023,
+        "pairedWith": "2026-12-19T04:51:45.293923Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-19T04:51:45.293923Z",
+        "kickoff": "2026-12-20T01:20:00Z",
+        "away": "CHI",
+        "home": "BUF",
+        "market": "player_receptions",
+        "player": "ty johnson",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "bovada",
+        "decimal": 2.4,
+        "fairChance": 0.4339,
+        "edge": 0.0414,
+        "pairedWith": "2026-12-19T04:51:45.293923Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-19T04:51:45.293923Z",
+        "kickoff": "2026-12-20T01:20:00Z",
+        "away": "CHI",
+        "home": "BUF",
+        "market": "player_reception_yds",
+        "player": "rome odunze",
+        "side": "under",
+        "outcome": "Under",
+        "line": 60.5,
+        "book": "bovada",
+        "decimal": 2.1,
+        "fairChance": 0.4895,
+        "edge": 0.0279,
+        "pairedWith": "2026-12-19T04:51:45.293923Z",
+        "source": "logged-out"
       }
     ]
   },
@@ -3343,7 +3394,7 @@
   },
   "flags": [
     {
-      "at": "2026-12-18T23:51:23.490102Z",
+      "at": "2026-12-19T04:51:45.293923Z",
       "kickoff": "2026-12-19T22:00:00Z",
       "away": "SEA",
       "home": "PHI",
@@ -3352,13 +3403,13 @@
       "side": "home",
       "outcome": "Philadelphia Eagles",
       "line": null,
-      "book": "fanduel",
-      "decimal": 6.7,
-      "fairChance": 0.1847,
-      "edge": 0.2372
+      "book": "ballybet",
+      "decimal": 6.75,
+      "fairChance": 0.1838,
+      "edge": 0.2407
     },
     {
-      "at": "2026-12-18T23:51:23.490102Z",
+      "at": "2026-12-19T04:51:45.293923Z",
       "kickoff": "2026-12-20T18:00:00Z",
       "away": "MIA",
       "home": "GB",
@@ -3373,7 +3424,7 @@
       "edge": 0.1232
     },
     {
-      "at": "2026-12-18T23:51:23.490102Z",
+      "at": "2026-12-19T04:51:45.293923Z",
       "kickoff": "2026-12-22T01:15:00Z",
       "away": "NE",
       "home": "KC",
@@ -3386,6 +3437,21 @@
       "decimal": 6.2,
       "fairChance": 0.1681,
       "edge": 0.0423
+    },
+    {
+      "at": "2026-12-19T04:51:45.293923Z",
+      "kickoff": "2026-12-19T22:00:00Z",
+      "away": "SEA",
+      "home": "PHI",
+      "market": "spreads",
+      "player": "",
+      "side": "home",
+      "outcome": "Philadelphia Eagles",
+      "line": 11.5,
+      "book": "ballybet",
+      "decimal": 2.0,
+      "fairChance": 0.5116,
+      "edge": 0.0231
     }
   ]
 }

@@ -856,6 +856,34 @@
       },
       "clv": 0.1327,
       "clvReference": "pinnacle"
+    },
+    {
+      "away": "SEA",
+      "home": "PHI",
+      "kickoff": "2026-12-19T22:00:00Z",
+      "player": "Emanuel Wilson",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 27.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-19T04:52:21.676269Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 27.5,
+        "book": "bovada",
+        "decimal": 3.05,
+        "priceAt": "2026-12-19T01:00:44.358Z",
+        "player": "Emanuel Wilson",
+        "fairChance": 0.3387,
+        "books": 3,
+        "edge": 0.033,
+        "source": "cross-line"
+      }
     }
   ],
   "current": [
@@ -948,7 +976,22 @@
       "away": "SF",
       "home": "LAC",
       "kickoff": "2026-12-18T01:15:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Emanuel Wilson",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 27.5,
+      "decimal": 3.05,
+      "fairChance": 0.3387,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-19T01:00:44.358Z",
+      "away": "SEA",
+      "home": "PHI",
+      "kickoff": "2026-12-19T22:00:00Z"
     }
   ],
-  "checkedAt": "2026-12-18T23:51:58.830700Z"
+  "checkedAt": "2026-12-19T04:52:21.676269Z"
 }
