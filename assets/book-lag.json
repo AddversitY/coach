@@ -3776,6 +3776,13 @@
  "live": [
   {
    "book": "ballybet",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
+  },
+  {
+   "book": "ballybet",
    "market": "spreads",
    "moves": 37,
    "medianHoursToMatch": 22.29,
@@ -3790,6 +3797,13 @@
   },
   {
    "book": "betmgm",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
+  },
+  {
+   "book": "betmgm",
    "market": "spreads",
    "moves": 30,
    "medianHoursToMatch": 24.36,
@@ -3801,6 +3815,13 @@
    "moves": 9,
    "medianHoursToMatch": 14.34,
    "neverMatched": 8
+  },
+  {
+   "book": "betrivers",
+   "market": "player_rush_yds",
+   "moves": 1,
+   "medianHoursToMatch": 0.1,
+   "neverMatched": 0
   },
   {
    "book": "betrivers",
@@ -3900,7 +3921,7 @@
     "espnbet",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -3922,7 +3943,7 @@
     "betmgm",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -3944,7 +3965,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -3966,7 +3987,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -3988,7 +4009,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4010,7 +4031,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4032,7 +4053,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4054,7 +4075,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
+   "checkedAt": "2026-12-19T18:25:20.541516Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -4064,72 +4085,6 @@
     "decimal": 1.91,
     "priceAt": "2026-12-19T04:51:45.293923Z",
     "player": ""
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "PHI",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "angle": "slow book (player_rush_yds)",
-   "staleBook": "ballybet",
-   "movedBooks": [
-    "betrivers",
-    "bovada"
-   ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 45.5,
-    "book": "ballybet",
-    "decimal": 1.8,
-    "priceAt": "2026-12-18T23:51:23.490102Z",
-    "player": "Saquon Barkley"
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "PHI",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "angle": "slow book (player_rush_yds)",
-   "staleBook": "betmgm",
-   "movedBooks": [
-    "betrivers",
-    "bovada"
-   ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 45.5,
-    "book": "betmgm",
-    "decimal": 2.0,
-    "priceAt": "2026-12-18T23:51:23.490102Z",
-    "player": "Saquon Barkley"
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "PHI",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "angle": "slow book (player_rush_yds)",
-   "staleBook": "draftkings",
-   "movedBooks": [
-    "betrivers",
-    "bovada"
-   ],
-   "checkedAt": "2026-12-19T14:10:12.849425Z",
-   "bet": {
-    "market": "player_rush_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 45.5,
-    "book": "draftkings",
-    "decimal": 1.88,
-    "priceAt": "2026-12-18T23:51:23.490102Z",
-    "player": "Saquon Barkley"
    }
   }
  ],
