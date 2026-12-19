@@ -1,6 +1,6 @@
 {
   "schema": "coach-price-history-v1",
-  "updatedAt": "2026-12-19T04:52:32.016704Z",
+  "updatedAt": "2026-12-19T10:36:34.289914Z",
   "retentionDays": 90,
   "notice": "Prices are observations Coach saved or read from a public logged-out sportsbook page. A missing book is unavailable. This is not a pick.",
   "sources": [
@@ -545534,6 +545534,21 @@
     },
     {
       "at": "2026-12-19T04:51:45.293923Z",
+      "eventId": "nflverse:2026_15_DAL_LA",
+      "market": "totals",
+      "player": "",
+      "side": "under",
+      "outcome": "Under",
+      "line": 52.5,
+      "decimal": 1.85,
+      "book": "betrivers",
+      "chance": 0.542109,
+      "away": "DAL",
+      "home": "LAR",
+      "kickoff": "2026-12-20T21:25:00Z"
+    },
+    {
+      "at": "2026-12-19T04:51:45.293923Z",
       "eventId": "nflverse:2026_15_DEN_LV",
       "market": "spreads",
       "player": "",
@@ -545558,6 +545573,21 @@
       "decimal": 1.93,
       "book": "betmgm",
       "chance": 0.489529,
+      "away": "DET",
+      "home": "MIN",
+      "kickoff": "2026-12-21T01:20:00Z"
+    },
+    {
+      "at": "2026-12-19T04:51:45.293923Z",
+      "eventId": "nflverse:2026_15_DET_MIN",
+      "market": "totals",
+      "player": "",
+      "side": "under",
+      "outcome": "Under",
+      "line": 45.5,
+      "decimal": 1.91,
+      "book": "ballybet",
+      "chance": 0.533008,
       "away": "DET",
       "home": "MIN",
       "kickoff": "2026-12-21T01:20:00Z"
