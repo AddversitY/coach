@@ -382,7 +382,7 @@
    "group": "RB",
    "rating": 94,
    "status": "Out",
-   "reportedAt": "2026-12-18T16:36Z",
+   "reportedAt": "2026-12-19T23:14Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -411,8 +411,8 @@
    "player": "Karl Brooks",
    "group": "DL",
    "rating": 67,
-   "status": "Out",
-   "reportedAt": "2026-12-18T19:47Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-19T21:33Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -422,7 +422,7 @@
    "group": "WR",
    "rating": 61,
    "status": "Out",
-   "reportedAt": "2026-12-17T21:12Z",
+   "reportedAt": "2026-12-19T20:32Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -445,16 +445,6 @@
    "reportedAt": "2026-12-18T21:17Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
-  },
-  {
-   "team": "TEN",
-   "player": "Peter Skoronski",
-   "group": "OL",
-   "rating": 76,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-17T01:37Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
   },
   {
    "team": "HOU",
@@ -567,16 +557,6 @@
    "expectedLineMovePoints": 0.23
   },
   {
-   "team": "SEA",
-   "player": "Jarran Reed",
-   "group": "DL",
-   "rating": 79,
-   "status": "Questionable",
-   "reportedAt": "2026-12-18T01:15Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "CHI",
    "player": "Austin Booker",
    "group": "DL",
@@ -592,7 +572,7 @@
    "group": "WR",
    "rating": 77,
    "status": "Questionable",
-   "reportedAt": "2026-12-18T21:41Z",
+   "reportedAt": "2026-12-19T20:29Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -677,6 +657,16 @@
    "expectedLineMovePoints": 0.07
   },
   {
+   "team": "TEN",
+   "player": "Peter Skoronski",
+   "group": "OL",
+   "rating": 76,
+   "status": "Questionable",
+   "reportedAt": "2026-12-19T21:03Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
    "team": "HOU",
    "player": "Aireontae Ersery",
    "group": "OL",
@@ -717,16 +707,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "PHI",
-   "player": "Drew Kendall",
-   "group": "OL",
-   "rating": 47,
-   "status": "Questionable",
-   "reportedAt": "2026-12-16T00:24Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "CHI",
    "player": "Colston Loveland",
    "group": "TE",
@@ -752,7 +732,7 @@
    "group": "TE",
    "rating": 91,
    "status": "Out",
-   "reportedAt": "2026-12-17T20:58Z",
+   "reportedAt": "2026-12-19T20:32Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -849,12 +829,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-19T20:35:36.466713Z"
+  "checkedAt": "2026-12-19T23:30:09.279007Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-19T20:35:36.466713Z",
+   "loggedAt": "2026-12-19T23:30:09.279007Z",
    "team": "JAX",
    "starter": "Trevor Lawrence",
    "status": "Out",

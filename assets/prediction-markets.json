@@ -2345,7 +2345,8 @@
    "decimal": 4.4,
    "kalshiFair": 0.2426,
    "edge": 0.0673,
-   "kind": "book beats Kalshi"
+   "kind": "book beats Kalshi",
+   "clv": null
   },
   {
    "at": "2026-12-13T02:13:25.990945Z",
@@ -2375,7 +2376,8 @@
    "decimal": 4.4,
    "kalshiFair": 0.2426,
    "edge": 0.0673,
-   "kind": "book beats Kalshi"
+   "kind": "book beats Kalshi",
+   "clv": null
   },
   {
    "at": "2026-12-13T02:13:25.990945Z",
@@ -2405,7 +2407,8 @@
    "decimal": 4.38,
    "kalshiFair": 0.2426,
    "edge": 0.0625,
-   "kind": "book beats Kalshi"
+   "kind": "book beats Kalshi",
+   "clv": null
   },
   {
    "at": "2026-12-13T02:13:25.990945Z",
@@ -2615,7 +2618,8 @@
    "decimal": 1.91,
    "kalshiFair": 0.565,
    "edge": 0.0791,
-   "kind": "book beats Kalshi"
+   "kind": "book beats Kalshi",
+   "clv": null
   },
   {
    "at": "2026-12-13T16:33:51.239216Z",
@@ -2963,7 +2967,8 @@
    "decimal": 1.27,
    "kalshiFair": 0.815,
    "edge": 0.0351,
-   "kind": "book beats Kalshi"
+   "kind": "book beats Kalshi",
+   "clv": null
   },
   {
    "at": "2026-12-13T16:33:51.239216Z",
@@ -3068,7 +3073,8 @@
    "decimal": 4.7619,
    "booksFair": 0.2245,
    "edge": 0.0688,
-   "kind": "Kalshi beats the books"
+   "kind": "Kalshi beats the books",
+   "clv": null
   },
   {
    "at": "2026-12-14T04:27:46.735382Z",
@@ -3203,7 +3209,8 @@
    "decimal": 7.1,
    "kalshiFair": 0.155,
    "edge": 0.1005,
-   "kind": "book beats Kalshi"
+   "kind": "book beats Kalshi",
+   "clv": null
   },
   {
    "at": "2026-12-17T01:45:25.216610Z",
@@ -3523,7 +3530,7 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-19T20:35:40.062481Z"
+  "checkedAt": "2026-12-19T23:30:11.999967Z"
  },
  "current": [],
  "summary": {
@@ -3539,6 +3546,6 @@
  "notice": "Kalshi exchange prices next to sportsbook prices. Research, not a pick.",
  "lineSource": {
   "status": "ok",
-  "checkedAt": "2026-12-19T20:35:40.062481Z"
+  "checkedAt": "2026-12-19T23:30:11.999967Z"
  }
 }
