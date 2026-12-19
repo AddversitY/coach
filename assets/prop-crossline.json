@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 18,
-      "mean": 0.0049,
-      "low": -0.056,
-      "high": 0.0745
+      "n": 20,
+      "mean": 0.0025,
+      "low": -0.0507,
+      "high": 0.0652
     },
     "passes": false,
-    "reason": "only 18 scored bets; 200 are needed",
+    "reason": "only 20 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 18,
-          "mean": 0.0049,
-          "low": -0.0579,
-          "high": 0.0729
+          "n": 20,
+          "mean": 0.0025,
+          "low": -0.0534,
+          "high": 0.06
         },
         "passes": false,
-        "reason": "only 18 scored bets; 200 are needed"
+        "reason": "only 20 scored bets; 200 are needed"
       }
     }
   },
@@ -883,7 +883,9 @@
         "books": 3,
         "edge": 0.033,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0394,
+      "clvReference": "book consensus"
     },
     {
       "away": "CIN",
@@ -1079,25 +1081,96 @@
         "books": 3,
         "edge": 0.0356,
         "source": "cross-line"
+      },
+      "clv": 0.0018,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "CLE",
+      "home": "NYG",
+      "kickoff": "2026-12-20T18:00:00Z",
+      "player": "Shedeur Sanders",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 35.5,
+      "book": "betrivers",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-19T22:56:04.016789Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 35.5,
+        "book": "betrivers",
+        "decimal": 1.87,
+        "priceAt": "2026-12-19T21:49:01.737Z",
+        "player": "Shedeur Sanders",
+        "fairChance": 0.5648,
+        "books": 3,
+        "edge": 0.0562,
+        "source": "cross-line"
+      }
+    },
+    {
+      "away": "ATL",
+      "home": "WAS",
+      "kickoff": "2026-12-20T18:00:00Z",
+      "player": "Bijan Robinson",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 82.5,
+      "book": "betrivers",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-19T22:56:04.016789Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 82.5,
+        "book": "betrivers",
+        "decimal": 1.89,
+        "priceAt": "2026-12-19T21:49:01.737Z",
+        "player": "Bijan Robinson",
+        "fairChance": 0.5564,
+        "books": 3,
+        "edge": 0.0516,
+        "source": "cross-line"
+      }
+    },
+    {
+      "away": "CLE",
+      "home": "NYG",
+      "kickoff": "2026-12-20T18:01:00Z",
+      "player": "Shedeur Sanders",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 28.5,
+      "book": "fanduel",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-19T22:56:04.016789Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 28.5,
+        "book": "fanduel",
+        "decimal": 1.884956,
+        "priceAt": "2026-12-19T22:38:46.966Z",
+        "player": "Shedeur Sanders",
+        "fairChance": 0.5574,
+        "books": 3,
+        "edge": 0.0507,
+        "source": "cross-line"
       }
     }
   ],
   "current": [
-    {
-      "book": "bovada",
-      "player": "Chase Brown",
-      "market": "player_reception_yds",
-      "outcome": "Over",
-      "line": 41.5,
-      "decimal": 2.6,
-      "fairChance": 0.4524,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-19T19:00:40.127Z",
-      "away": "CIN",
-      "home": "CAR",
-      "kickoff": "2026-12-20T18:00:00Z"
-    },
     {
       "book": "bovada",
       "player": "Tony Pollard",
@@ -1105,42 +1178,57 @@
       "outcome": "Under",
       "line": 62.5,
       "decimal": 3.4,
-      "fairChance": 0.3157,
+      "fairChance": 0.3141,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-19T19:00:40.127Z",
+      "at": "2026-12-19T21:40:47.779Z",
       "away": "IND",
       "home": "TEN",
       "kickoff": "2026-12-20T18:00:00Z"
     },
     {
-      "book": "bovada",
+      "book": "betrivers",
+      "player": "Shedeur Sanders",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 35.5,
+      "decimal": 1.87,
+      "fairChance": 0.5648,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-19T21:49:01.737Z",
+      "away": "CLE",
+      "home": "NYG",
+      "kickoff": "2026-12-20T18:00:00Z"
+    },
+    {
+      "book": "betrivers",
       "player": "Bijan Robinson",
       "market": "player_rush_yds",
       "outcome": "Under",
-      "line": 62.5,
-      "decimal": 3.4,
-      "fairChance": 0.3137,
+      "line": 82.5,
+      "decimal": 1.89,
+      "fairChance": 0.5564,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-19T19:00:40.127Z",
+      "at": "2026-12-19T21:49:01.737Z",
       "away": "ATL",
       "home": "WAS",
       "kickoff": "2026-12-20T18:00:00Z"
     },
     {
       "book": "fanduel",
-      "player": "Bijan Robinson",
+      "player": "Shedeur Sanders",
       "market": "player_rush_yds",
       "outcome": "Over",
-      "line": 74.5,
+      "line": 28.5,
       "decimal": 1.884956,
-      "fairChance": 0.5601,
+      "fairChance": 0.5574,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-19T19:42:48.986Z",
-      "away": "ATL",
-      "home": "WAS",
+      "at": "2026-12-19T22:38:46.966Z",
+      "away": "CLE",
+      "home": "NYG",
       "kickoff": "2026-12-20T18:01:00Z"
     },
     {
@@ -1150,44 +1238,14 @@
       "outcome": "Under",
       "line": 63.5,
       "decimal": 3.35,
-      "fairChance": 0.3115,
+      "fairChance": 0.3123,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-19T19:00:40.127Z",
+      "at": "2026-12-19T21:40:47.779Z",
       "away": "CIN",
       "home": "CAR",
       "kickoff": "2026-12-20T18:00:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Chase Brown",
-      "market": "player_reception_yds",
-      "outcome": "Over",
-      "line": 36.5,
-      "decimal": 2.2,
-      "fairChance": 0.4739,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-19T19:00:40.127Z",
-      "away": "CIN",
-      "home": "CAR",
-      "kickoff": "2026-12-20T18:00:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Emanuel Wilson",
-      "market": "player_rush_yds",
-      "outcome": "Under",
-      "line": 28.5,
-      "decimal": 3.1,
-      "fairChance": 0.3341,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-19T18:40:47.323Z",
-      "away": "SEA",
-      "home": "PHI",
-      "kickoff": "2026-12-19T22:00:00Z"
     }
   ],
-  "checkedAt": "2026-12-19T19:44:05.453553Z"
+  "checkedAt": "2026-12-19T22:56:04.016789Z"
 }

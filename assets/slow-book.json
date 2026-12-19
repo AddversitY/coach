@@ -9571,7 +9571,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-18T23:51:23.490102Z",
     "player": "Zach Charbonnet"
-   }
+   },
+   "clv": -0.0827,
+   "clvReference": "book consensus"
   },
   {
    "away": "CIN",
@@ -9823,7 +9825,7 @@
    "book": "betrivers",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 15,
+   "moves": 14,
    "medianHours": 48.0,
    "stillOpen": 2
   },
@@ -9855,9 +9857,9 @@
    "book": "draftkings",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 1,
+   "moves": 3,
    "medianHours": null,
-   "stillOpen": 1
+   "stillOpen": 3
   },
   {
    "book": "draftkings",
@@ -9871,8 +9873,8 @@
    "book": "draftkings",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 9,
-   "medianHours": 29.14,
+   "moves": 8,
+   "medianHours": 50.1,
    "stillOpen": 4
   },
   {
@@ -9903,9 +9905,9 @@
    "book": "espnbet",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 1,
+   "moves": 2,
    "medianHours": null,
-   "stillOpen": 1
+   "stillOpen": 2
   },
   {
    "book": "espnbet",
@@ -9943,9 +9945,9 @@
    "book": "fanduel",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 1,
+   "moves": 3,
    "medianHours": null,
-   "stillOpen": 1
+   "stillOpen": 3
   },
   {
    "book": "fanduel",
@@ -9959,9 +9961,9 @@
    "book": "fanduel",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 18,
+   "moves": 17,
    "medianHours": 29.14,
-   "stillOpen": 9
+   "stillOpen": 8
   },
   {
    "book": "fanduel",
@@ -10007,8 +10009,8 @@
    "book": "hardrockbet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 8,
-   "medianHours": 26.03,
+   "moves": 6,
+   "medianHours": 22.85,
    "stillOpen": 3
   },
   {
@@ -10037,75 +10039,6 @@
   }
  ],
  "current": [
-  {
-   "away": "SEA",
-   "home": "PHI",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 39.5,
-   "new": 39.0,
-   "movedAt": "2026-12-17T19:54:44.912472Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 39.5,
-    "book": "ballybet",
-    "decimal": 1.88,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "PHI",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "betrivers",
-   "reference": "consensus",
-   "old": 39.5,
-   "new": 39.0,
-   "movedAt": "2026-12-17T19:54:44.912472Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 39.5,
-    "book": "betrivers",
-    "decimal": 1.88,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "SEA",
-   "home": "PHI",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "fanduel",
-   "reference": "consensus",
-   "old": 39.5,
-   "new": 39.0,
-   "movedAt": "2026-12-17T19:54:44.912472Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 39.5,
-    "book": "fanduel",
-    "decimal": 1.87,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
   {
    "away": "CLE",
    "home": "NYG",
@@ -10799,19 +10732,19 @@
  ],
  "summary": {
   "clv": {
-   "n": 232,
-   "mean": -0.0491,
+   "n": 233,
+   "mean": -0.0493,
    "low": -0.0535,
-   "high": -0.0447
+   "high": -0.045
   },
   "passes": false,
   "reason": "closing line value is not clearly above zero",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 232,
-     "mean": -0.0491,
-     "low": -0.0537,
+     "n": 233,
+     "mean": -0.0493,
+     "low": -0.0535,
      "high": -0.045
     },
     "passes": false,
