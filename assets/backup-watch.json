@@ -5461,9 +5461,147 @@
    "overClv": -0.0753,
    "underClv": -0.0397,
    "actual": 40
+  },
+  {
+   "team": "JAX",
+   "group": "QB",
+   "out": [
+    "Trevor Lawrence"
+   ],
+   "backup": "Quinn Ewers",
+   "backupId": "00-0040234",
+   "projection": 32.3,
+   "eventId": "nflverse:2026_15_JAX_HOU",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "book": "bovada",
+   "market": "player_pass_attempts",
+   "line": 28.5,
+   "over": 1.833333,
+   "under": 1.909091,
+   "priceAt": "2026-12-19T17:40:47.607Z",
+   "overChance": 0.527,
+   "overEdge": -0.0331,
+   "underEdge": -0.0978,
+   "side": null,
+   "loggedAt": "2026-12-19T17:41:32.540887Z"
+  },
+  {
+   "team": "JAX",
+   "group": "QB",
+   "out": [
+    "Trevor Lawrence"
+   ],
+   "backup": "Quinn Ewers",
+   "backupId": "00-0040234",
+   "projection": 20.8,
+   "eventId": "nflverse:2026_15_JAX_HOU",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "book": "bovada",
+   "market": "player_pass_completions",
+   "line": 16.5,
+   "over": 1.76923,
+   "under": 2,
+   "priceAt": "2026-12-19T17:40:47.607Z",
+   "overChance": 0.648,
+   "overEdge": 0.146,
+   "underEdge": -0.2955,
+   "side": "over",
+   "loggedAt": "2026-12-19T17:41:32.540887Z"
+  },
+  {
+   "team": "JAX",
+   "group": "QB",
+   "out": [
+    "Trevor Lawrence"
+   ],
+   "backup": "Quinn Ewers",
+   "backupId": "00-0040234",
+   "projection": 232.5,
+   "eventId": "nflverse:2026_15_JAX_HOU",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "book": "bovada",
+   "market": "player_pass_yds",
+   "line": 179.5,
+   "over": 1.87,
+   "under": 1.87,
+   "priceAt": "2026-12-19T17:40:47.607Z",
+   "overChance": 0.568,
+   "overEdge": 0.062,
+   "underEdge": -0.192,
+   "side": "over",
+   "loggedAt": "2026-12-19T17:41:32.540887Z"
+  },
+  {
+   "team": "TB",
+   "group": "RB",
+   "out": [
+    "Bucky Irving"
+   ],
+   "backup": "Josh Williams",
+   "backupId": "00-0040429",
+   "projection": 12.8,
+   "eventId": "nflverse:2026_15_NO_TB",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "book": "bovada",
+   "market": "player_reception_yds",
+   "line": 13.5,
+   "over": 1.833333,
+   "under": 1.909091,
+   "priceAt": "2026-12-19T17:40:47.607Z",
+   "overChance": 0.41,
+   "overEdge": -0.2491,
+   "underEdge": 0.1272,
+   "side": "under",
+   "loggedAt": "2026-12-19T17:41:32.540887Z"
+  },
+  {
+   "team": "TB",
+   "group": "RB",
+   "out": [
+    "Bucky Irving"
+   ],
+   "backup": "Josh Williams",
+   "backupId": "00-0040429",
+   "projection": 1.6,
+   "eventId": "nflverse:2026_15_NO_TB",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "book": "bovada",
+   "market": "player_receptions",
+   "line": 1.5,
+   "over": 1.588235,
+   "under": 2.3,
+   "priceAt": "2026-12-19T17:40:47.607Z",
+   "overChance": 0.424,
+   "overEdge": -0.3265,
+   "underEdge": 0.3247,
+   "side": "under",
+   "loggedAt": "2026-12-19T17:41:32.540887Z"
+  },
+  {
+   "team": "TB",
+   "group": "RB",
+   "out": [
+    "Bucky Irving"
+   ],
+   "backup": "Josh Williams",
+   "backupId": "00-0040429",
+   "projection": 38.7,
+   "eventId": "nflverse:2026_15_NO_TB",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "book": "bovada",
+   "market": "player_rush_yds",
+   "line": 21.5,
+   "over": 1.833333,
+   "under": 1.909091,
+   "priceAt": "2026-12-19T17:40:47.607Z",
+   "overChance": 0.629,
+   "overEdge": 0.1539,
+   "underEdge": -0.2925,
+   "side": "over",
+   "loggedAt": "2026-12-19T17:41:32.540887Z"
   }
  ],
- "checkedAt": "2026-12-19T13:10:49.556363Z",
+ "checkedAt": "2026-12-19T17:41:32.540887Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -5500,7 +5638,7 @@
     {
      "player": "Trevor Lawrence",
      "status": "Out",
-     "reportedAt": "2026-12-18T15:42Z",
+     "reportedAt": "2026-12-19T17:17Z",
      "rating": 88
     }
    ],
@@ -5513,8 +5651,51 @@
     "player_pass_attempts": 32.3,
     "player_pass_completions": 20.8
    },
-   "prices": [],
-   "eventId": null
+   "prices": [
+    {
+     "eventId": "nflverse:2026_15_JAX_HOU",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "book": "bovada",
+     "market": "player_pass_attempts",
+     "line": 28.5,
+     "over": 1.833333,
+     "under": 1.909091,
+     "priceAt": "2026-12-19T17:40:47.607Z",
+     "overChance": 0.527,
+     "overEdge": -0.0331,
+     "underEdge": -0.0978,
+     "side": null
+    },
+    {
+     "eventId": "nflverse:2026_15_JAX_HOU",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "book": "bovada",
+     "market": "player_pass_completions",
+     "line": 16.5,
+     "over": 1.76923,
+     "under": 2,
+     "priceAt": "2026-12-19T17:40:47.607Z",
+     "overChance": 0.648,
+     "overEdge": 0.146,
+     "underEdge": -0.2955,
+     "side": "over"
+    },
+    {
+     "eventId": "nflverse:2026_15_JAX_HOU",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "book": "bovada",
+     "market": "player_pass_yds",
+     "line": 179.5,
+     "over": 1.87,
+     "under": 1.87,
+     "priceAt": "2026-12-19T17:40:47.607Z",
+     "overChance": 0.568,
+     "overEdge": 0.062,
+     "underEdge": -0.192,
+     "side": "over"
+    }
+   ],
+   "eventId": "nflverse:2026_15_JAX_HOU"
   },
   {
    "team": "PHI",
@@ -5558,8 +5739,51 @@
     "player_reception_yds": 12.8,
     "player_receptions": 1.6
    },
-   "prices": [],
-   "eventId": null
+   "prices": [
+    {
+     "eventId": "nflverse:2026_15_NO_TB",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "book": "bovada",
+     "market": "player_reception_yds",
+     "line": 13.5,
+     "over": 1.833333,
+     "under": 1.909091,
+     "priceAt": "2026-12-19T17:40:47.607Z",
+     "overChance": 0.41,
+     "overEdge": -0.2491,
+     "underEdge": 0.1272,
+     "side": "under"
+    },
+    {
+     "eventId": "nflverse:2026_15_NO_TB",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "book": "bovada",
+     "market": "player_receptions",
+     "line": 1.5,
+     "over": 1.588235,
+     "under": 2.3,
+     "priceAt": "2026-12-19T17:40:47.607Z",
+     "overChance": 0.424,
+     "overEdge": -0.3265,
+     "underEdge": 0.3247,
+     "side": "under"
+    },
+    {
+     "eventId": "nflverse:2026_15_NO_TB",
+     "kickoff": "2026-12-20T18:00:00Z",
+     "book": "bovada",
+     "market": "player_rush_yds",
+     "line": 21.5,
+     "over": 1.833333,
+     "under": 1.909091,
+     "priceAt": "2026-12-19T17:40:47.607Z",
+     "overChance": 0.629,
+     "overEdge": 0.1539,
+     "underEdge": -0.2925,
+     "side": "over"
+    }
+   ],
+   "eventId": "nflverse:2026_15_NO_TB"
   }
  ],
  "summary": {

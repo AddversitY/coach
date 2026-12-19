@@ -3523,40 +3523,9 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-19T13:10:51.853061Z"
+  "checkedAt": "2026-12-19T17:41:34.395537Z"
  },
- "current": [
-  {
-   "at": "2026-12-19T04:51:45.293923Z",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "away": "SEA",
-   "home": "PHI",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "ballybet",
-   "decimal": 6.75,
-   "kalshiFair": 0.155,
-   "edge": 0.0462,
-   "kind": "book beats Kalshi"
-  },
-  {
-   "at": "2026-12-19T04:51:45.293923Z",
-   "kickoff": "2026-12-19T22:00:00Z",
-   "away": "SEA",
-   "home": "PHI",
-   "market": "h2h",
-   "player": "",
-   "side": "home",
-   "line": null,
-   "book": "betrivers",
-   "decimal": 6.75,
-   "kalshiFair": 0.155,
-   "edge": 0.0462,
-   "kind": "book beats Kalshi"
-  }
- ],
+ "current": [],
  "summary": {
   "clv": {
    "n": 66,
@@ -3570,6 +3539,6 @@
  "notice": "Kalshi exchange prices next to sportsbook prices. Research, not a pick.",
  "lineSource": {
   "status": "ok",
-  "checkedAt": "2026-12-19T13:10:51.853061Z"
+  "checkedAt": "2026-12-19T17:41:34.395537Z"
  }
 }
