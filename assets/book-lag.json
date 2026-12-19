@@ -2738,7 +2738,9 @@
     "decimal": 1.8,
     "priceAt": "2026-12-18T23:51:23.490102Z",
     "player": "Saquon Barkley"
-   }
+   },
+   "clv": -0.1,
+   "clvReference": "book consensus"
   },
   {
    "away": "SEA",
@@ -2760,7 +2762,9 @@
     "decimal": 2.0,
     "priceAt": "2026-12-18T23:51:23.490102Z",
     "player": "Saquon Barkley"
-   }
+   },
+   "clv": 0.0,
+   "clvReference": "book consensus"
   },
   {
    "away": "SEA",
@@ -2782,7 +2786,9 @@
     "decimal": 1.88,
     "priceAt": "2026-12-18T23:51:23.490102Z",
     "player": "Saquon Barkley"
-   }
+   },
+   "clv": -0.06,
+   "clvReference": "book consensus"
   },
   {
    "away": "MIA",
@@ -3777,9 +3783,9 @@
   {
    "book": "ballybet",
    "market": "player_reception_yds",
-   "moves": 1,
+   "moves": 2,
    "medianHoursToMatch": null,
-   "neverMatched": 1
+   "neverMatched": 2
   },
   {
    "book": "ballybet",
@@ -3798,9 +3804,9 @@
   {
    "book": "betmgm",
    "market": "player_reception_yds",
-   "moves": 1,
+   "moves": 2,
    "medianHoursToMatch": null,
-   "neverMatched": 1
+   "neverMatched": 2
   },
   {
    "book": "betmgm",
@@ -3815,13 +3821,6 @@
    "moves": 9,
    "medianHoursToMatch": 14.34,
    "neverMatched": 8
-  },
-  {
-   "book": "betrivers",
-   "market": "player_rush_yds",
-   "moves": 1,
-   "medianHoursToMatch": 0.1,
-   "neverMatched": 0
   },
   {
    "book": "betrivers",
@@ -3881,6 +3880,13 @@
   },
   {
    "book": "hardrockbet",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
+  },
+  {
+   "book": "hardrockbet",
    "market": "spreads",
    "moves": 27,
    "medianHoursToMatch": 24.36,
@@ -3892,6 +3898,13 @@
    "moves": 12,
    "medianHoursToMatch": 31.64,
    "neverMatched": 9
+  },
+  {
+   "book": "pinnacle",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
   },
   {
    "book": "pinnacle",
@@ -3921,7 +3934,7 @@
     "espnbet",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -3943,7 +3956,7 @@
     "betmgm",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -3965,7 +3978,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -3987,7 +4000,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -4009,7 +4022,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4031,7 +4044,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4053,7 +4066,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4075,7 +4088,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-12-19T18:25:20.541516Z",
+   "checkedAt": "2026-12-19T22:08:18.616068Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -4090,13 +4103,13 @@
  ],
  "summary": {
   "clv": {
-   "n": 60,
-   "mean": -0.0393,
-   "low": -0.0494,
-   "high": -0.0296
+   "n": 63,
+   "mean": -0.0399,
+   "low": -0.0496,
+   "high": -0.0308
   },
   "passes": false,
-  "reason": "only 60 scored bets; 200 are needed",
+  "reason": "only 63 scored bets; 200 are needed",
   "byAngle": {
    "slow book (player_reception_yds)": {
     "clv": {
@@ -4107,6 +4120,16 @@
     },
     "passes": false,
     "reason": "only 2 scored bets; 200 are needed"
+   },
+   "slow book (player_rush_yds)": {
+    "clv": {
+     "n": 3,
+     "mean": -0.0533,
+     "low": -0.0867,
+     "high": -0.02
+    },
+    "passes": false,
+    "reason": "only 3 scored bets; 200 are needed"
    },
    "slow book (spreads)": {
     "clv": {
