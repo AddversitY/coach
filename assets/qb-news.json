@@ -791,6 +791,16 @@
    "expectedLineMovePoints": 0.06
   },
   {
+   "team": "CHI",
+   "player": "Dillon Thieneman",
+   "group": "CB",
+   "rating": 97,
+   "status": "Questionable",
+   "reportedAt": "2026-12-20T03:07Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.06
+  },
+  {
    "team": "TB",
    "player": "Alex Anzalone",
    "group": "LB",
@@ -851,6 +861,16 @@
    "expectedLineMovePoints": -0.01
   },
   {
+   "team": "LV",
+   "player": "Jeremy Chinn",
+   "group": "S",
+   "rating": 46,
+   "status": "Questionable",
+   "reportedAt": "2026-12-20T04:14Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": -0.01
+  },
+  {
    "team": "MIA",
    "player": "Dante Trader Jr.",
    "group": "S",
@@ -873,12 +893,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-20T02:17:03.207718Z"
+  "checkedAt": "2026-12-20T08:26:35.511391Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-20T02:17:03.207718Z",
+   "loggedAt": "2026-12-20T08:26:35.511391Z",
    "team": "JAX",
    "starter": "Trevor Lawrence",
    "status": "Out",
@@ -902,7 +922,7 @@
    }
   },
   {
-   "loggedAt": "2026-12-20T02:17:03.207718Z",
+   "loggedAt": "2026-12-20T08:26:35.511391Z",
    "team": "JAX",
    "starter": "Trevor Lawrence",
    "status": "Out",
