@@ -9753,8 +9753,8 @@
    "book": "ballybet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 19,
-   "medianHours": 21.74,
+   "moves": 18,
+   "medianHours": 22.29,
    "stillOpen": 4
   },
   {
@@ -9780,14 +9780,6 @@
    "moves": 6,
    "medianHours": 13.54,
    "stillOpen": 4
-  },
-  {
-   "book": "betmgm",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
   },
   {
    "book": "betmgm",
@@ -9854,12 +9846,20 @@
    "stillOpen": 4
   },
   {
+   "book": "bovada",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
    "book": "draftkings",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 3,
+   "moves": 2,
    "medianHours": null,
-   "stillOpen": 3
+   "stillOpen": 2
   },
   {
    "book": "draftkings",
@@ -9873,8 +9873,8 @@
    "book": "draftkings",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 8,
-   "medianHours": 50.1,
+   "moves": 9,
+   "medianHours": 29.14,
    "stillOpen": 4
   },
   {
@@ -9889,9 +9889,9 @@
    "book": "draftkings",
    "market": "totals",
    "reference": "consensus",
-   "moves": 10,
+   "moves": 11,
    "medianHours": 65.69,
-   "stillOpen": 3
+   "stillOpen": 4
   },
   {
    "book": "draftkings",
@@ -9929,9 +9929,9 @@
    "book": "espnbet",
    "market": "totals",
    "reference": "consensus",
-   "moves": 4,
+   "moves": 5,
    "medianHours": 61.75,
-   "stillOpen": 2
+   "stillOpen": 3
   },
   {
    "book": "espnbet",
@@ -9945,25 +9945,25 @@
    "book": "fanduel",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 3,
+   "moves": 2,
    "medianHours": null,
-   "stillOpen": 3
+   "stillOpen": 2
   },
   {
    "book": "fanduel",
    "market": "player_rush_yds",
    "reference": "consensus",
-   "moves": 1,
+   "moves": 2,
    "medianHours": null,
-   "stillOpen": 1
+   "stillOpen": 2
   },
   {
    "book": "fanduel",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 17,
+   "moves": 19,
    "medianHours": 29.14,
-   "stillOpen": 8
+   "stillOpen": 9
   },
   {
    "book": "fanduel",
@@ -9977,9 +9977,9 @@
    "book": "fanduel",
    "market": "totals",
    "reference": "consensus",
-   "moves": 15,
+   "moves": 16,
    "medianHours": 22.85,
-   "stillOpen": 12
+   "stillOpen": 13
   },
   {
    "book": "fanduel",
@@ -10009,8 +10009,8 @@
    "book": "hardrockbet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 6,
-   "medianHours": 22.85,
+   "moves": 8,
+   "medianHours": 26.03,
    "stillOpen": 3
   },
   {
