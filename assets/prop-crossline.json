@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 27,
-      "mean": 0.003,
-      "low": -0.0381,
-      "high": 0.0493
+      "n": 31,
+      "mean": -0.0056,
+      "low": -0.0417,
+      "high": 0.0356
     },
     "passes": false,
-    "reason": "only 27 scored bets; 200 are needed",
+    "reason": "only 31 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 27,
-          "mean": 0.003,
-          "low": -0.0424,
-          "high": 0.0467
+          "n": 31,
+          "mean": -0.0056,
+          "low": -0.0437,
+          "high": 0.0348
         },
         "passes": false,
-        "reason": "only 27 scored bets; 200 are needed"
+        "reason": "only 31 scored bets; 200 are needed"
       }
     }
   },
@@ -1322,8 +1322,189 @@
       },
       "clv": 0.048,
       "clvReference": "book consensus"
+    },
+    {
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 58.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-20T22:14:28.546740Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 58.5,
+        "book": "bovada",
+        "decimal": 2.15,
+        "priceAt": "2026-12-20T21:04:49.936Z",
+        "player": "Tyler Allgeier",
+        "fairChance": 0.5445,
+        "books": 3,
+        "edge": 0.1706,
+        "source": "cross-line"
+      },
+      "clv": -0.0611,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 53.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-20T22:14:28.546740Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 53.5,
+        "book": "bovada",
+        "decimal": 1.87,
+        "priceAt": "2026-12-20T21:04:49.936Z",
+        "player": "Tyler Allgeier",
+        "fairChance": 0.6031,
+        "books": 3,
+        "edge": 0.1278,
+        "source": "cross-line"
+      },
+      "clv": -0.065,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 48.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-20T22:14:28.546740Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 48.5,
+        "book": "bovada",
+        "decimal": 1.666667,
+        "priceAt": "2026-12-20T21:04:49.936Z",
+        "player": "Tyler Allgeier",
+        "fairChance": 0.6596,
+        "books": 3,
+        "edge": 0.0994,
+        "source": "cross-line"
+      },
+      "clv": -0.0611,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "side": "over",
+      "line": 56.5,
+      "book": "betrivers",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-20T22:14:28.546740Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 56.5,
+        "book": "betrivers",
+        "decimal": 1.93,
+        "priceAt": "2026-12-20T20:50:45.097Z",
+        "player": "Tyler Allgeier",
+        "fairChance": 0.5681,
+        "books": 3,
+        "edge": 0.0964,
+        "source": "cross-line"
+      },
+      "clv": -0.066,
+      "clvReference": "book consensus"
     }
   ],
-  "current": [],
-  "checkedAt": "2026-12-20T18:46:05.388157Z"
+  "current": [
+    {
+      "book": "bovada",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "outcome": "Over",
+      "line": 58.5,
+      "decimal": 2.15,
+      "fairChance": 0.5445,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-20T21:04:49.936Z",
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "outcome": "Over",
+      "line": 53.5,
+      "decimal": 1.87,
+      "fairChance": 0.6031,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-20T21:04:49.936Z",
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "outcome": "Over",
+      "line": 48.5,
+      "decimal": 1.666667,
+      "fairChance": 0.6596,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-20T21:04:49.936Z",
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z"
+    },
+    {
+      "book": "betrivers",
+      "player": "Tyler Allgeier",
+      "market": "player_rush_yds",
+      "outcome": "Over",
+      "line": 56.5,
+      "decimal": 1.93,
+      "fairChance": 0.5681,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-20T20:50:45.097Z",
+      "away": "NYJ",
+      "home": "ARI",
+      "kickoff": "2026-12-20T21:05:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-20T22:14:28.546740Z"
 }

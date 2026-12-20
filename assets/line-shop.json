@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-20T18:46:00.092387Z",
+  "updatedAt": "2026-12-20T22:14:24.861730Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -12,7 +12,7 @@
     "gateMinBets": 200
   },
   "adopted": false,
-  "adoptedReason": "only 82 scored bets; 200 are needed",
+  "adoptedReason": "only 90 scored bets; 200 are needed",
   "live": {
     "clv": {
       "n": 6,
@@ -122,36 +122,36 @@
   },
   "combined": {
     "clv": {
-      "n": 82,
-      "mean": 0.0309,
-      "low": 0.0181,
-      "high": 0.0475
+      "n": 90,
+      "mean": 0.0303,
+      "low": 0.0182,
+      "high": 0.0456
     },
     "note": "Odds API snapshots plus logged-out book pages paired with the nearest Pinnacle snapshot."
   },
   "loggedOut": {
     "pairMinutes": 20,
     "clv": {
-      "n": 120,
-      "mean": 0.0269,
+      "n": 129,
+      "mean": 0.0268,
       "low": 0.0201,
-      "high": 0.0342
+      "high": 0.0336
     },
-    "beatClose": 0.7667,
+    "beatClose": 0.7752,
     "logged": 236,
-    "waiting": 116,
+    "waiting": 107,
     "byGroup": {
       "game lines": {
-        "n": 11,
-        "mean": 0.1155,
-        "low": 0.0818,
-        "high": 0.1502
+        "n": 13,
+        "mean": 0.1001,
+        "low": 0.0636,
+        "high": 0.1336
       },
       "props": {
-        "n": 109,
-        "mean": 0.018,
-        "low": 0.013,
-        "high": 0.0228
+        "n": 116,
+        "mean": 0.0186,
+        "low": 0.0138,
+        "high": 0.0227
       }
     },
     "flags": [
@@ -3743,7 +3743,8 @@
         "fairChance": 0.4596,
         "edge": 0.0341,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0233
       },
       {
         "at": "2026-12-19T22:55:07.227500Z",
@@ -3760,7 +3761,8 @@
         "fairChance": 0.5618,
         "edge": 0.0281,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0284
       },
       {
         "at": "2026-12-19T22:55:07.227500Z",
@@ -3811,7 +3813,8 @@
         "fairChance": 0.3088,
         "edge": 0.0498,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0525
       },
       {
         "at": "2026-12-19T22:55:07.227500Z",
@@ -3828,7 +3831,8 @@
         "fairChance": 0.6484,
         "edge": 0.0298,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0293
       },
       {
         "at": "2026-12-19T22:55:07.227500Z",
@@ -3845,7 +3849,8 @@
         "fairChance": 0.4895,
         "edge": 0.0279,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0272
       },
       {
         "at": "2026-12-19T22:55:07.227500Z",
@@ -3862,7 +3867,8 @@
         "fairChance": 0.551,
         "edge": 0.0386,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0201
       },
       {
         "at": "2026-12-19T22:55:07.227500Z",
@@ -3879,7 +3885,8 @@
         "fairChance": 0.4895,
         "edge": 0.0377,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.037
       },
       {
         "at": "2026-12-19T22:55:07.227500Z",
@@ -3896,7 +3903,8 @@
         "fairChance": 0.3387,
         "edge": 0.0501,
         "pairedWith": "2026-12-19T22:55:07.227500Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0827
       },
       {
         "at": "2026-12-20T01:46:49.690558Z",
@@ -4219,7 +4227,8 @@
         "fairChance": 0.5227,
         "edge": 0.0349,
         "pairedWith": "2026-12-20T18:45:15.707424Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0349
       },
       {
         "at": "2026-12-20T18:45:15.707424Z",
