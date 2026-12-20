@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 20,
-      "mean": 0.0025,
-      "low": -0.0507,
-      "high": 0.0652
+      "n": 27,
+      "mean": 0.003,
+      "low": -0.0381,
+      "high": 0.0493
     },
     "passes": false,
-    "reason": "only 20 scored bets; 200 are needed",
+    "reason": "only 27 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 20,
-          "mean": 0.0025,
-          "low": -0.0534,
-          "high": 0.06
+          "n": 27,
+          "mean": 0.003,
+          "low": -0.0424,
+          "high": 0.0467
         },
         "passes": false,
-        "reason": "only 20 scored bets; 200 are needed"
+        "reason": "only 27 scored bets; 200 are needed"
       }
     }
   },
@@ -997,7 +997,9 @@
         "books": 3,
         "edge": 0.0558,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0397,
+      "clvReference": "book consensus"
     },
     {
       "away": "CIN",
@@ -1053,7 +1055,9 @@
         "books": 3,
         "edge": 0.0425,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.061,
+      "clvReference": "book consensus"
     },
     {
       "away": "SEA",
@@ -1111,7 +1115,9 @@
         "books": 3,
         "edge": 0.0562,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.0004,
+      "clvReference": "book consensus"
     },
     {
       "away": "ATL",
@@ -1139,7 +1145,9 @@
         "books": 3,
         "edge": 0.0516,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.0163,
+      "clvReference": "book consensus"
     },
     {
       "away": "CLE",
@@ -1167,7 +1175,9 @@
         "books": 3,
         "edge": 0.0507,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0575,
+      "clvReference": "book consensus"
     },
     {
       "away": "CIN",
@@ -1251,7 +1261,9 @@
         "books": 3,
         "edge": 0.0387,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.1243,
+      "clvReference": "book consensus"
     },
     {
       "away": "NO",
@@ -1307,25 +1319,11 @@
         "books": 3,
         "edge": 0.0434,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.048,
+      "clvReference": "book consensus"
     }
   ],
-  "current": [
-    {
-      "book": "betrivers",
-      "player": "Ted Hurst III",
-      "market": "player_reception_yds",
-      "outcome": "Under",
-      "line": 47.5,
-      "decimal": 1.97,
-      "fairChance": 0.5296,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-20T12:24:49.890Z",
-      "away": "NO",
-      "home": "TB",
-      "kickoff": "2026-12-20T18:00:00Z"
-    }
-  ],
-  "checkedAt": "2026-12-20T14:20:12.203815Z"
+  "current": [],
+  "checkedAt": "2026-12-20T18:46:05.388157Z"
 }

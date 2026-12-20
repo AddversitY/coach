@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-20T14:20:09.981599Z",
+  "updatedAt": "2026-12-20T18:46:00.092387Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0342
     },
     "beatClose": 0.7667,
-    "logged": 231,
-    "waiting": 111,
+    "logged": 236,
+    "waiting": 116,
     "byGroup": {
       "game lines": {
         "n": 11,
@@ -4203,6 +4203,91 @@
         "edge": 0.0262,
         "pairedWith": "2026-12-20T14:18:48.995077Z",
         "source": "logged-out"
+      },
+      {
+        "at": "2026-12-20T18:30:43.218Z",
+        "kickoff": "2026-12-20T21:25:00Z",
+        "away": "DEN",
+        "home": "LV",
+        "market": "player_pass_attempts",
+        "player": "bo nix",
+        "side": "under",
+        "outcome": "Under",
+        "line": 33.5,
+        "book": "betrivers",
+        "decimal": 1.98,
+        "fairChance": 0.5227,
+        "edge": 0.0349,
+        "pairedWith": "2026-12-20T18:45:15.707424Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-20T18:45:15.707424Z",
+        "kickoff": "2026-12-20T21:25:00Z",
+        "away": "DAL",
+        "home": "LAR",
+        "market": "player_pass_tds",
+        "player": "matthew stafford",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "betrivers",
+        "decimal": 2.33,
+        "fairChance": 0.4436,
+        "edge": 0.0336,
+        "pairedWith": "2026-12-20T18:45:15.707424Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-20T18:45:15.707424Z",
+        "kickoff": "2026-12-20T21:25:00Z",
+        "away": "DEN",
+        "home": "LV",
+        "market": "player_pass_tds",
+        "player": "bo nix",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "betrivers",
+        "decimal": 1.83,
+        "fairChance": 0.562,
+        "edge": 0.0284,
+        "pairedWith": "2026-12-20T18:45:15.707424Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-20T18:45:15.707424Z",
+        "kickoff": "2026-12-20T21:25:00Z",
+        "away": "DEN",
+        "home": "LV",
+        "market": "player_receptions",
+        "player": "tre tucker",
+        "side": "over",
+        "outcome": "Over",
+        "line": 2.5,
+        "book": "bovada",
+        "decimal": 2.25,
+        "fairChance": 0.454,
+        "edge": 0.0215,
+        "pairedWith": "2026-12-20T18:45:15.707424Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-20T18:45:15.707424Z",
+        "kickoff": "2026-12-20T21:25:00Z",
+        "away": "DEN",
+        "home": "LV",
+        "market": "player_reception_yds",
+        "player": "adam trautman",
+        "side": "under",
+        "outcome": "Under",
+        "line": 6.5,
+        "book": "fanduel",
+        "decimal": 1.884956,
+        "fairChance": 0.5412,
+        "edge": 0.0201,
+        "pairedWith": "2026-12-20T18:45:15.707424Z",
+        "source": "logged-out"
       }
     ]
   },
@@ -4310,21 +4395,6 @@
   "flags": [
     {
       "at": "2026-12-19T04:51:45.293923Z",
-      "kickoff": "2026-12-20T18:00:00Z",
-      "away": "MIA",
-      "home": "GB",
-      "market": "h2h",
-      "player": "",
-      "side": "away",
-      "outcome": "Miami Dolphins",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 8.5,
-      "fairChance": 0.1321,
-      "edge": 0.1232
-    },
-    {
-      "at": "2026-12-19T04:51:45.293923Z",
       "kickoff": "2026-12-22T01:15:00Z",
       "away": "NE",
       "home": "KC",
@@ -4337,36 +4407,6 @@
       "decimal": 6.2,
       "fairChance": 0.1681,
       "edge": 0.0423
-    },
-    {
-      "at": "2026-12-20T14:18:48.995077Z",
-      "kickoff": "2026-12-20T18:00:00Z",
-      "away": "CLE",
-      "home": "NYG",
-      "market": "player_receptions",
-      "player": "Harold Fannin Jr.",
-      "side": "under",
-      "outcome": "Under",
-      "line": 4.5,
-      "book": "betmgm",
-      "decimal": 2.15,
-      "fairChance": 0.4802,
-      "edge": 0.0325
-    },
-    {
-      "at": "2026-12-20T14:18:48.995077Z",
-      "kickoff": "2026-12-20T18:00:00Z",
-      "away": "CLE",
-      "home": "NYG",
-      "market": "player_receptions",
-      "player": "Cam Skattebo",
-      "side": "over",
-      "outcome": "Over",
-      "line": 1.5,
-      "book": "draftkings",
-      "decimal": 2.78,
-      "fairChance": 0.3686,
-      "edge": 0.0246
     }
   ]
 }
