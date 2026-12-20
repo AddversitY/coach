@@ -3783,9 +3783,9 @@
   {
    "book": "ballybet",
    "market": "player_reception_yds",
-   "moves": 2,
+   "moves": 1,
    "medianHoursToMatch": null,
-   "neverMatched": 2
+   "neverMatched": 1
   },
   {
    "book": "ballybet",
@@ -3803,17 +3803,10 @@
   },
   {
    "book": "betmgm",
-   "market": "player_reception_yds",
-   "moves": 2,
-   "medianHoursToMatch": null,
-   "neverMatched": 2
-  },
-  {
-   "book": "betmgm",
    "market": "spreads",
-   "moves": 30,
+   "moves": 29,
    "medianHoursToMatch": 24.36,
-   "neverMatched": 22
+   "neverMatched": 21
   },
   {
    "book": "betmgm",
@@ -3839,9 +3832,9 @@
   {
    "book": "draftkings",
    "market": "spreads",
-   "moves": 31,
-   "medianHoursToMatch": 30.39,
-   "neverMatched": 23
+   "moves": 29,
+   "medianHoursToMatch": 31.64,
+   "neverMatched": 22
   },
   {
    "book": "draftkings",
@@ -3853,9 +3846,9 @@
   {
    "book": "espnbet",
    "market": "spreads",
-   "moves": 26,
+   "moves": 25,
    "medianHoursToMatch": 16.25,
-   "neverMatched": 20
+   "neverMatched": 19
   },
   {
    "book": "espnbet",
@@ -3867,9 +3860,9 @@
   {
    "book": "fanduel",
    "market": "spreads",
-   "moves": 42,
+   "moves": 41,
    "medianHoursToMatch": 29.14,
-   "neverMatched": 30
+   "neverMatched": 29
   },
   {
    "book": "fanduel",
@@ -3880,17 +3873,10 @@
   },
   {
    "book": "hardrockbet",
-   "market": "player_reception_yds",
-   "moves": 1,
-   "medianHoursToMatch": null,
-   "neverMatched": 1
-  },
-  {
-   "book": "hardrockbet",
    "market": "spreads",
-   "moves": 27,
-   "medianHoursToMatch": 24.36,
-   "neverMatched": 18
+   "moves": 25,
+   "medianHoursToMatch": 23.61,
+   "neverMatched": 17
   },
   {
    "book": "hardrockbet",
@@ -3898,13 +3884,6 @@
    "moves": 12,
    "medianHoursToMatch": 31.64,
    "neverMatched": 9
-  },
-  {
-   "book": "pinnacle",
-   "market": "player_reception_yds",
-   "moves": 1,
-   "medianHoursToMatch": null,
-   "neverMatched": 1
   },
   {
    "book": "pinnacle",
@@ -3934,7 +3913,7 @@
     "espnbet",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -3956,7 +3935,7 @@
     "betmgm",
     "hardrockbet"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -3978,7 +3957,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -4000,7 +3979,7 @@
     "draftkings",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -4022,7 +4001,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4044,7 +4023,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4066,7 +4045,7 @@
     "espnbet",
     "fanduel"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -4088,7 +4067,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-12-19T22:08:18.616068Z",
+   "checkedAt": "2026-12-20T00:58:19.158695Z",
    "bet": {
     "market": "totals",
     "side": "under",
