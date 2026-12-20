@@ -373,6 +373,30 @@
     "book": "ballybet",
     "decimal": 1.79
    }
+  },
+  {
+   "loggedAt": "2026-12-20T02:17:03.207718Z",
+   "team": "JAX",
+   "starter": "Trevor Lawrence",
+   "status": "Out",
+   "reportedAt": "2026-12-19T17:17Z",
+   "backup": null,
+   "starterRating": 88,
+   "backupRating": null,
+   "away": "JAX",
+   "home": "DAL",
+   "kickoff": "2026-12-28T01:20:00Z",
+   "homeSpreadBeforeReport": 3.5,
+   "homeSpreadNow": 3.5,
+   "priceAt": "2026-12-19T04:51:45.293923Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Dallas Cowboys",
+    "line": 3.5,
+    "book": "fanduel",
+    "decimal": 1.95
+   }
   }
  ],
  "starters": [
@@ -412,7 +436,17 @@
    "group": "DL",
    "rating": 67,
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-19T21:33Z",
+   "reportedAt": "2026-12-20T00:50Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
+   "team": "CHI",
+   "player": "Austin Booker",
+   "group": "DL",
+   "rating": 95,
+   "status": "Out",
+   "reportedAt": "2026-12-20T00:10Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -443,6 +477,16 @@
    "rating": 71,
    "status": "Questionable",
    "reportedAt": "2026-12-18T21:17Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.31
+  },
+  {
+   "team": "PHI",
+   "player": "Saquon Barkley",
+   "group": "RB",
+   "rating": 89,
+   "status": "Questionable",
+   "reportedAt": "2026-12-20T00:59Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -557,16 +601,6 @@
    "expectedLineMovePoints": 0.23
   },
   {
-   "team": "CHI",
-   "player": "Austin Booker",
-   "group": "DL",
-   "rating": 95,
-   "status": "Questionable",
-   "reportedAt": "2026-12-17T18:18Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "NE",
    "player": "DeMario Douglas",
    "group": "WR",
@@ -595,6 +629,16 @@
    "reportedAt": "2026-12-19T19:07Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "BUF",
+   "player": "Greg Rousseau",
+   "group": "LB",
+   "rating": 95,
+   "status": "Out",
+   "reportedAt": "2026-12-20T00:02Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.11
   },
   {
    "team": "CHI",
@@ -632,7 +676,7 @@
    "group": "OL",
    "rating": 85,
    "status": "Questionable",
-   "reportedAt": "2026-12-18T23:57Z",
+   "reportedAt": "2026-12-20T01:36Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -662,7 +706,7 @@
    "group": "OL",
    "rating": 76,
    "status": "Questionable",
-   "reportedAt": "2026-12-19T21:03Z",
+   "reportedAt": "2026-12-20T01:40Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -712,7 +756,7 @@
    "group": "TE",
    "rating": 94,
    "status": "Out",
-   "reportedAt": "2026-12-15T19:44Z",
+   "reportedAt": "2026-12-19T23:52Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -737,14 +781,14 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "BUF",
-   "player": "Greg Rousseau",
-   "group": "LB",
+   "team": "SEA",
+   "player": "Josh Jobe",
+   "group": "CB",
    "rating": 95,
    "status": "Questionable",
-   "reportedAt": "2026-12-19T16:09Z",
+   "reportedAt": "2026-12-20T01:30Z",
    "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
+   "expectedLineMovePoints": 0.06
   },
   {
    "team": "TB",
@@ -762,7 +806,7 @@
    "group": "LB",
    "rating": 65,
    "status": "Questionable",
-   "reportedAt": "2026-12-19T00:56Z",
+   "reportedAt": "2026-12-20T00:15Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -829,12 +873,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-19T23:30:09.279007Z"
+  "checkedAt": "2026-12-20T02:17:03.207718Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-19T23:30:09.279007Z",
+   "loggedAt": "2026-12-20T02:17:03.207718Z",
    "team": "JAX",
    "starter": "Trevor Lawrence",
    "status": "Out",
@@ -855,6 +899,30 @@
     "line": -3.5,
     "book": "hardrockbet",
     "decimal": 1.91
+   }
+  },
+  {
+   "loggedAt": "2026-12-20T02:17:03.207718Z",
+   "team": "JAX",
+   "starter": "Trevor Lawrence",
+   "status": "Out",
+   "reportedAt": "2026-12-19T17:17Z",
+   "backup": null,
+   "starterRating": 88,
+   "backupRating": null,
+   "away": "JAX",
+   "home": "DAL",
+   "kickoff": "2026-12-28T01:20:00Z",
+   "homeSpreadBeforeReport": 3.5,
+   "homeSpreadNow": 3.5,
+   "priceAt": "2026-12-19T04:51:45.293923Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Dallas Cowboys",
+    "line": 3.5,
+    "book": "fanduel",
+    "decimal": 1.95
    }
   }
  ],
