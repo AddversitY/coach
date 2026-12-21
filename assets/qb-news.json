@@ -399,6 +399,30 @@
     "book": "fanduel",
     "decimal": 1.95
    }
+  },
+  {
+   "loggedAt": "2026-12-21T01:16:30.026967Z",
+   "team": "PHI",
+   "starter": "Joe Milton III",
+   "status": "Doubtful",
+   "reportedAt": "2026-12-20T23:19Z",
+   "backup": "Jalen Hurts",
+   "starterRating": 50,
+   "backupRating": 82,
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "homeSpreadBeforeReport": 6.5,
+   "homeSpreadNow": 6.5,
+   "priceAt": "2026-12-19T04:51:45.293923Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Houston Texans",
+    "line": -6.5,
+    "book": "espnbet",
+    "decimal": 1.95
+   }
   }
  ],
  "starters": [
@@ -568,7 +592,7 @@
    "group": "OL",
    "rating": 94,
    "status": "Out",
-   "reportedAt": "2026-12-15T00:49Z",
+   "reportedAt": "2026-12-20T23:53Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -639,6 +663,16 @@
    "rating": 92,
    "status": "Questionable",
    "reportedAt": "2026-12-20T20:35Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "ARI",
+   "player": "L.J. Collier",
+   "group": "DL",
+   "rating": 53,
+   "status": "Questionable",
+   "reportedAt": "2026-12-20T23:44Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -723,6 +757,16 @@
    "expectedLineMovePoints": 0.07
   },
   {
+   "team": "DEN",
+   "player": "Mike McGlinchey",
+   "group": "OL",
+   "rating": 88,
+   "status": "Questionable",
+   "reportedAt": "2026-12-20T22:53Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
    "team": "NYJ",
    "player": "Dylan Parham",
    "group": "OL",
@@ -748,7 +792,7 @@
    "group": "OL",
    "rating": 56,
    "status": "Questionable",
-   "reportedAt": "2026-12-20T20:24Z",
+   "reportedAt": "2026-12-20T21:56Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -774,11 +818,31 @@
   },
   {
    "team": "ARI",
+   "player": "Isaac Seumalo",
+   "group": "OL",
+   "rating": 72,
+   "status": "Questionable",
+   "reportedAt": "2026-12-21T00:29Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "ARI",
    "player": "Hjalte Froholdt",
    "group": "OL",
    "rating": 56,
    "status": "Questionable",
-   "reportedAt": "2026-12-20T21:29Z",
+   "reportedAt": "2026-12-20T21:55Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "ARI",
+   "player": "Jayden Williams",
+   "group": "OL",
+   "rating": 62,
+   "status": "Questionable",
+   "reportedAt": "2026-12-20T22:56Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -853,6 +917,16 @@
    "expectedLineMovePoints": 0.06
   },
   {
+   "team": "DEN",
+   "player": "Alex Singleton",
+   "group": "LB",
+   "rating": 93,
+   "status": "Questionable",
+   "reportedAt": "2026-12-20T23:56Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.03
+  },
+  {
    "team": "HOU",
    "player": "Henry To'oTo'o",
    "group": "LB",
@@ -881,16 +955,6 @@
    "reportedAt": "2026-12-20T19:25Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
-  },
-  {
-   "team": "MIN",
-   "player": "T.J. Hockenson",
-   "group": "TE",
-   "rating": 93,
-   "status": "Questionable",
-   "reportedAt": "2026-12-20T12:20Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
   },
   {
    "team": "CIN",
@@ -925,12 +989,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-20T22:09:23.442389Z"
+  "checkedAt": "2026-12-21T01:16:30.026967Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-20T22:09:23.442389Z",
+   "loggedAt": "2026-12-21T01:16:30.026967Z",
    "team": "JAX",
    "starter": "Trevor Lawrence",
    "status": "Out",
@@ -950,6 +1014,30 @@
     "outcome": "Dallas Cowboys",
     "line": 3.5,
     "book": "fanduel",
+    "decimal": 1.95
+   }
+  },
+  {
+   "loggedAt": "2026-12-21T01:16:30.026967Z",
+   "team": "PHI",
+   "starter": "Joe Milton III",
+   "status": "Doubtful",
+   "reportedAt": "2026-12-20T23:19Z",
+   "backup": "Jalen Hurts",
+   "starterRating": 50,
+   "backupRating": 82,
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "homeSpreadBeforeReport": 6.5,
+   "homeSpreadNow": 6.5,
+   "priceAt": "2026-12-19T04:51:45.293923Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Houston Texans",
+    "line": -6.5,
+    "book": "espnbet",
     "decimal": 1.95
    }
   }
