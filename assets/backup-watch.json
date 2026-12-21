@@ -5490,7 +5490,8 @@
     "at": "2026-12-20T17:34:41.396Z"
    },
    "overClv": -0.0833,
-   "underClv": -0.0455
+   "underClv": -0.0455,
+   "actual": 23
   },
   {
    "team": "JAX",
@@ -5518,7 +5519,8 @@
     "line": 17.5,
     "overChance": 0.4797,
     "at": "2026-12-20T17:34:41.396Z"
-   }
+   },
+   "actual": 11
   },
   {
    "team": "JAX",
@@ -5548,7 +5550,8 @@
     "at": "2026-12-20T17:34:41.396Z"
    },
    "overClv": -0.0512,
-   "underClv": -0.0788
+   "underClv": -0.0788,
+   "actual": 80
   },
   {
    "team": "TB",
@@ -5576,7 +5579,8 @@
     "line": 44.5,
     "overChance": 0.4899,
     "at": "2026-12-20T17:34:41.396Z"
-   }
+   },
+   "actual": 35
   },
   {
    "team": "TB",
@@ -5606,7 +5610,8 @@
     "at": "2026-12-20T17:34:41.396Z"
    },
    "overClv": -0.1053,
-   "underClv": 0.0044
+   "underClv": 0.0044,
+   "actual": 4
   },
   {
    "team": "TB",
@@ -5636,7 +5641,8 @@
     "at": "2026-12-20T17:34:41.396Z"
    },
    "overClv": -0.0672,
-   "underClv": -0.0623
+   "underClv": -0.0623,
+   "actual": 7
   },
   {
    "team": "JAX",
@@ -5664,7 +5670,8 @@
     "line": 27.5,
     "overChance": 0.5187,
     "at": "2026-12-20T17:40:47.537Z"
-   }
+   },
+   "actual": 23
   },
   {
    "team": "JAX",
@@ -5694,7 +5701,8 @@
     "at": "2026-12-20T17:40:47.537Z"
    },
    "overClv": -0.0925,
-   "underClv": -0.0324
+   "underClv": -0.0324,
+   "actual": 80
   },
   {
    "team": "JAX",
@@ -5724,7 +5732,8 @@
     "at": "2026-12-20T17:52:40.204Z"
    },
    "overClv": -0.0575,
-   "underClv": -0.0575
+   "underClv": -0.0575,
+   "actual": 80
   },
   {
    "team": "TB",
@@ -5754,7 +5763,8 @@
     "at": "2026-12-20T17:00:40.492Z"
    },
    "overClv": -0.0029,
-   "underClv": -0.1122
+   "underClv": -0.1122,
+   "actual": 35
   },
   {
    "team": "TB",
@@ -5784,7 +5794,8 @@
     "at": "2026-12-20T17:00:40.492Z"
    },
    "overClv": -0.088,
-   "underClv": -0.0375
+   "underClv": -0.0375,
+   "actual": 4
   },
   {
    "team": "TB",
@@ -5814,7 +5825,8 @@
     "at": "2026-12-20T17:00:40.492Z"
    },
    "overClv": -0.0575,
-   "underClv": -0.0575
+   "underClv": -0.0575,
+   "actual": 7
   },
   {
    "team": "TB",
@@ -5844,86 +5856,18 @@
     "at": "2026-12-20T17:40:47.537Z"
    },
    "overClv": -0.0425,
-   "underClv": -0.0824
+   "underClv": -0.0824,
+   "actual": 7
   }
  ],
- "checkedAt": "2026-12-21T17:04:22.472983Z",
+ "checkedAt": "2026-12-21T23:32:38.288543Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
   "books": "Logged-out FanDuel, Bovada and BetRivers prices collected by the Worker"
  },
  "notice": "Backups stepping in for a starter ruled out: Coach projection, the first price seen after the news, and closing line value after kickoff. Research, not a pick.",
- "current": [
-  {
-   "team": "GB",
-   "group": "TE",
-   "out": [
-    {
-     "player": "Tucker Kraft",
-     "status": "Injured Reserve",
-     "reportedAt": "2026-12-17T16:58Z",
-     "rating": 92
-    }
-   ],
-   "backup": "Mark Redman",
-   "backupId": "00-0040598",
-   "backupRating": 50,
-   "backupRecentSnaps": 0.37,
-   "projection": {
-    "player_reception_yds": 17.1,
-    "player_receptions": 1.6
-   },
-   "prices": [],
-   "eventId": null
-  },
-  {
-   "team": "JAX",
-   "group": "QB",
-   "out": [
-    {
-     "player": "Trevor Lawrence",
-     "status": "Out",
-     "reportedAt": "2026-12-19T17:17Z",
-     "rating": 88
-    }
-   ],
-   "backup": "Quinn Ewers",
-   "backupId": "00-0040234",
-   "backupRating": null,
-   "backupRecentSnaps": 0.19,
-   "projection": {
-    "player_pass_yds": 232.5,
-    "player_pass_attempts": 32.3,
-    "player_pass_completions": 20.8
-   },
-   "prices": [],
-   "eventId": null
-  },
-  {
-   "team": "TB",
-   "group": "RB",
-   "out": [
-    {
-     "player": "Bucky Irving",
-     "status": "Out",
-     "reportedAt": "2026-12-20T16:44Z",
-     "rating": 94
-    }
-   ],
-   "backup": "Josh Williams",
-   "backupId": "00-0040429",
-   "backupRating": null,
-   "backupRecentSnaps": 0.14,
-   "projection": {
-    "player_rush_yds": 38.7,
-    "player_reception_yds": 12.8,
-    "player_receptions": 1.6
-   },
-   "prices": [],
-   "eventId": null
-  }
- ],
+ "current": [],
  "summary": {
   "projectedSideClv": {
    "n": 118,
@@ -5944,10 +5888,10 @@
    "high": -0.0528
   },
   "projectedSideProfit": {
-   "n": 165,
-   "mean": 0.0898,
-   "low": -0.0297,
-   "high": 0.2076
+   "n": 176,
+   "mean": 0.0217,
+   "low": -0.0961,
+   "high": 0.1356
   },
   "passes": false,
   "reason": "only 118 scored bets; 200 are needed"
