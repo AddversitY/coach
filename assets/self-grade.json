@@ -1,7 +1,7 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-20T22:14:37.998966Z",
-  "propCloses": 2779,
+  "updatedAt": "2026-12-21T01:31:16.923489Z",
+  "propCloses": 2984,
   "realCloseGate": 1000,
   "sources": [
     {
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "326 new prices, 116 with a player id",
-      "checkedAt": "2026-12-20T22:14:09.176140Z"
+      "detail": "354 new prices, 144 with a player id",
+      "checkedAt": "2026-12-21T01:30:51.090699Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "355 new prices, 263 with a player id",
-      "checkedAt": "2026-12-20T22:14:08.541834Z"
+      "detail": "318 new prices, 226 with a player id",
+      "checkedAt": "2026-12-21T01:30:50.526451Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "104 new prices, 104 with a player id",
-      "checkedAt": "2026-12-20T22:14:09.549764Z"
+      "detail": "121 new prices, 120 with a player id",
+      "checkedAt": "2026-12-21T01:30:51.415851Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "136 new prices, 82 with a player id",
-      "checkedAt": "2026-12-20T22:14:09.948657Z"
+      "detail": "132 new prices, 78 with a player id",
+      "checkedAt": "2026-12-21T01:30:51.743242Z"
     },
     {
       "source": "the-odds-api",
@@ -79,8 +79,8 @@
     {
       "source": "the-odds-api-props",
       "status": "ok",
-      "detail": "77 player_rush_yds prices, 1 credits",
-      "checkedAt": "2026-12-20T22:14:21.814098Z"
+      "detail": "205 player_reception_yds prices, 1 credits",
+      "checkedAt": "2026-12-21T01:31:03.715637Z"
     }
   ],
   "markets": {
@@ -121,8 +121,8 @@
     "player_reception_yds": {
       "market": "player_reception_yds",
       "label": "receiving yards props",
-      "savedPrices": 1089,
-      "cards": 15,
+      "savedPrices": 1294,
+      "cards": 18,
       "graded": 11,
       "hits": 3,
       "pushes": 0,
@@ -291,53 +291,53 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 7375,
+      "savedPrices": 7307,
       "cards": 536,
-      "graded": 474,
-      "hits": 184,
+      "graded": 495,
+      "hits": 193,
       "pushes": 7,
-      "chanceSum": 194.41449699999978,
+      "chanceSum": 204.40838499999975,
       "clvSum": 1.957807794410668,
       "clvCount": 136,
       "laterCount": 464,
       "laterClvSum": 4.689810695966351,
       "laterClvCount": 464,
       "clvLineMoved": 0,
-      "staleClose": 288
+      "staleClose": 293
     },
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 7425,
+      "savedPrices": 7356,
       "cards": 488,
-      "graded": 440,
-      "hits": 194,
+      "graded": 460,
+      "hits": 201,
       "pushes": 18,
-      "chanceSum": 221.67615700000013,
+      "chanceSum": 231.8815650000001,
       "clvSum": 0.09660252688877602,
       "clvCount": 32,
       "laterCount": 383,
       "laterClvSum": 0.7191532725919243,
       "laterClvCount": 145,
       "clvLineMoved": 85,
-      "staleClose": 240
+      "staleClose": 248
     },
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 7418,
+      "savedPrices": 7350,
       "cards": 480,
-      "graded": 413,
-      "hits": 202,
+      "graded": 430,
+      "hits": 213,
       "pushes": 1,
-      "chanceSum": 210.93023000000017,
+      "chanceSum": 219.72257000000025,
       "clvSum": 0.14622706539130004,
       "clvCount": 33,
       "laterCount": 408,
       "laterClvSum": 0.25661286121516735,
       "laterClvCount": 151,
       "clvLineMoved": 93,
-      "staleClose": 239
+      "staleClose": 245
     }
   },
   "notice": "A grade compares a card Coach saved before a later price. Missing chances and missing closes stay unavailable. This is a record of those cards, not a pick and not a betting edge."

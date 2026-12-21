@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-20T22:14:24.861730Z",
+  "updatedAt": "2026-12-21T01:31:06.197630Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -4401,21 +4401,5 @@
       }
     }
   },
-  "flags": [
-    {
-      "at": "2026-12-19T04:51:45.293923Z",
-      "kickoff": "2026-12-22T01:15:00Z",
-      "away": "NE",
-      "home": "KC",
-      "market": "h2h",
-      "player": "",
-      "side": "away",
-      "outcome": "New England Patriots",
-      "line": null,
-      "book": "fanduel",
-      "decimal": 6.2,
-      "fairChance": 0.1681,
-      "edge": 0.0423
-    }
-  ]
+  "flags": []
 }

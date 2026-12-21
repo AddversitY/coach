@@ -9753,8 +9753,8 @@
    "book": "ballybet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 20,
-   "medianHours": 19.95,
+   "moves": 19,
+   "medianHours": 21.74,
    "stillOpen": 4
   },
   {
@@ -9769,8 +9769,8 @@
    "book": "ballybet",
    "market": "totals",
    "reference": "consensus",
-   "moves": 26,
-   "medianHours": 59.87,
+   "moves": 25,
+   "medianHours": 61.93,
    "stillOpen": 8
   },
   {
@@ -9825,8 +9825,8 @@
    "book": "betrivers",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 16,
-   "medianHours": 35.42,
+   "moves": 15,
+   "medianHours": 48.0,
    "stillOpen": 2
   },
   {
@@ -9868,14 +9868,6 @@
    "moves": 5,
    "medianHours": null,
    "stillOpen": 5
-  },
-  {
-   "book": "draftkings",
-   "market": "player_rush_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
   },
   {
    "book": "draftkings",
@@ -9977,9 +9969,9 @@
    "book": "fanduel",
    "market": "player_rush_yds",
    "reference": "consensus",
-   "moves": 2,
+   "moves": 1,
    "medianHours": null,
-   "stillOpen": 2
+   "stillOpen": 1
   },
   {
    "book": "fanduel",
@@ -10031,14 +10023,6 @@
   },
   {
    "book": "hardrockbet",
-   "market": "player_rush_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
-  },
-  {
-   "book": "hardrockbet",
    "market": "spreads",
    "reference": "consensus",
    "moves": 7,
@@ -10071,121 +10055,6 @@
   }
  ],
  "current": [
-  {
-   "away": "DET",
-   "home": "MIN",
-   "kickoff": "2026-12-21T01:20:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "betmgm",
-   "reference": "pinnacle",
-   "old": -4.0,
-   "new": -4.5,
-   "movedAt": "2026-12-17T19:54:44.912472Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Minnesota Vikings",
-    "line": -4.0,
-    "book": "betmgm",
-    "decimal": 1.93,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "DET",
-   "home": "MIN",
-   "kickoff": "2026-12-21T01:20:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "hardrockbet",
-   "reference": "pinnacle",
-   "old": -4.0,
-   "new": -4.5,
-   "movedAt": "2026-12-17T19:54:44.912472Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Minnesota Vikings",
-    "line": -4.0,
-    "book": "hardrockbet",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "DET",
-   "home": "MIN",
-   "kickoff": "2026-12-21T01:20:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 45.5,
-   "new": 44.5,
-   "movedAt": "2026-12-14T07:00:01.380307Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 45.5,
-    "book": "ballybet",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "DET",
-   "home": "MIN",
-   "kickoff": "2026-12-21T01:20:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": 45.0,
-   "new": 44.5,
-   "movedAt": "2026-12-19T04:51:45.293923Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 45.0,
-    "book": "betmgm",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "DET",
-   "home": "MIN",
-   "kickoff": "2026-12-21T01:20:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "betrivers",
-   "reference": "consensus",
-   "old": 45.5,
-   "new": 44.5,
-   "movedAt": "2026-12-14T07:00:01.380307Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 45.5,
-    "book": "betrivers",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
   {
    "away": "BUF",
    "home": "DEN",
