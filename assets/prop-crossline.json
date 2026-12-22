@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 31,
-      "mean": -0.0056,
-      "low": -0.0417,
-      "high": 0.0356
+      "n": 32,
+      "mean": -0.0073,
+      "low": -0.042,
+      "high": 0.0331
     },
     "passes": false,
-    "reason": "only 31 scored bets; 200 are needed",
+    "reason": "only 32 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 31,
-          "mean": -0.0056,
-          "low": -0.0437,
-          "high": 0.0348
+          "n": 32,
+          "mean": -0.0073,
+          "low": -0.0399,
+          "high": 0.0334
         },
         "passes": false,
-        "reason": "only 31 scored bets; 200 are needed"
+        "reason": "only 32 scored bets; 200 are needed"
       }
     }
   },
@@ -1442,8 +1442,54 @@
       },
       "clv": -0.066,
       "clvReference": "book consensus"
+    },
+    {
+      "away": "NE",
+      "home": "KC",
+      "kickoff": "2026-12-22T01:15:00Z",
+      "player": "Patrick Mahomes",
+      "market": "player_pass_yds",
+      "side": "under",
+      "line": 200.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-22T01:16:52.950723Z",
+      "bet": {
+        "market": "player_pass_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 200.5,
+        "book": "bovada",
+        "decimal": 3.05,
+        "priceAt": "2026-12-22T00:58:42.078Z",
+        "player": "Patrick Mahomes",
+        "fairChance": 0.3447,
+        "books": 3,
+        "edge": 0.0514,
+        "source": "cross-line"
+      },
+      "clv": -0.0608,
+      "clvReference": "book consensus"
     }
   ],
-  "current": [],
-  "checkedAt": "2026-12-21T18:49:07.758292Z"
+  "current": [
+    {
+      "book": "bovada",
+      "player": "Patrick Mahomes",
+      "market": "player_pass_yds",
+      "outcome": "Under",
+      "line": 200.5,
+      "decimal": 3.05,
+      "fairChance": 0.3447,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-22T00:58:42.078Z",
+      "away": "NE",
+      "home": "KC",
+      "kickoff": "2026-12-22T01:15:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-22T01:16:52.950723Z"
 }

@@ -1,7 +1,7 @@
 {
   "schema": "coach-accuracy-scorecard-v1",
   "propPairingVersion": 1,
-  "updatedAt": "2026-12-21T18:49:12.002440Z",
+  "updatedAt": "2026-12-22T01:16:56.157606Z",
   "season": 2026,
   "notice": "Brier and log loss compare Coach's chance with the book's no-vig closing chance on the same line. Lower is better. Game lines are a walk-forward backtest: each game is graded with weights fit only on earlier weeks (the model design itself was set in November 2026), using rest and travel only. A week with no saved close, or no fit from earlier weeks, is unavailable. Coach's prop scores are retrospective, in-sample comparisons using closing prices and a blend weight fitted on the same sample. The prop tables also score the no-vig sportsbook consensus as of one hour before kickoff. This is a comparison, not a pick.",
   "gameSampleStatus": "out-of-sample",
@@ -25522,11 +25522,11 @@
           "bookBrier": null,
           "coachLogLoss": null,
           "bookLogLoss": null,
-          "status": "pending"
+          "status": "unavailable"
         }
       },
       "status": "scored",
-      "sentence": "Week 15 the books were slightly more accurate: 0.245 vs 0.246 (lower is better). Log loss was 0.680 vs 0.681, books first. 44 lines. Coach was closer on 14 and the books on 20. They matched on 10. Priced props are still waiting on a final result. This compares chances with the closing price. It is not a pick.",
+      "sentence": "Week 15 the books were slightly more accurate: 0.245 vs 0.246 (lower is better). Log loss was 0.680 vs 0.681, books first. 44 lines. Coach was closer on 14 and the books on 20. They matched on 10. Priced props are unavailable. This compares chances with the closing price. It is not a pick.",
       "season": 2026,
       "week": 15,
       "reason": "no-result",
