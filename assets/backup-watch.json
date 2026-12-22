@@ -5860,14 +5860,37 @@
    "actual": 7
   }
  ],
- "checkedAt": "2026-12-22T11:47:03.805570Z",
+ "checkedAt": "2026-12-22T18:21:19.754790Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
   "books": "Logged-out FanDuel, Bovada and BetRivers prices collected by the Worker"
  },
  "notice": "Backups stepping in for a starter ruled out: Coach projection, the first price seen after the news, and closing line value after kickoff. Research, not a pick.",
- "current": [],
+ "current": [
+  {
+   "team": "BAL",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Rashod Bateman",
+     "status": "Out",
+     "reportedAt": "2026-12-21T23:18Z",
+     "rating": 71
+    }
+   ],
+   "backup": "Ja'Kobi Lane",
+   "backupId": "00-0040870",
+   "backupRating": 63,
+   "backupRecentSnaps": 0.62,
+   "projection": {
+    "player_reception_yds": 39.0,
+    "player_receptions": 2.9
+   },
+   "prices": [],
+   "eventId": null
+  }
+ ],
  "summary": {
   "projectedSideClv": {
    "n": 118,
