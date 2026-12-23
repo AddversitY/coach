@@ -451,6 +451,16 @@
  ],
  "starters": [
   {
+   "team": "TB",
+   "player": "Bucky Irving",
+   "group": "RB",
+   "rating": 94,
+   "status": "Doubtful",
+   "reportedAt": "2026-12-23T17:33Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 1.13
+  },
+  {
    "team": "GB",
    "player": "Karl Brooks",
    "group": "DL",
@@ -471,12 +481,32 @@
    "expectedLineMovePoints": 0.57
   },
   {
+   "team": "TB",
+   "player": "Vita Vea",
+   "group": "DL",
+   "rating": 89,
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-23T16:54Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
    "team": "ARI",
    "player": "L.J. Collier",
    "group": "DL",
    "rating": 53,
    "status": "Out",
    "reportedAt": "2026-12-22T01:32Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
+   "team": "PHI",
+   "player": "Byron Young",
+   "group": "DL",
+   "rating": 63,
+   "status": "Out",
+   "reportedAt": "2026-12-23T14:41Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -506,7 +536,7 @@
    "group": "RB",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
+   "reportedAt": "2026-12-23T16:46Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -531,16 +561,6 @@
    "expectedLineMovePoints": 0.31
   },
   {
-   "team": "TB",
-   "player": "Bucky Irving",
-   "group": "RB",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
-  },
-  {
    "team": "PHI",
    "player": "Saquon Barkley",
    "group": "RB",
@@ -556,7 +576,7 @@
    "group": "RB",
    "rating": 86,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
+   "reportedAt": "2026-12-23T17:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -581,12 +601,32 @@
    "expectedLineMovePoints": 0.25
   },
   {
+   "team": "TB",
+   "player": "Tristan Wirfs",
+   "group": "OL",
+   "rating": 81,
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-23T00:49Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
    "team": "NYG",
    "player": "Bryan Hudson",
    "group": "OL",
    "rating": 58,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-18T01:45Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "MIA",
+   "player": "Jonah Savaiinaea",
+   "group": "OL",
+   "rating": 46,
+   "status": "Doubtful",
+   "reportedAt": "2026-12-23T16:26Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -731,16 +771,6 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "PHI",
-   "player": "Byron Young",
-   "group": "DL",
-   "rating": 63,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T00:26Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "DET",
    "player": "Amon-Ra St. Brown",
    "group": "WR",
@@ -766,7 +796,7 @@
    "group": "WR",
    "rating": 96,
    "status": "Questionable",
-   "reportedAt": "2026-12-21T15:18Z",
+   "reportedAt": "2026-12-23T16:38Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -921,16 +951,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "TB",
-   "player": "Tristan Wirfs",
-   "group": "OL",
-   "rating": 81,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T00:49Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "NYG",
    "player": "Jon Runyan",
    "group": "OL",
@@ -977,16 +997,6 @@
    "rating": 65,
    "status": "Questionable",
    "reportedAt": "2026-12-22T01:04Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "MIA",
-   "player": "Jonah Savaiinaea",
-   "group": "OL",
-   "rating": 46,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T01:14Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1186,7 +1196,7 @@
    "group": "TE",
    "rating": 94,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T20:47Z",
+   "reportedAt": "2026-12-23T17:07Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -1213,16 +1223,16 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-23T10:52:34.174185Z"
+  "checkedAt": "2026-12-23T17:45:19.708400Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-23T10:52:34.174185Z",
+   "loggedAt": "2026-12-23T17:45:19.708400Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
-   "reportedAt": "2026-12-21T20:14Z",
+   "reportedAt": "2026-12-23T16:02Z",
    "backup": "Aaron Rodgers",
    "starterRating": 70,
    "backupRating": 65,
@@ -1242,11 +1252,11 @@
    }
   },
   {
-   "loggedAt": "2026-12-23T10:52:34.174185Z",
+   "loggedAt": "2026-12-23T17:45:19.708400Z",
    "team": "PHI",
    "starter": "Joe Milton III",
    "status": "Doubtful",
-   "reportedAt": "2026-12-23T00:20Z",
+   "reportedAt": "2026-12-23T16:29Z",
    "backup": "Jalen Hurts",
    "starterRating": 50,
    "backupRating": 82,
