@@ -5860,7 +5860,7 @@
    "actual": 7
   }
  ],
- "checkedAt": "2026-12-23T17:45:20.427953Z",
+ "checkedAt": "2026-12-23T22:17:41.463351Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -5886,6 +5886,29 @@
    "projection": {
     "player_reception_yds": 39.0,
     "player_receptions": 2.9
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "PHI",
+   "group": "RB",
+   "out": [
+    {
+     "player": "Will Shipley",
+     "status": "Out",
+     "reportedAt": "2026-12-23T21:06Z",
+     "rating": 44
+    }
+   ],
+   "backup": "Elijah Mitchell",
+   "backupId": "00-0036567",
+   "backupRating": null,
+   "backupRecentSnaps": 0.4,
+   "projection": {
+    "player_rush_yds": 21.9,
+    "player_reception_yds": 21.2,
+    "player_receptions": 3.2
    },
    "prices": [],
    "eventId": null
