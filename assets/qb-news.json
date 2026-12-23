@@ -516,7 +516,7 @@
    "group": "RB",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T18:04Z",
+   "reportedAt": "2026-12-23T00:08Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -546,7 +546,7 @@
    "group": "RB",
    "rating": 89,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T00:17Z",
+   "reportedAt": "2026-12-22T23:29Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -649,26 +649,6 @@
    "reportedAt": "2026-12-22T12:23Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
-  },
-  {
-   "team": "IND",
-   "player": "Sauce Gardner",
-   "group": "CB",
-   "rating": 61,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-17T00:15Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.23
-  },
-  {
-   "team": "HOU",
-   "player": "Will Anderson Jr.",
-   "group": "DL",
-   "rating": 97,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T00:53Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
   },
   {
    "team": "HOU",
@@ -796,7 +776,7 @@
    "group": "WR",
    "rating": 61,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T01:00Z",
+   "reportedAt": "2026-12-23T00:55Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -807,16 +787,6 @@
    "rating": 93,
    "status": "Questionable",
    "reportedAt": "2026-12-22T21:39Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "HOU",
-   "player": "Xavier Hutchinson",
-   "group": "WR",
-   "rating": 66,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T01:11Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -862,6 +832,16 @@
   },
   {
    "team": "IND",
+   "player": "Akeem Davis-Gaither",
+   "group": "LB",
+   "rating": 48,
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-23T00:39Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.11
+  },
+  {
+   "team": "IND",
    "player": "CJ Allen",
    "group": "LB",
    "rating": 57,
@@ -896,7 +876,7 @@
    "group": "OL",
    "rating": 88,
    "status": "Questionable",
-   "reportedAt": "2026-12-20T22:53Z",
+   "reportedAt": "2026-12-23T01:28Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -931,12 +911,22 @@
    "expectedLineMovePoints": 0.07
   },
   {
+   "team": "SEA",
+   "player": "Quenton Nelson",
+   "group": "OL",
+   "rating": 89,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T01:04Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
    "team": "TB",
    "player": "Tristan Wirfs",
    "group": "OL",
    "rating": 81,
    "status": "Questionable",
-   "reportedAt": "2026-12-21T20:33Z",
+   "reportedAt": "2026-12-23T00:49Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1057,16 +1047,6 @@
    "rating": 95,
    "status": "Questionable",
    "reportedAt": "2026-12-19T23:38Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "HOU",
-   "player": "Derek Stingley Jr.",
-   "group": "CB",
-   "rating": 80,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T00:55Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1221,16 +1201,6 @@
    "expectedLineMovePoints": 0.02
   },
   {
-   "team": "PHI",
-   "player": "Dallas Goedert",
-   "group": "TE",
-   "rating": 91,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
-  },
-  {
    "team": "MIA",
    "player": "Dante Trader Jr.",
    "group": "S",
@@ -1239,26 +1209,16 @@
    "reportedAt": "2026-12-22T12:23Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
-  },
-  {
-   "team": "CIN",
-   "player": "Jordan Battle",
-   "group": "S",
-   "rating": 73,
-   "status": "Questionable",
-   "reportedAt": "2026-12-20T21:03Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": -0.01
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-22T23:27:01.830835Z"
+  "checkedAt": "2026-12-23T03:32:33.371847Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-22T23:27:01.830835Z",
+   "loggedAt": "2026-12-23T03:32:33.371847Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1282,11 +1242,11 @@
    }
   },
   {
-   "loggedAt": "2026-12-22T23:27:01.830835Z",
+   "loggedAt": "2026-12-23T03:32:33.371847Z",
    "team": "PHI",
    "starter": "Joe Milton III",
    "status": "Doubtful",
-   "reportedAt": "2026-12-21T23:39Z",
+   "reportedAt": "2026-12-23T00:20Z",
    "backup": "Jalen Hurts",
    "starterRating": 50,
    "backupRating": 82,
