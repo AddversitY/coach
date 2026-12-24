@@ -456,7 +456,7 @@
    "group": "RB",
    "rating": 94,
    "status": "Doubtful",
-   "reportedAt": "2026-12-23T20:21Z",
+   "reportedAt": "2026-12-23T17:15Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -469,6 +469,16 @@
    "reportedAt": "2026-12-23T21:08Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
+  },
+  {
+   "team": "HOU",
+   "player": "Tommy Togiai",
+   "group": "DL",
+   "rating": 69,
+   "status": "Out",
+   "reportedAt": "2026-12-24T00:21Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
   },
   {
    "team": "GB",
@@ -516,7 +526,7 @@
    "group": "DL",
    "rating": 53,
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-23T20:08Z",
+   "reportedAt": "2026-12-24T01:00Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -526,7 +536,7 @@
    "group": "DL",
    "rating": 63,
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-23T19:11Z",
+   "reportedAt": "2026-12-23T22:39Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -556,7 +566,7 @@
    "group": "RB",
    "rating": 78,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T22:01Z",
+   "reportedAt": "2026-12-23T22:13Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -586,7 +596,7 @@
    "group": "RB",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-23T22:00Z",
+   "reportedAt": "2026-12-23T20:39Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -606,7 +616,7 @@
    "group": "RB",
    "rating": 86,
    "status": "Questionable",
-   "reportedAt": "2026-12-23T17:19Z",
+   "reportedAt": "2026-12-23T22:12Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -625,8 +635,8 @@
    "player": "Ed Ingram",
    "group": "OL",
    "rating": 92,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-22T20:05Z",
+   "status": "Out",
+   "reportedAt": "2026-12-24T01:03Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -636,7 +646,7 @@
    "group": "OL",
    "rating": 83,
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-17T01:45Z",
+   "reportedAt": "2026-12-24T00:55Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -657,16 +667,6 @@
    "rating": 58,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-18T01:45Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
-  },
-  {
-   "team": "MIA",
-   "player": "Jonah Savaiinaea",
-   "group": "OL",
-   "rating": 46,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-23T16:26Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -706,7 +706,7 @@
    "group": "OL",
    "rating": 56,
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-23T20:08Z",
+   "reportedAt": "2026-12-24T00:58Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -716,7 +716,7 @@
    "group": "OL",
    "rating": 62,
    "status": "Injured Reserve",
-   "reportedAt": "2026-12-23T20:08Z",
+   "reportedAt": "2026-12-24T01:00Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -741,12 +741,12 @@
    "expectedLineMovePoints": 0.23
   },
   {
-   "team": "HOU",
-   "player": "Tommy Togiai",
+   "team": "CIN",
+   "player": "Boye Mafe",
    "group": "DL",
-   "rating": 69,
+   "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T00:52Z",
+   "reportedAt": "2026-12-24T00:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -757,6 +757,26 @@
    "rating": 87,
    "status": "Questionable",
    "reportedAt": "2026-12-23T20:56Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "CLE",
+   "player": "Jared Verse",
+   "group": "DL",
+   "rating": 93,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:04Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "CLE",
+   "player": "Maliek Collins",
+   "group": "DL",
+   "rating": 98,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -781,12 +801,52 @@
    "expectedLineMovePoints": 0.15
   },
   {
+   "team": "NYJ",
+   "player": "David Bailey",
+   "group": "DL",
+   "rating": 80,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:44Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "NYJ",
+   "player": "Harrison Phillips",
+   "group": "DL",
+   "rating": 41,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T22:20Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
    "team": "LV",
    "player": "Maxx Crosby",
    "group": "DL",
    "rating": 44,
    "status": "Questionable",
    "reportedAt": "2026-12-22T00:28Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "DEN",
+   "player": "Malcolm Roach",
+   "group": "DL",
+   "rating": 97,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:20Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "DEN",
+   "player": "D.J. Jones",
+   "group": "DL",
+   "rating": 91,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:20Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -801,12 +861,32 @@
    "expectedLineMovePoints": 0.15
   },
   {
+   "team": "BAL",
+   "player": "Calais Campbell",
+   "group": "DL",
+   "rating": 87,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T22:49Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
    "team": "PHI",
    "player": "Jalen Carter",
    "group": "DL",
    "rating": 92,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T00:25Z",
+   "reportedAt": "2026-12-23T22:54Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "DAL",
+   "player": "Otito Ogbonnia",
+   "group": "DL",
+   "rating": 53,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -876,7 +956,7 @@
    "group": "WR",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T21:02Z",
+   "reportedAt": "2026-12-23T23:09Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -886,7 +966,7 @@
    "group": "WR",
    "rating": 82,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T22:46Z",
+   "reportedAt": "2026-12-24T00:17Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -909,6 +989,16 @@
    "reportedAt": "2026-12-23T21:53Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "HOU",
+   "player": "Henry To'oTo'o",
+   "group": "LB",
+   "rating": 65,
+   "status": "Out",
+   "reportedAt": "2026-12-24T00:14Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.11
   },
   {
    "team": "CAR",
@@ -961,16 +1051,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "KC",
-   "player": "Jaylon Moore",
-   "group": "OL",
-   "rating": 85,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "WAS",
    "player": "Sam Cosmi",
    "group": "OL",
@@ -1011,12 +1091,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "LV",
-   "player": "Trey Zuhn III",
+   "team": "CLE",
+   "player": "Elgton Jenkins",
    "group": "OL",
-   "rating": 56,
+   "rating": 81,
    "status": "Questionable",
-   "reportedAt": "2026-12-20T21:56Z",
+   "reportedAt": "2026-12-23T23:02Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1081,6 +1161,26 @@
    "expectedLineMovePoints": 0.07
   },
   {
+   "team": "MIA",
+   "player": "Jonah Savaiinaea",
+   "group": "OL",
+   "rating": 46,
+   "status": "Questionable",
+   "reportedAt": "2026-12-24T00:56Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "SF",
+   "player": "Dominick Puni",
+   "group": "OL",
+   "rating": 92,
+   "status": "Questionable",
+   "reportedAt": "2026-12-24T02:27Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
    "team": "ARI",
    "player": "Isaac Seumalo",
    "group": "OL",
@@ -1137,6 +1237,16 @@
    "rating": 69,
    "status": "Questionable",
    "reportedAt": "2026-12-22T12:23Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.06
+  },
+  {
+   "team": "BAL",
+   "player": "Marlon Humphrey",
+   "group": "CB",
+   "rating": 93,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:27Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1221,16 +1331,6 @@
    "expectedLineMovePoints": 0.03
   },
   {
-   "team": "HOU",
-   "player": "Henry To'oTo'o",
-   "group": "LB",
-   "rating": 65,
-   "status": "Questionable",
-   "reportedAt": "2026-12-20T20:49Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
    "team": "ATL",
    "player": "Kendal Daniels",
    "group": "LB",
@@ -1246,7 +1346,7 @@
    "group": "LB",
    "rating": 68,
    "status": "Questionable",
-   "reportedAt": "2026-12-20T19:53Z",
+   "reportedAt": "2026-12-24T00:28Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1256,17 +1356,17 @@
    "group": "LB",
    "rating": 64,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
+   "reportedAt": "2026-12-24T00:33Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
   {
-   "team": "MIN",
-   "player": "T.J. Hockenson",
+   "team": "LV",
+   "player": "Michael Mayer",
    "group": "TE",
-   "rating": 93,
+   "rating": 88,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T21:57Z",
+   "reportedAt": "2026-12-23T23:00Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -1279,6 +1379,26 @@
    "reportedAt": "2026-12-23T19:57Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
+  },
+  {
+   "team": "PIT",
+   "player": "Pat Freiermuth",
+   "group": "TE",
+   "rating": 85,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T22:31Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.02
+  },
+  {
+   "team": "BAL",
+   "player": "Kyle Hamilton",
+   "group": "S",
+   "rating": 95,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T22:50Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": -0.01
   },
   {
    "team": "MIA",
@@ -1311,6 +1431,26 @@
    "expectedLineMovePoints": -0.01
   },
   {
+   "team": "NO",
+   "player": "Jonas Sanker",
+   "group": "S",
+   "rating": 77,
+   "status": "Questionable",
+   "reportedAt": "2026-12-24T00:37Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": -0.01
+  },
+  {
+   "team": "LV",
+   "player": "Jeremy Chinn",
+   "group": "S",
+   "rating": 46,
+   "status": "Questionable",
+   "reportedAt": "2026-12-23T23:24Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": -0.01
+  },
+  {
    "team": "ARI",
    "player": "Andrew Wingard",
    "group": "S",
@@ -1323,12 +1463,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-23T22:17:40.421785Z"
+  "checkedAt": "2026-12-24T02:47:13.907977Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-23T22:17:40.421785Z",
+   "loggedAt": "2026-12-24T02:47:13.907977Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1352,7 +1492,7 @@
    }
   },
   {
-   "loggedAt": "2026-12-23T22:17:40.421785Z",
+   "loggedAt": "2026-12-24T02:47:13.907977Z",
    "team": "PHI",
    "starter": "Joe Milton III",
    "status": "Injured Reserve",
@@ -1364,16 +1504,9 @@
    "home": "PHI",
    "kickoff": "2026-12-25T01:15:00Z",
    "homeSpreadBeforeReport": 6.5,
-   "homeSpreadNow": 6.5,
-   "priceAt": "2026-12-19T04:51:45.293923Z",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Houston Texans",
-    "line": -6.5,
-    "book": "espnbet",
-    "decimal": 1.95
-   }
+   "homeSpreadNow": null,
+   "priceAt": "2026-12-24T01:50:02.732725Z",
+   "bet": null
   }
  ],
  "summary": {
