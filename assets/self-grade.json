@@ -1,7 +1,7 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-24T01:50:49.078649Z",
-  "propCloses": 3138,
+  "updatedAt": "2026-12-24T21:26:17.857904Z",
+  "propCloses": 3168,
   "realCloseGate": 1000,
   "sources": [
     {
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "320 new prices, 118 with a player id",
-      "checkedAt": "2026-12-24T01:50:21.680767Z"
+      "detail": "1036 new prices, 404 with a player id",
+      "checkedAt": "2026-12-24T21:25:54.944831Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "345 new prices, 251 with a player id",
-      "checkedAt": "2026-12-24T01:50:21.192304Z"
+      "detail": "1105 new prices, 832 with a player id",
+      "checkedAt": "2026-12-24T21:25:53.928812Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "114 new prices, 110 with a player id",
-      "checkedAt": "2026-12-24T01:50:21.965124Z"
+      "detail": "375 new prices, 377 with a player id",
+      "checkedAt": "2026-12-24T21:25:55.455882Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "128 new prices, 74 with a player id",
-      "checkedAt": "2026-12-24T01:50:22.263015Z"
+      "detail": "448 new prices, 286 with a player id",
+      "checkedAt": "2026-12-24T21:25:56.018417Z"
     },
     {
       "source": "the-odds-api",
@@ -79,16 +79,16 @@
     {
       "source": "the-odds-api-props",
       "status": "ok",
-      "detail": "154 player_receptions prices, 1 credits",
-      "checkedAt": "2026-12-24T01:50:34.065529Z"
+      "detail": "30 player_pass_yds prices, 1 credits",
+      "checkedAt": "2026-12-24T21:26:07.253828Z"
     }
   ],
   "markets": {
     "player_pass_yds": {
       "market": "player_pass_yds",
       "label": "passing yards props",
-      "savedPrices": 225,
-      "cards": 15,
+      "savedPrices": 255,
+      "cards": 18,
       "graded": 15,
       "hits": 7,
       "pushes": 0,
@@ -291,7 +291,7 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 7255,
+      "savedPrices": 7245,
       "cards": 536,
       "graded": 509,
       "hits": 201,
@@ -308,7 +308,7 @@
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 7306,
+      "savedPrices": 7296,
       "cards": 488,
       "graded": 472,
       "hits": 202,
@@ -325,7 +325,7 @@
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 7298,
+      "savedPrices": 7288,
       "cards": 480,
       "graded": 444,
       "hits": 221,
