@@ -5860,7 +5860,7 @@
    "actual": 7
   }
  ],
- "checkedAt": "2026-12-24T16:50:11.271506Z",
+ "checkedAt": "2026-12-24T21:42:56.988425Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -5909,6 +5909,29 @@
     "player_rush_yds": 21.9,
     "player_reception_yds": 21.2,
     "player_receptions": 3.2
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "SEA",
+   "group": "RB",
+   "out": [
+    {
+     "player": "Zach Charbonnet",
+     "status": "Out",
+     "reportedAt": "2026-12-24T21:03Z",
+     "rating": 77
+    }
+   ],
+   "backup": "Emanuel Wilson",
+   "backupId": "00-0038797",
+   "backupRating": 64,
+   "backupRecentSnaps": 0.37,
+   "projection": {
+    "player_rush_yds": 86.5,
+    "player_reception_yds": 14.4,
+    "player_receptions": 1.9
    },
    "prices": [],
    "eventId": null
