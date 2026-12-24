@@ -5489,11 +5489,49 @@
     "kickoff": "2026-12-28T01:20:00Z",
     "player": ""
    }
+  },
+  {
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "angle": "follow the money (total)",
+   "bucket": "money 15+ points over bets",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 41.5,
+    "book": "ballybet",
+    "decimal": 1.89,
+    "priceAt": "2026-12-19T04:51:45.293923Z",
+    "kickoff": "2026-12-25T01:15:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "BUF",
+   "home": "DEN",
+   "kickoff": "2026-12-25T21:30:00Z",
+   "angle": "fade the public (total)",
+   "bucket": "70-80%",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 48.5,
+    "book": "draftkings",
+    "decimal": 1.86,
+    "priceAt": "2026-12-19T04:51:45.293923Z",
+    "kickoff": "2026-12-25T21:30:00Z",
+    "player": ""
+   }
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-24T10:22:08.736104Z",
+  "checkedAt": "2026-12-24T17:44:05.695808Z",
   "provider": "SportsBettingDime public feed"
  },
  "current": [
@@ -5503,7 +5541,26 @@
    "kickoff": "2026-12-25T01:15:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 41.5,
+    "book": "ballybet",
+    "decimal": 1.89,
+    "priceAt": "2026-12-19T04:51:45.293923Z",
+    "kickoff": "2026-12-25T01:15:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "angle": "follow the money (total)",
+   "bucket": "money 15+ points over bets",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5522,7 +5579,7 @@
    "kickoff": "2026-12-25T01:15:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -5540,8 +5597,8 @@
    "home": "CHI",
    "kickoff": "2026-12-25T18:00:00Z",
    "angle": "fade the public (total)",
-   "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "bucket": "80%+",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5560,7 +5617,7 @@
    "kickoff": "2026-12-25T18:00:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
@@ -5577,9 +5634,28 @@
    "away": "BUF",
    "home": "DEN",
    "kickoff": "2026-12-25T21:30:00Z",
+   "angle": "fade the public (total)",
+   "bucket": "70-80%",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 48.5,
+    "book": "draftkings",
+    "decimal": 1.86,
+    "priceAt": "2026-12-19T04:51:45.293923Z",
+    "kickoff": "2026-12-25T21:30:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "BUF",
+   "home": "DEN",
+   "kickoff": "2026-12-25T21:30:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -5598,7 +5674,7 @@
    "kickoff": "2026-12-26T01:15:00Z",
    "angle": "fade the public (total)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5617,26 +5693,7 @@
    "kickoff": "2026-12-26T01:15:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
-   "bet": {
-    "market": "h2h",
-    "side": "away",
-    "outcome": "Los Angeles Rams",
-    "line": null,
-    "book": "fanduel",
-    "decimal": 2.98,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "kickoff": "2026-12-26T01:15:00Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "angle": "follow the money (moneyline)",
-   "bucket": "money 15+ points over bets",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
@@ -5655,7 +5712,7 @@
    "kickoff": "2026-12-26T21:30:00Z",
    "angle": "fade the public (spread)",
    "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -5674,7 +5731,7 @@
    "kickoff": "2026-12-26T21:30:00Z",
    "angle": "follow the money (total)",
    "bucket": "money 15+ points over bets",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "over",
@@ -5693,7 +5750,7 @@
    "kickoff": "2026-12-26T21:30:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -5710,28 +5767,9 @@
    "away": "WAS",
    "home": "MIN",
    "kickoff": "2026-12-27T01:00:00Z",
-   "angle": "fade the public (spread)",
-   "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
-   "bet": {
-    "market": "spreads",
-    "side": "away",
-    "outcome": "Washington Commanders",
-    "line": 6.5,
-    "book": "espnbet",
-    "decimal": 1.95,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "kickoff": "2026-12-27T01:00:00Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "WAS",
-   "home": "MIN",
-   "kickoff": "2026-12-27T01:00:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5750,7 +5788,7 @@
    "kickoff": "2026-12-27T01:00:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
@@ -5769,7 +5807,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (spread)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -5787,8 +5825,8 @@
    "home": "BAL",
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (total)",
-   "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "bucket": "70-80%",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5807,7 +5845,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "follow the money (moneyline)",
    "bucket": "money 25+ points over bets",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
@@ -5826,7 +5864,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5845,7 +5883,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -5864,7 +5902,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (total)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5883,7 +5921,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
@@ -5902,7 +5940,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (spread)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -5921,7 +5959,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (total)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5940,7 +5978,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "follow the money (moneyline)",
    "bucket": "money 20+ points over bets",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
@@ -5959,7 +5997,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (total)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -5978,7 +6016,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "follow the money (moneyline)",
    "bucket": "money 15+ points over bets",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -5997,7 +6035,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -6016,7 +6054,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (total)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -6035,7 +6073,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -6054,7 +6092,7 @@
    "kickoff": "2026-12-27T18:00:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
@@ -6073,7 +6111,7 @@
    "kickoff": "2026-12-27T21:25:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -6092,7 +6130,7 @@
    "kickoff": "2026-12-27T21:25:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -6111,7 +6149,7 @@
    "kickoff": "2026-12-28T01:20:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "home",
@@ -6130,7 +6168,7 @@
    "kickoff": "2026-12-29T01:15:00Z",
    "angle": "fade the public (spread)",
    "bucket": "70-80%",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -6148,8 +6186,8 @@
    "home": "DET",
    "kickoff": "2026-12-29T01:15:00Z",
    "angle": "fade the public (total)",
-   "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "bucket": "70-80%",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -6168,7 +6206,7 @@
    "kickoff": "2026-12-29T01:15:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2026-12-24T10:22:08.736104Z",
+   "checkedAt": "2026-12-24T17:44:05.695808Z",
    "bet": {
     "market": "h2h",
     "side": "away",
