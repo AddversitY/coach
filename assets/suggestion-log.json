@@ -33630,9 +33630,47 @@
    "push": 0,
    "ev": 0.3082,
    "basis": "experimental_workload_rate"
+  },
+  {
+   "at": "2026-12-24T01:50:02.732725Z",
+   "loggedAt": "2026-12-24T08:39:12.422Z",
+   "eventId": "nflverse:2026_16_HOU_PHI",
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "market": "player_receptions",
+   "player": "DeVonta Smith",
+   "side": "over",
+   "outcome": "Over",
+   "line": 5.5,
+   "book": "betmgm",
+   "decimal": 2.25,
+   "chance": 0.657629,
+   "push": 0,
+   "ev": 0.4797,
+   "basis": "experimental_workload_rate"
+  },
+  {
+   "at": "2026-12-24T01:50:02.732725Z",
+   "loggedAt": "2026-12-24T08:39:12.422Z",
+   "eventId": "nflverse:2026_16_HOU_PHI",
+   "away": "HOU",
+   "home": "PHI",
+   "kickoff": "2026-12-25T01:15:00Z",
+   "market": "player_receptions",
+   "player": "DeVonta Smith",
+   "side": "over",
+   "outcome": "Over",
+   "line": 4.5,
+   "book": "espnbet",
+   "decimal": 1.71,
+   "chance": 0.765022,
+   "push": 0,
+   "ev": 0.3082,
+   "basis": "experimental_workload_rate"
   }
  ],
- "updatedAt": "2026-12-24T01:50:48.126599Z",
+ "updatedAt": "2026-12-24T08:39:13.025234Z",
  "notice": "Coach's top ranked rows for each upcoming game, saved with the price and time shown, then graded by closing line value. A record, not a pick.",
  "summary": {
   "all": {
