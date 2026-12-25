@@ -448,16 +448,50 @@
     "book": "ballybet",
     "decimal": 1.89
    }
+  },
+  {
+   "loggedAt": "2026-12-25T21:17:06.914787Z",
+   "team": "ARI",
+   "starter": "Kedon Slovis",
+   "status": "Out",
+   "reportedAt": "2026-12-25T19:22Z",
+   "backup": "Josh Johnson",
+   "starterRating": null,
+   "backupRating": 49,
+   "away": "ARI",
+   "home": "NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "homeSpreadBeforeReport": -3.0,
+   "homeSpreadNow": -3.0,
+   "priceAt": "2026-12-19T04:51:45.293923Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "New Orleans Saints",
+    "line": -3.0,
+    "book": "fanduel",
+    "decimal": 1.91
+   }
   }
  ],
  "starters": [
+  {
+   "team": "ATL",
+   "player": "Bijan Robinson",
+   "group": "RB",
+   "rating": 98,
+   "status": "Out",
+   "reportedAt": "2026-12-25T20:39Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 1.13
+  },
   {
    "team": "TB",
    "player": "Bucky Irving",
    "group": "RB",
    "rating": 94,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-24T19:31Z",
+   "status": "Out",
+   "reportedAt": "2026-12-25T20:58Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -502,6 +536,16 @@
    "expectedLineMovePoints": 0.57
   },
   {
+   "team": "TEN",
+   "player": "John Franklin-Myers",
+   "group": "DL",
+   "rating": 92,
+   "status": "Out",
+   "reportedAt": "2026-12-25T20:07Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
    "team": "TB",
    "player": "Vita Vea",
    "group": "DL",
@@ -532,14 +576,14 @@
    "expectedLineMovePoints": 0.57
   },
   {
-   "team": "PHI",
-   "player": "Byron Young",
-   "group": "DL",
-   "rating": 63,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-23T22:39Z",
+   "team": "ATL",
+   "player": "Drake London",
+   "group": "WR",
+   "rating": 97,
+   "status": "Out",
+   "reportedAt": "2026-12-25T20:38Z",
    "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.57
+   "expectedLineMovePoints": 0.49
   },
   {
    "team": "BAL",
@@ -548,6 +592,16 @@
    "rating": 71,
    "status": "Out",
    "reportedAt": "2026-12-21T23:18Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.49
+  },
+  {
+   "team": "TEN",
+   "player": "Carnell Tate",
+   "group": "WR",
+   "rating": 96,
+   "status": "Out",
+   "reportedAt": "2026-12-25T20:04Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -592,26 +646,6 @@
    "expectedLineMovePoints": 0.31
   },
   {
-   "team": "ATL",
-   "player": "Bijan Robinson",
-   "group": "RB",
-   "rating": 98,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T18:22Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
-  },
-  {
-   "team": "CLE",
-   "player": "Quinshon Judkins",
-   "group": "RB",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T21:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
-  },
-  {
    "team": "JAX",
    "player": "Bhayshul Tuten",
    "group": "RB",
@@ -648,6 +682,16 @@
    "rating": 81,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-23T19:50Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "GB",
+   "player": "Travis Glover",
+   "group": "OL",
+   "rating": 59,
+   "status": "Out",
+   "reportedAt": "2026-12-25T16:32Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -702,12 +746,32 @@
    "expectedLineMovePoints": 0.25
   },
   {
+   "team": "CLE",
+   "player": "Tyson Campbell",
+   "group": "CB",
+   "rating": 82,
+   "status": "Out",
+   "reportedAt": "2026-12-25T19:47Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
    "team": "SEA",
    "player": "Josh Jobe",
    "group": "CB",
    "rating": 95,
    "status": "Out",
    "reportedAt": "2026-12-24T22:24Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "BAL",
+   "player": "Nate Wiggins",
+   "group": "CB",
+   "rating": 69,
+   "status": "Doubtful",
+   "reportedAt": "2026-12-25T19:54Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -742,26 +806,6 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "CLE",
-   "player": "Jared Verse",
-   "group": "DL",
-   "rating": 93,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T23:04Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "CLE",
-   "player": "Maliek Collins",
-   "group": "DL",
-   "rating": 98,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T23:01Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "NYJ",
    "player": "David Bailey",
    "group": "DL",
@@ -788,26 +832,6 @@
    "rating": 50,
    "status": "Questionable",
    "reportedAt": "2026-12-24T21:53Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "DEN",
-   "player": "Malcolm Roach",
-   "group": "DL",
-   "rating": 97,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T23:20Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "TEN",
-   "player": "John Franklin-Myers",
-   "group": "DL",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-20T20:35Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -842,32 +866,12 @@
    "expectedLineMovePoints": 0.13
   },
   {
-   "team": "ATL",
-   "player": "Drake London",
-   "group": "WR",
-   "rating": 97,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T18:15Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
-   "team": "TEN",
-   "player": "Carnell Tate",
-   "group": "WR",
-   "rating": 96,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T20:32Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
    "team": "CAR",
    "player": "Jalen Coker",
    "group": "WR",
    "rating": 85,
    "status": "Questionable",
-   "reportedAt": "2026-12-24T20:04Z",
+   "reportedAt": "2026-12-25T20:53Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -882,22 +886,12 @@
    "expectedLineMovePoints": 0.13
   },
   {
-   "team": "CLE",
-   "player": "KC Concepcion",
-   "group": "WR",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T21:53Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
    "team": "DEN",
    "player": "Alex Singleton",
    "group": "LB",
    "rating": 93,
    "status": "Out",
-   "reportedAt": "2026-12-24T17:15Z",
+   "reportedAt": "2026-12-25T20:15Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
   },
@@ -962,16 +956,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "DEN",
-   "player": "Mike McGlinchey",
-   "group": "OL",
-   "rating": 88,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T01:28Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "NYJ",
    "player": "Dylan Parham",
    "group": "OL",
@@ -988,16 +972,6 @@
    "rating": 45,
    "status": "Questionable",
    "reportedAt": "2026-12-22T01:30Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "CLE",
-   "player": "Elgton Jenkins",
-   "group": "OL",
-   "rating": 81,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T23:02Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1022,16 +996,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "BAL",
-   "player": "Roger Rosengarten",
-   "group": "OL",
-   "rating": 65,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T01:04Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "MIA",
    "player": "Jonah Savaiinaea",
    "group": "OL",
@@ -1048,6 +1012,16 @@
    "rating": 92,
    "status": "Questionable",
    "reportedAt": "2026-12-24T02:27Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "CHI",
+   "player": "Jonah Jackson",
+   "group": "OL",
+   "rating": 89,
+   "status": "Questionable",
+   "reportedAt": "2026-12-25T20:12Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1072,32 +1046,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "CLE",
-   "player": "Tyson Campbell",
-   "group": "CB",
-   "rating": 82,
-   "status": "Questionable",
-   "reportedAt": "2026-12-21T20:56Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "BAL",
-   "player": "Nate Wiggins",
-   "group": "CB",
-   "rating": 69,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "BAL",
    "player": "Marlon Humphrey",
    "group": "CB",
    "rating": 93,
    "status": "Questionable",
-   "reportedAt": "2026-12-23T23:27Z",
+   "reportedAt": "2026-12-25T20:04Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1132,22 +1086,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "BUF",
-   "player": "Greg Rousseau",
-   "group": "LB",
-   "rating": 95,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T22:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
    "team": "CLE",
    "player": "Quincy Williams",
    "group": "LB",
    "rating": 64,
    "status": "Questionable",
-   "reportedAt": "2026-12-21T19:45Z",
+   "reportedAt": "2026-12-25T19:44Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1202,16 +1146,6 @@
    "expectedLineMovePoints": 0.02
   },
   {
-   "team": "ATL",
-   "player": "Kyle Pitts",
-   "group": "TE",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T18:12Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
-  },
-  {
    "team": "PIT",
    "player": "Pat Freiermuth",
    "group": "TE",
@@ -1227,7 +1161,7 @@
    "group": "S",
    "rating": 95,
    "status": "Questionable",
-   "reportedAt": "2026-12-23T22:50Z",
+   "reportedAt": "2026-12-25T20:00Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1284,12 +1218,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-25T16:01:21.469761Z"
+  "checkedAt": "2026-12-25T21:17:06.914787Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-25T16:01:21.469761Z",
+   "loggedAt": "2026-12-25T21:17:06.914787Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1310,6 +1244,30 @@
     "line": 2.5,
     "book": "ballybet",
     "decimal": 1.89
+   }
+  },
+  {
+   "loggedAt": "2026-12-25T21:17:06.914787Z",
+   "team": "ARI",
+   "starter": "Kedon Slovis",
+   "status": "Out",
+   "reportedAt": "2026-12-25T19:22Z",
+   "backup": "Josh Johnson",
+   "starterRating": null,
+   "backupRating": 49,
+   "away": "ARI",
+   "home": "NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "homeSpreadBeforeReport": -3.0,
+   "homeSpreadNow": -3.0,
+   "priceAt": "2026-12-19T04:51:45.293923Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "New Orleans Saints",
+    "line": -3.0,
+    "book": "fanduel",
+    "decimal": 1.91
    }
   }
  ],

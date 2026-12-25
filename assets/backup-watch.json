@@ -6044,7 +6044,7 @@
    "loggedAt": "2026-12-25T16:01:22.238824Z"
   }
  ],
- "checkedAt": "2026-12-25T16:01:22.238824Z",
+ "checkedAt": "2026-12-25T21:17:08.587045Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -6052,6 +6052,74 @@
  },
  "notice": "Backups stepping in for a starter ruled out: Coach projection, the first price seen after the news, and closing line value after kickoff. Research, not a pick.",
  "current": [
+  {
+   "team": "ARI",
+   "group": "QB",
+   "out": [
+    {
+     "player": "Kedon Slovis",
+     "status": "Out",
+     "reportedAt": "2026-12-25T19:22Z",
+     "rating": null
+    }
+   ],
+   "backup": "Josh Johnson",
+   "backupId": "00-0026300",
+   "backupRating": 49,
+   "backupRecentSnaps": 0.61,
+   "projection": {
+    "player_pass_yds": 196.5,
+    "player_pass_attempts": 29.7,
+    "player_pass_completions": 18.5
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "ATL",
+   "group": "RB",
+   "out": [
+    {
+     "player": "Bijan Robinson",
+     "status": "Out",
+     "reportedAt": "2026-12-25T20:39Z",
+     "rating": 98
+    }
+   ],
+   "backup": "Brian Robinson",
+   "backupId": "00-0037746",
+   "backupRating": 55,
+   "backupRecentSnaps": 0.27,
+   "projection": {
+    "player_rush_yds": 67.0,
+    "player_reception_yds": 24.7,
+    "player_receptions": 3.0
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "ATL",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Drake London",
+     "status": "Out",
+     "reportedAt": "2026-12-25T20:38Z",
+     "rating": 97
+    }
+   ],
+   "backup": "Chris Blair",
+   "backupId": "00-0036463",
+   "backupRating": 40,
+   "backupRecentSnaps": 0.41,
+   "projection": {
+    "player_reception_yds": 30.3,
+    "player_receptions": 2.4
+   },
+   "prices": [],
+   "eventId": null
+  },
   {
    "team": "BAL",
    "group": "WR",
@@ -6070,29 +6138,6 @@
    "projection": {
     "player_reception_yds": 39.0,
     "player_receptions": 2.9
-   },
-   "prices": [],
-   "eventId": null
-  },
-  {
-   "team": "PHI",
-   "group": "RB",
-   "out": [
-    {
-     "player": "Will Shipley",
-     "status": "Out",
-     "reportedAt": "2026-12-24T23:48Z",
-     "rating": 44
-    }
-   ],
-   "backup": "Saquon Barkley",
-   "backupId": "00-0034844",
-   "backupRating": 89,
-   "backupRecentSnaps": 0.4,
-   "projection": {
-    "player_rush_yds": 52.1,
-    "player_reception_yds": 7.9,
-    "player_receptions": 1.1
    },
    "prices": [],
    "eventId": null
@@ -6123,13 +6168,13 @@
      "kickoff": "2026-12-26T01:15:00Z",
      "book": "betrivers",
      "market": "player_reception_yds",
-     "line": 82.5,
-     "over": 1.86,
-     "under": 1.88,
-     "priceAt": "2026-12-25T11:44:43.458Z",
+     "line": 64.5,
+     "over": 1.89,
+     "under": 1.85,
+     "priceAt": "2026-12-25T19:02:44.057Z",
      "overChance": 0.013,
-     "overEdge": -0.9768,
-     "underEdge": 0.8565,
+     "overEdge": -0.9764,
+     "underEdge": 0.8269,
      "side": "under"
     },
     {
@@ -6137,41 +6182,41 @@
      "kickoff": "2026-12-26T01:15:00Z",
      "book": "betrivers",
      "market": "player_rush_yds",
-     "line": 66.5,
-     "over": 1.89,
-     "under": 1.85,
-     "priceAt": "2026-12-25T11:44:43.458Z",
-     "overChance": 0.504,
-     "overEdge": -0.047,
-     "underEdge": -0.0828,
+     "line": 47.5,
+     "over": 1.85,
+     "under": 1.9,
+     "priceAt": "2026-12-25T19:02:44.057Z",
+     "overChance": 0.631,
+     "overEdge": 0.167,
+     "underEdge": -0.2986,
+     "side": "over"
+    },
+    {
+     "eventId": "nflverse:2026_16_LA_SEA",
+     "kickoff": "2026-12-26T01:15:00Z",
+     "book": "bovada",
+     "market": "player_reception_yds",
+     "line": 11.5,
+     "over": 1.833333,
+     "under": 1.909091,
+     "priceAt": "2026-12-25T18:58:39.800Z",
+     "overChance": 0.514,
+     "overEdge": -0.0581,
+     "underEdge": -0.0717,
      "side": null
     },
     {
      "eventId": "nflverse:2026_16_LA_SEA",
      "kickoff": "2026-12-26T01:15:00Z",
      "book": "bovada",
-     "market": "player_reception_yds",
-     "line": 66.5,
-     "over": 1.833333,
-     "under": 1.909091,
-     "priceAt": "2026-12-25T15:10:39.934Z",
-     "overChance": 0.013,
-     "overEdge": -0.9771,
-     "underEdge": 0.8852,
-     "side": "under"
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "bovada",
      "market": "player_receptions",
      "line": 2.5,
-     "over": 2.25,
-     "under": 1.606061,
-     "priceAt": "2026-12-25T15:10:39.934Z",
+     "over": 2.3,
+     "under": 1.588235,
+     "priceAt": "2026-12-25T18:58:39.800Z",
      "overChance": 0.244,
-     "overEdge": -0.4511,
-     "underEdge": 0.2142,
+     "overEdge": -0.4389,
+     "underEdge": 0.2008,
      "side": "under"
     },
     {
@@ -6179,13 +6224,13 @@
      "kickoff": "2026-12-26T01:15:00Z",
      "book": "bovada",
      "market": "player_rush_yds",
-     "line": 58.5,
+     "line": 56.5,
      "over": 2.55,
      "under": 1.47619,
-     "priceAt": "2026-12-25T15:10:39.934Z",
-     "overChance": 0.574,
-     "overEdge": 0.4643,
-     "underEdge": -0.3715,
+     "priceAt": "2026-12-25T18:58:39.800Z",
+     "overChance": 0.589,
+     "overEdge": 0.5019,
+     "underEdge": -0.3933,
      "side": "over"
     },
     {
@@ -6193,13 +6238,13 @@
      "kickoff": "2026-12-26T01:15:00Z",
      "book": "fanduel",
      "market": "player_reception_yds",
-     "line": 63.5,
-     "over": 1.884956,
-     "under": 1.884956,
-     "priceAt": "2026-12-25T15:18:48.630Z",
+     "line": 64.5,
+     "over": 1.869565,
+     "under": 1.900901,
+     "priceAt": "2026-12-25T19:08:40.041Z",
      "overChance": 0.013,
-     "overEdge": -0.9764,
-     "underEdge": 0.8614,
+     "overEdge": -0.9766,
+     "underEdge": 0.8771,
      "side": "under"
     },
     {
@@ -6208,12 +6253,12 @@
      "book": "fanduel",
      "market": "player_receptions",
      "line": 2.5,
-     "over": 2.2,
-     "under": 1.625,
-     "priceAt": "2026-12-25T15:18:48.630Z",
+     "over": 2.3,
+     "under": 1.574713,
+     "priceAt": "2026-12-25T19:08:40.041Z",
      "overChance": 0.244,
-     "overEdge": -0.4633,
-     "underEdge": 0.2285,
+     "overEdge": -0.4389,
+     "underEdge": 0.1905,
      "side": "under"
     },
     {
@@ -6221,17 +6266,39 @@
      "kickoff": "2026-12-26T01:15:00Z",
      "book": "fanduel",
      "market": "player_rush_yds",
-     "line": 46.5,
+     "line": 48.5,
      "over": 1.884956,
      "under": 1.884956,
-     "priceAt": "2026-12-25T15:18:48.630Z",
-     "overChance": 0.633,
-     "overEdge": 0.194,
-     "underEdge": -0.309,
+     "priceAt": "2026-12-25T19:08:40.041Z",
+     "overChance": 0.628,
+     "overEdge": 0.1842,
+     "underEdge": -0.2992,
      "side": "over"
     }
    ],
    "eventId": "nflverse:2026_16_LA_SEA"
+  },
+  {
+   "team": "TEN",
+   "group": "WR",
+   "out": [
+    {
+     "player": "Carnell Tate",
+     "status": "Out",
+     "reportedAt": "2026-12-25T20:04Z",
+     "rating": 96
+    }
+   ],
+   "backup": "Elic Ayomanor",
+   "backupId": "00-0040170",
+   "backupRating": 72,
+   "backupRecentSnaps": 0.53,
+   "projection": {
+    "player_reception_yds": 39.9,
+    "player_receptions": 3.1
+   },
+   "prices": [],
+   "eventId": null
   }
  ],
  "summary": {
