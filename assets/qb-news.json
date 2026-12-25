@@ -422,7 +422,8 @@
     "line": -6.5,
     "book": "espnbet",
     "decimal": 1.95
-   }
+   },
+   "clv": null
   },
   {
    "loggedAt": "2026-12-21T23:32:37.397726Z",
@@ -566,7 +567,7 @@
    "group": "WR",
    "rating": 61,
    "status": "Out",
-   "reportedAt": "2026-12-23T21:19Z",
+   "reportedAt": "2026-12-24T23:48Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -586,7 +587,7 @@
    "group": "RB",
    "rating": 83,
    "status": "Questionable",
-   "reportedAt": "2026-12-24T21:23Z",
+   "reportedAt": "2026-12-24T19:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -626,7 +627,7 @@
    "group": "RB",
    "rating": 78,
    "status": "Questionable",
-   "reportedAt": "2026-12-23T21:35Z",
+   "reportedAt": "2026-12-24T21:37Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -657,16 +658,6 @@
    "rating": 81,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-23T19:50Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
-  },
-  {
-   "team": "NYG",
-   "player": "Bryan Hudson",
-   "group": "OL",
-   "rating": 58,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-18T01:45Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -719,6 +710,16 @@
    "reportedAt": "2026-12-24T01:00Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "SEA",
+   "player": "Josh Jobe",
+   "group": "CB",
+   "rating": 95,
+   "status": "Out",
+   "reportedAt": "2026-12-24T22:24Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
   },
   {
    "team": "GB",
@@ -781,22 +782,22 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "NYJ",
-   "player": "Harrison Phillips",
-   "group": "DL",
-   "rating": 41,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T22:20Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "LV",
    "player": "Maxx Crosby",
    "group": "DL",
    "rating": 44,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T00:28Z",
+   "reportedAt": "2026-12-24T22:17Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "LV",
+   "player": "Adam Butler",
+   "group": "DL",
+   "rating": 50,
+   "status": "Questionable",
+   "reportedAt": "2026-12-24T21:53Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -817,16 +818,6 @@
    "rating": 92,
    "status": "Questionable",
    "reportedAt": "2026-12-20T20:35Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "PHI",
-   "player": "Jalen Carter",
-   "group": "DL",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T22:54Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -856,7 +847,7 @@
    "group": "WR",
    "rating": 98,
    "status": "Questionable",
-   "reportedAt": "2026-12-24T19:45Z",
+   "reportedAt": "2026-12-24T21:43Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -981,16 +972,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "WAS",
-   "player": "Sam Cosmi",
-   "group": "OL",
-   "rating": 91,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T22:50Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "DEN",
    "player": "Mike McGlinchey",
    "group": "OL",
@@ -1031,16 +1012,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "SEA",
-   "player": "Quenton Nelson",
-   "group": "OL",
-   "rating": 89,
-   "status": "Questionable",
-   "reportedAt": "2026-12-23T01:04Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "CAR",
    "player": "Damien Lewis",
    "group": "OL",
@@ -1057,16 +1028,6 @@
    "rating": 80,
    "status": "Questionable",
    "reportedAt": "2026-12-22T00:57Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "NYG",
-   "player": "Francis Mauigoa",
-   "group": "OL",
-   "rating": 49,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T12:23Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1101,16 +1062,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "ARI",
-   "player": "Isaac Seumalo",
-   "group": "OL",
-   "rating": 72,
-   "status": "Questionable",
-   "reportedAt": "2026-12-21T00:29Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "GB",
    "player": "Tucker Kraft",
    "group": "TE",
@@ -1126,7 +1077,7 @@
    "group": "CB",
    "rating": 91,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T00:34Z",
+   "reportedAt": "2026-12-24T21:48Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1137,16 +1088,6 @@
    "rating": 82,
    "status": "Questionable",
    "reportedAt": "2026-12-21T20:56Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "SEA",
-   "player": "Josh Jobe",
-   "group": "CB",
-   "rating": 95,
-   "status": "Questionable",
-   "reportedAt": "2026-12-19T23:38Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1167,16 +1108,6 @@
    "rating": 93,
    "status": "Questionable",
    "reportedAt": "2026-12-23T23:27Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "WAS",
-   "player": "Amik Robertson",
-   "group": "CB",
-   "rating": 88,
-   "status": "Questionable",
-   "reportedAt": "2026-12-22T22:51Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1211,22 +1142,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "CHI",
-   "player": "Dillon Thieneman",
-   "group": "CB",
-   "rating": 97,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T19:41Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "BUF",
    "player": "Greg Rousseau",
    "group": "LB",
    "rating": 95,
    "status": "Questionable",
-   "reportedAt": "2026-12-23T05:15Z",
+   "reportedAt": "2026-12-24T22:07Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1246,7 +1167,7 @@
    "group": "LB",
    "rating": 47,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T22:51Z",
+   "reportedAt": "2026-12-24T22:30Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1356,7 +1277,7 @@
    "group": "S",
    "rating": 46,
    "status": "Questionable",
-   "reportedAt": "2026-12-23T23:24Z",
+   "reportedAt": "2026-12-24T22:21Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1373,12 +1294,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-24T21:42:56.340902Z"
+  "checkedAt": "2026-12-25T01:55:45.702828Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-24T21:42:56.340902Z",
+   "loggedAt": "2026-12-25T01:55:45.702828Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1400,23 +1321,6 @@
     "book": "ballybet",
     "decimal": 1.89
    }
-  },
-  {
-   "loggedAt": "2026-12-24T21:42:56.340902Z",
-   "team": "PHI",
-   "starter": "Joe Milton III",
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-23T21:47Z",
-   "backup": "Jalen Hurts",
-   "starterRating": 50,
-   "backupRating": 82,
-   "away": "HOU",
-   "home": "PHI",
-   "kickoff": "2026-12-25T01:15:00Z",
-   "homeSpreadBeforeReport": 6.5,
-   "homeSpreadNow": null,
-   "priceAt": "2026-12-24T01:50:02.732725Z",
-   "bet": null
   }
  ],
  "summary": {
