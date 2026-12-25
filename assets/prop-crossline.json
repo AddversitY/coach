@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 37,
-      "mean": -0.0348,
-      "low": -0.0777,
-      "high": 0.0092
+      "n": 47,
+      "mean": -0.0359,
+      "low": -0.0694,
+      "high": -0.0001
     },
     "passes": false,
-    "reason": "only 37 scored bets; 200 are needed",
+    "reason": "only 47 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 37,
-          "mean": -0.0348,
-          "low": -0.076,
-          "high": 0.0092
+          "n": 47,
+          "mean": -0.0359,
+          "low": -0.0674,
+          "high": 0.0001
         },
         "passes": false,
-        "reason": "only 37 scored bets; 200 are needed"
+        "reason": "only 47 scored bets; 200 are needed"
       }
     }
   },
@@ -1701,7 +1701,9 @@
         "books": 5,
         "edge": 0.4964,
         "source": "own-ladder"
-      }
+      },
+      "clv": -0.0302,
+      "clvReference": "book consensus"
     },
     {
       "away": "BUF",
@@ -1729,7 +1731,9 @@
         "books": 3,
         "edge": 0.1456,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0397,
+      "clvReference": "book consensus"
     },
     {
       "away": "HOU",
@@ -1845,7 +1849,9 @@
         "books": 3,
         "edge": 0.0306,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0406,
+      "clvReference": "book consensus"
     },
     {
       "away": "BUF",
@@ -1873,7 +1879,9 @@
         "books": 5,
         "edge": 0.5062,
         "source": "own-ladder"
-      }
+      },
+      "clv": -0.0125,
+      "clvReference": "book consensus"
     },
     {
       "away": "LA",
@@ -1929,7 +1937,9 @@
         "books": 3,
         "edge": 0.1615,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0438,
+      "clvReference": "book consensus"
     },
     {
       "away": "LA",
@@ -2069,7 +2079,9 @@
         "books": 3,
         "edge": 0.0587,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0043,
+      "clvReference": "book consensus"
     },
     {
       "away": "BUF",
@@ -2097,7 +2109,9 @@
         "books": 3,
         "edge": 0.0455,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0393,
+      "clvReference": "book consensus"
     },
     {
       "away": "LA",
@@ -2153,24 +2167,86 @@
         "books": 3,
         "edge": 0.0359,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0611,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "GB",
+      "home": "CHI",
+      "kickoff": "2026-12-25T18:00:00Z",
+      "player": "Savion Williams",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 45.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "own-ladder",
+      "checkedAt": "2026-12-25T21:30:38.497179Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 45.5,
+        "book": "bovada",
+        "decimal": 1.833333,
+        "priceAt": "2026-12-25T17:44:42.434Z",
+        "player": "Savion Williams",
+        "fairChance": 0.6354,
+        "books": 4,
+        "edge": 0.1649,
+        "source": "own-ladder"
+      },
+      "clv": -0.0648,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "GB",
+      "home": "CHI",
+      "kickoff": "2026-12-25T18:00:00Z",
+      "player": "Matthew Golden",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 56.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-25T21:30:38.497179Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 56.5,
+        "book": "bovada",
+        "decimal": 3.1,
+        "priceAt": "2026-12-25T17:44:42.434Z",
+        "player": "Matthew Golden",
+        "fairChance": 0.3327,
+        "books": 3,
+        "edge": 0.0314,
+        "source": "cross-line"
+      },
+      "clv": -0.0621,
+      "clvReference": "book consensus"
     }
   ],
   "current": [
     {
-      "book": "betrivers",
-      "player": "Emanuel Wilson",
-      "market": "player_rush_yds",
+      "book": "bovada",
+      "player": "Savion Williams",
+      "market": "player_reception_yds",
       "outcome": "Under",
-      "line": 66.5,
-      "decimal": 1.85,
-      "fairChance": 0.67,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T11:44:43.458Z",
-      "away": "LA",
-      "home": "SEA",
-      "kickoff": "2026-12-26T01:15:00Z"
+      "line": 45.5,
+      "decimal": 1.833333,
+      "fairChance": 0.6354,
+      "books": 4,
+      "source": "own-ladder",
+      "at": "2026-12-25T17:44:42.434Z",
+      "away": "GB",
+      "home": "CHI",
+      "kickoff": "2026-12-25T18:00:00Z"
     },
     {
       "book": "bovada",
@@ -2178,86 +2254,11 @@
       "market": "player_reception_yds",
       "outcome": "Over",
       "line": 44.5,
-      "decimal": 2.55,
-      "fairChance": 0.4555,
+      "decimal": 2.5,
+      "fairChance": 0.4577,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-25T15:20:39.910Z",
-      "away": "BUF",
-      "home": "DEN",
-      "kickoff": "2026-12-25T21:30:00Z"
-    },
-    {
-      "book": "fanduel",
-      "player": "Emanuel Wilson",
-      "market": "player_rush_yds",
-      "outcome": "Over",
-      "line": 46.5,
-      "decimal": 1.884956,
-      "fairChance": 0.5993,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T15:18:48.630Z",
-      "away": "LA",
-      "home": "SEA",
-      "kickoff": "2026-12-26T01:15:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Emanuel Wilson",
-      "market": "player_rush_yds",
-      "outcome": "Over",
-      "line": 58.5,
-      "decimal": 2.55,
-      "fairChance": 0.4358,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T15:10:39.934Z",
-      "away": "LA",
-      "home": "SEA",
-      "kickoff": "2026-12-26T01:15:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Emanuel Wilson",
-      "market": "player_rush_yds",
-      "outcome": "Over",
-      "line": 53.5,
-      "decimal": 2.15,
-      "fairChance": 0.5044,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T15:10:39.934Z",
-      "away": "LA",
-      "home": "SEA",
-      "kickoff": "2026-12-26T01:15:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Emanuel Wilson",
-      "market": "player_rush_yds",
-      "outcome": "Over",
-      "line": 48.5,
-      "decimal": 1.87,
-      "fairChance": 0.5701,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T15:10:39.934Z",
-      "away": "LA",
-      "home": "SEA",
-      "kickoff": "2026-12-26T01:15:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Josh Allen",
-      "market": "player_rush_yds",
-      "outcome": "Under",
-      "line": 33.5,
-      "decimal": 2.8,
-      "fairChance": 0.3781,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T15:20:39.910Z",
+      "at": "2026-12-25T21:14:44.124Z",
       "away": "BUF",
       "home": "DEN",
       "kickoff": "2026-12-25T21:30:00Z"
@@ -2279,49 +2280,34 @@
     },
     {
       "book": "bovada",
-      "player": "RJ Harvey",
-      "market": "player_reception_yds",
-      "outcome": "Over",
-      "line": 39.5,
-      "decimal": 2.2,
-      "fairChance": 0.4752,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T15:20:39.910Z",
-      "away": "BUF",
-      "home": "DEN",
-      "kickoff": "2026-12-25T21:30:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Emanuel Wilson",
-      "market": "player_rush_yds",
-      "outcome": "Over",
-      "line": 43.5,
-      "decimal": 1.625,
-      "fairChance": 0.6377,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-25T15:10:39.934Z",
-      "away": "LA",
-      "home": "SEA",
-      "kickoff": "2026-12-26T01:15:00Z"
-    },
-    {
-      "book": "bovada",
       "player": "Savion Williams",
       "market": "player_reception_yds",
       "outcome": "Over",
       "line": 40.5,
       "decimal": 2.15,
-      "fairChance": 0.4818,
+      "fairChance": 0.4802,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-25T16:16:39.970Z",
+      "at": "2026-12-25T17:44:42.434Z",
+      "away": "GB",
+      "home": "CHI",
+      "kickoff": "2026-12-25T18:00:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Matthew Golden",
+      "market": "player_reception_yds",
+      "outcome": "Under",
+      "line": 56.5,
+      "decimal": 3.1,
+      "fairChance": 0.3327,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-25T17:44:42.434Z",
       "away": "GB",
       "home": "CHI",
       "kickoff": "2026-12-25T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-12-25T16:26:40.632584Z"
+  "checkedAt": "2026-12-25T21:30:38.497179Z"
 }
