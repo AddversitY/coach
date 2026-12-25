@@ -9735,12 +9735,158 @@
     "priceAt": "2026-12-19T04:51:45.293923Z",
     "player": ""
    }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Jaxon Smith-Njigba",
+   "book": "ballybet",
+   "reference": "consensus",
+   "old": 96.5,
+   "new": 97.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 96.5,
+    "book": "ballybet",
+    "decimal": 1.83,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Jaxon Smith-Njigba"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Rashid Shaheed",
+   "book": "betmgm",
+   "reference": "consensus",
+   "old": 17.5,
+   "new": 16.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "under",
+    "outcome": "Under",
+    "line": 17.5,
+    "book": "betmgm",
+    "decimal": 1.87,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Rashid Shaheed"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Max Klare",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": 9.5,
+   "new": 10.0,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 9.5,
+    "book": "draftkings",
+    "decimal": 1.85,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Max Klare"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Tyler Higbee",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": 26.5,
+   "new": 27.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 26.5,
+    "book": "draftkings",
+    "decimal": 1.87,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Tyler Higbee"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Kyren Williams",
+   "book": "hardrockbet",
+   "reference": "consensus",
+   "old": 14.5,
+   "new": 15.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 14.5,
+    "book": "hardrockbet",
+    "decimal": 1.83,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Kyren Williams"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Tyler Higbee",
+   "book": "hardrockbet",
+   "reference": "consensus",
+   "old": 26.5,
+   "new": 27.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 26.5,
+    "book": "hardrockbet",
+    "decimal": 1.83,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Tyler Higbee"
+   }
   }
  ],
  "signal": "slow-book",
  "adopted": false,
  "kalshi": "unavailable",
  "follow": [
+  {
+   "book": "ballybet",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 2,
+   "medianHours": null,
+   "stillOpen": 2
+  },
   {
    "book": "ballybet",
    "market": "spreads",
@@ -9772,6 +9918,14 @@
    "moves": 5,
    "medianHours": 17.41,
    "stillOpen": 4
+  },
+  {
+   "book": "betmgm",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
   },
   {
    "book": "betmgm",
@@ -9809,7 +9963,7 @@
    "book": "betrivers",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 15,
+   "moves": 14,
    "medianHours": 48.0,
    "stillOpen": 2
   },
@@ -9825,8 +9979,8 @@
    "book": "betrivers",
    "market": "totals",
    "reference": "consensus",
-   "moves": 23,
-   "medianHours": 65.69,
+   "moves": 22,
+   "medianHours": 63.81,
    "stillOpen": 8
   },
   {
@@ -9836,6 +9990,14 @@
    "moves": 5,
    "medianHours": 17.41,
    "stillOpen": 4
+  },
+  {
+   "book": "draftkings",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 2,
+   "medianHours": null,
+   "stillOpen": 2
   },
   {
    "book": "draftkings",
@@ -9905,7 +10067,7 @@
    "book": "fanduel",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 18,
+   "moves": 19,
    "medianHours": 29.14,
    "stillOpen": 9
   },
@@ -9935,11 +10097,19 @@
   },
   {
    "book": "hardrockbet",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 2,
+   "medianHours": null,
+   "stillOpen": 2
+  },
+  {
+   "book": "hardrockbet",
    "market": "spreads",
    "reference": "consensus",
-   "moves": 7,
-   "medianHours": 29.79,
-   "stillOpen": 3
+   "moves": 5,
+   "medianHours": 22.85,
+   "stillOpen": 2
   },
   {
    "book": "hardrockbet",
@@ -10034,6 +10204,157 @@
     "decimal": 1.83,
     "priceAt": "2026-12-19T04:51:45.293923Z",
     "player": ""
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Colby Parkinson",
+   "book": "ballybet",
+   "reference": "consensus",
+   "old": 32.5,
+   "new": 30.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book"
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Jaxon Smith-Njigba",
+   "book": "ballybet",
+   "reference": "consensus",
+   "old": 96.5,
+   "new": 97.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 96.5,
+    "book": "ballybet",
+    "decimal": 1.83,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Jaxon Smith-Njigba"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Rashid Shaheed",
+   "book": "betmgm",
+   "reference": "consensus",
+   "old": 17.5,
+   "new": 16.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "under",
+    "outcome": "Under",
+    "line": 17.5,
+    "book": "betmgm",
+    "decimal": 1.87,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Rashid Shaheed"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Max Klare",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": 9.5,
+   "new": 10.0,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 9.5,
+    "book": "draftkings",
+    "decimal": 1.85,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Max Klare"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Tyler Higbee",
+   "book": "draftkings",
+   "reference": "consensus",
+   "old": 26.5,
+   "new": 27.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 26.5,
+    "book": "draftkings",
+    "decimal": 1.87,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Tyler Higbee"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Kyren Williams",
+   "book": "hardrockbet",
+   "reference": "consensus",
+   "old": 14.5,
+   "new": 15.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 14.5,
+    "book": "hardrockbet",
+    "decimal": 1.83,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Kyren Williams"
+   }
+  },
+  {
+   "away": "LA",
+   "home": "SEA",
+   "kickoff": "2026-12-26T01:15:00Z",
+   "market": "player_reception_yds",
+   "player": "Tyler Higbee",
+   "book": "hardrockbet",
+   "reference": "consensus",
+   "old": 26.5,
+   "new": 27.5,
+   "movedAt": "2026-12-25T16:25:57.776801Z",
+   "angle": "slow-book",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 26.5,
+    "book": "hardrockbet",
+    "decimal": 1.83,
+    "priceAt": "2026-12-25T16:25:57.776801Z",
+    "player": "Tyler Higbee"
    }
   },
   {
