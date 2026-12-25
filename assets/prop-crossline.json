@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 32,
-      "mean": -0.0073,
-      "low": -0.042,
-      "high": 0.0331
+      "n": 37,
+      "mean": -0.0348,
+      "low": -0.0777,
+      "high": 0.0092
     },
     "passes": false,
-    "reason": "only 32 scored bets; 200 are needed",
+    "reason": "only 37 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 32,
-          "mean": -0.0073,
-          "low": -0.0399,
-          "high": 0.0334
+          "n": 37,
+          "mean": -0.0348,
+          "low": -0.076,
+          "high": 0.0092
         },
         "passes": false,
-        "reason": "only 32 scored bets; 200 are needed"
+        "reason": "only 37 scored bets; 200 are needed"
       }
     }
   },
@@ -1555,7 +1555,9 @@
         "books": 3,
         "edge": 0.0515,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.4051,
+      "clvReference": "book consensus"
     },
     {
       "away": "HOU",
@@ -1611,7 +1613,9 @@
         "books": 3,
         "edge": 0.0408,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.4183,
+      "clvReference": "book consensus"
     },
     {
       "away": "HOU",
@@ -1667,7 +1671,9 @@
         "books": 3,
         "edge": 0.0354,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.3791,
+      "clvReference": "book consensus"
     },
     {
       "away": "BUF",
@@ -1751,7 +1757,9 @@
         "books": 3,
         "edge": 0.0713,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.0741,
+      "clvReference": "book consensus"
     },
     {
       "away": "HOU",
@@ -1779,7 +1787,9 @@
         "books": 3,
         "edge": 0.0563,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.0746,
+      "clvReference": "book consensus"
     },
     {
       "away": "HOU",
@@ -1836,6 +1846,34 @@
         "edge": 0.0306,
         "source": "cross-line"
       }
+    },
+    {
+      "away": "BUF",
+      "home": "DEN",
+      "kickoff": "2026-12-25T21:30:00Z",
+      "player": "RJ Harvey",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 60.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "own-ladder",
+      "checkedAt": "2026-12-25T01:41:17.724038Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 60.5,
+        "book": "bovada",
+        "decimal": 1.833333,
+        "priceAt": "2026-12-25T00:56:39.924Z",
+        "player": "RJ Harvey",
+        "fairChance": 0.8215,
+        "books": 5,
+        "edge": 0.5062,
+        "source": "own-ladder"
+      }
     }
   ],
   "current": [
@@ -1844,12 +1882,12 @@
       "player": "RJ Harvey",
       "market": "player_reception_yds",
       "outcome": "Under",
-      "line": 59.5,
+      "line": 60.5,
       "decimal": 1.833333,
-      "fairChance": 0.8162,
+      "fairChance": 0.8215,
       "books": 5,
       "source": "own-ladder",
-      "at": "2026-12-24T21:10:42.110Z",
+      "at": "2026-12-25T00:56:39.924Z",
       "away": "BUF",
       "home": "DEN",
       "kickoff": "2026-12-25T21:30:00Z"
@@ -1860,75 +1898,30 @@
       "market": "player_reception_yds",
       "outcome": "Over",
       "line": 43.5,
-      "decimal": 2.5,
-      "fairChance": 0.4582,
+      "decimal": 2.45,
+      "fairChance": 0.4613,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-24T21:10:42.110Z",
+      "at": "2026-12-25T00:56:39.924Z",
       "away": "BUF",
       "home": "DEN",
       "kickoff": "2026-12-25T21:30:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "C.J. Stroud",
-      "market": "player_pass_yds",
-      "outcome": "Under",
-      "line": 192.5,
-      "decimal": 2.85,
-      "fairChance": 0.3759,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-24T19:08:42.738Z",
-      "away": "HOU",
-      "home": "PHI",
-      "kickoff": "2026-12-25T01:15:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "C.J. Stroud",
-      "market": "player_pass_yds",
-      "outcome": "Under",
-      "line": 202.5,
-      "decimal": 2.45,
-      "fairChance": 0.4311,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-24T19:08:42.738Z",
-      "away": "HOU",
-      "home": "PHI",
-      "kickoff": "2026-12-25T01:15:00Z"
     },
     {
       "book": "bovada",
       "player": "Woody Marks",
       "market": "player_rush_yds",
       "outcome": "Under",
-      "line": 30.5,
-      "decimal": 3.15,
-      "fairChance": 0.3283,
+      "line": 43.5,
+      "decimal": 2.9,
+      "fairChance": 0.3616,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-24T19:08:42.738Z",
+      "at": "2026-12-25T01:12:42.761Z",
       "away": "HOU",
       "home": "PHI",
       "kickoff": "2026-12-25T01:15:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "RJ Harvey",
-      "market": "player_reception_yds",
-      "outcome": "Over",
-      "line": 38.5,
-      "decimal": 2.15,
-      "fairChance": 0.4793,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-24T21:10:42.110Z",
-      "away": "BUF",
-      "home": "DEN",
-      "kickoff": "2026-12-25T21:30:00Z"
     }
   ],
-  "checkedAt": "2026-12-24T21:26:10.639454Z"
+  "checkedAt": "2026-12-25T01:41:17.724038Z"
 }

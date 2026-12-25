@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-24T21:26:09.099632Z",
+  "updatedAt": "2026-12-25T01:41:15.505951Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0336
     },
     "beatClose": 0.7752,
-    "logged": 247,
-    "waiting": 118,
+    "logged": 248,
+    "waiting": 119,
     "byGroup": {
       "game lines": {
         "n": 13,
@@ -4484,6 +4484,23 @@
         "edge": 0.0206,
         "pairedWith": "2026-12-24T21:25:24.242051Z",
         "source": "logged-out"
+      },
+      {
+        "at": "2026-12-25T01:40:43.833496Z",
+        "kickoff": "2026-12-26T01:15:00Z",
+        "away": "LAR",
+        "home": "SEA",
+        "market": "player_pass_tds",
+        "player": "sam darnold",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "bovada",
+        "decimal": 2.25,
+        "fairChance": 0.4572,
+        "edge": 0.0288,
+        "pairedWith": "2026-12-25T01:40:43.833496Z",
+        "source": "logged-out"
       }
     ]
   },
@@ -4590,34 +4607,19 @@
   },
   "flags": [
     {
-      "at": "2026-12-24T01:50:02.732725Z",
-      "kickoff": "2026-12-25T01:15:00Z",
-      "away": "HOU",
-      "home": "PHI",
-      "market": "player_receptions",
-      "player": "Makai Lemon",
+      "at": "2026-12-25T01:40:43.833496Z",
+      "kickoff": "2026-12-25T21:30:00Z",
+      "away": "BUF",
+      "home": "DEN",
+      "market": "player_rush_yds",
+      "player": "Bo Nix",
       "side": "under",
       "outcome": "Under",
-      "line": 3.5,
+      "line": 8.5,
       "book": "draftkings",
-      "decimal": 1.76,
-      "fairChance": 0.584,
-      "edge": 0.0278
-    },
-    {
-      "at": "2026-12-24T01:50:02.732725Z",
-      "kickoff": "2026-12-25T01:15:00Z",
-      "away": "HOU",
-      "home": "PHI",
-      "market": "player_receptions",
-      "player": "Eli Stowers",
-      "side": "under",
-      "outcome": "Under",
-      "line": 1.5,
-      "book": "betmgm",
-      "decimal": 1.83,
-      "fairChance": 0.5614,
-      "edge": 0.0273
+      "decimal": 1.93,
+      "fairChance": 0.5356,
+      "edge": 0.0337
     }
   ]
 }
