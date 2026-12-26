@@ -3783,9 +3783,9 @@
   {
    "book": "ballybet",
    "market": "player_reception_yds",
-   "moves": 2,
+   "moves": 1,
    "medianHoursToMatch": null,
-   "neverMatched": 2
+   "neverMatched": 1
   },
   {
    "book": "ballybet",
@@ -3804,9 +3804,9 @@
   {
    "book": "betmgm",
    "market": "player_reception_yds",
-   "moves": 1,
+   "moves": 2,
    "medianHoursToMatch": null,
-   "neverMatched": 1
+   "neverMatched": 2
   },
   {
    "book": "betmgm",
@@ -3859,13 +3859,6 @@
   },
   {
    "book": "espnbet",
-   "market": "player_reception_yds",
-   "moves": 1,
-   "medianHoursToMatch": null,
-   "neverMatched": 1
-  },
-  {
-   "book": "espnbet",
    "market": "spreads",
    "moves": 25,
    "medianHoursToMatch": 16.25,
@@ -3901,6 +3894,13 @@
   },
   {
    "book": "hardrockbet",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
+  },
+  {
+   "book": "hardrockbet",
    "market": "spreads",
    "moves": 26,
    "medianHoursToMatch": 23.61,
@@ -3916,9 +3916,9 @@
   {
    "book": "pinnacle",
    "market": "player_reception_yds",
-   "moves": 1,
+   "moves": 2,
    "medianHoursToMatch": null,
-   "neverMatched": 1
+   "neverMatched": 2
   },
   {
    "book": "pinnacle",
@@ -3937,72 +3937,6 @@
  ],
  "current": [
   {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "angle": "slow book (spreads)",
-   "staleBook": "ballybet",
-   "movedBooks": [
-    "espnbet",
-    "fanduel"
-   ],
-   "checkedAt": "2026-12-25T22:54:35.588605Z",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Seattle Seahawks",
-    "line": -4.5,
-    "book": "ballybet",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "angle": "slow book (spreads)",
-   "staleBook": "betrivers",
-   "movedBooks": [
-    "espnbet",
-    "fanduel"
-   ],
-   "checkedAt": "2026-12-25T22:54:35.588605Z",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Seattle Seahawks",
-    "line": -4.5,
-    "book": "betrivers",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "angle": "slow book (spreads)",
-   "staleBook": "draftkings",
-   "movedBooks": [
-    "espnbet",
-    "fanduel"
-   ],
-   "checkedAt": "2026-12-25T22:54:35.588605Z",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Seattle Seahawks",
-    "line": -4.5,
-    "book": "draftkings",
-    "decimal": 1.93,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
    "away": "LAC",
    "home": "MIA",
    "kickoff": "2026-12-27T18:00:00Z",
@@ -4012,7 +3946,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-12-25T22:54:35.588605Z",
+   "checkedAt": "2026-12-26T02:59:42.693531Z",
    "bet": {
     "market": "totals",
     "side": "under",
