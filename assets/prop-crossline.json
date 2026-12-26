@@ -2418,6 +2418,34 @@
         "edge": 0.0331,
         "source": "cross-line"
       }
+    },
+    {
+      "away": "CLE",
+      "home": "BAL",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "player": "Shedeur Sanders",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 18.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-26T23:31:15.529061Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 18.5,
+        "book": "bovada",
+        "decimal": 3.05,
+        "priceAt": "2026-12-26T21:14:45.553Z",
+        "player": "Shedeur Sanders",
+        "fairChance": 0.3446,
+        "books": 3,
+        "edge": 0.051,
+        "source": "cross-line"
+      }
     }
   ],
   "current": [
@@ -2498,6 +2526,21 @@
     },
     {
       "book": "bovada",
+      "player": "Shedeur Sanders",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 18.5,
+      "decimal": 3.05,
+      "fairChance": 0.3446,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-26T21:14:45.553Z",
+      "away": "CLE",
+      "home": "BAL",
+      "kickoff": "2026-12-27T18:00:00Z"
+    },
+    {
+      "book": "bovada",
       "player": "Omarion Hampton",
       "market": "player_rush_yds",
       "outcome": "Under",
@@ -2506,7 +2549,7 @@
       "fairChance": 0.2683,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-26T17:40:41.606Z",
+      "at": "2026-12-26T21:14:45.553Z",
       "away": "LAC",
       "home": "MIA",
       "kickoff": "2026-12-27T18:00:00Z"
@@ -2525,21 +2568,6 @@
       "away": "LA",
       "home": "SEA",
       "kickoff": "2026-12-26T01:15:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Ted Hurst III",
-      "market": "player_reception_yds",
-      "outcome": "Under",
-      "line": 30.5,
-      "decimal": 2.65,
-      "fairChance": 0.3899,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-26T17:40:41.606Z",
-      "away": "TB",
-      "home": "ATL",
-      "kickoff": "2026-12-27T18:00:00Z"
     },
     {
       "book": "bovada",
@@ -2572,5 +2600,5 @@
       "kickoff": "2026-12-25T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-12-26T19:39:49.771945Z"
+  "checkedAt": "2026-12-26T23:31:15.529061Z"
 }
