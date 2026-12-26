@@ -476,6 +476,16 @@
  ],
  "starters": [
   {
+   "team": "CIN",
+   "player": "Chase Brown",
+   "group": "RB",
+   "rating": 99,
+   "status": "Out",
+   "reportedAt": "2026-12-26T20:08Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 1.13
+  },
+  {
    "team": "ATL",
    "player": "Bijan Robinson",
    "group": "RB",
@@ -636,16 +646,6 @@
    "expectedLineMovePoints": 0.31
   },
   {
-   "team": "CIN",
-   "player": "Chase Brown",
-   "group": "RB",
-   "rating": 99,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T20:15Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
-  },
-  {
    "team": "HOU",
    "player": "Ed Ingram",
    "group": "OL",
@@ -682,6 +682,16 @@
    "rating": 59,
    "status": "Out",
    "reportedAt": "2026-12-25T16:32Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "NYG",
+   "player": "Jon Runyan",
+   "group": "OL",
+   "rating": 80,
+   "status": "Out",
+   "reportedAt": "2026-12-26T21:09Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -780,8 +790,18 @@
    "player": "Nate Wiggins",
    "group": "CB",
    "rating": 69,
-   "status": "Doubtful",
+   "status": "Out",
    "reportedAt": "2026-12-25T19:54Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "NYG",
+   "player": "Deonte Banks",
+   "group": "CB",
+   "rating": 77,
+   "status": "Out",
+   "reportedAt": "2026-12-26T21:09Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -861,7 +881,7 @@
    "group": "WR",
    "rating": 98,
    "status": "Questionable",
-   "reportedAt": "2026-12-26T17:17Z",
+   "reportedAt": "2026-12-26T20:52Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -936,12 +956,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "NYG",
-   "player": "Jon Runyan",
+   "team": "IND",
+   "player": "Tanor Bortolini",
    "group": "OL",
-   "rating": 80,
+   "rating": 76,
    "status": "Questionable",
-   "reportedAt": "2026-12-22T00:57Z",
+   "reportedAt": "2026-12-26T22:34Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1026,16 +1046,6 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "NYG",
-   "player": "Deonte Banks",
-   "group": "CB",
-   "rating": 77,
-   "status": "Questionable",
-   "reportedAt": "2026-12-20T18:50Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "ATL",
    "player": "C.J. Henderson",
    "group": "CB",
@@ -1090,10 +1100,10 @@
    "player": "Andrew Wingard",
    "group": "S",
    "rating": 71,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-23T20:37Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": -0.04
+   "status": "Questionable",
+   "reportedAt": "2026-12-26T21:15Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": -0.01
   },
   {
    "team": "LV",
@@ -1108,12 +1118,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-26T19:02:53.814154Z"
+  "checkedAt": "2026-12-26T22:45:24.724850Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-26T19:02:53.814154Z",
+   "loggedAt": "2026-12-26T22:45:24.724850Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1137,7 +1147,7 @@
    }
   },
   {
-   "loggedAt": "2026-12-26T19:02:53.814154Z",
+   "loggedAt": "2026-12-26T22:45:24.724850Z",
    "team": "ARI",
    "starter": "Kedon Slovis",
    "status": "Out",
