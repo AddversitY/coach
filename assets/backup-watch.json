@@ -5880,7 +5880,12 @@
    "overEdge": -0.9768,
    "underEdge": 0.8565,
    "side": "under",
-   "loggedAt": "2026-12-25T01:55:46.552488Z"
+   "loggedAt": "2026-12-25T01:55:46.552488Z",
+   "close": {
+    "line": 71.5,
+    "overChance": 0.4973,
+    "at": "2026-12-26T01:02:41.536Z"
+   }
   },
   {
    "team": "SEA",
@@ -5903,7 +5908,12 @@
    "overEdge": -0.047,
    "underEdge": -0.0828,
    "side": null,
-   "loggedAt": "2026-12-25T01:55:46.552488Z"
+   "loggedAt": "2026-12-25T01:55:46.552488Z",
+   "close": {
+    "line": 55.5,
+    "overChance": 0.4933,
+    "at": "2026-12-26T01:02:41.536Z"
+   }
   },
   {
    "team": "SEA",
@@ -5926,7 +5936,14 @@
    "overEdge": -0.9771,
    "underEdge": 0.8852,
    "side": "under",
-   "loggedAt": "2026-12-25T16:01:22.238824Z"
+   "loggedAt": "2026-12-25T16:01:22.238824Z",
+   "close": {
+    "line": 68.5,
+    "overChance": 0.5101,
+    "at": "2026-12-26T00:58:40.332Z"
+   },
+   "overClv": -0.0294,
+   "underClv": -0.1016
   },
   {
    "team": "SEA",
@@ -5949,7 +5966,14 @@
    "overEdge": -0.4511,
    "underEdge": 0.2142,
    "side": "under",
-   "loggedAt": "2026-12-25T16:01:22.238824Z"
+   "loggedAt": "2026-12-25T16:01:22.238824Z",
+   "close": {
+    "line": 2.5,
+    "overChance": 0.4248,
+    "at": "2026-12-26T00:58:40.332Z"
+   },
+   "overClv": -0.0442,
+   "underClv": -0.0762
   },
   {
    "team": "SEA",
@@ -5972,7 +5996,14 @@
    "overEdge": 0.4643,
    "underEdge": -0.3715,
    "side": "over",
-   "loggedAt": "2026-12-25T16:01:22.238824Z"
+   "loggedAt": "2026-12-25T16:01:22.238824Z",
+   "close": {
+    "line": 59.5,
+    "overChance": 0.3666,
+    "at": "2026-12-26T00:58:40.332Z"
+   },
+   "overClv": -0.0427,
+   "underClv": -0.078
   },
   {
    "team": "SEA",
@@ -5995,7 +6026,12 @@
    "overEdge": -0.9764,
    "underEdge": 0.8614,
    "side": "under",
-   "loggedAt": "2026-12-25T16:01:22.238824Z"
+   "loggedAt": "2026-12-25T16:01:22.238824Z",
+   "close": {
+    "line": 75.5,
+    "overChance": 0.5,
+    "at": "2026-12-26T01:06:42.245Z"
+   }
   },
   {
    "team": "SEA",
@@ -6018,7 +6054,14 @@
    "overEdge": -0.4633,
    "underEdge": 0.2285,
    "side": "under",
-   "loggedAt": "2026-12-25T16:01:22.238824Z"
+   "loggedAt": "2026-12-25T16:01:22.238824Z",
+   "close": {
+    "line": 2.5,
+    "overChance": 0.4248,
+    "at": "2026-12-26T01:06:42.245Z"
+   },
+   "overClv": -0.0654,
+   "underClv": -0.0653
   },
   {
    "team": "SEA",
@@ -6041,10 +6084,15 @@
    "overEdge": 0.194,
    "underEdge": -0.309,
    "side": "over",
-   "loggedAt": "2026-12-25T16:01:22.238824Z"
+   "loggedAt": "2026-12-25T16:01:22.238824Z",
+   "close": {
+    "line": 56.5,
+    "overChance": 0.5,
+    "at": "2026-12-26T01:06:42.245Z"
+   }
   }
  ],
- "checkedAt": "2026-12-25T21:17:08.587045Z",
+ "checkedAt": "2026-12-26T01:22:43.001763Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -6143,13 +6191,35 @@
    "eventId": null
   },
   {
+   "team": "LV",
+   "group": "TE",
+   "out": [
+    {
+     "player": "Michael Mayer",
+     "status": "Out",
+     "reportedAt": "2026-12-25T23:44Z",
+     "rating": 88
+    }
+   ],
+   "backup": "Brock Bowers",
+   "backupId": "00-0039338",
+   "backupRating": 98,
+   "backupRecentSnaps": 0.68,
+   "projection": {
+    "player_reception_yds": 73.4,
+    "player_receptions": 6.5
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
    "team": "SEA",
    "group": "RB",
    "out": [
     {
      "player": "Zach Charbonnet",
      "status": "Out",
-     "reportedAt": "2026-12-24T21:03Z",
+     "reportedAt": "2026-12-25T23:55Z",
      "rating": 77
     }
    ],
@@ -6162,121 +6232,8 @@
     "player_reception_yds": 14.4,
     "player_receptions": 1.9
    },
-   "prices": [
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "betrivers",
-     "market": "player_reception_yds",
-     "line": 64.5,
-     "over": 1.89,
-     "under": 1.85,
-     "priceAt": "2026-12-25T19:02:44.057Z",
-     "overChance": 0.013,
-     "overEdge": -0.9764,
-     "underEdge": 0.8269,
-     "side": "under"
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "betrivers",
-     "market": "player_rush_yds",
-     "line": 47.5,
-     "over": 1.85,
-     "under": 1.9,
-     "priceAt": "2026-12-25T19:02:44.057Z",
-     "overChance": 0.631,
-     "overEdge": 0.167,
-     "underEdge": -0.2986,
-     "side": "over"
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "bovada",
-     "market": "player_reception_yds",
-     "line": 11.5,
-     "over": 1.833333,
-     "under": 1.909091,
-     "priceAt": "2026-12-25T18:58:39.800Z",
-     "overChance": 0.514,
-     "overEdge": -0.0581,
-     "underEdge": -0.0717,
-     "side": null
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "bovada",
-     "market": "player_receptions",
-     "line": 2.5,
-     "over": 2.3,
-     "under": 1.588235,
-     "priceAt": "2026-12-25T18:58:39.800Z",
-     "overChance": 0.244,
-     "overEdge": -0.4389,
-     "underEdge": 0.2008,
-     "side": "under"
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "bovada",
-     "market": "player_rush_yds",
-     "line": 56.5,
-     "over": 2.55,
-     "under": 1.47619,
-     "priceAt": "2026-12-25T18:58:39.800Z",
-     "overChance": 0.589,
-     "overEdge": 0.5019,
-     "underEdge": -0.3933,
-     "side": "over"
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "fanduel",
-     "market": "player_reception_yds",
-     "line": 64.5,
-     "over": 1.869565,
-     "under": 1.900901,
-     "priceAt": "2026-12-25T19:08:40.041Z",
-     "overChance": 0.013,
-     "overEdge": -0.9766,
-     "underEdge": 0.8771,
-     "side": "under"
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "fanduel",
-     "market": "player_receptions",
-     "line": 2.5,
-     "over": 2.3,
-     "under": 1.574713,
-     "priceAt": "2026-12-25T19:08:40.041Z",
-     "overChance": 0.244,
-     "overEdge": -0.4389,
-     "underEdge": 0.1905,
-     "side": "under"
-    },
-    {
-     "eventId": "nflverse:2026_16_LA_SEA",
-     "kickoff": "2026-12-26T01:15:00Z",
-     "book": "fanduel",
-     "market": "player_rush_yds",
-     "line": 48.5,
-     "over": 1.884956,
-     "under": 1.884956,
-     "priceAt": "2026-12-25T19:08:40.041Z",
-     "overChance": 0.628,
-     "overEdge": 0.1842,
-     "underEdge": -0.2992,
-     "side": "over"
-    }
-   ],
-   "eventId": "nflverse:2026_16_LA_SEA"
+   "prices": [],
+   "eventId": null
   },
   {
    "team": "TEN",
@@ -6303,22 +6260,22 @@
  ],
  "summary": {
   "projectedSideClv": {
-   "n": 118,
-   "mean": -0.0516,
-   "low": -0.057,
-   "high": -0.0459
+   "n": 122,
+   "mean": -0.0523,
+   "low": -0.0577,
+   "high": -0.0468
   },
   "overClv": {
-   "n": 136,
-   "mean": -0.0677,
-   "low": -0.073,
-   "high": -0.0622
+   "n": 140,
+   "mean": -0.067,
+   "low": -0.0722,
+   "high": -0.0618
   },
   "underClv": {
-   "n": 136,
-   "mean": -0.0585,
-   "low": -0.0643,
-   "high": -0.0528
+   "n": 140,
+   "mean": -0.0592,
+   "low": -0.0648,
+   "high": -0.0537
   },
   "projectedSideProfit": {
    "n": 176,
@@ -6327,6 +6284,6 @@
    "high": 0.1356
   },
   "passes": false,
-  "reason": "only 118 scored bets; 200 are needed"
+  "reason": "only 122 scored bets; 200 are needed"
  }
 }
