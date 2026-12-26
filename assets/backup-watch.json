@@ -5885,7 +5885,8 @@
     "line": 71.5,
     "overChance": 0.4973,
     "at": "2026-12-26T01:02:41.536Z"
-   }
+   },
+   "actual": 6
   },
   {
    "team": "SEA",
@@ -5913,7 +5914,8 @@
     "line": 55.5,
     "overChance": 0.4933,
     "at": "2026-12-26T01:02:41.536Z"
-   }
+   },
+   "actual": 113
   },
   {
    "team": "SEA",
@@ -5943,7 +5945,8 @@
     "at": "2026-12-26T00:58:40.332Z"
    },
    "overClv": -0.0294,
-   "underClv": -0.1016
+   "underClv": -0.1016,
+   "actual": 6
   },
   {
    "team": "SEA",
@@ -5973,7 +5976,8 @@
     "at": "2026-12-26T00:58:40.332Z"
    },
    "overClv": -0.0442,
-   "underClv": -0.0762
+   "underClv": -0.0762,
+   "actual": 2
   },
   {
    "team": "SEA",
@@ -6003,7 +6007,8 @@
     "at": "2026-12-26T00:58:40.332Z"
    },
    "overClv": -0.0427,
-   "underClv": -0.078
+   "underClv": -0.078,
+   "actual": 113
   },
   {
    "team": "SEA",
@@ -6031,7 +6036,8 @@
     "line": 75.5,
     "overChance": 0.5,
     "at": "2026-12-26T01:06:42.245Z"
-   }
+   },
+   "actual": 6
   },
   {
    "team": "SEA",
@@ -6061,7 +6067,8 @@
     "at": "2026-12-26T01:06:42.245Z"
    },
    "overClv": -0.0654,
-   "underClv": -0.0653
+   "underClv": -0.0653,
+   "actual": 2
   },
   {
    "team": "SEA",
@@ -6089,10 +6096,172 @@
     "line": 56.5,
     "overChance": 0.5,
     "at": "2026-12-26T01:06:42.245Z"
-   }
+   },
+   "actual": 113
+  },
+  {
+   "team": "ATL",
+   "group": "RB",
+   "out": [
+    "Bijan Robinson"
+   ],
+   "backup": "Brian Robinson",
+   "backupId": "00-0037746",
+   "projection": 67.0,
+   "eventId": "nflverse:2026_16_TB_ATL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "book": "betrivers",
+   "market": "player_rush_yds",
+   "line": 60.5,
+   "over": 1.85,
+   "under": 1.9,
+   "priceAt": "2026-12-26T17:44:41.379Z",
+   "overChance": 0.411,
+   "overEdge": -0.2397,
+   "underEdge": 0.1192,
+   "side": "under",
+   "loggedAt": "2026-12-26T19:02:54.713698Z"
+  },
+  {
+   "team": "ATL",
+   "group": "RB",
+   "out": [
+    "Bijan Robinson"
+   ],
+   "backup": "Brian Robinson",
+   "backupId": "00-0037746",
+   "projection": 67.0,
+   "eventId": "nflverse:2026_16_TB_ATL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "book": "bovada",
+   "market": "player_rush_yds",
+   "line": 70.5,
+   "over": 2.45,
+   "under": 1.526316,
+   "priceAt": "2026-12-26T17:40:41.606Z",
+   "overChance": 0.319,
+   "overEdge": -0.219,
+   "underEdge": 0.0398,
+   "side": "under",
+   "loggedAt": "2026-12-26T19:02:54.713698Z"
+  },
+  {
+   "team": "ATL",
+   "group": "RB",
+   "out": [
+    "Bijan Robinson"
+   ],
+   "backup": "Brian Robinson",
+   "backupId": "00-0037746",
+   "projection": 67.0,
+   "eventId": "nflverse:2026_16_TB_ATL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "book": "fanduel",
+   "market": "player_rush_yds",
+   "line": 59.5,
+   "over": 1.877193,
+   "under": 1.877193,
+   "priceAt": "2026-12-26T17:52:41.216Z",
+   "overChance": 0.423,
+   "overEdge": -0.2067,
+   "underEdge": 0.0839,
+   "side": "under",
+   "loggedAt": "2026-12-26T19:02:54.713698Z"
+  },
+  {
+   "team": "BAL",
+   "group": "WR",
+   "out": [
+    "Rashod Bateman"
+   ],
+   "backup": "Ja'Kobi Lane",
+   "backupId": "00-0040870",
+   "projection": 39.0,
+   "eventId": "nflverse:2026_16_CLE_BAL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "book": "bovada",
+   "market": "player_reception_yds",
+   "line": 45.5,
+   "over": 2.5,
+   "under": 1.5,
+   "priceAt": "2026-12-26T17:40:41.606Z",
+   "overChance": 0.336,
+   "overEdge": -0.159,
+   "underEdge": -0.0046,
+   "side": null,
+   "loggedAt": "2026-12-26T19:02:54.713698Z"
+  },
+  {
+   "team": "BAL",
+   "group": "WR",
+   "out": [
+    "Rashod Bateman"
+   ],
+   "backup": "Ja'Kobi Lane",
+   "backupId": "00-0040870",
+   "projection": 2.9,
+   "eventId": "nflverse:2026_16_CLE_BAL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "book": "bovada",
+   "market": "player_receptions",
+   "line": 2.5,
+   "over": 1.76923,
+   "under": 2,
+   "priceAt": "2026-12-26T17:40:41.606Z",
+   "overChance": 0.506,
+   "overEdge": -0.1041,
+   "underEdge": -0.0127,
+   "side": null,
+   "loggedAt": "2026-12-26T19:02:54.713698Z"
+  },
+  {
+   "team": "BAL",
+   "group": "WR",
+   "out": [
+    "Rashod Bateman"
+   ],
+   "backup": "Ja'Kobi Lane",
+   "backupId": "00-0040870",
+   "projection": 39.0,
+   "eventId": "nflverse:2026_16_CLE_BAL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "book": "fanduel",
+   "market": "player_reception_yds",
+   "line": 35.5,
+   "over": 1.884956,
+   "under": 1.884956,
+   "priceAt": "2026-12-26T18:00:40.661Z",
+   "overChance": 0.432,
+   "overEdge": -0.1865,
+   "underEdge": 0.0714,
+   "side": "under",
+   "loggedAt": "2026-12-26T19:02:54.713698Z"
+  },
+  {
+   "team": "BAL",
+   "group": "WR",
+   "out": [
+    "Rashod Bateman"
+   ],
+   "backup": "Ja'Kobi Lane",
+   "backupId": "00-0040870",
+   "projection": 2.9,
+   "eventId": "nflverse:2026_16_CLE_BAL",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "book": "fanduel",
+   "market": "player_receptions",
+   "line": 2.5,
+   "over": 1.769231,
+   "under": 1.980392,
+   "priceAt": "2026-12-26T18:00:40.661Z",
+   "overChance": 0.506,
+   "overEdge": -0.1041,
+   "underEdge": -0.0224,
+   "side": null,
+   "loggedAt": "2026-12-26T19:02:54.713698Z"
   }
  ],
- "checkedAt": "2026-12-26T14:27:56.269557Z",
+ "checkedAt": "2026-12-26T19:02:54.713698Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -6143,8 +6312,51 @@
     "player_reception_yds": 24.7,
     "player_receptions": 3.0
    },
-   "prices": [],
-   "eventId": null
+   "prices": [
+    {
+     "eventId": "nflverse:2026_16_TB_ATL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "book": "betrivers",
+     "market": "player_rush_yds",
+     "line": 60.5,
+     "over": 1.85,
+     "under": 1.9,
+     "priceAt": "2026-12-26T17:44:41.379Z",
+     "overChance": 0.411,
+     "overEdge": -0.2397,
+     "underEdge": 0.1192,
+     "side": "under"
+    },
+    {
+     "eventId": "nflverse:2026_16_TB_ATL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "book": "bovada",
+     "market": "player_rush_yds",
+     "line": 70.5,
+     "over": 2.45,
+     "under": 1.526316,
+     "priceAt": "2026-12-26T17:40:41.606Z",
+     "overChance": 0.319,
+     "overEdge": -0.219,
+     "underEdge": 0.0398,
+     "side": "under"
+    },
+    {
+     "eventId": "nflverse:2026_16_TB_ATL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "book": "fanduel",
+     "market": "player_rush_yds",
+     "line": 59.5,
+     "over": 1.877193,
+     "under": 1.877193,
+     "priceAt": "2026-12-26T17:52:41.216Z",
+     "overChance": 0.423,
+     "overEdge": -0.2067,
+     "underEdge": 0.0839,
+     "side": "under"
+    }
+   ],
+   "eventId": "nflverse:2026_16_TB_ATL"
   },
   {
    "team": "ATL",
@@ -6187,8 +6399,65 @@
     "player_reception_yds": 39.0,
     "player_receptions": 2.9
    },
-   "prices": [],
-   "eventId": null
+   "prices": [
+    {
+     "eventId": "nflverse:2026_16_CLE_BAL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "book": "bovada",
+     "market": "player_reception_yds",
+     "line": 45.5,
+     "over": 2.5,
+     "under": 1.5,
+     "priceAt": "2026-12-26T17:40:41.606Z",
+     "overChance": 0.336,
+     "overEdge": -0.159,
+     "underEdge": -0.0046,
+     "side": null
+    },
+    {
+     "eventId": "nflverse:2026_16_CLE_BAL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "book": "bovada",
+     "market": "player_receptions",
+     "line": 2.5,
+     "over": 1.76923,
+     "under": 2,
+     "priceAt": "2026-12-26T17:40:41.606Z",
+     "overChance": 0.506,
+     "overEdge": -0.1041,
+     "underEdge": -0.0127,
+     "side": null
+    },
+    {
+     "eventId": "nflverse:2026_16_CLE_BAL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "book": "fanduel",
+     "market": "player_reception_yds",
+     "line": 35.5,
+     "over": 1.884956,
+     "under": 1.884956,
+     "priceAt": "2026-12-26T18:00:40.661Z",
+     "overChance": 0.432,
+     "overEdge": -0.1865,
+     "underEdge": 0.0714,
+     "side": "under"
+    },
+    {
+     "eventId": "nflverse:2026_16_CLE_BAL",
+     "kickoff": "2026-12-27T18:00:00Z",
+     "book": "fanduel",
+     "market": "player_receptions",
+     "line": 2.5,
+     "over": 1.769231,
+     "under": 1.980392,
+     "priceAt": "2026-12-26T18:00:40.661Z",
+     "overChance": 0.506,
+     "overEdge": -0.1041,
+     "underEdge": -0.0224,
+     "side": null
+    }
+   ],
+   "eventId": "nflverse:2026_16_CLE_BAL"
   },
   {
    "team": "LV",
@@ -6208,29 +6477,6 @@
    "projection": {
     "player_reception_yds": 73.4,
     "player_receptions": 6.5
-   },
-   "prices": [],
-   "eventId": null
-  },
-  {
-   "team": "SEA",
-   "group": "RB",
-   "out": [
-    {
-     "player": "Zach Charbonnet",
-     "status": "Out",
-     "reportedAt": "2026-12-25T23:55Z",
-     "rating": 77
-    }
-   ],
-   "backup": "Emanuel Wilson",
-   "backupId": "00-0038797",
-   "backupRating": 64,
-   "backupRecentSnaps": 0.37,
-   "projection": {
-    "player_rush_yds": 86.5,
-    "player_reception_yds": 14.4,
-    "player_receptions": 1.9
    },
    "prices": [],
    "eventId": null
@@ -6278,10 +6524,10 @@
    "high": -0.0537
   },
   "projectedSideProfit": {
-   "n": 176,
-   "mean": 0.0217,
-   "low": -0.0961,
-   "high": 0.1356
+   "n": 183,
+   "mean": 0.0555,
+   "low": -0.0568,
+   "high": 0.1674
   },
   "passes": false,
   "reason": "only 122 scored bets; 200 are needed"
