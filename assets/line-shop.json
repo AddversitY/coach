@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-26T08:29:21.060643Z",
+  "updatedAt": "2026-12-26T15:14:01.126383Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0321
     },
     "beatClose": 0.7676,
-    "logged": 268,
-    "waiting": 126,
+    "logged": 270,
+    "waiting": 128,
     "byGroup": {
       "game lines": {
         "n": 15,
@@ -4853,6 +4853,40 @@
         "fairChance": 0.3879,
         "edge": 0.0241,
         "pairedWith": "2026-12-26T01:41:59.065677Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-26T15:13:28.585167Z",
+        "kickoff": "2026-12-26T21:30:00Z",
+        "away": "CIN",
+        "home": "IND",
+        "market": "player_pass_tds",
+        "player": "joe burrow",
+        "side": "under",
+        "outcome": "Under",
+        "line": 2.5,
+        "book": "betrivers",
+        "decimal": 2.25,
+        "fairChance": 0.4916,
+        "edge": 0.106,
+        "pairedWith": "2026-12-26T15:13:28.585167Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-26T15:13:28.585167Z",
+        "kickoff": "2026-12-26T21:30:00Z",
+        "away": "CIN",
+        "home": "IND",
+        "market": "h2h",
+        "player": "",
+        "side": "home",
+        "outcome": "Indianapolis Colts",
+        "line": null,
+        "book": "fanduel",
+        "decimal": 4.9,
+        "fairChance": 0.2132,
+        "edge": 0.0444,
+        "pairedWith": "2026-12-26T15:13:28.585167Z",
         "source": "logged-out"
       }
     ]
