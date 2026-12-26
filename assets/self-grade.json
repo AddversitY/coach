@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "283 new prices, 98 with a player id",
-      "checkedAt": "2026-12-26T15:13:45.200680Z"
+      "detail": "1988 new prices, 583 with a player id",
+      "checkedAt": "2026-12-26T19:39:29.342576Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "379 new prices, 282 with a player id",
-      "checkedAt": "2026-12-26T15:13:44.755194Z"
+      "detail": "2643 new prices, 1858 with a player id",
+      "checkedAt": "2026-12-26T19:39:26.069591Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "130 new prices, 128 with a player id",
-      "checkedAt": "2026-12-26T15:13:45.536016Z"
+      "detail": "932 new prices, 913 with a player id",
+      "checkedAt": "2026-12-26T19:39:31.133414Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "148 new prices, 94 with a player id",
-      "checkedAt": "2026-12-26T15:13:45.872897Z"
+      "detail": "1016 new prices, 576 with a player id",
+      "checkedAt": "2026-12-26T19:39:32.995808Z"
     },
     {
       "source": "the-odds-api",
@@ -78,9 +78,9 @@
     },
     {
       "source": "the-odds-api-props",
-      "status": "ok",
-      "detail": "97 player_rush_yds prices, 1 credits",
-      "checkedAt": "2026-12-26T15:13:58.454301Z"
+      "status": "unavailable",
+      "detail": "this month's prop calls are ahead of pace",
+      "checkedAt": "2026-12-26T19:39:44.181313Z"
     }
   ],
   "markets": {
@@ -89,10 +89,10 @@
       "label": "passing yards props",
       "savedPrices": 271,
       "cards": 18,
-      "graded": 15,
+      "graded": 18,
       "hits": 7,
       "pushes": 0,
-      "chanceSum": 9.702473,
+      "chanceSum": 11.565363,
       "clvSum": null,
       "clvCount": 0,
       "laterCount": 0,
@@ -106,10 +106,10 @@
       "label": "rushing yards props",
       "savedPrices": 758,
       "cards": 27,
-      "graded": 24,
+      "graded": 27,
       "hits": 13,
       "pushes": 0,
-      "chanceSum": 18.878297,
+      "chanceSum": 21.046349,
       "clvSum": null,
       "clvCount": 0,
       "laterCount": 0,
@@ -123,10 +123,10 @@
       "label": "receiving yards props",
       "savedPrices": 1505,
       "cards": 21,
-      "graded": 17,
-      "hits": 7,
+      "graded": 20,
+      "hits": 10,
       "pushes": 0,
-      "chanceSum": 13.113352,
+      "chanceSum": 15.515852,
       "clvSum": null,
       "clvCount": 0,
       "laterCount": 0,

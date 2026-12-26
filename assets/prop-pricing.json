@@ -512,6 +512,36 @@
     "reason": "no fresh prices from 2 books at the cutoff"
    },
    "finalizedAt": "2026-12-26T01:42:31.315274Z"
+  },
+  "nflverse:2026_16_ARI_NO": {
+   "kickoff": "2026-12-27T18:00:00Z",
+   "away": "ARI",
+   "home": "NO"
+  },
+  "nflverse:2026_16_CAR_PIT": {
+   "kickoff": "2026-12-27T18:00:00Z",
+   "away": "CAR",
+   "home": "PIT"
+  },
+  "nflverse:2026_16_CLE_BAL": {
+   "kickoff": "2026-12-27T18:00:00Z",
+   "away": "CLE",
+   "home": "BAL"
+  },
+  "nflverse:2026_16_LAC_MIA": {
+   "kickoff": "2026-12-27T18:00:00Z",
+   "away": "LAC",
+   "home": "MIA"
+  },
+  "nflverse:2026_16_NE_NYJ": {
+   "kickoff": "2026-12-27T18:00:00Z",
+   "away": "NE",
+   "home": "NYJ"
+  },
+  "nflverse:2026_16_TB_ATL": {
+   "kickoff": "2026-12-27T18:00:00Z",
+   "away": "TB",
+   "home": "ATL"
   }
  },
  "alerts": [
@@ -608,7 +638,5002 @@
    "clvStatus": "scored"
   }
  ],
- "closes": {},
+ "closes": {
+  "nflverse:2026_16_CLE_BAL": {
+   "nflverse:2026_16_CLE_BAL|player_pass_tds|Jacoby Brissett": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.472
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.358647
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_pass_tds|Shedeur Sanders": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.352078
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.334627
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.318291
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_pass_yds|Jacoby Brissett": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       230.5,
+       0.509333
+      ]
+     ],
+     "bovada": [
+      [
+       197.5,
+       0.670588
+      ],
+      [
+       207.5,
+       0.616148
+      ],
+      [
+       217.5,
+       0.55409
+      ],
+      [
+       227.5,
+       0.5
+      ],
+      [
+       237.5,
+       0.44591
+      ],
+      [
+       247.5,
+       0.390947
+      ],
+      [
+       257.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       228.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_pass_yds|Shedeur Sanders": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       209.5,
+       0.482667
+      ]
+     ],
+     "bovada": [
+      [
+       185.5,
+       0.670588
+      ],
+      [
+       195.5,
+       0.616148
+      ],
+      [
+       205.5,
+       0.55409
+      ],
+      [
+       215.5,
+       0.5
+      ],
+      [
+       225.5,
+       0.44591
+      ],
+      [
+       235.5,
+       0.390947
+      ],
+      [
+       245.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       209.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Denzel Boston": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       36.5,
+       0.5
+      ]
+     ],
+     "bovada": [
+      [
+       26.5,
+       0.645626
+      ],
+      [
+       31.5,
+       0.575163
+      ],
+      [
+       36.5,
+       0.5
+      ],
+      [
+       41.5,
+       0.436681
+      ],
+      [
+       46.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       38.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Derrick Henry": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       8.5,
+       0.5
+      ],
+      [
+       72.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       8.5,
+       0.5
+      ],
+      [
+       72.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Dylan Sampson": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       20.5,
+       0.489878
+      ],
+      [
+       37.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       19.5,
+       0.5
+      ],
+      [
+       37.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Elijah Sarratt": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       9.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       9.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Harold Fannin Jr.": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       53.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       43.5,
+       0.616148
+      ],
+      [
+       48.5,
+       0.55409
+      ],
+      [
+       53.5,
+       0.5
+      ],
+      [
+       58.5,
+       0.44591
+      ],
+      [
+       63.5,
+       0.398293
+      ]
+     ],
+     "fanduel": [
+      [
+       52.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Ja'Kobi Lane": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       25.5,
+       0.645626
+      ],
+      [
+       30.5,
+       0.575163
+      ],
+      [
+       35.5,
+       0.5
+      ],
+      [
+       40.5,
+       0.436681
+      ],
+      [
+       45.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       35.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Jerry Jeudy": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       17.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       18.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Justice Hill": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       17.5,
+       0.489878
+      ],
+      [
+       45.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       17.5,
+       0.5
+      ],
+      [
+       45.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|KC Concepcion": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       44.5,
+       0.493333
+      ]
+     ],
+     "bovada": [
+      [
+       36.5,
+       0.625
+      ],
+      [
+       41.5,
+       0.563319
+      ],
+      [
+       46.5,
+       0.5
+      ],
+      [
+       51.5,
+       0.44591
+      ],
+      [
+       56.5,
+       0.390947
+      ]
+     ],
+     "fanduel": [
+      [
+       45.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Mark Andrews": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       24.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       23.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       23.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Matthew Hibner": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       10.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       10.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Quinshon Judkins": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       6.5,
+       0.520305
+      ],
+      [
+       50.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       6.5,
+       0.5
+      ],
+      [
+       51.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_reception_yds|Zay Flowers": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       69.5,
+       0.509333
+      ]
+     ],
+     "bovada": [
+      [
+       61.5,
+       0.601707
+      ],
+      [
+       66.5,
+       0.55409
+      ],
+      [
+       71.5,
+       0.5
+      ],
+      [
+       76.5,
+       0.459246
+      ],
+      [
+       81.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       68.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Denzel Boston": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.563319
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.59046
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Derrick Henry": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Dylan Sampson": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.520305
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.519153
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Elijah Sarratt": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.390947
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.406408
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Harold Fannin Jr.": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       4.5,
+       0.575163
+      ]
+     ],
+     "fanduel": [
+      [
+       4.5,
+       0.567026
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Ja'Kobi Lane": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.530612
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.528158
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Jerry Jeudy": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.583497
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.59046
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Justice Hill": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.55409
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.519153
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|KC Concepcion": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       4.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       4.5,
+       0.417033
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Mark Andrews": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.55409
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.55853
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Matthew Hibner": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.406408
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Quinshon Judkins": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.398293
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.399316
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_receptions|Zay Flowers": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       5.5,
+       0.530612
+      ]
+     ],
+     "fanduel": [
+      [
+       5.5,
+       0.514184
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_rush_yds|Derrick Henry": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       60.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       49.5,
+       0.633353
+      ],
+      [
+       54.5,
+       0.563319
+      ],
+      [
+       59.5,
+       0.5
+      ],
+      [
+       64.5,
+       0.436681
+      ],
+      [
+       69.5,
+       0.383852
+      ]
+     ],
+     "fanduel": [
+      [
+       59.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_rush_yds|Dylan Sampson": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       13.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       13.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_rush_yds|Jacoby Brissett": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       5.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       6.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_rush_yds|Justice Hill": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "betrivers": [
+      [
+       23.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       23.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       23.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_rush_yds|Quinshon Judkins": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       30.5,
+       0.652997
+      ],
+      [
+       35.5,
+       0.575163
+      ],
+      [
+       40.5,
+       0.489878
+      ],
+      [
+       45.5,
+       0.416503
+      ],
+      [
+       50.5,
+       0.347003
+      ]
+     ],
+     "fanduel": [
+      [
+       40.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_rush_yds|Raheim Sanders": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       11.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       10.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_rush_yds|Shedeur Sanders": {
+    "at": "2026-12-26T18:00:40.661000Z",
+    "books": {
+     "bovada": [
+      [
+       17.5,
+       0.715447
+      ],
+      [
+       22.5,
+       0.609053
+      ],
+      [
+       27.5,
+       0.510122
+      ],
+      [
+       32.5,
+       0.424837
+      ],
+      [
+       37.5,
+       0.347003
+      ]
+     ],
+     "fanduel": [
+      [
+       25.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_longest_reception|Denzel Boston": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       18.5,
+       0.512
+      ]
+     ],
+     "bovada": [
+      [
+       19.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_longest_reception|Harold Fannin Jr.": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       19.5,
+       0.485333
+      ]
+     ],
+     "bovada": [
+      [
+       19.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_longest_reception|KC Concepcion": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       18.5,
+       0.481283
+      ]
+     ],
+     "bovada": [
+      [
+       19.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_longest_reception|Mark Andrews": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       11.5,
+       0.559367
+      ]
+     ],
+     "bovada": [
+      [
+       12.5,
+       0.520305
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_longest_reception|Zay Flowers": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       23.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       24.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_pass_attempts|Jacoby Brissett": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       34.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       34.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CLE_BAL|player_pass_attempts|Shedeur Sanders": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       32.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       32.5,
+       0.510122
+      ]
+     ]
+    }
+   }
+  },
+  "nflverse:2026_16_CAR_PIT": {
+   "nflverse:2026_16_CAR_PIT|player_pass_tds|Bryce Young": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.493333
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.479695
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.485816
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_pass_tds|Will Howard": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       0.5,
+       0.666667
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.3125
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.336224
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_pass_yds|Bryce Young": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       231.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       201.5,
+       0.670588
+      ],
+      [
+       211.5,
+       0.616148
+      ],
+      [
+       221.5,
+       0.55409
+      ],
+      [
+       231.5,
+       0.5
+      ],
+      [
+       241.5,
+       0.44591
+      ],
+      [
+       251.5,
+       0.390947
+      ],
+      [
+       261.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       228.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_pass_yds|Will Howard": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       180.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       145.5,
+       0.67684
+      ],
+      [
+       155.5,
+       0.616148
+      ],
+      [
+       165.5,
+       0.55409
+      ],
+      [
+       175.5,
+       0.5
+      ],
+      [
+       185.5,
+       0.44591
+      ],
+      [
+       195.5,
+       0.390947
+      ],
+      [
+       205.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       176.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_reception_yds|Chuba Hubbard": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       18.5,
+       0.512
+      ],
+      [
+       102.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       18.5,
+       0.510122
+      ],
+      [
+       104.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       19.5,
+       0.5
+      ],
+      [
+       104.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_reception_yds|Jalen Coker": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       42.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       35.5,
+       0.625
+      ],
+      [
+       40.5,
+       0.563319
+      ],
+      [
+       45.5,
+       0.5
+      ],
+      [
+       50.5,
+       0.44591
+      ],
+      [
+       55.5,
+       0.390947
+      ]
+     ],
+     "fanduel": [
+      [
+       44.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_reception_yds|Jaylen Warren": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       17.5,
+       0.508021
+      ],
+      [
+       75.5,
+       0.506667
+      ]
+     ],
+     "fanduel": [
+      [
+       17.5,
+       0.5
+      ],
+      [
+       76.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_reception_yds|Mitchell Evans": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       14.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       14.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_reception_yds|Rico Dowdle": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       9.5,
+       0.506667
+      ],
+      [
+       54.5,
+       0.501333
+      ]
+     ],
+     "fanduel": [
+      [
+       8.5,
+       0.5
+      ],
+      [
+       50.5,
+       0.49795
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_reception_yds|Tetairoa McMillan": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       68.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       62.5,
+       0.601707
+      ],
+      [
+       67.5,
+       0.55409
+      ],
+      [
+       72.5,
+       0.5
+      ],
+      [
+       77.5,
+       0.459246
+      ],
+      [
+       82.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       67.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_reception_yds|Tommy Tremble": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       26.5,
+       0.645626
+      ],
+      [
+       31.5,
+       0.575163
+      ],
+      [
+       37.5,
+       0.5
+      ],
+      [
+       41.5,
+       0.436681
+      ],
+      [
+       46.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       37.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_receptions|Chuba Hubbard": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.591528
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.59046
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_receptions|Jalen Coker": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.530612
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.516439
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_receptions|Mitchell Evans": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.575163
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.571742
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_receptions|Tetairoa McMillan": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       5.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       5.5,
+       0.471842
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_receptions|Tommy Tremble": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.563319
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.541885
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_rush_yds|Bryce Young": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       3.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       4.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.52647
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_rush_yds|Chuba Hubbard": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       80.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       60.5,
+       0.724311
+      ],
+      [
+       70.5,
+       0.616148
+      ],
+      [
+       80.5,
+       0.5
+      ],
+      [
+       90.5,
+       0.398293
+      ],
+      [
+       100.5,
+       0.307942
+      ]
+     ],
+     "fanduel": [
+      [
+       80.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_rush_yds|Jaylen Warren": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       54.5,
+       0.5
+      ]
+     ],
+     "bovada": [
+      [
+       43.5,
+       0.633353
+      ],
+      [
+       48.5,
+       0.563319
+      ],
+      [
+       53.5,
+       0.489878
+      ],
+      [
+       58.5,
+       0.424837
+      ],
+      [
+       63.5,
+       0.366647
+      ]
+     ],
+     "fanduel": [
+      [
+       54.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_rush_yds|Jonathon Brooks": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "bovada": [
+      [
+       17.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       16.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_rush_yds|Rico Dowdle": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       42.5,
+       0.488
+      ]
+     ],
+     "bovada": [
+      [
+       28.5,
+       0.670588
+      ],
+      [
+       33.5,
+       0.583497
+      ],
+      [
+       38.5,
+       0.5
+      ],
+      [
+       43.5,
+       0.424837
+      ],
+      [
+       48.5,
+       0.354374
+      ]
+     ],
+     "fanduel": [
+      [
+       37.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_rush_yds|Will Howard": {
+    "at": "2026-12-26T17:58:40.954000Z",
+    "books": {
+     "betrivers": [
+      [
+       16.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       17.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       17.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_pass_attempts|Bryce Young": {
+    "at": "2026-12-26T17:46:41.012000Z",
+    "books": {
+     "betrivers": [
+      [
+       32.5,
+       0.531915
+      ]
+     ],
+     "bovada": [
+      [
+       32.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_CAR_PIT|player_pass_attempts|Will Howard": {
+    "at": "2026-12-26T17:46:41.012000Z",
+    "books": {
+     "betrivers": [
+      [
+       29.5,
+       0.485333
+      ]
+     ],
+     "bovada": [
+      [
+       28.5,
+       0.489878
+      ]
+     ]
+    }
+   }
+  },
+  "nflverse:2026_16_NE_NYJ": {
+   "nflverse:2026_16_NE_NYJ|player_pass_tds|Geno Smith": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.398977
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.399316
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_pass_tds|Tommy DeVito": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.352078
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.331754
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_pass_yds|Geno Smith": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       218.5,
+       0.490667
+      ]
+     ],
+     "bovada": [
+      [
+       179.5,
+       0.670588
+      ],
+      [
+       189.5,
+       0.616148
+      ],
+      [
+       199.5,
+       0.55409
+      ],
+      [
+       209.5,
+       0.5
+      ],
+      [
+       219.5,
+       0.44591
+      ],
+      [
+       229.5,
+       0.390947
+      ],
+      [
+       239.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       211.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_pass_yds|Tommy DeVito": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       188.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       163.5,
+       0.670588
+      ],
+      [
+       173.5,
+       0.616148
+      ],
+      [
+       183.5,
+       0.55409
+      ],
+      [
+       193.5,
+       0.5
+      ],
+      [
+       203.5,
+       0.44591
+      ],
+      [
+       213.5,
+       0.390947
+      ],
+      [
+       223.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       188.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Adonai Mitchell": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       31.5,
+       0.490667
+      ]
+     ],
+     "bovada": [
+      [
+       20.5,
+       0.665373
+      ],
+      [
+       25.5,
+       0.575163
+      ],
+      [
+       30.5,
+       0.5
+      ],
+      [
+       35.5,
+       0.424837
+      ],
+      [
+       40.5,
+       0.366647
+      ]
+     ],
+     "fanduel": [
+      [
+       29.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Braelon Allen": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       8.5,
+       0.506667
+      ],
+      [
+       68.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       8.5,
+       0.489878
+      ],
+      [
+       69.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       8.5,
+       0.5
+      ],
+      [
+       71.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Breece Hall": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       15.5,
+       0.494652
+      ],
+      [
+       63.5,
+       0.490667
+      ]
+     ],
+     "bovada": [
+      [
+       17.5,
+       0.5
+      ],
+      [
+       64.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       15.5,
+       0.5
+      ],
+      [
+       62.5,
+       0.501018
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|DeMario Douglas": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       24.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       25.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       26.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Eli Raridon": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       22.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       22.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       23.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Garrett Wilson": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       57.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       43.5,
+       0.616148
+      ],
+      [
+       48.5,
+       0.55409
+      ],
+      [
+       53.5,
+       0.5
+      ],
+      [
+       58.5,
+       0.44591
+      ],
+      [
+       63.5,
+       0.398293
+      ]
+     ],
+     "fanduel": [
+      [
+       52.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Hunter Henry": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       33.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       20.5,
+       0.670588
+      ],
+      [
+       25.5,
+       0.591528
+      ],
+      [
+       30.5,
+       0.510122
+      ],
+      [
+       35.5,
+       0.436681
+      ],
+      [
+       40.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       32.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Kenyon Sadiq": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       21.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       23.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       20.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Mack Hollins": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       30.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       23.5,
+       0.645626
+      ],
+      [
+       28.5,
+       0.563319
+      ],
+      [
+       33.5,
+       0.489878
+      ],
+      [
+       38.5,
+       0.424837
+      ],
+      [
+       43.5,
+       0.366647
+      ]
+     ],
+     "fanduel": [
+      [
+       31.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Mason Taylor": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       21.5,
+       0.493333
+      ]
+     ],
+     "bovada": [
+      [
+       23.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       21.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Omar Cooper Jr.": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       27.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       25.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       25.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Rhamondre Stevenson": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       21.5,
+       0.489878
+      ],
+      [
+       93.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       19.5,
+       0.5
+      ],
+      [
+       93.5,
+       0.50205
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_reception_yds|Romeo Doubs": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       20.5,
+       0.526738
+      ]
+     ],
+     "bovada": [
+      [
+       24.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       24.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Adonai Mitchell": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.417033
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Braelon Allen": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.454201
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Breece Hall": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.416503
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.432974
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|DeMario Douglas": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.471842
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Eli Raridon": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.44591
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.454201
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Garrett Wilson": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       4.5,
+       0.479695
+      ]
+     ],
+     "fanduel": [
+      [
+       4.5,
+       0.506069
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Hunter Henry": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.424837
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.417033
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Kenyon Sadiq": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.469388
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.454201
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Mack Hollins": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.44591
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.462093
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Mason Taylor": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.532258
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Omar Cooper Jr.": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.416503
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.43653
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Rhamondre Stevenson": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.424837
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.61039
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_receptions|Romeo Doubs": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.424837
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.383132
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_rush_yds|Braelon Allen": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       56.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       46.5,
+       0.633353
+      ],
+      [
+       51.5,
+       0.563319
+      ],
+      [
+       56.5,
+       0.5
+      ],
+      [
+       61.5,
+       0.436681
+      ],
+      [
+       66.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       58.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_rush_yds|Breece Hall": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       44.5,
+       0.489305
+      ]
+     ],
+     "bovada": [
+      [
+       32.5,
+       0.66
+      ],
+      [
+       37.5,
+       0.575163
+      ],
+      [
+       42.5,
+       0.5
+      ],
+      [
+       47.5,
+       0.424837
+      ],
+      [
+       52.5,
+       0.360412
+      ]
+     ],
+     "fanduel": [
+      [
+       42.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_rush_yds|Geno Smith": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       4.5,
+       0.485333
+      ]
+     ],
+     "bovada": [
+      [
+       4.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       4.5,
+       0.512315
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_rush_yds|Rhamondre Stevenson": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "bovada": [
+      [
+       47.5,
+       0.75
+      ],
+      [
+       57.5,
+       0.625
+      ],
+      [
+       67.5,
+       0.5
+      ],
+      [
+       77.5,
+       0.390947
+      ],
+      [
+       87.5,
+       0.289242
+      ]
+     ],
+     "fanduel": [
+      [
+       69.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_rush_yds|Tommy DeVito": {
+    "at": "2026-12-26T17:56:41.352000Z",
+    "books": {
+     "betrivers": [
+      [
+       11.5,
+       0.512
+      ]
+     ],
+     "bovada": [
+      [
+       11.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       11.5,
+       0.512315
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_pass_attempts|Geno Smith": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       30.5,
+       0.517333
+      ]
+     ],
+     "bovada": [
+      [
+       30.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_NE_NYJ|player_pass_attempts|Tommy DeVito": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       28.5,
+       0.52
+      ]
+     ],
+     "bovada": [
+      [
+       29.5,
+       0.489878
+      ]
+     ]
+    }
+   }
+  },
+  "nflverse:2026_16_ARI_NO": {
+   "nflverse:2026_16_ARI_NO|player_pass_tds|Carson Beck": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.367246
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.354374
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.362194
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_pass_tds|Spencer Rattler": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.544974
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.520305
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.524085
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_pass_yds|Carson Beck": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       206.5,
+       0.512
+      ]
+     ],
+     "bovada": [
+      [
+       182.5,
+       0.670588
+      ],
+      [
+       192.5,
+       0.616148
+      ],
+      [
+       202.5,
+       0.55409
+      ],
+      [
+       212.5,
+       0.5
+      ],
+      [
+       222.5,
+       0.44591
+      ],
+      [
+       232.5,
+       0.390947
+      ],
+      [
+       242.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       213.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_pass_yds|Spencer Rattler": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       243.5,
+       0.485333
+      ]
+     ],
+     "bovada": [
+      [
+       209.5,
+       0.670588
+      ],
+      [
+       219.5,
+       0.616148
+      ],
+      [
+       229.5,
+       0.55409
+      ],
+      [
+       239.5,
+       0.5
+      ],
+      [
+       249.5,
+       0.44591
+      ],
+      [
+       259.5,
+       0.390947
+      ],
+      [
+       269.5,
+       0.347003
+      ]
+     ],
+     "fanduel": [
+      [
+       242.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Chris Olave": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       66.5,
+       0.523936
+      ]
+     ],
+     "bovada": [
+      [
+       59.5,
+       0.601707
+      ],
+      [
+       64.5,
+       0.55409
+      ],
+      [
+       69.5,
+       0.5
+      ],
+      [
+       74.5,
+       0.44591
+      ],
+      [
+       79.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       69.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Devaughn Vele": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       25.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       24.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       26.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Harrison Wallace III": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       54.5,
+       0.512
+      ]
+     ],
+     "bovada": [
+      [
+       44.5,
+       0.616148
+      ],
+      [
+       49.5,
+       0.55409
+      ],
+      [
+       54.5,
+       0.5
+      ],
+      [
+       59.5,
+       0.44591
+      ],
+      [
+       64.5,
+       0.398293
+      ]
+     ],
+     "fanduel": [
+      [
+       53.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Jordyn Tyson": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       37.5,
+       0.484043
+      ]
+     ],
+     "bovada": [
+      [
+       26.5,
+       0.645626
+      ],
+      [
+       31.5,
+       0.575163
+      ],
+      [
+       36.5,
+       0.5
+      ],
+      [
+       41.5,
+       0.436681
+      ],
+      [
+       46.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       38.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Juwan Johnson": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       35.5,
+       0.489305
+      ]
+     ],
+     "bovada": [
+      [
+       23.5,
+       0.652997
+      ],
+      [
+       28.5,
+       0.575163
+      ],
+      [
+       33.5,
+       0.5
+      ],
+      [
+       38.5,
+       0.436681
+      ],
+      [
+       43.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       33.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Reggie Virgil": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       29.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       20.5,
+       0.665373
+      ],
+      [
+       25.5,
+       0.575163
+      ],
+      [
+       30.5,
+       0.5
+      ],
+      [
+       35.5,
+       0.424837
+      ],
+      [
+       40.5,
+       0.366647
+      ]
+     ],
+     "fanduel": [
+      [
+       32.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Simi Fehoko": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       17.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       18.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       18.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Travis Etienne": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       13.5,
+       0.514667
+      ],
+      [
+       69.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       12.5,
+       0.5
+      ],
+      [
+       68.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       12.5,
+       0.5
+      ],
+      [
+       66.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_reception_yds|Trey McBride": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       63.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       52.5,
+       0.609053
+      ],
+      [
+       57.5,
+       0.55409
+      ],
+      [
+       62.5,
+       0.5
+      ],
+      [
+       67.5,
+       0.44591
+      ],
+      [
+       72.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       61.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Chris Olave": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       5.5,
+       0.44591
+      ]
+     ],
+     "fanduel": [
+      [
+       5.5,
+       0.454201
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Devaughn Vele": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.469388
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.471842
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Harrison Wallace III": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       4.5,
+       0.540754
+      ]
+     ],
+     "fanduel": [
+      [
+       4.5,
+       0.571742
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Jordyn Tyson": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.514184
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Juwan Johnson": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.44591
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.61039
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Reggie Virgil": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.471842
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Simi Fehoko": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.575163
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.59046
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Travis Etienne": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.454201
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_receptions|Trey McBride": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "bovada": [
+      [
+       6.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       6.5,
+       0.514184
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_rush_yds|Audric Estime": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       30.5,
+       0.509333
+      ]
+     ],
+     "bovada": [
+      [
+       20.5,
+       0.692058
+      ],
+      [
+       25.5,
+       0.591528
+      ],
+      [
+       30.5,
+       0.5
+      ],
+      [
+       35.5,
+       0.416503
+      ],
+      [
+       40.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       30.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_rush_yds|Carson Beck": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       5.5,
+       0.481283
+      ]
+     ],
+     "bovada": [
+      [
+       4.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       4.5,
+       0.512315
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_rush_yds|Spencer Rattler": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       20.5,
+       0.482667
+      ]
+     ],
+     "bovada": [
+      [
+       18.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       18.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_rush_yds|Travis Etienne": {
+    "at": "2026-12-26T17:54:41.077000Z",
+    "books": {
+     "betrivers": [
+      [
+       52.5,
+       0.5
+      ]
+     ],
+     "bovada": [
+      [
+       40.5,
+       0.652997
+      ],
+      [
+       45.5,
+       0.583497
+      ],
+      [
+       50.5,
+       0.510122
+      ],
+      [
+       55.5,
+       0.44591
+      ],
+      [
+       60.5,
+       0.383852
+      ]
+     ],
+     "fanduel": [
+      [
+       49.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Chris Olave": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       24.5,
+       0.522667
+      ]
+     ],
+     "bovada": [
+      [
+       25.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Devaughn Vele": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       14.5,
+       0.538667
+      ]
+     ],
+     "bovada": [
+      [
+       14.5,
+       0.520305
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Harrison Wallace III": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       21.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       21.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Jordyn Tyson": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       17.5,
+       0.493333
+      ]
+     ],
+     "bovada": [
+      [
+       17.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Juwan Johnson": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       17.5,
+       0.49734
+      ]
+     ],
+     "bovada": [
+      [
+       16.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Reggie Virgil": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       16.5,
+       0.563158
+      ]
+     ],
+     "bovada": [
+      [
+       19.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Simi Fehoko": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       9.5,
+       0.617128
+      ]
+     ],
+     "bovada": [
+      [
+       13.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_longest_reception|Trey McBride": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       19.5,
+       0.522667
+      ]
+     ],
+     "bovada": [
+      [
+       21.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_pass_attempts|Carson Beck": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       32.5,
+       0.509333
+      ]
+     ],
+     "bovada": [
+      [
+       32.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_ARI_NO|player_pass_attempts|Spencer Rattler": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       32.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       32.5,
+       0.479695
+      ]
+     ]
+    }
+   }
+  },
+  "nflverse:2026_16_TB_ATL": {
+   "nflverse:2026_16_TB_ATL|player_pass_tds|Baker Mayfield": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.435696
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.40954
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_pass_tds|Daniel Jones": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.375
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.343872
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_pass_yds|Baker Mayfield": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       214.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       183.5,
+       0.670588
+      ],
+      [
+       193.5,
+       0.616148
+      ],
+      [
+       203.5,
+       0.55409
+      ],
+      [
+       213.5,
+       0.5
+      ],
+      [
+       223.5,
+       0.44591
+      ],
+      [
+       233.5,
+       0.390947
+      ],
+      [
+       243.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       213.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_pass_yds|Daniel Jones": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       205.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       173.5,
+       0.670588
+      ],
+      [
+       183.5,
+       0.616148
+      ],
+      [
+       193.5,
+       0.55409
+      ],
+      [
+       203.5,
+       0.5
+      ],
+      [
+       213.5,
+       0.44591
+      ],
+      [
+       223.5,
+       0.390947
+      ],
+      [
+       233.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       200.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Cade Otton": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       26.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       25.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       27.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Chris Godwin Jr.": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       10.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       11.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Emeka Egbuka": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       39.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       27.5,
+       0.645626
+      ],
+      [
+       32.5,
+       0.575163
+      ],
+      [
+       37.5,
+       0.5
+      ],
+      [
+       42.5,
+       0.436681
+      ],
+      [
+       47.5,
+       0.375
+      ]
+     ],
+     "fanduel": [
+      [
+       36.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Jahan Dotson": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       43.5,
+       0.485333
+      ]
+     ],
+     "bovada": [
+      [
+       33.5,
+       0.633353
+      ],
+      [
+       38.5,
+       0.563319
+      ],
+      [
+       43.5,
+       0.5
+      ],
+      [
+       48.5,
+       0.44591
+      ],
+      [
+       53.5,
+       0.383852
+      ]
+     ],
+     "fanduel": [
+      [
+       42.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Jalen McMillan": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       27.5,
+       0.495979
+      ]
+     ],
+     "bovada": [
+      [
+       26.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       26.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Josh Williams": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       19.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       20.5,
+       0.5
+      ],
+      [
+       34.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       18.5,
+       0.5
+      ],
+      [
+       33.5,
+       0.50205
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Kyle Pitts": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       45.5,
+       0.490667
+      ]
+     ],
+     "fanduel": [
+      [
+       43.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Ted Hurst III": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       39.5,
+       0.491979
+      ]
+     ],
+     "bovada": [
+      [
+       30.5,
+       0.645626
+      ],
+      [
+       35.5,
+       0.575163
+      ],
+      [
+       40.5,
+       0.510122
+      ],
+      [
+       45.5,
+       0.44591
+      ],
+      [
+       50.5,
+       0.390947
+      ]
+     ],
+     "fanduel": [
+      [
+       36.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Tez Johnson": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       7.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       7.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_reception_yds|Zachariah Branch": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       32.5,
+       0.528
+      ]
+     ],
+     "bovada": [
+      [
+       21.5,
+       0.66
+      ],
+      [
+       26.5,
+       0.575163
+      ],
+      [
+       31.5,
+       0.5
+      ],
+      [
+       36.5,
+       0.436681
+      ],
+      [
+       41.5,
+       0.366647
+      ]
+     ],
+     "fanduel": [
+      [
+       35.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Cade Otton": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.416503
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.396335
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Chris Godwin Jr.": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.530612
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.524085
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Emeka Egbuka": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.540754
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.524085
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Jahan Dotson": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.383132
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Jalen McMillan": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Josh Williams": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.493931
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Ted Hurst III": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.44591
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.428258
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Tez Johnson": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       0.5,
+       0.609053
+      ]
+     ],
+     "fanduel": [
+      [
+       0.5,
+       0.571742
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_receptions|Zachariah Branch": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.469388
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.480847
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_rush_yds|Baker Mayfield": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       15.5,
+       0.493333
+      ]
+     ],
+     "bovada": [
+      [
+       16.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       14.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_rush_yds|Brian Robinson Jr.": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       60.5,
+       0.506667
+      ]
+     ],
+     "fanduel": [
+      [
+       59.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_rush_yds|Daniel Jones": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       10.5,
+       0.490667
+      ]
+     ],
+     "bovada": [
+      [
+       9.5,
+       0.520305
+      ]
+     ],
+     "fanduel": [
+      [
+       8.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_rush_yds|Josh Williams": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "bovada": [
+      [
+       10.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       11.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_rush_yds|Khalil Herbert": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       9.5,
+       0.518717
+      ]
+     ],
+     "bovada": [
+      [
+       9.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       9.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_rush_yds|Sean Tucker": {
+    "at": "2026-12-26T17:52:41.216000Z",
+    "books": {
+     "betrivers": [
+      [
+       71.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       54.5,
+       0.732558
+      ],
+      [
+       64.5,
+       0.616148
+      ],
+      [
+       74.5,
+       0.5
+      ],
+      [
+       84.5,
+       0.390947
+      ],
+      [
+       94.5,
+       0.298282
+      ]
+     ],
+     "fanduel": [
+      [
+       75.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Cade Otton": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       13.5,
+       0.514667
+      ]
+     ],
+     "bovada": [
+      [
+       13.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Emeka Egbuka": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       17.5,
+       0.517333
+      ]
+     ],
+     "bovada": [
+      [
+       16.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Jahan Dotson": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       21.5,
+       0.535809
+      ]
+     ],
+     "bovada": [
+      [
+       20.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Jalen McMillan": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       14.5,
+       0.547619
+      ]
+     ],
+     "bovada": [
+      [
+       16.5,
+       0.489878
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Josh Williams": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       10.5,
+       0.517333
+      ]
+     ],
+     "bovada": [
+      [
+       11.5,
+       0.479695
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Kyle Pitts": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       17.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       17.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Ted Hurst III": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       20.5,
+       0.498667
+      ]
+     ],
+     "bovada": [
+      [
+       19.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_reception|Zachariah Branch": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       16.5,
+       0.525333
+      ]
+     ],
+     "bovada": [
+      [
+       15.5,
+       0.520305
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_longest_rush|Sean Tucker": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       15.5,
+       0.501333
+      ]
+     ],
+     "bovada": [
+      [
+       14.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_pass_attempts|Baker Mayfield": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       30.5,
+       0.47861
+      ]
+     ],
+     "bovada": [
+      [
+       30.5,
+       0.510122
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_TB_ATL|player_pass_attempts|Daniel Jones": {
+    "at": "2026-12-26T17:44:41.379000Z",
+    "books": {
+     "betrivers": [
+      [
+       30.5,
+       0.514667
+      ]
+     ],
+     "bovada": [
+      [
+       31.5,
+       0.5
+      ]
+     ]
+    }
+   }
+  },
+  "nflverse:2026_16_LAC_MIA": {
+   "nflverse:2026_16_LAC_MIA|player_pass_tds|Justin Herbert": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.462766
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.489878
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.454201
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_pass_tds|Malik Willis": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       1.5,
+       0.32243
+      ]
+     ],
+     "bovada": [
+      [
+       1.5,
+       0.3125
+      ]
+     ],
+     "fanduel": [
+      [
+       0.5,
+       0.663776
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_pass_yds|Justin Herbert": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       222.5,
+       0.5
+      ]
+     ],
+     "bovada": [
+      [
+       192.5,
+       0.670588
+      ],
+      [
+       202.5,
+       0.616148
+      ],
+      [
+       212.5,
+       0.55409
+      ],
+      [
+       222.5,
+       0.5
+      ],
+      [
+       232.5,
+       0.44591
+      ],
+      [
+       242.5,
+       0.390947
+      ],
+      [
+       252.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       221.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_pass_yds|Malik Willis": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       188.5,
+       0.502674
+      ]
+     ],
+     "bovada": [
+      [
+       162.5,
+       0.670588
+      ],
+      [
+       172.5,
+       0.616148
+      ],
+      [
+       182.5,
+       0.55409
+      ],
+      [
+       192.5,
+       0.5
+      ],
+      [
+       202.5,
+       0.44591
+      ],
+      [
+       212.5,
+       0.390947
+      ],
+      [
+       222.5,
+       0.34
+      ]
+     ],
+     "fanduel": [
+      [
+       192.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_reception_yds|Caleb Douglas": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       41.5,
+       0.509333
+      ]
+     ],
+     "bovada": [
+      [
+       33.5,
+       0.633353
+      ],
+      [
+       38.5,
+       0.563319
+      ],
+      [
+       43.5,
+       0.5
+      ],
+      [
+       48.5,
+       0.44591
+      ],
+      [
+       53.5,
+       0.383852
+      ]
+     ],
+     "fanduel": [
+      [
+       44.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_reception_yds|Chris Bell": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       29.5,
+       0.506667
+      ]
+     ],
+     "bovada": [
+      [
+       27.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       30.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_reception_yds|Greg Dulcich": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       28.5,
+       0.497326
+      ]
+     ],
+     "bovada": [
+      [
+       29.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       28.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_reception_yds|Kevin Coleman Jr.": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       12.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       13.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_reception_yds|Ladd McConkey": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       59.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       53.5,
+       0.609053
+      ],
+      [
+       58.5,
+       0.55409
+      ],
+      [
+       63.5,
+       0.5
+      ],
+      [
+       68.5,
+       0.44591
+      ],
+      [
+       73.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       61.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_reception_yds|Omarion Hampton": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       9.5,
+       0.510122
+      ],
+      [
+       84.5,
+       0.5
+      ]
+     ],
+     "fanduel": [
+      [
+       8.5,
+       0.5
+      ],
+      [
+       83.5,
+       0.49795
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_receptions|Caleb Douglas": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       3.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       3.5,
+       0.454201
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_receptions|Chris Bell": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.510122
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.516439
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_receptions|Greg Dulcich": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.563319
+      ]
+     ],
+     "fanduel": [
+      [
+       2.5,
+       0.541885
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_receptions|Kevin Coleman Jr.": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       1.5,
+       0.479695
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.448925
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_receptions|Ladd McConkey": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       5.5,
+       0.436681
+      ]
+     ],
+     "fanduel": [
+      [
+       4.5,
+       0.551075
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_receptions|Omarion Hampton": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "bovada": [
+      [
+       2.5,
+       0.408472
+      ]
+     ],
+     "fanduel": [
+      [
+       1.5,
+       0.61039
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_rush_yds|Justin Herbert": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       24.5,
+       0.5
+      ]
+     ],
+     "bovada": [
+      [
+       16.5,
+       0.701718
+      ],
+      [
+       21.5,
+       0.591528
+      ],
+      [
+       26.5,
+       0.489878
+      ],
+      [
+       31.5,
+       0.398293
+      ],
+      [
+       36.5,
+       0.32316
+      ]
+     ],
+     "fanduel": [
+      [
+       26.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_rush_yds|Malik Willis": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       26.5,
+       0.504
+      ]
+     ],
+     "bovada": [
+      [
+       16.5,
+       0.710758
+      ],
+      [
+       21.5,
+       0.601707
+      ],
+      [
+       26.5,
+       0.5
+      ],
+      [
+       31.5,
+       0.408472
+      ],
+      [
+       36.5,
+       0.334627
+      ]
+     ],
+     "fanduel": [
+      [
+       26.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_rush_yds|Omarion Hampton": {
+    "at": "2026-12-26T17:50:41.024000Z",
+    "books": {
+     "betrivers": [
+      [
+       69.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       50.5,
+       0.759855
+      ],
+      [
+       60.5,
+       0.639588
+      ],
+      [
+       70.5,
+       0.520305
+      ],
+      [
+       80.5,
+       0.408472
+      ],
+      [
+       90.5,
+       0.3125
+      ]
+     ],
+     "fanduel": [
+      [
+       70.5,
+       0.5
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_pass_attempts|Justin Herbert": {
+    "at": "2026-12-26T17:46:41.012000Z",
+    "books": {
+     "betrivers": [
+      [
+       31.5,
+       0.493333
+      ]
+     ],
+     "bovada": [
+      [
+       30.5,
+       0.520305
+      ]
+     ]
+    }
+   },
+   "nflverse:2026_16_LAC_MIA|player_pass_attempts|Malik Willis": {
+    "at": "2026-12-26T17:46:41.012000Z",
+    "books": {
+     "betrivers": [
+      [
+       28.5,
+       0.496
+      ]
+     ],
+     "bovada": [
+      [
+       27.5,
+       0.489878
+      ]
+     ]
+    }
+   }
+  }
+ },
  "scorecardRows": [
   {
    "eventId": "nflverse:2026_13_BUF_NE",
@@ -2058,7 +7083,7 @@
  ],
  "schema": "coach-prop-pricing-v1",
  "signal": "prop-pricing",
- "checkedAt": "2026-12-26T15:14:03.327548Z",
+ "checkedAt": "2026-12-26T19:39:50.685994Z",
  "notice": "A comparison of saved prop prices with the no-vig consensus of at least 2 books, taken one hour before kickoff. A book on another line is moved onto the line with a fitted curve, or left out. Not a pick. Listed when a price pays more than a fair payout at that chance.",
  "rule": {
   "minBooks": 2,

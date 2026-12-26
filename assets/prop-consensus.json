@@ -372,8 +372,49 @@
       },
       "clv": -0.0656,
       "clvReference": "book consensus"
+    },
+    {
+      "away": "CLE",
+      "home": "BAL",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "player": "Jacoby Brissett",
+      "market": "player_pass_tds",
+      "side": "over",
+      "line": 1.5,
+      "book": "fanduel",
+      "angle": "prop-consensus",
+      "signal": "prop-consensus",
+      "checkedAt": "2026-12-26T19:39:49.288803Z",
+      "bet": {
+        "market": "player_pass_tds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "fanduel",
+        "decimal": 2.62,
+        "priceAt": "2026-12-26T18:00:40.661Z",
+        "player": "Jacoby Brissett",
+        "fairChance": 0.4224,
+        "consensusBooks": 3,
+        "edge": 0.1068
+      }
     }
   ],
-  "current": [],
-  "checkedAt": "2026-12-26T15:14:02.515496Z"
+  "current": [
+    {
+      "book": "fanduel",
+      "player": "Jacoby Brissett",
+      "market": "player_pass_tds",
+      "outcome": "Over",
+      "line": 1.5,
+      "decimal": 2.62,
+      "fairChance": 0.4224,
+      "books": 3,
+      "at": "2026-12-26T18:00:40.661Z",
+      "away": "CLE",
+      "home": "BAL",
+      "kickoff": "2026-12-27T18:00:00Z"
+    }
+  ],
+  "checkedAt": "2026-12-26T19:39:49.288803Z"
 }
