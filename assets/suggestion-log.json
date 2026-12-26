@@ -34107,13 +34107,13 @@
    "basis": "experimental_workload_rate"
   }
  ],
- "updatedAt": "2026-12-26T01:42:39.376768Z",
+ "updatedAt": "2026-12-26T08:29:33.213547Z",
  "notice": "Coach's top ranked rows for each upcoming game, saved with the price and time shown, then graded by closing line value. A record, not a pick.",
  "summary": {
   "all": {
-   "suggestions": 1629,
-   "rows": 1629,
-   "n": 413,
+   "suggestions": 1635,
+   "rows": 1635,
+   "n": 417,
    "clv": {
     "n": 81,
     "mean": 0.0074,
@@ -34128,18 +34128,18 @@
    },
    "beatClose": 0.4074,
    "profitPerUnit": {
-    "n": 409,
-    "mean": -0.0341,
-    "low": -0.1294,
-    "high": 0.0461
+    "n": 413,
+    "mean": -0.0351,
+    "low": -0.1271,
+    "high": 0.0404
    },
    "passes": false,
    "reason": "only 81 scored bets; 200 are needed"
   },
   "totals": {
-   "suggestions": 587,
-   "rows": 587,
-   "n": 137,
+   "suggestions": 588,
+   "rows": 588,
+   "n": 138,
    "clv": {
     "n": 25,
     "mean": -0.0197,
@@ -34154,18 +34154,18 @@
    },
    "beatClose": 0.36,
    "profitPerUnit": {
-    "n": 137,
-    "mean": -0.0594,
-    "low": -0.1756,
-    "high": 0.0809
+    "n": 138,
+    "mean": -0.0519,
+    "low": -0.1749,
+    "high": 0.0873
    },
    "passes": false,
    "reason": "only 25 scored bets; 200 are needed"
   },
   "h2h": {
-   "suggestions": 513,
-   "rows": 513,
-   "n": 137,
+   "suggestions": 516,
+   "rows": 516,
+   "n": 139,
    "clv": {
     "n": 31,
     "mean": 0.0511,
@@ -34180,18 +34180,18 @@
    },
    "beatClose": 0.5161,
    "profitPerUnit": {
-    "n": 137,
-    "mean": -0.0225,
-    "low": -0.1761,
-    "high": 0.1474
+    "n": 139,
+    "mean": -0.0259,
+    "low": -0.1929,
+    "high": 0.169
    },
    "passes": false,
    "reason": "only 31 scored bets; 200 are needed"
   },
   "spreads": {
-   "suggestions": 520,
-   "rows": 520,
-   "n": 135,
+   "suggestions": 522,
+   "rows": 522,
+   "n": 136,
    "clv": {
     "n": 21,
     "mean": -0.0161,
@@ -34206,10 +34206,10 @@
    },
    "beatClose": 0.3333,
    "profitPerUnit": {
-    "n": 135,
-    "mean": -0.0202,
-    "low": -0.1694,
-    "high": 0.1176
+    "n": 136,
+    "mean": -0.0274,
+    "low": -0.1701,
+    "high": 0.1147
    },
    "passes": false,
    "reason": "only 21 scored bets; 200 are needed"
