@@ -9757,7 +9757,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Jaxon Smith-Njigba"
-   }
+   },
+   "clv": -0.0673,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9780,7 +9782,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Rashid Shaheed"
-   }
+   },
+   "clv": -0.0555,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9803,7 +9807,9 @@
     "decimal": 1.85,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Max Klare"
-   }
+   },
+   "clv": -0.0571,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9826,7 +9832,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Tyler Higbee"
-   }
+   },
+   "clv": -0.065,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9849,7 +9857,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Kyren Williams"
-   }
+   },
+   "clv": -0.085,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9872,7 +9882,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Tyler Higbee"
-   }
+   },
+   "clv": -0.085,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9895,7 +9907,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Emanuel Wilson"
-   }
+   },
+   "clv": -0.075,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9918,7 +9932,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Tyler Higbee"
-   }
+   },
+   "clv": -0.065,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9941,7 +9957,9 @@
     "decimal": 1.833333,
     "priceAt": "2026-12-25T18:58:39.800Z",
     "player": "Tyler Higbee"
-   }
+   },
+   "clv": -0.0833,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9964,7 +9982,9 @@
     "decimal": 1.92,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Emanuel Wilson"
-   }
+   },
+   "clv": -0.0503,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -9987,7 +10007,9 @@
     "decimal": 1.91,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Emanuel Wilson"
-   }
+   },
+   "clv": -0.0552,
+   "clvReference": "book consensus"
   },
   {
    "away": "LA",
@@ -10010,7 +10032,9 @@
     "decimal": 1.8,
     "priceAt": "2026-12-25T16:25:57.776801Z",
     "player": "Tyler Higbee"
-   }
+   },
+   "clv": -0.1,
+   "clvReference": "book consensus"
   }
  ],
  "signal": "slow-book",
@@ -10021,9 +10045,9 @@
    "book": "ballybet",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 2,
+   "moves": 3,
    "medianHours": null,
-   "stillOpen": 2
+   "stillOpen": 3
   },
   {
    "book": "ballybet",
@@ -10219,6 +10243,14 @@
   },
   {
    "book": "fanduel",
+   "market": "player_reception_yds",
+   "reference": "consensus",
+   "moves": 1,
+   "medianHours": null,
+   "stillOpen": 1
+  },
+  {
+   "book": "fanduel",
    "market": "spreads",
    "reference": "consensus",
    "moves": 20,
@@ -10284,226 +10316,6 @@
  ],
  "current": [
   {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Emanuel Wilson",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 13.5,
-   "new": 14.0,
-   "movedAt": "2026-12-25T19:08:40.041Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 13.5,
-    "book": "ballybet",
-    "decimal": 1.87,
-    "priceAt": "2026-12-25T16:25:57.776801Z",
-    "player": "Emanuel Wilson"
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Tyler Higbee",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 27.5,
-   "new": 26.5,
-   "movedAt": "2026-12-25T19:02:44.057Z",
-   "angle": "slow-book"
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Tyler Higbee",
-   "book": "betmgm",
-   "reference": "consensus",
-   "old": 27.5,
-   "new": 26.5,
-   "movedAt": "2026-12-25T19:02:44.057Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 27.5,
-    "book": "betmgm",
-    "decimal": 1.87,
-    "priceAt": "2026-12-25T16:25:57.776801Z",
-    "player": "Tyler Higbee"
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Tyler Higbee",
-   "book": "bovada",
-   "reference": "consensus",
-   "old": 27.5,
-   "new": 26.5,
-   "movedAt": "2026-12-25T19:02:44.057Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 27.5,
-    "book": "bovada",
-    "decimal": 1.833333,
-    "priceAt": "2026-12-25T18:58:39.800Z",
-    "player": "Tyler Higbee"
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Emanuel Wilson",
-   "book": "draftkings",
-   "reference": "consensus",
-   "old": 13.5,
-   "new": 14.0,
-   "movedAt": "2026-12-25T19:08:40.041Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 13.5,
-    "book": "draftkings",
-    "decimal": 1.92,
-    "priceAt": "2026-12-25T16:25:57.776801Z",
-    "player": "Emanuel Wilson"
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Emanuel Wilson",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 13.5,
-   "new": 14.0,
-   "movedAt": "2026-12-25T19:08:40.041Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 13.5,
-    "book": "espnbet",
-    "decimal": 1.91,
-    "priceAt": "2026-12-25T16:25:57.776801Z",
-    "player": "Emanuel Wilson"
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "player_reception_yds",
-   "player": "Tyler Higbee",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 27.5,
-   "new": 26.5,
-   "movedAt": "2026-12-25T19:02:44.057Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 27.5,
-    "book": "espnbet",
-    "decimal": 1.8,
-    "priceAt": "2026-12-25T16:25:57.776801Z",
-    "player": "Tyler Higbee"
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": -4.5,
-   "new": -5.5,
-   "movedAt": "2026-12-18T23:51:23.490102Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Seattle Seahawks",
-    "line": -4.5,
-    "book": "ballybet",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "betrivers",
-   "reference": "consensus",
-   "old": -4.5,
-   "new": -5.5,
-   "movedAt": "2026-12-18T23:51:23.490102Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Seattle Seahawks",
-    "line": -4.5,
-    "book": "betrivers",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
-   "away": "LA",
-   "home": "SEA",
-   "kickoff": "2026-12-26T01:15:00Z",
-   "market": "spreads",
-   "player": "",
-   "book": "draftkings",
-   "reference": "consensus",
-   "old": -4.5,
-   "new": -5.5,
-   "movedAt": "2026-12-18T23:51:23.490102Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "Seattle Seahawks",
-    "line": -4.5,
-    "book": "draftkings",
-    "decimal": 1.93,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  },
-  {
    "away": "LAC",
    "home": "MIA",
    "kickoff": "2026-12-27T18:00:00Z",
@@ -10529,20 +10341,20 @@
  ],
  "summary": {
   "clv": {
-   "n": 233,
-   "mean": -0.0493,
-   "low": -0.0535,
-   "high": -0.045
+   "n": 245,
+   "mean": -0.0503,
+   "low": -0.0545,
+   "high": -0.0463
   },
   "passes": false,
   "reason": "closing line value is not clearly above zero",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 233,
-     "mean": -0.0493,
-     "low": -0.0535,
-     "high": -0.045
+     "n": 245,
+     "mean": -0.0503,
+     "low": -0.0548,
+     "high": -0.0464
     },
     "passes": false,
     "reason": "closing line value is not clearly above zero"
