@@ -2855,6 +2855,50 @@
     "priceAt": "2026-12-19T04:51:45.293923Z",
     "player": ""
    }
+  },
+  {
+   "away": "ARI",
+   "home": "NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "angle": "slow book (player_reception_yds)",
+   "staleBook": "betmgm",
+   "movedBooks": [
+    "bovada",
+    "fanduel"
+   ],
+   "checkedAt": "2026-12-27T07:14:24.150379Z",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 33.5,
+    "book": "betmgm",
+    "decimal": 1.87,
+    "priceAt": "2026-12-27T05:25:05.154536Z",
+    "player": "Juwan Johnson"
+   }
+  },
+  {
+   "away": "ARI",
+   "home": "NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "angle": "slow book (player_reception_yds)",
+   "staleBook": "draftkings",
+   "movedBooks": [
+    "bovada",
+    "fanduel"
+   ],
+   "checkedAt": "2026-12-27T07:14:24.150379Z",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 33.5,
+    "book": "draftkings",
+    "decimal": 1.92,
+    "priceAt": "2026-12-27T05:25:05.154536Z",
+    "player": "Juwan Johnson"
+   }
   }
  ],
  "backtest": {
@@ -3790,14 +3834,14 @@
   {
    "book": "ballybet",
    "market": "spreads",
-   "moves": 36,
-   "medianHoursToMatch": 22.85,
+   "moves": 35,
+   "medianHoursToMatch": 23.61,
    "neverMatched": 17
   },
   {
    "book": "ballybet",
    "market": "totals",
-   "moves": 30,
+   "moves": 28,
    "medianHoursToMatch": 21.26,
    "neverMatched": 18
   },
@@ -3824,15 +3868,22 @@
   },
   {
    "book": "betrivers",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
+  },
+  {
+   "book": "betrivers",
    "market": "spreads",
-   "moves": 26,
-   "medianHoursToMatch": 24.36,
+   "moves": 25,
+   "medianHoursToMatch": 23.61,
    "neverMatched": 11
   },
   {
    "book": "betrivers",
    "market": "totals",
-   "moves": 25,
+   "moves": 23,
    "medianHoursToMatch": 17.79,
    "neverMatched": 15
   },
@@ -3881,9 +3932,9 @@
   {
    "book": "fanduel",
    "market": "spreads",
-   "moves": 41,
-   "medianHoursToMatch": 25.44,
-   "neverMatched": 29
+   "moves": 39,
+   "medianHoursToMatch": 21.74,
+   "neverMatched": 28
   },
   {
    "book": "fanduel",
@@ -3902,9 +3953,9 @@
   {
    "book": "hardrockbet",
    "market": "spreads",
-   "moves": 26,
+   "moves": 25,
    "medianHoursToMatch": 23.61,
-   "neverMatched": 18
+   "neverMatched": 17
   },
   {
    "book": "hardrockbet",
@@ -3923,9 +3974,9 @@
   {
    "book": "pinnacle",
    "market": "spreads",
-   "moves": 39,
-   "medianHoursToMatch": 39.82,
-   "neverMatched": 27
+   "moves": 37,
+   "medianHoursToMatch": 31.64,
+   "neverMatched": 26
   },
   {
    "book": "pinnacle",
@@ -3946,7 +3997,7 @@
     "ballybet",
     "betrivers"
    ],
-   "checkedAt": "2026-12-27T00:47:51.027247Z",
+   "checkedAt": "2026-12-27T07:14:24.150379Z",
    "bet": {
     "market": "totals",
     "side": "under",
@@ -3956,6 +4007,72 @@
     "decimal": 1.91,
     "priceAt": "2026-12-19T04:51:45.293923Z",
     "player": ""
+   }
+  },
+  {
+   "away": "ARI",
+   "home": "NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "angle": "slow book (player_reception_yds)",
+   "staleBook": "betmgm",
+   "movedBooks": [
+    "bovada",
+    "fanduel"
+   ],
+   "checkedAt": "2026-12-27T07:14:24.150379Z",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 33.5,
+    "book": "betmgm",
+    "decimal": 1.87,
+    "priceAt": "2026-12-27T05:25:05.154536Z",
+    "player": "Juwan Johnson"
+   }
+  },
+  {
+   "away": "ARI",
+   "home": "NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "angle": "slow book (player_reception_yds)",
+   "staleBook": "draftkings",
+   "movedBooks": [
+    "bovada",
+    "fanduel"
+   ],
+   "checkedAt": "2026-12-27T07:14:24.150379Z",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 33.5,
+    "book": "draftkings",
+    "decimal": 1.92,
+    "priceAt": "2026-12-27T05:25:05.154536Z",
+    "player": "Juwan Johnson"
+   }
+  },
+  {
+   "away": "ARI",
+   "home": "NO",
+   "kickoff": "2026-12-27T18:00:00Z",
+   "angle": "slow book (player_reception_yds)",
+   "staleBook": "draftkings",
+   "movedBooks": [
+    "bovada",
+    "fanduel"
+   ],
+   "checkedAt": "2026-12-27T07:14:24.150379Z",
+   "bet": {
+    "market": "player_reception_yds",
+    "side": "over",
+    "outcome": "Over",
+    "line": 30.5,
+    "book": "draftkings",
+    "decimal": 1.88,
+    "priceAt": "2026-12-27T05:25:05.154536Z",
+    "player": "Reggie Virgil"
    }
   }
  ],
