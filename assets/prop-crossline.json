@@ -2446,6 +2446,62 @@
         "edge": 0.051,
         "source": "cross-line"
       }
+    },
+    {
+      "away": "CLE",
+      "home": "BAL",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "player": "Justice Hill",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 15.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-27T05:25:40.040909Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 15.5,
+        "book": "bovada",
+        "decimal": 3.3,
+        "priceAt": "2026-12-27T01:02:40.282Z",
+        "player": "Justice Hill",
+        "fairChance": 0.3283,
+        "books": 3,
+        "edge": 0.0833,
+        "source": "cross-line"
+      }
+    },
+    {
+      "away": "NE",
+      "home": "NYJ",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "player": "Tommy DeVito",
+      "market": "player_pass_yds",
+      "side": "under",
+      "line": 165.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-27T05:25:40.040909Z",
+      "bet": {
+        "market": "player_pass_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 165.5,
+        "book": "bovada",
+        "decimal": 2.85,
+        "priceAt": "2026-12-27T01:02:40.282Z",
+        "player": "Tommy DeVito",
+        "fairChance": 0.3616,
+        "books": 3,
+        "edge": 0.0304,
+        "source": "cross-line"
+      }
     }
   ],
   "current": [
@@ -2478,6 +2534,21 @@
       "away": "BUF",
       "home": "DEN",
       "kickoff": "2026-12-25T21:30:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Justice Hill",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 15.5,
+      "decimal": 3.3,
+      "fairChance": 0.3283,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-27T01:02:40.282Z",
+      "away": "CLE",
+      "home": "BAL",
+      "kickoff": "2026-12-27T18:00:00Z"
     },
     {
       "book": "bovada",
@@ -2531,10 +2602,10 @@
       "outcome": "Under",
       "line": 18.5,
       "decimal": 3.05,
-      "fairChance": 0.3446,
+      "fairChance": 0.3454,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-26T21:14:45.553Z",
+      "at": "2026-12-27T01:02:40.282Z",
       "away": "CLE",
       "home": "BAL",
       "kickoff": "2026-12-27T18:00:00Z"
@@ -2549,7 +2620,7 @@
       "fairChance": 0.2683,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-26T21:14:45.553Z",
+      "at": "2026-12-27T01:02:40.282Z",
       "away": "LAC",
       "home": "MIA",
       "kickoff": "2026-12-27T18:00:00Z"
@@ -2598,7 +2669,22 @@
       "away": "GB",
       "home": "CHI",
       "kickoff": "2026-12-25T18:00:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "Tommy DeVito",
+      "market": "player_pass_yds",
+      "outcome": "Under",
+      "line": 165.5,
+      "decimal": 2.85,
+      "fairChance": 0.3616,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-27T01:02:40.282Z",
+      "away": "NE",
+      "home": "NYJ",
+      "kickoff": "2026-12-27T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-12-26T23:31:15.529061Z"
+  "checkedAt": "2026-12-27T05:25:40.040909Z"
 }
