@@ -762,32 +762,16 @@
     "book": "draftkings",
     "decimal": 1.91,
     "priceAt": "2026-12-19T04:51:45.293923Z"
-   }
+   },
+   "clv": null
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-27T20:02:21.406302Z",
+  "checkedAt": "2026-12-27T23:45:52.713027Z",
   "provider": "Open-Meteo"
  },
- "current": [
-  {
-   "away": "SF",
-   "home": "KC",
-   "kickoff": "2026-12-27T21:25:00Z",
-   "checkedAt": "2026-12-27T20:02:21.406302Z",
-   "windMph": 2.3,
-   "gustMph": 5.1,
-   "rainMm": 0.0,
-   "tempF": 44.5,
-   "firstTotal": 48.5,
-   "totalNow": 48.5,
-   "windy": false,
-   "tier": null,
-   "context": "Forecast context: 2.3 mph wind, 44.5 F, 0 mm rain at kickoff. Passing, kicking, and the game total are being read against that forecast. This is a comparison, not a pick. The chance is not changed.",
-   "forecastKind": "pre-kickoff"
-  }
- ],
+ "current": [],
  "summary": {
   "clv": {
    "n": 1,
