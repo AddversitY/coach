@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 66,
-      "mean": -0.0373,
-      "low": -0.0644,
-      "high": -0.01
+      "n": 71,
+      "mean": -0.0379,
+      "low": -0.0635,
+      "high": -0.0124
     },
     "passes": false,
-    "reason": "only 66 scored bets; 200 are needed",
+    "reason": "only 71 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 66,
-          "mean": -0.0373,
-          "low": -0.0653,
-          "high": -0.0087
+          "n": 71,
+          "mean": -0.0379,
+          "low": -0.0637,
+          "high": -0.0123
         },
         "passes": false,
-        "reason": "only 66 scored bets; 200 are needed"
+        "reason": "only 71 scored bets; 200 are needed"
       }
     }
   },
@@ -2567,7 +2567,9 @@
         "books": 3,
         "edge": 0.1293,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0143,
+      "clvReference": "book consensus"
     },
     {
       "away": "TEN",
@@ -2623,7 +2625,9 @@
         "books": 3,
         "edge": 0.0347,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0697,
+      "clvReference": "book consensus"
     },
     {
       "away": "SF",
@@ -2651,7 +2655,9 @@
         "books": 3,
         "edge": 0.1408,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0404,
+      "clvReference": "book consensus"
     },
     {
       "away": "TEN",
@@ -2767,7 +2773,9 @@
         "books": 3,
         "edge": 0.0407,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0393,
+      "clvReference": "book consensus"
     },
     {
       "away": "JAX",
@@ -2884,6 +2892,64 @@
       },
       "clv": -0.065,
       "clvReference": "book consensus"
+    },
+    {
+      "away": "TEN",
+      "home": "LV",
+      "kickoff": "2026-12-27T21:05:00Z",
+      "player": "Fernando Mendoza",
+      "market": "player_pass_yds",
+      "side": "over",
+      "line": 221.5,
+      "book": "betrivers",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-27T22:07:49.100134Z",
+      "bet": {
+        "market": "player_pass_yds",
+        "side": "over",
+        "outcome": "Over",
+        "line": 221.5,
+        "book": "betrivers",
+        "decimal": 1.83,
+        "priceAt": "2026-12-27T21:02:41.025Z",
+        "player": "Fernando Mendoza",
+        "fairChance": 0.577,
+        "books": 3,
+        "edge": 0.056,
+        "source": "cross-line"
+      },
+      "clv": -0.063,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "JAX",
+      "home": "DAL",
+      "kickoff": "2026-12-28T01:20:00Z",
+      "player": "CeeDee Lamb",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 71.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-27T22:07:49.100134Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 71.5,
+        "book": "bovada",
+        "decimal": 2.9,
+        "priceAt": "2026-12-27T22:00:41.638Z",
+        "player": "CeeDee Lamb",
+        "fairChance": 0.3618,
+        "books": 3,
+        "edge": 0.0491,
+        "source": "cross-line"
+      }
     }
   ],
   "current": [
@@ -2893,29 +2959,14 @@
       "market": "player_reception_yds",
       "outcome": "Over",
       "line": 52.5,
-      "decimal": 2.5,
-      "fairChance": 0.4563,
+      "decimal": 2.45,
+      "fairChance": 0.4602,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-27T15:28:49.668Z",
+      "at": "2026-12-27T21:12:42.408Z",
       "away": "SF",
       "home": "KC",
       "kickoff": "2026-12-27T21:25:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Ashton Jeanty",
-      "market": "player_reception_yds",
-      "outcome": "Over",
-      "line": 46.5,
-      "decimal": 2.45,
-      "fairChance": 0.4606,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-27T15:28:49.668Z",
-      "away": "TEN",
-      "home": "LV",
-      "kickoff": "2026-12-27T21:05:00Z"
     },
     {
       "book": "bovada",
@@ -2934,6 +2985,21 @@
     },
     {
       "book": "betrivers",
+      "player": "Fernando Mendoza",
+      "market": "player_pass_yds",
+      "outcome": "Over",
+      "line": 221.5,
+      "decimal": 1.83,
+      "fairChance": 0.577,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-27T21:02:41.025Z",
+      "away": "TEN",
+      "home": "LV",
+      "kickoff": "2026-12-27T21:05:00Z"
+    },
+    {
+      "book": "betrivers",
       "player": "Rico Dowdle",
       "market": "player_rush_yds",
       "outcome": "Under",
@@ -2949,45 +3015,15 @@
     },
     {
       "book": "bovada",
-      "player": "Christian McCaffrey",
+      "player": "CeeDee Lamb",
       "market": "player_reception_yds",
-      "outcome": "Over",
-      "line": 47.5,
-      "decimal": 2.2,
-      "fairChance": 0.4731,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-27T15:28:49.668Z",
-      "away": "SF",
-      "home": "KC",
-      "kickoff": "2026-12-27T21:25:00Z"
-    },
-    {
-      "book": "bovada",
-      "player": "Bhayshul Tuten",
-      "market": "player_rush_yds",
       "outcome": "Under",
-      "line": 46.5,
-      "decimal": 3.75,
-      "fairChance": 0.2775,
+      "line": 71.5,
+      "decimal": 2.9,
+      "fairChance": 0.3618,
       "books": 3,
       "source": "cross-line",
-      "at": "2026-12-27T15:14:52.842Z",
-      "away": "JAX",
-      "home": "DAL",
-      "kickoff": "2026-12-28T01:20:00Z"
-    },
-    {
-      "book": "betrivers",
-      "player": "Dak Prescott",
-      "market": "player_pass_yds",
-      "outcome": "Under",
-      "line": 277.5,
-      "decimal": 1.87,
-      "fairChance": 0.5519,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-27T15:18:45.930Z",
+      "at": "2026-12-27T22:00:41.638Z",
       "away": "JAX",
       "home": "DAL",
       "kickoff": "2026-12-28T01:20:00Z"
@@ -3023,5 +3059,5 @@
       "kickoff": "2026-12-27T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-12-27T18:00:42.265860Z"
+  "checkedAt": "2026-12-27T22:07:49.100134Z"
 }
