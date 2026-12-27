@@ -2876,7 +2876,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Juwan Johnson"
-   }
+   },
+   "clv": -0.0575,
+   "clvReference": "book consensus"
   },
   {
    "away": "ARI",
@@ -2898,7 +2900,9 @@
     "decimal": 1.92,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Juwan Johnson"
-   }
+   },
+   "clv": -0.0323,
+   "clvReference": "book consensus"
   }
  ],
  "backtest": {
@@ -3848,9 +3852,9 @@
   {
    "book": "betmgm",
    "market": "player_reception_yds",
-   "moves": 2,
+   "moves": 1,
    "medianHoursToMatch": null,
-   "neverMatched": 2
+   "neverMatched": 1
   },
   {
    "book": "betmgm",
@@ -3865,6 +3869,13 @@
    "moves": 7,
    "medianHoursToMatch": 14.34,
    "neverMatched": 6
+  },
+  {
+   "book": "betrivers",
+   "market": "player_reception_yds",
+   "moves": 1,
+   "medianHoursToMatch": null,
+   "neverMatched": 1
   },
   {
    "book": "betrivers",
@@ -3967,9 +3978,9 @@
   {
    "book": "pinnacle",
    "market": "player_reception_yds",
-   "moves": 2,
+   "moves": 1,
    "medianHoursToMatch": null,
-   "neverMatched": 2
+   "neverMatched": 1
   },
   {
    "book": "pinnacle",
@@ -3986,49 +3997,26 @@
    "neverMatched": 16
   }
  ],
- "current": [
-  {
-   "away": "LAC",
-   "home": "MIA",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "angle": "slow book (totals)",
-   "staleBook": "fanduel",
-   "movedBooks": [
-    "ballybet",
-    "betrivers"
-   ],
-   "checkedAt": "2026-12-27T14:37:13.694510Z",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 42.5,
-    "book": "fanduel",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  }
- ],
+ "current": [],
  "summary": {
   "clv": {
-   "n": 63,
-   "mean": -0.0399,
-   "low": -0.0496,
-   "high": -0.0308
+   "n": 65,
+   "mean": -0.0401,
+   "low": -0.0492,
+   "high": -0.0306
   },
   "passes": false,
-  "reason": "only 63 scored bets; 200 are needed",
+  "reason": "only 65 scored bets; 200 are needed",
   "byAngle": {
    "slow book (player_reception_yds)": {
     "clv": {
-     "n": 2,
-     "mean": -0.1545,
-     "low": -0.1656,
-     "high": -0.1433
+     "n": 4,
+     "mean": -0.0997,
+     "low": -0.1433,
+     "high": -0.0512
     },
     "passes": false,
-    "reason": "only 2 scored bets; 200 are needed"
+    "reason": "only 4 scored bets; 200 are needed"
    },
    "slow book (player_rush_yds)": {
     "clv": {
