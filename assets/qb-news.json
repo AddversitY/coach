@@ -651,7 +651,7 @@
    "group": "OL",
    "rating": 43,
    "status": "Doubtful",
-   "reportedAt": "2026-12-26T22:46Z",
+   "reportedAt": "2026-12-27T02:13Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -701,7 +701,7 @@
    "group": "OL",
    "rating": 80,
    "status": "Out",
-   "reportedAt": "2026-12-26T21:09Z",
+   "reportedAt": "2026-12-27T01:57Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -1108,12 +1108,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-27T01:58:55.069041Z"
+  "checkedAt": "2026-12-27T08:38:04.487081Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-27T01:58:55.069041Z",
+   "loggedAt": "2026-12-27T08:38:04.487081Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1137,7 +1137,7 @@
    }
   },
   {
-   "loggedAt": "2026-12-27T01:58:55.069041Z",
+   "loggedAt": "2026-12-27T08:38:04.487081Z",
    "team": "ARI",
    "starter": "Kedon Slovis",
    "status": "Out",
@@ -1149,16 +1149,9 @@
    "home": "NO",
    "kickoff": "2026-12-27T18:00:00Z",
    "homeSpreadBeforeReport": -3.0,
-   "homeSpreadNow": -3.0,
-   "priceAt": "2026-12-19T04:51:45.293923Z",
-   "bet": {
-    "market": "spreads",
-    "side": "home",
-    "outcome": "New Orleans Saints",
-    "line": -3.0,
-    "book": "fanduel",
-    "decimal": 1.91
-   }
+   "homeSpreadNow": null,
+   "priceAt": "2026-12-27T05:25:05.154536Z",
+   "bet": null
   }
  ],
  "summary": {
