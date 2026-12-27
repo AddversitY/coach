@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 12,
-      "mean": 0.0261,
-      "low": -0.0128,
-      "high": 0.0682
+      "n": 13,
+      "mean": 0.0311,
+      "low": -0.0051,
+      "high": 0.0684
     },
     "passes": false,
-    "reason": "only 12 scored bets; 200 are needed",
+    "reason": "only 13 scored bets; 200 are needed",
     "byAngle": {
       "prop-consensus": {
         "clv": {
-          "n": 12,
-          "mean": 0.0261,
-          "low": -0.0141,
-          "high": 0.0669
+          "n": 13,
+          "mean": 0.0311,
+          "low": -0.0057,
+          "high": 0.066
         },
         "passes": false,
-        "reason": "only 12 scored bets; 200 are needed"
+        "reason": "only 13 scored bets; 200 are needed"
       }
     }
   },
@@ -397,9 +397,11 @@
         "fairChance": 0.4224,
         "consensusBooks": 3,
         "edge": 0.1068
-      }
+      },
+      "clv": 0.0912,
+      "clvReference": "book consensus"
     }
   ],
   "current": [],
-  "checkedAt": "2026-12-27T12:00:37.809329Z"
+  "checkedAt": "2026-12-27T18:00:41.883661Z"
 }

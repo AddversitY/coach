@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "1479 new prices, 435 with a player id",
-      "checkedAt": "2026-12-27T12:00:17.288738Z"
+      "detail": "2085 new prices, 650 with a player id",
+      "checkedAt": "2026-12-27T18:00:22.559030Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "1907 new prices, 1324 with a player id",
-      "checkedAt": "2026-12-27T12:00:14.805925Z"
+      "detail": "2426 new prices, 2129 with a player id",
+      "checkedAt": "2026-12-27T18:00:19.816124Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "683 new prices, 663 with a player id",
-      "checkedAt": "2026-12-27T12:00:18.635782Z"
+      "detail": "937 new prices, 922 with a player id",
+      "checkedAt": "2026-12-27T18:00:23.965007Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "812 new prices, 470 with a player id",
-      "checkedAt": "2026-12-27T12:00:20.130972Z"
+      "detail": "1086 new prices, 636 with a player id",
+      "checkedAt": "2026-12-27T18:00:25.513580Z"
     },
     {
       "source": "the-odds-api",
@@ -728247,18 +728247,6 @@
   ],
   "cadence": [
     {
-      "slot": "T-90m",
-      "kickoff": "2026-12-13T18:00:00Z",
-      "status": "checked",
-      "attemptedAt": "2026-12-13T16:33:51.239216Z"
-    },
-    {
-      "slot": "T-6h",
-      "kickoff": "2026-12-13T21:00:00Z",
-      "status": "checked",
-      "attemptedAt": "2026-12-13T16:33:51.239216Z"
-    },
-    {
       "slot": "T-24h",
       "kickoff": "2026-12-15T01:00:00Z",
       "status": "checked",
@@ -728463,10 +728451,28 @@
       "attemptedAt": "2026-12-27T11:59:31.168477Z"
     },
     {
+      "slot": "last",
+      "kickoff": "2026-12-27T18:00:00Z",
+      "status": "checked",
+      "attemptedAt": "2026-12-27T17:59:17.769286Z"
+    },
+    {
       "slot": "T-24h",
       "kickoff": "2026-12-27T21:00:00Z",
       "status": "checked",
       "attemptedAt": "2026-12-26T23:30:28.765171Z"
+    },
+    {
+      "slot": "T-3h",
+      "kickoff": "2026-12-27T21:00:00Z",
+      "status": "checked",
+      "attemptedAt": "2026-12-27T17:59:17.769286Z"
+    },
+    {
+      "slot": "T-6h",
+      "kickoff": "2026-12-27T21:00:00Z",
+      "status": "checked",
+      "attemptedAt": "2026-12-27T17:59:17.769286Z"
     },
     {
       "slot": "T-24h",

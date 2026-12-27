@@ -10057,7 +10057,9 @@
     "decimal": 1.8,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Devaughn Vele"
-   }
+   },
+   "clv": -0.1024,
+   "clvReference": "book consensus"
   },
   {
    "away": "ARI",
@@ -10080,7 +10082,9 @@
     "decimal": 1.88,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Devaughn Vele"
-   }
+   },
+   "clv": -0.0625,
+   "clvReference": "book consensus"
   },
   {
    "away": "ARI",
@@ -10103,7 +10107,9 @@
     "decimal": 1.88,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Reggie Virgil"
-   }
+   },
+   "clv": 0.097,
+   "clvReference": "book consensus"
   },
   {
    "away": "ARI",
@@ -10126,7 +10132,9 @@
     "decimal": 1.83,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Chris Olave"
-   }
+   },
+   "clv": -0.085,
+   "clvReference": "book consensus"
   },
   {
    "away": "ARI",
@@ -10149,7 +10157,9 @@
     "decimal": 1.87,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Jordyn Tyson"
-   }
+   },
+   "clv": -0.065,
+   "clvReference": "book consensus"
   },
   {
    "away": "ARI",
@@ -10172,7 +10182,9 @@
     "decimal": 1.8,
     "priceAt": "2026-12-27T05:25:05.154536Z",
     "player": "Trey McBride"
-   }
+   },
+   "clv": -0.1042,
+   "clvReference": "book consensus"
   }
  ],
  "signal": "slow-book",
@@ -10183,9 +10195,9 @@
    "book": "ballybet",
    "market": "player_reception_yds",
    "reference": "consensus",
-   "moves": 6,
+   "moves": 1,
    "medianHours": null,
-   "stillOpen": 6
+   "stillOpen": 1
   },
   {
    "book": "ballybet",
@@ -10218,14 +10230,6 @@
    "moves": 5,
    "medianHours": 17.41,
    "stillOpen": 4
-  },
-  {
-   "book": "betmgm",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 1,
-   "medianHours": null,
-   "stillOpen": 1
   },
   {
    "book": "betmgm",
@@ -10292,20 +10296,12 @@
    "stillOpen": 4
   },
   {
-   "book": "bovada",
+   "book": "draftkings",
    "market": "player_reception_yds",
    "reference": "consensus",
    "moves": 1,
    "medianHours": null,
    "stillOpen": 1
-  },
-  {
-   "book": "draftkings",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 3,
-   "medianHours": null,
-   "stillOpen": 3
   },
   {
    "book": "draftkings",
@@ -10338,14 +10334,6 @@
    "moves": 2,
    "medianHours": 6.3,
    "stillOpen": 1
-  },
-  {
-   "book": "espnbet",
-   "market": "player_reception_yds",
-   "reference": "consensus",
-   "moves": 5,
-   "medianHours": null,
-   "stillOpen": 5
   },
   {
    "book": "espnbet",
@@ -10452,211 +10440,23 @@
    "stillOpen": 2
   }
  ],
- "current": [
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Devaughn Vele",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 25.5,
-   "new": 26.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 25.5,
-    "book": "ballybet",
-    "decimal": 1.8,
-    "priceAt": "2026-12-27T05:25:05.154536Z",
-    "player": "Devaughn Vele"
-   }
-  },
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Harrison Wallace III",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 54.5,
-   "new": 50.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book"
-  },
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Trey McBride",
-   "book": "ballybet",
-   "reference": "consensus",
-   "old": 63.5,
-   "new": 61.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book"
-  },
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Devaughn Vele",
-   "book": "draftkings",
-   "reference": "consensus",
-   "old": 25.5,
-   "new": 26.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 25.5,
-    "book": "draftkings",
-    "decimal": 1.88,
-    "priceAt": "2026-12-27T05:25:05.154536Z",
-    "player": "Devaughn Vele"
-   }
-  },
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Reggie Virgil",
-   "book": "draftkings",
-   "reference": "consensus",
-   "old": 30.5,
-   "new": 31.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 30.5,
-    "book": "draftkings",
-    "decimal": 1.88,
-    "priceAt": "2026-12-27T05:25:05.154536Z",
-    "player": "Reggie Virgil"
-   }
-  },
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Chris Olave",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 69.5,
-   "new": 70.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "over",
-    "outcome": "Over",
-    "line": 69.5,
-    "book": "espnbet",
-    "decimal": 1.83,
-    "priceAt": "2026-12-27T05:25:05.154536Z",
-    "player": "Chris Olave"
-   }
-  },
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Jordyn Tyson",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 38.5,
-   "new": 37.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 38.5,
-    "book": "espnbet",
-    "decimal": 1.87,
-    "priceAt": "2026-12-27T05:25:05.154536Z",
-    "player": "Jordyn Tyson"
-   }
-  },
-  {
-   "away": "ARI",
-   "home": "NO",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "player_reception_yds",
-   "player": "Trey McBride",
-   "book": "espnbet",
-   "reference": "consensus",
-   "old": 63.5,
-   "new": 61.5,
-   "movedAt": "2026-12-27T05:25:05.154536Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "player_reception_yds",
-    "side": "under",
-    "outcome": "Under",
-    "line": 63.5,
-    "book": "espnbet",
-    "decimal": 1.8,
-    "priceAt": "2026-12-27T05:25:05.154536Z",
-    "player": "Trey McBride"
-   }
-  },
-  {
-   "away": "LAC",
-   "home": "MIA",
-   "kickoff": "2026-12-27T18:00:00Z",
-   "market": "totals",
-   "player": "",
-   "book": "fanduel",
-   "reference": "consensus",
-   "old": 42.5,
-   "new": 41.5,
-   "movedAt": "2026-12-18T23:51:23.490102Z",
-   "angle": "slow-book",
-   "bet": {
-    "market": "totals",
-    "side": "under",
-    "outcome": "Under",
-    "line": 42.5,
-    "book": "fanduel",
-    "decimal": 1.91,
-    "priceAt": "2026-12-19T04:51:45.293923Z",
-    "player": ""
-   }
-  }
- ],
+ "current": [],
  "summary": {
   "clv": {
-   "n": 245,
-   "mean": -0.0503,
-   "low": -0.0545,
-   "high": -0.0463
+   "n": 251,
+   "mean": -0.0504,
+   "low": -0.0546,
+   "high": -0.0462
   },
   "passes": false,
   "reason": "closing line value is not clearly above zero",
   "byAngle": {
    "slow-book": {
     "clv": {
-     "n": 245,
-     "mean": -0.0503,
-     "low": -0.0548,
-     "high": -0.0464
+     "n": 251,
+     "mean": -0.0504,
+     "low": -0.0549,
+     "high": -0.0462
     },
     "passes": false,
     "reason": "closing line value is not clearly above zero"

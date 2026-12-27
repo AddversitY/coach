@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-27T12:00:33.767748Z",
+  "updatedAt": "2026-12-27T18:00:40.164503Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -12,7 +12,7 @@
     "gateMinBets": 200
   },
   "adopted": false,
-  "adoptedReason": "only 105 scored bets; 200 are needed",
+  "adoptedReason": "only 119 scored bets; 200 are needed",
   "live": {
     "clv": {
       "n": 6,
@@ -122,36 +122,36 @@
   },
   "combined": {
     "clv": {
-      "n": 105,
-      "mean": 0.0291,
-      "low": 0.0183,
-      "high": 0.042
+      "n": 119,
+      "mean": 0.0256,
+      "low": 0.0154,
+      "high": 0.0378
     },
     "note": "Odds API snapshots plus logged-out book pages paired with the nearest Pinnacle snapshot."
   },
   "loggedOut": {
     "pairMinutes": 20,
     "clv": {
-      "n": 153,
-      "mean": 0.0272,
-      "low": 0.0211,
-      "high": 0.0334
+      "n": 171,
+      "mean": 0.0233,
+      "low": 0.017,
+      "high": 0.0293
     },
-    "beatClose": 0.7843,
-    "logged": 305,
-    "waiting": 152,
+    "beatClose": 0.7602,
+    "logged": 318,
+    "waiting": 147,
     "byGroup": {
       "game lines": {
-        "n": 16,
-        "mean": 0.0864,
-        "low": 0.0571,
-        "high": 0.1171
+        "n": 18,
+        "mean": 0.0637,
+        "low": 0.0251,
+        "high": 0.099
       },
       "props": {
-        "n": 137,
-        "mean": 0.0202,
-        "low": 0.016,
-        "high": 0.0251
+        "n": 153,
+        "mean": 0.0186,
+        "low": 0.0144,
+        "high": 0.0232
       }
     },
     "flags": [
@@ -4928,7 +4928,8 @@
         "fairChance": 0.6244,
         "edge": 0.0741,
         "pairedWith": "2026-12-26T19:38:26.321337Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0608
       },
       {
         "at": "2026-12-26T19:38:26.321337Z",
@@ -4963,7 +4964,8 @@
         "fairChance": 0.567,
         "edge": 0.0206,
         "pairedWith": "2026-12-26T19:38:26.321337Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0472
       },
       {
         "at": "2026-12-26T19:38:26.321337Z",
@@ -4980,7 +4982,8 @@
         "fairChance": 0.3676,
         "edge": 0.0659,
         "pairedWith": "2026-12-26T19:38:26.321337Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0638
       },
       {
         "at": "2026-12-26T19:38:26.321337Z",
@@ -5033,7 +5036,8 @@
         "fairChance": 0.2977,
         "edge": 0.0418,
         "pairedWith": "2026-12-26T19:38:26.321337Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.1483
       },
       {
         "at": "2026-12-26T19:38:26.321337Z",
@@ -5050,7 +5054,8 @@
         "fairChance": 0.5183,
         "edge": 0.0365,
         "pairedWith": "2026-12-26T19:38:26.321337Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0338
       },
       {
         "at": "2026-12-26T19:38:26.321337Z",
@@ -5084,7 +5089,8 @@
         "fairChance": 0.567,
         "edge": 0.0206,
         "pairedWith": "2026-12-26T19:38:26.321337Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0472
       },
       {
         "at": "2026-12-26T19:38:26.321337Z",
@@ -5118,7 +5124,8 @@
         "fairChance": 0.4323,
         "edge": 0.0203,
         "pairedWith": "2026-12-26T19:38:26.321337Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0777
       },
       {
         "at": "2026-12-26T19:38:26.321337Z",
@@ -5306,7 +5313,8 @@
         "fairChance": 0.3623,
         "edge": 0.0327,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0439
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5323,7 +5331,8 @@
         "fairChance": 0.5661,
         "edge": 0.0378,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0443
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5340,7 +5349,8 @@
         "fairChance": 0.3962,
         "edge": 0.0301,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0301
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5357,7 +5367,8 @@
         "fairChance": 0.4801,
         "edge": 0.0321,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0321
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5374,7 +5385,8 @@
         "fairChance": 0.4576,
         "edge": 0.0296,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0296
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5408,7 +5420,8 @@
         "fairChance": 0.2777,
         "edge": 0.0413,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": -0.0874
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5425,7 +5438,8 @@
         "fairChance": 0.5424,
         "edge": 0.0224,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.1241
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5442,7 +5456,8 @@
         "fairChance": 0.5169,
         "edge": 0.0338,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0338
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5459,7 +5474,8 @@
         "fairChance": 0.5042,
         "edge": 0.0286,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0028
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5476,7 +5492,8 @@
         "fairChance": 0.5424,
         "edge": 0.0224,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
-        "source": "logged-out"
+        "source": "logged-out",
+        "clv": 0.0224
       },
       {
         "at": "2026-12-27T11:59:31.168477Z",
@@ -5493,6 +5510,228 @@
         "fairChance": 0.4315,
         "edge": 0.0356,
         "pairedWith": "2026-12-27T11:59:31.168477Z",
+        "source": "logged-out",
+        "clv": -0.0621
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "ARI",
+        "home": "NO",
+        "market": "player_pass_tds",
+        "player": "spencer rattler",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "betrivers",
+        "decimal": 2.2,
+        "fairChance": 0.4758,
+        "edge": 0.0468,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "ARI",
+        "home": "NO",
+        "market": "player_pass_attempts",
+        "player": "spencer rattler",
+        "side": "under",
+        "outcome": "Under",
+        "line": 31.5,
+        "book": "betrivers",
+        "decimal": 1.98,
+        "fairChance": 0.5199,
+        "edge": 0.0295,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "ARI",
+        "home": "NO",
+        "market": "spreads",
+        "player": "",
+        "side": "away",
+        "outcome": "Arizona Cardinals",
+        "line": 14.5,
+        "book": "betrivers",
+        "decimal": 1.44,
+        "fairChance": 0.7096,
+        "edge": 0.0219,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "CAR",
+        "home": "PIT",
+        "market": "totals",
+        "player": "",
+        "side": "over",
+        "outcome": "Over",
+        "line": 41.5,
+        "book": "betrivers",
+        "decimal": 1.91,
+        "fairChance": 0.5393,
+        "edge": 0.0301,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "CLE",
+        "home": "BAL",
+        "market": "player_pass_tds",
+        "player": "shedeur sanders",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "betrivers",
+        "decimal": 1.56,
+        "fairChance": 0.6759,
+        "edge": 0.0544,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "CLE",
+        "home": "BAL",
+        "market": "player_pass_attempts",
+        "player": "jacoby brissett",
+        "side": "under",
+        "outcome": "Under",
+        "line": 33.5,
+        "book": "betrivers",
+        "decimal": 1.93,
+        "fairChance": 0.5376,
+        "edge": 0.0375,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T21:05:00Z",
+        "away": "TEN",
+        "home": "LV",
+        "market": "player_reception_yds",
+        "player": "xavier restrepo",
+        "side": "under",
+        "outcome": "Under",
+        "line": 52.5,
+        "book": "betrivers",
+        "decimal": 1.87,
+        "fairChance": 0.5618,
+        "edge": 0.0505,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "CLE",
+        "home": "BAL",
+        "market": "player_rush_attempts",
+        "player": "quinshon judkins",
+        "side": "under",
+        "outcome": "Under",
+        "line": 12.5,
+        "book": "bovada",
+        "decimal": 1.909091,
+        "fairChance": 0.5376,
+        "edge": 0.0263,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "ARI",
+        "home": "NO",
+        "market": "player_pass_tds",
+        "player": "spencer rattler",
+        "side": "under",
+        "outcome": "Under",
+        "line": 1.5,
+        "book": "fanduel",
+        "decimal": 2.16,
+        "fairChance": 0.4758,
+        "edge": 0.0278,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "ARI",
+        "home": "NO",
+        "market": "h2h",
+        "player": "",
+        "side": "away",
+        "outcome": "Arizona Cardinals",
+        "line": null,
+        "book": "fanduel",
+        "decimal": 4.2,
+        "fairChance": 0.2434,
+        "edge": 0.0221,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "CLE",
+        "home": "BAL",
+        "market": "player_rush_yds",
+        "player": "shedeur sanders",
+        "side": "over",
+        "outcome": "Over",
+        "line": 25.5,
+        "book": "fanduel",
+        "decimal": 1.884956,
+        "fairChance": 0.5424,
+        "edge": 0.0224,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "LAC",
+        "home": "MIA",
+        "market": "player_pass_yds",
+        "player": "justin herbert",
+        "side": "over",
+        "outcome": "Over",
+        "line": 221.5,
+        "book": "fanduel",
+        "decimal": 1.884956,
+        "fairChance": 0.5412,
+        "edge": 0.0202,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-27T17:59:17.769286Z",
+        "kickoff": "2026-12-27T18:00:00Z",
+        "away": "TB",
+        "home": "ATL",
+        "market": "player_pass_tds",
+        "player": "baker mayfield",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "fanduel",
+        "decimal": 2.46,
+        "fairChance": 0.415,
+        "edge": 0.0208,
+        "pairedWith": "2026-12-27T17:59:17.769286Z",
         "source": "logged-out"
       }
     ]
