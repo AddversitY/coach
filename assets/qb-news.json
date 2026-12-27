@@ -521,7 +521,7 @@
    "group": "DL",
    "rating": 90,
    "status": "Out",
-   "reportedAt": "2026-12-24T17:50Z",
+   "reportedAt": "2026-12-26T23:47Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -646,6 +646,16 @@
    "expectedLineMovePoints": 0.31
   },
   {
+   "team": "NYJ",
+   "player": "Dylan Parham",
+   "group": "OL",
+   "rating": 43,
+   "status": "Doubtful",
+   "reportedAt": "2026-12-26T22:46Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
    "team": "HOU",
    "player": "Ed Ingram",
    "group": "OL",
@@ -766,6 +776,16 @@
    "expectedLineMovePoints": 0.25
   },
   {
+   "team": "MIN",
+   "player": "James Pierre",
+   "group": "CB",
+   "rating": 91,
+   "status": "Out",
+   "reportedAt": "2026-12-26T23:53Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
    "team": "CLE",
    "player": "Tyson Campbell",
    "group": "CB",
@@ -791,7 +811,7 @@
    "group": "CB",
    "rating": 69,
    "status": "Out",
-   "reportedAt": "2026-12-25T19:54Z",
+   "reportedAt": "2026-12-26T23:14Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -801,7 +821,7 @@
    "group": "CB",
    "rating": 77,
    "status": "Out",
-   "reportedAt": "2026-12-26T21:09Z",
+   "reportedAt": "2026-12-27T00:34Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -936,16 +956,6 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "NYJ",
-   "player": "Dylan Parham",
-   "group": "OL",
-   "rating": 43,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T16:23Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "CLE",
    "player": "Tytus Howard",
    "group": "OL",
@@ -957,11 +967,11 @@
   },
   {
    "team": "IND",
-   "player": "Tanor Bortolini",
+   "player": "Bernhard Raimann",
    "group": "OL",
-   "rating": 76,
+   "rating": 86,
    "status": "Questionable",
-   "reportedAt": "2026-12-26T22:34Z",
+   "reportedAt": "2026-12-27T00:26Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1006,16 +1016,6 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "MIN",
-   "player": "James Pierre",
-   "group": "CB",
-   "rating": 91,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T21:48Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "DEN",
    "player": "Riley Moss",
    "group": "CB",
@@ -1056,16 +1056,6 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "WAS",
-   "player": "Frankie Luvu",
-   "group": "LB",
-   "rating": 47,
-   "status": "Questionable",
-   "reportedAt": "2026-12-24T22:30Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
    "team": "TB",
    "player": "Alex Anzalone",
    "group": "LB",
@@ -1101,7 +1091,7 @@
    "group": "S",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-26T21:15Z",
+   "reportedAt": "2026-12-27T00:59Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1118,12 +1108,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-26T22:45:24.724850Z"
+  "checkedAt": "2026-12-27T01:58:55.069041Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2026-12-26T22:45:24.724850Z",
+   "loggedAt": "2026-12-27T01:58:55.069041Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1147,7 +1137,7 @@
    }
   },
   {
-   "loggedAt": "2026-12-26T22:45:24.724850Z",
+   "loggedAt": "2026-12-27T01:58:55.069041Z",
    "team": "ARI",
    "starter": "Kedon Slovis",
    "status": "Out",
