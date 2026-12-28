@@ -1,7 +1,7 @@
 {
   "schema": "coach-self-grade-v1",
-  "updatedAt": "2026-12-27T05:25:35.035983Z",
-  "propCloses": 3924,
+  "updatedAt": "2026-12-28T02:20:13.781531Z",
+  "propCloses": 4014,
   "realCloseGate": 1000,
   "sources": [
     {
@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "330 new prices, 132 with a player id",
-      "checkedAt": "2026-12-27T22:07:27.904789Z"
+      "detail": "308 new prices, 86 with a player id",
+      "checkedAt": "2026-12-28T02:20:00.512223Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "371 new prices, 278 with a player id",
-      "checkedAt": "2026-12-27T22:07:27.148889Z"
+      "detail": "284 new prices, 186 with a player id",
+      "checkedAt": "2026-12-28T02:20:00.106821Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "120 new prices, 117 with a player id",
-      "checkedAt": "2026-12-27T22:07:28.353900Z"
+      "detail": "84 new prices, 84 with a player id",
+      "checkedAt": "2026-12-28T02:20:00.747304Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "140 new prices, 86 with a player id",
-      "checkedAt": "2026-12-27T22:07:28.829023Z"
+      "detail": "118 new prices, 66 with a player id",
+      "checkedAt": "2026-12-28T02:20:01.007420Z"
     },
     {
       "source": "the-odds-api",
@@ -78,16 +78,16 @@
     },
     {
       "source": "the-odds-api-props",
-      "status": "unavailable",
-      "detail": "this month's prop calls are ahead of pace",
-      "checkedAt": "2026-12-27T12:00:31.105476Z"
+      "status": "ok",
+      "detail": "94 player_receptions prices, 1 credits",
+      "checkedAt": "2026-12-28T02:20:13.786241Z"
     }
   ],
   "markets": {
     "player_pass_yds": {
       "market": "player_pass_yds",
       "label": "passing yards props",
-      "savedPrices": 267,
+      "savedPrices": 263,
       "cards": 18,
       "graded": 18,
       "hits": 7,
@@ -138,7 +138,7 @@
     "player_receptions": {
       "market": "player_receptions",
       "label": "reception props",
-      "savedPrices": 1234,
+      "savedPrices": 1328,
       "cards": 18,
       "graded": 17,
       "hits": 3,
@@ -291,49 +291,49 @@
     "h2h": {
       "market": "h2h",
       "label": "moneylines",
-      "savedPrices": 6993,
+      "savedPrices": 6963,
       "cards": 536,
-      "graded": 528,
-      "hits": 205,
+      "graded": 534,
+      "hits": 207,
       "pushes": 7,
-      "chanceSum": 218.23495599999976,
+      "chanceSum": 221.2738239999998,
       "clvSum": 1.957807794410668,
       "clvCount": 136,
-      "laterCount": 456,
-      "laterClvSum": 4.615435919683131,
-      "laterClvCount": 456,
+      "laterCount": 452,
+      "laterClvSum": 4.584130569669652,
+      "laterClvCount": 452,
       "clvLineMoved": 0,
-      "staleClose": 318
+      "staleClose": 316
     },
     "spreads": {
       "market": "spreads",
       "label": "spreads",
-      "savedPrices": 7044,
+      "savedPrices": 7014,
       "cards": 488,
-      "graded": 485,
-      "hits": 207,
+      "graded": 487,
+      "hits": 209,
       "pushes": 18,
-      "chanceSum": 244.5729770000002,
+      "chanceSum": 245.5653540000002,
       "clvSum": 0.09660252688877602,
       "clvCount": 32,
-      "laterCount": 374,
+      "laterCount": 371,
       "laterClvSum": 0.7298894361100097,
       "laterClvCount": 138,
       "clvLineMoved": 85,
-      "staleClose": 256
+      "staleClose": 254
     },
     "totals": {
       "market": "totals",
       "label": "totals",
-      "savedPrices": 7036,
+      "savedPrices": 7006,
       "cards": 480,
-      "graded": 476,
-      "hits": 228,
+      "graded": 478,
+      "hits": 229,
       "pushes": 1,
-      "chanceSum": 243.4289900000002,
+      "chanceSum": 244.4250530000002,
       "clvSum": 0.14622706539130004,
       "clvCount": 33,
-      "laterCount": 399,
+      "laterCount": 397,
       "laterClvSum": 0.25900317493197567,
       "laterClvCount": 146,
       "clvLineMoved": 93,

@@ -16,23 +16,23 @@
   },
   "summary": {
     "clv": {
-      "n": 71,
-      "mean": -0.0379,
-      "low": -0.0635,
-      "high": -0.0124
+      "n": 76,
+      "mean": -0.0398,
+      "low": -0.0636,
+      "high": -0.0158
     },
     "passes": false,
-    "reason": "only 71 scored bets; 200 are needed",
+    "reason": "only 76 scored bets; 200 are needed",
     "byAngle": {
       "prop-crossline": {
         "clv": {
-          "n": 71,
-          "mean": -0.0379,
-          "low": -0.0637,
-          "high": -0.0123
+          "n": 76,
+          "mean": -0.0398,
+          "low": -0.0634,
+          "high": -0.0152
         },
         "passes": false,
-        "reason": "only 71 scored bets; 200 are needed"
+        "reason": "only 76 scored bets; 200 are needed"
       }
     }
   },
@@ -2803,7 +2803,9 @@
         "books": 3,
         "edge": 0.0407,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.201,
+      "clvReference": "book consensus"
     },
     {
       "away": "JAX",
@@ -2831,7 +2833,9 @@
         "books": 3,
         "edge": 0.0321,
         "source": "cross-line"
-      }
+      },
+      "clv": 0.0293,
+      "clvReference": "book consensus"
     },
     {
       "away": "NE",
@@ -2949,7 +2953,69 @@
         "books": 3,
         "edge": 0.0491,
         "source": "cross-line"
-      }
+      },
+      "clv": -0.0381,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "JAX",
+      "home": "DAL",
+      "kickoff": "2026-12-28T01:20:00Z",
+      "player": "Bhayshul Tuten",
+      "market": "player_rush_yds",
+      "side": "under",
+      "line": 53.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-28T02:20:19.905431Z",
+      "bet": {
+        "market": "player_rush_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 53.5,
+        "book": "bovada",
+        "decimal": 3.6,
+        "priceAt": "2026-12-28T01:04:39.914Z",
+        "player": "Bhayshul Tuten",
+        "fairChance": 0.3023,
+        "books": 3,
+        "edge": 0.0881,
+        "source": "cross-line"
+      },
+      "clv": -0.0612,
+      "clvReference": "book consensus"
+    },
+    {
+      "away": "JAX",
+      "home": "DAL",
+      "kickoff": "2026-12-28T01:20:00Z",
+      "player": "George Pickens",
+      "market": "player_reception_yds",
+      "side": "under",
+      "line": 56.5,
+      "book": "bovada",
+      "angle": "prop-crossline",
+      "signal": "prop-crossline",
+      "source": "cross-line",
+      "checkedAt": "2026-12-28T02:20:19.905431Z",
+      "bet": {
+        "market": "player_reception_yds",
+        "side": "under",
+        "outcome": "Under",
+        "line": 56.5,
+        "book": "bovada",
+        "decimal": 3.1,
+        "priceAt": "2026-12-28T01:04:39.914Z",
+        "player": "George Pickens",
+        "fairChance": 0.3423,
+        "books": 3,
+        "edge": 0.0612,
+        "source": "cross-line"
+      },
+      "clv": -0.0621,
+      "clvReference": "book consensus"
     }
   ],
   "current": [
@@ -2970,6 +3036,21 @@
     },
     {
       "book": "bovada",
+      "player": "Bhayshul Tuten",
+      "market": "player_rush_yds",
+      "outcome": "Under",
+      "line": 53.5,
+      "decimal": 3.6,
+      "fairChance": 0.3023,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-28T01:04:39.914Z",
+      "away": "JAX",
+      "home": "DAL",
+      "kickoff": "2026-12-28T01:20:00Z"
+    },
+    {
+      "book": "bovada",
       "player": "Omarion Hampton",
       "market": "player_rush_yds",
       "outcome": "Under",
@@ -2982,6 +3063,21 @@
       "away": "LAC",
       "home": "MIA",
       "kickoff": "2026-12-27T18:00:00Z"
+    },
+    {
+      "book": "bovada",
+      "player": "George Pickens",
+      "market": "player_reception_yds",
+      "outcome": "Under",
+      "line": 56.5,
+      "decimal": 3.1,
+      "fairChance": 0.3423,
+      "books": 3,
+      "source": "cross-line",
+      "at": "2026-12-28T01:04:39.914Z",
+      "away": "JAX",
+      "home": "DAL",
+      "kickoff": "2026-12-28T01:20:00Z"
     },
     {
       "book": "betrivers",
@@ -3015,21 +3111,6 @@
     },
     {
       "book": "bovada",
-      "player": "CeeDee Lamb",
-      "market": "player_reception_yds",
-      "outcome": "Under",
-      "line": 71.5,
-      "decimal": 2.9,
-      "fairChance": 0.3618,
-      "books": 3,
-      "source": "cross-line",
-      "at": "2026-12-27T22:00:41.638Z",
-      "away": "JAX",
-      "home": "DAL",
-      "kickoff": "2026-12-28T01:20:00Z"
-    },
-    {
-      "book": "bovada",
       "player": "Mack Hollins",
       "market": "player_reception_yds",
       "outcome": "Under",
@@ -3059,5 +3140,5 @@
       "kickoff": "2026-12-27T18:00:00Z"
     }
   ],
-  "checkedAt": "2026-12-27T22:07:49.100134Z"
+  "checkedAt": "2026-12-28T02:20:19.905431Z"
 }
