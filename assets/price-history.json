@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "308 new prices, 86 with a player id",
-      "checkedAt": "2026-12-28T02:20:00.512223Z"
+      "detail": "314 new prices, 90 with a player id",
+      "checkedAt": "2026-12-28T21:03:32.653572Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "284 new prices, 186 with a player id",
-      "checkedAt": "2026-12-28T02:20:00.106821Z"
+      "detail": "352 new prices, 262 with a player id",
+      "checkedAt": "2026-12-28T21:03:31.935610Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "84 new prices, 84 with a player id",
-      "checkedAt": "2026-12-28T02:20:00.747304Z"
+      "detail": "104 new prices, 103 with a player id",
+      "checkedAt": "2026-12-28T21:03:33.086542Z"
     },
     {
       "source": "hardrock-public",
@@ -61,8 +61,8 @@
     {
       "source": "pinnacle-public",
       "status": "ok",
-      "detail": "118 new prices, 66 with a player id",
-      "checkedAt": "2026-12-28T02:20:01.007420Z"
+      "detail": "128 new prices, 74 with a player id",
+      "checkedAt": "2026-12-28T21:03:33.559693Z"
     },
     {
       "source": "the-odds-api",
@@ -78,9 +78,9 @@
     },
     {
       "source": "the-odds-api-props",
-      "status": "ok",
-      "detail": "94 player_receptions prices, 1 credits",
-      "checkedAt": "2026-12-28T02:20:13.786241Z"
+      "status": "unavailable",
+      "detail": "the monthly cap for this capture is spent",
+      "checkedAt": "2026-12-28T21:03:44.743545Z"
     }
   ],
   "observations": [
@@ -731624,12 +731624,6 @@
   "cadence": [
     {
       "slot": "T-24h",
-      "kickoff": "2026-12-15T01:00:00Z",
-      "status": "checked",
-      "attemptedAt": "2026-12-14T07:00:01.380307Z"
-    },
-    {
-      "slot": "T-24h",
       "kickoff": "2026-12-18T01:00:00Z",
       "status": "checked",
       "attemptedAt": "2026-12-17T01:45:25.216610Z"
@@ -731867,6 +731861,12 @@
       "kickoff": "2026-12-29T01:00:00Z",
       "status": "checked",
       "attemptedAt": "2026-12-28T02:19:45.678794Z"
+    },
+    {
+      "slot": "T-6h",
+      "kickoff": "2026-12-29T01:00:00Z",
+      "status": "checked",
+      "attemptedAt": "2026-12-28T21:03:16.564837Z"
     }
   ],
   "budget": {

@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-28T10:15:04.193960Z",
+  "updatedAt": "2026-12-28T21:03:47.860138Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0293
     },
     "beatClose": 0.7602,
-    "logged": 320,
-    "waiting": 149,
+    "logged": 322,
+    "waiting": 151,
     "byGroup": {
       "game lines": {
         "n": 18,
@@ -5766,6 +5766,40 @@
         "fairChance": 0.415,
         "edge": 0.0374,
         "pairedWith": "2026-12-27T22:07:12.444782Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-28T21:03:16.564837Z",
+        "kickoff": "2026-12-29T01:15:00Z",
+        "away": "NYG",
+        "home": "DET",
+        "market": "player_pass_attempts",
+        "player": "jared goff",
+        "side": "under",
+        "outcome": "Under",
+        "line": 32.5,
+        "book": "betrivers",
+        "decimal": 1.87,
+        "fairChance": 0.5599,
+        "edge": 0.0471,
+        "pairedWith": "2026-12-28T21:03:16.564837Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-28T21:03:16.564837Z",
+        "kickoff": "2026-12-29T01:15:00Z",
+        "away": "NYG",
+        "home": "DET",
+        "market": "player_pass_yds",
+        "player": "jj mccarthy",
+        "side": "over",
+        "outcome": "Over",
+        "line": 223.5,
+        "book": "fanduel",
+        "decimal": 1.884956,
+        "fairChance": 0.5491,
+        "edge": 0.035,
+        "pairedWith": "2026-12-28T21:03:16.564837Z",
         "source": "logged-out"
       }
     ]
