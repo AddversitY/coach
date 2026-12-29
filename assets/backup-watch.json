@@ -6782,14 +6782,38 @@
    "actual": 3
   }
  ],
- "checkedAt": "2026-12-29T12:57:32.323063Z",
+ "checkedAt": "2026-12-29T20:42:19.531642Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
   "books": "Logged-out FanDuel, Bovada and BetRivers prices collected by the Worker"
  },
  "notice": "Backups stepping in for a starter ruled out: Coach projection, the first price seen after the news, and closing line value after kickoff. Research, not a pick.",
- "current": [],
+ "current": [
+  {
+   "team": "NYG",
+   "group": "QB",
+   "out": [
+    {
+     "player": "J.J. McCarthy",
+     "status": "Doubtful",
+     "reportedAt": "2026-12-29T16:29Z",
+     "rating": 63
+    }
+   ],
+   "backup": "Jameis Winston",
+   "backupId": "00-0031503",
+   "backupRating": 67,
+   "backupRecentSnaps": 0.06,
+   "projection": {
+    "player_pass_yds": 144.3,
+    "player_pass_attempts": 20.8,
+    "player_pass_completions": 12.4
+   },
+   "prices": [],
+   "eventId": null
+  }
+ ],
  "summary": {
   "projectedSideClv": {
    "n": 140,

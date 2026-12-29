@@ -489,12 +489,22 @@
    "expectedLineMovePoints": 1.13
   },
   {
+   "team": "HOU",
+   "player": "Tommy Togiai",
+   "group": "DL",
+   "rating": 69,
+   "status": "Out",
+   "reportedAt": "2026-12-29T18:45Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
    "team": "CLE",
    "player": "Maliek Collins",
    "group": "DL",
    "rating": 98,
-   "status": "Out",
-   "reportedAt": "2026-12-28T15:40Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-29T19:21Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -569,16 +579,6 @@
    "expectedLineMovePoints": 0.31
   },
   {
-   "team": "NYJ",
-   "player": "Dylan Parham",
-   "group": "OL",
-   "rating": 43,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-29T12:07Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
-  },
-  {
    "team": "LV",
    "player": "Tyler Linderbaum",
    "group": "OL",
@@ -630,16 +630,6 @@
   },
   {
    "team": "DET",
-   "player": "Blake Miller",
-   "group": "OL",
-   "rating": 94,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-29T12:07Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
-  },
-  {
-   "team": "DET",
    "player": "Penei Sewell",
    "group": "OL",
    "rating": 95,
@@ -677,16 +667,6 @@
    "reportedAt": "2026-12-23T19:23Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
-  },
-  {
-   "team": "HOU",
-   "player": "Tommy Togiai",
-   "group": "DL",
-   "rating": 69,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
   },
   {
    "team": "WAS",
@@ -799,6 +779,16 @@
    "expectedLineMovePoints": 0.13
   },
   {
+   "team": "KC",
+   "player": "Xavier Worthy",
+   "group": "WR",
+   "rating": 78,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T17:59Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
    "team": "LAC",
    "player": "Tre Harris",
    "group": "WR",
@@ -845,6 +835,16 @@
    "rating": 73,
    "status": "Questionable",
    "reportedAt": "2026-12-29T00:23Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "NYJ",
+   "player": "Dylan Parham",
+   "group": "OL",
+   "rating": 43,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T17:31Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -905,6 +905,16 @@
    "rating": 89,
    "status": "Questionable",
    "reportedAt": "2026-12-25T20:12Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "DET",
+   "player": "Blake Miller",
+   "group": "OL",
+   "rating": 94,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T20:11Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1161,7 +1171,7 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-29T12:57:31.716793Z"
+  "checkedAt": "2026-12-29T20:42:18.877129Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [],
