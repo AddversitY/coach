@@ -539,22 +539,22 @@
    "expectedLineMovePoints": 0.57
   },
   {
+   "team": "LAC",
+   "player": "Teair Tart",
+   "group": "DL",
+   "rating": 83,
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-29T21:42Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
    "team": "PIT",
    "player": "Keeanu Benton",
    "group": "DL",
    "rating": 84,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-23T21:01Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.57
-  },
-  {
-   "team": "ARI",
-   "player": "L.J. Collier",
-   "group": "DL",
-   "rating": 53,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-24T01:00Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -583,8 +583,8 @@
    "player": "Tyler Linderbaum",
    "group": "OL",
    "rating": 74,
-   "status": "Out",
-   "reportedAt": "2026-12-28T20:06Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-30T00:38Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -619,32 +619,12 @@
    "expectedLineMovePoints": 0.25
   },
   {
-   "team": "JAX",
-   "player": "Cole Van Lanen",
-   "group": "OL",
-   "rating": 74,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-22T21:17Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
-  },
-  {
    "team": "DET",
    "player": "Penei Sewell",
    "group": "OL",
    "rating": 95,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-27T15:09Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.25
-  },
-  {
-   "team": "ARI",
-   "player": "Hjalte Froholdt",
-   "group": "OL",
-   "rating": 56,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-24T00:58Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -657,6 +637,16 @@
    "reportedAt": "2026-12-24T01:00Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "TEN",
+   "player": "Alontae Taylor",
+   "group": "CB",
+   "rating": 65,
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-29T21:54Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
   },
   {
    "team": "DAL",
@@ -675,6 +665,16 @@
    "rating": 90,
    "status": "Questionable",
    "reportedAt": "2026-12-29T12:07Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "WAS",
+   "player": "Tim Settle",
+   "group": "DL",
+   "rating": 94,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T23:28Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -709,16 +709,6 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "LAC",
-   "player": "Teair Tart",
-   "group": "DL",
-   "rating": 83,
-   "status": "Questionable",
-   "reportedAt": "2026-12-27T20:38Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "DAL",
    "player": "Otito Ogbonnia",
    "group": "DL",
@@ -734,7 +724,7 @@
    "group": "WR",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-28T15:15Z",
+   "reportedAt": "2026-12-30T00:45Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -794,7 +784,17 @@
    "group": "WR",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
+   "reportedAt": "2026-12-29T23:47Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "WAS",
+   "player": "Stefon Diggs",
+   "group": "WR",
+   "rating": 81,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T23:18Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -827,6 +827,36 @@
    "reportedAt": "2026-12-22T19:32Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
+  },
+  {
+   "team": "WAS",
+   "player": "Brandon Coleman",
+   "group": "OL",
+   "rating": 73,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T23:27Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "WAS",
+   "player": "Sam Cosmi",
+   "group": "OL",
+   "rating": 91,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T23:27Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "WAS",
+   "player": "Lucas Patrick",
+   "group": "OL",
+   "rating": 57,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T23:28Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
   },
   {
    "team": "CIN",
@@ -879,6 +909,16 @@
    "expectedLineMovePoints": 0.07
   },
   {
+   "team": "BAL",
+   "player": "Ronnie Stanley",
+   "group": "OL",
+   "rating": 90,
+   "status": "Questionable",
+   "reportedAt": "2026-12-30T00:36Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
    "team": "MIA",
    "player": "Jonah Savaiinaea",
    "group": "OL",
@@ -914,9 +954,19 @@
    "group": "OL",
    "rating": 94,
    "status": "Questionable",
-   "reportedAt": "2026-12-29T20:11Z",
+   "reportedAt": "2026-12-29T23:12Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "LV",
+   "player": "Michael Mayer",
+   "group": "TE",
+   "rating": 88,
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-30T00:02Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.06
   },
   {
    "team": "MIN",
@@ -999,6 +1049,16 @@
    "expectedLineMovePoints": 0.06
   },
   {
+   "team": "WAS",
+   "player": "Amik Robertson",
+   "group": "CB",
+   "rating": 88,
+   "status": "Questionable",
+   "reportedAt": "2026-12-29T23:38Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.06
+  },
+  {
    "team": "NYG",
    "player": "Deonte Banks",
    "group": "CB",
@@ -1049,16 +1109,6 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "TEN",
-   "player": "Alontae Taylor",
-   "group": "CB",
-   "rating": 65,
-   "status": "Questionable",
-   "reportedAt": "2026-12-27T20:35Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "SF",
    "player": "Deommodore Lenoir",
    "group": "CB",
@@ -1075,6 +1125,16 @@
    "rating": 66,
    "status": "Questionable",
    "reportedAt": "2026-12-27T20:29Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.03
+  },
+  {
+   "team": "JAX",
+   "player": "Ventrell Miller",
+   "group": "LB",
+   "rating": 68,
+   "status": "Questionable",
+   "reportedAt": "2026-12-30T00:29Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1097,16 +1157,6 @@
    "reportedAt": "2026-12-27T19:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
-  },
-  {
-   "team": "LV",
-   "player": "Michael Mayer",
-   "group": "TE",
-   "rating": 88,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
   },
   {
    "team": "PIT",
@@ -1134,7 +1184,17 @@
    "group": "S",
    "rating": 76,
    "status": "Questionable",
-   "reportedAt": "2026-12-28T03:57Z",
+   "reportedAt": "2026-12-30T00:42Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": -0.01
+  },
+  {
+   "team": "JAX",
+   "player": "Antonio Johnson",
+   "group": "S",
+   "rating": 86,
+   "status": "Questionable",
+   "reportedAt": "2026-12-30T00:28Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1171,7 +1231,7 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-29T20:42:18.877129Z"
+  "checkedAt": "2026-12-30T01:41:48.234021Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [],
