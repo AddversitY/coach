@@ -569,6 +569,16 @@
    "expectedLineMovePoints": 0.31
   },
   {
+   "team": "IND",
+   "player": "Bernhard Raimann",
+   "group": "OL",
+   "rating": 86,
+   "status": "Out",
+   "reportedAt": "2026-12-30T16:34Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
    "team": "LV",
    "player": "Tyler Linderbaum",
    "group": "OL",
@@ -875,16 +885,6 @@
    "rating": 92,
    "status": "Questionable",
    "reportedAt": "2026-12-29T12:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "IND",
-   "player": "Bernhard Raimann",
-   "group": "OL",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-27T00:26Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1221,7 +1221,7 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-30T08:42:48.459884Z"
+  "checkedAt": "2026-12-30T16:37:55.002744Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [],
