@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-30T22:43:50.831965Z",
+  "updatedAt": "2026-12-31T03:34:21.485984Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0293
     },
     "beatClose": 0.7602,
-    "logged": 322,
-    "waiting": 151,
+    "logged": 324,
+    "waiting": 153,
     "byGroup": {
       "game lines": {
         "n": 18,
@@ -5800,6 +5800,40 @@
         "fairChance": 0.5491,
         "edge": 0.035,
         "pairedWith": "2026-12-28T21:03:16.564837Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-31T03:33:49.940346Z",
+        "kickoff": "2027-01-01T01:15:00Z",
+        "away": "BAL",
+        "home": "CIN",
+        "market": "spreads",
+        "player": "",
+        "side": "home",
+        "outcome": "Cincinnati Bengals",
+        "line": -10.0,
+        "book": "betrivers",
+        "decimal": 1.84,
+        "fairChance": 0.5549,
+        "edge": 0.021,
+        "pairedWith": "2026-12-31T03:33:49.940346Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-31T03:33:49.940346Z",
+        "kickoff": "2027-01-01T01:15:00Z",
+        "away": "BAL",
+        "home": "CIN",
+        "market": "h2h",
+        "player": "",
+        "side": "away",
+        "outcome": "Baltimore Ravens",
+        "line": null,
+        "book": "fanduel",
+        "decimal": 6.3,
+        "fairChance": 0.1849,
+        "edge": 0.1648,
+        "pairedWith": "2026-12-31T03:33:49.940346Z",
         "source": "logged-out"
       }
     ]
