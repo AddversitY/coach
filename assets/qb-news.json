@@ -479,6 +479,16 @@
  ],
  "starters": [
   {
+   "team": "SF",
+   "player": "Christian McCaffrey",
+   "group": "RB",
+   "rating": 97,
+   "status": "Doubtful",
+   "reportedAt": "2026-12-31T23:25Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 1.13
+  },
+  {
    "team": "TB",
    "player": "Bucky Irving",
    "group": "RB",
@@ -519,14 +529,14 @@
    "expectedLineMovePoints": 0.57
   },
   {
-   "team": "MIA",
-   "player": "Ollie Gordon II",
-   "group": "RB",
-   "rating": 71,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T21:26Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.31
+   "team": "KC",
+   "player": "Xavier Worthy",
+   "group": "WR",
+   "rating": 78,
+   "status": "Out",
+   "reportedAt": "2026-12-31T20:36Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.49
   },
   {
    "team": "SEA",
@@ -544,7 +554,27 @@
    "group": "RB",
    "rating": 83,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T22:56Z",
+   "reportedAt": "2026-12-31T19:37Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.31
+  },
+  {
+   "team": "DET",
+   "player": "Jahmyr Gibbs",
+   "group": "RB",
+   "rating": 99,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T22:10Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.31
+  },
+  {
+   "team": "HOU",
+   "player": "Woody Marks",
+   "group": "RB",
+   "rating": 75,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T19:18Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -630,6 +660,16 @@
   },
   {
    "team": "ATL",
+   "player": "Cameron Thomas",
+   "group": "DL",
+   "rating": 81,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T21:31Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "ATL",
    "player": "Gervon Dexter Sr.",
    "group": "DL",
    "rating": 87,
@@ -649,6 +689,16 @@
    "expectedLineMovePoints": 0.15
   },
   {
+   "team": "DET",
+   "player": "DJ Wonnum",
+   "group": "DL",
+   "rating": 58,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T22:48Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
    "team": "WAS",
    "player": "Charles Omenihu",
    "group": "DL",
@@ -659,32 +709,12 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "WAS",
-   "player": "Tim Settle",
-   "group": "DL",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T23:28Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "LV",
    "player": "Maxx Crosby",
    "group": "DL",
    "rating": 44,
    "status": "Questionable",
    "reportedAt": "2026-12-30T19:56Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "IND",
-   "player": "Jaylahn Tuimoloau",
-   "group": "DL",
-   "rating": 46,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T20:42Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -725,6 +755,16 @@
    "rating": 84,
    "status": "Questionable",
    "reportedAt": "2026-12-30T23:11Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
+   "team": "NE",
+   "player": "Cory Durden",
+   "group": "DL",
+   "rating": 81,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T22:23Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -774,7 +814,7 @@
    "group": "WR",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T21:28Z",
+   "reportedAt": "2026-12-31T22:27Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -784,7 +824,7 @@
    "group": "WR",
    "rating": 98,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T19:46Z",
+   "reportedAt": "2026-12-31T21:25Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -794,7 +834,7 @@
    "group": "WR",
    "rating": 97,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T17:16Z",
+   "reportedAt": "2026-12-31T20:58Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -804,7 +844,7 @@
    "group": "WR",
    "rating": 96,
    "status": "Questionable",
-   "reportedAt": "2026-12-31T17:20Z",
+   "reportedAt": "2026-12-31T22:50Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -819,22 +859,12 @@
    "expectedLineMovePoints": 0.13
   },
   {
-   "team": "KC",
-   "player": "Xavier Worthy",
-   "group": "WR",
-   "rating": 78,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T19:53Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.13
-  },
-  {
    "team": "LAC",
    "player": "Tre Harris",
    "group": "WR",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T22:38Z",
+   "reportedAt": "2026-12-31T20:24Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -844,7 +874,17 @@
    "group": "WR",
    "rating": 81,
    "status": "Questionable",
-   "reportedAt": "2026-12-31T16:23Z",
+   "reportedAt": "2026-12-31T21:09Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.13
+  },
+  {
+   "team": "CLE",
+   "player": "Denzel Boston",
+   "group": "WR",
+   "rating": 83,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T20:48Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -900,16 +940,6 @@
   },
   {
    "team": "WAS",
-   "player": "Sam Cosmi",
-   "group": "OL",
-   "rating": 91,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T23:27Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "WAS",
    "player": "Lucas Patrick",
    "group": "OL",
    "rating": 57,
@@ -925,16 +955,6 @@
    "rating": 95,
    "status": "Questionable",
    "reportedAt": "2026-12-30T21:53Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "NYJ",
-   "player": "Josh Myers",
-   "group": "OL",
-   "rating": 83,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T22:17Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1030,6 +1050,16 @@
   },
   {
    "team": "NYG",
+   "player": "Jon Runyan",
+   "group": "OL",
+   "rating": 80,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T01:33Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "NYG",
    "player": "Francis Mauigoa",
    "group": "OL",
    "rating": 49,
@@ -1050,16 +1080,6 @@
   },
   {
    "team": "PHI",
-   "player": "Tyler Steen",
-   "group": "OL",
-   "rating": 43,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:20Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "PHI",
    "player": "Landon Dickerson",
    "group": "OL",
    "rating": 72,
@@ -1069,12 +1089,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "MIA",
-   "player": "Jonah Savaiinaea",
+   "team": "MIN",
+   "player": "Christian Darrisaw",
    "group": "OL",
-   "rating": 46,
+   "rating": 58,
    "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
+   "reportedAt": "2026-12-31T21:41Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1100,21 +1120,21 @@
   },
   {
    "team": "CHI",
+   "player": "Garrett Bradbury",
+   "group": "OL",
+   "rating": 61,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T20:28Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
+   "team": "CHI",
    "player": "Jonah Jackson",
    "group": "OL",
    "rating": 89,
    "status": "Questionable",
    "reportedAt": "2026-12-31T01:06Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "DET",
-   "player": "Blake Miller",
-   "group": "OL",
-   "rating": 94,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T23:12Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1179,16 +1199,6 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "WAS",
-   "player": "Amik Robertson",
-   "group": "CB",
-   "rating": 88,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T21:56Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "NYG",
    "player": "Deonte Banks",
    "group": "CB",
@@ -1249,6 +1259,16 @@
    "expectedLineMovePoints": 0.06
   },
   {
+   "team": "SF",
+   "player": "Renardo Green",
+   "group": "CB",
+   "rating": 72,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T23:33Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.06
+  },
+  {
    "team": "CHI",
    "player": "Dillon Thieneman",
    "group": "CB",
@@ -1259,52 +1279,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "CHI",
-   "player": "Jaylon Johnson",
-   "group": "CB",
-   "rating": 86,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T20:39Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "BUF",
-   "player": "Terrel Bernard",
-   "group": "LB",
-   "rating": 61,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T21:27Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
    "team": "BUF",
    "player": "Greg Rousseau",
    "group": "LB",
    "rating": 95,
    "status": "Questionable",
    "reportedAt": "2026-12-30T21:28Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
-   "team": "CLE",
-   "player": "Quincy Williams",
-   "group": "LB",
-   "rating": 64,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T20:55Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.03
-  },
-  {
-   "team": "PHI",
-   "player": "Jihaad Campbell",
-   "group": "LB",
-   "rating": 44,
-   "status": "Questionable",
-   "reportedAt": "2026-12-31T00:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1339,12 +1319,12 @@
    "expectedLineMovePoints": 0.03
   },
   {
-   "team": "MIA",
-   "player": "Jacob Rodriguez",
+   "team": "ATL",
+   "player": "Kendal Daniels",
    "group": "LB",
-   "rating": 59,
+   "rating": 73,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T16:43Z",
+   "reportedAt": "2026-12-31T03:37Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1354,7 +1334,7 @@
    "group": "TE",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T22:31Z",
+   "reportedAt": "2026-12-31T22:26Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -1374,7 +1354,7 @@
    "group": "TE",
    "rating": 92,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T21:00Z",
+   "reportedAt": "2026-12-31T21:04Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -1384,7 +1364,7 @@
    "group": "TE",
    "rating": 85,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T21:50Z",
+   "reportedAt": "2026-12-31T21:00Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.02
   },
@@ -1395,16 +1375,6 @@
    "rating": 60,
    "status": "Questionable",
    "reportedAt": "2026-12-30T21:38Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": -0.01
-  },
-  {
-   "team": "MIA",
-   "player": "Dante Trader Jr.",
-   "group": "S",
-   "rating": 53,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T21:39Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1509,16 +1479,6 @@
    "expectedLineMovePoints": -0.01
   },
   {
-   "team": "PHI",
-   "player": "Marcus Epps",
-   "group": "S",
-   "rating": 58,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:16Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": -0.01
-  },
-  {
    "team": "BAL",
    "player": "Kyle Hamilton",
    "group": "S",
@@ -1527,11 +1487,21 @@
    "reportedAt": "2026-12-30T20:25Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": -0.04
+  },
+  {
+   "team": "PHI",
+   "player": "Marcus Epps",
+   "group": "S",
+   "rating": 58,
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-31T20:02Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": -0.04
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-31T18:08:42.629370Z"
+  "checkedAt": "2026-12-31T23:35:21.548492Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [],

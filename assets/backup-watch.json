@@ -6782,7 +6782,7 @@
    "actual": 3
   }
  ],
- "checkedAt": "2026-12-31T18:08:43.785553Z",
+ "checkedAt": "2026-12-31T23:35:22.209637Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -6809,6 +6809,29 @@
     "player_pass_yds": 144.3,
     "player_pass_attempts": 20.8,
     "player_pass_completions": 12.4
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "SF",
+   "group": "RB",
+   "out": [
+    {
+     "player": "Christian McCaffrey",
+     "status": "Doubtful",
+     "reportedAt": "2026-12-31T23:25Z",
+     "rating": 97
+    }
+   ],
+   "backup": "Kyle Juszczyk",
+   "backupId": "00-0029892",
+   "backupRating": 78,
+   "backupRecentSnaps": 0.48,
+   "projection": {
+    "player_rush_yds": 25.2,
+    "player_reception_yds": 27.5,
+    "player_receptions": 3.3
    },
    "prices": [],
    "eventId": null
