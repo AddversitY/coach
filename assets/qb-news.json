@@ -484,7 +484,7 @@
    "group": "RB",
    "rating": 94,
    "status": "Out",
-   "reportedAt": "2026-12-30T21:34Z",
+   "reportedAt": "2026-12-31T17:04Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -505,26 +505,6 @@
    "rating": 98,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-29T19:21Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.57
-  },
-  {
-   "team": "GB",
-   "player": "Karl Brooks",
-   "group": "DL",
-   "rating": 67,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-20T00:50Z",
-   "chanceToPlay": 0.0,
-   "expectedLineMovePoints": 0.57
-  },
-  {
-   "team": "IND",
-   "player": "Grover Stewart",
-   "group": "DL",
-   "rating": 49,
-   "status": "Injured Reserve",
-   "reportedAt": "2026-12-22T19:24Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -719,6 +699,16 @@
    "expectedLineMovePoints": 0.15
   },
   {
+   "team": "BUF",
+   "player": "DeWayne Carter",
+   "group": "DL",
+   "rating": 84,
+   "status": "Questionable",
+   "reportedAt": "2026-12-31T13:23Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.15
+  },
+  {
    "team": "MIN",
    "player": "Jalen Redmond",
    "group": "DL",
@@ -814,7 +804,7 @@
    "group": "WR",
    "rating": 96,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T16:41Z",
+   "reportedAt": "2026-12-31T17:20Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -854,7 +844,7 @@
    "group": "WR",
    "rating": 81,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T19:25Z",
+   "reportedAt": "2026-12-31T16:23Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -1541,7 +1531,7 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2026-12-31T10:32:57.132075Z"
+  "checkedAt": "2026-12-31T18:08:42.629370Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [],
