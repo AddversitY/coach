@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2026-12-31T12:06:33.455062Z",
+  "updatedAt": "2026-12-31T20:08:23.879709Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0293
     },
     "beatClose": 0.7602,
-    "logged": 324,
-    "waiting": 153,
+    "logged": 328,
+    "waiting": 157,
     "byGroup": {
       "game lines": {
         "n": 18,
@@ -5834,6 +5834,74 @@
         "fairChance": 0.1849,
         "edge": 0.1648,
         "pairedWith": "2026-12-31T03:33:49.940346Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-31T20:07:50.420307Z",
+        "kickoff": "2027-01-01T01:15:00Z",
+        "away": "BAL",
+        "home": "CIN",
+        "market": "h2h",
+        "player": "",
+        "side": "away",
+        "outcome": "Baltimore Ravens",
+        "line": null,
+        "book": "betrivers",
+        "decimal": 5.5,
+        "fairChance": 0.189,
+        "edge": 0.0394,
+        "pairedWith": "2026-12-31T20:07:50.420307Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-31T20:07:50.420307Z",
+        "kickoff": "2027-01-01T01:15:00Z",
+        "away": "BAL",
+        "home": "CIN",
+        "market": "spreads",
+        "player": "",
+        "side": "away",
+        "outcome": "Baltimore Ravens",
+        "line": 3.5,
+        "book": "bovada",
+        "decimal": 3.6,
+        "fairChance": 0.2869,
+        "edge": 0.033,
+        "pairedWith": "2026-12-31T20:07:50.420307Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-31T20:07:50.420307Z",
+        "kickoff": "2027-01-01T01:15:00Z",
+        "away": "BAL",
+        "home": "CIN",
+        "market": "player_pass_yds",
+        "player": "jacoby brissett",
+        "side": "over",
+        "outcome": "Over",
+        "line": 236.5,
+        "book": "bovada",
+        "decimal": 1.87,
+        "fairChance": 0.5491,
+        "edge": 0.0268,
+        "pairedWith": "2026-12-31T20:07:50.420307Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2026-12-31T20:07:50.420307Z",
+        "kickoff": "2027-01-01T01:15:00Z",
+        "away": "BAL",
+        "home": "CIN",
+        "market": "h2h",
+        "player": "",
+        "side": "away",
+        "outcome": "Baltimore Ravens",
+        "line": null,
+        "book": "fanduel",
+        "decimal": 5.9,
+        "fairChance": 0.189,
+        "edge": 0.1149,
+        "pairedWith": "2026-12-31T20:07:50.420307Z",
         "source": "logged-out"
       }
     ]

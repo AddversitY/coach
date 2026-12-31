@@ -1,12 +1,12 @@
 {
   "schema": "coach-book-price-coverage-v1",
-  "updatedAt": "2026-12-31T03:34:06.873448Z",
+  "updatedAt": "2026-12-31T20:08:09.022368Z",
   "store": "Normalized prices are in the gitignored file backend/data/book-props.json, kept between runs by the GitHub Actions cache. The Worker durable object keeps the latest snapshot when BOOK_PROPS_INGEST_SECRET is set. Raw book payloads are not stored. This public file has counts only.",
   "consensusAdopted": false,
   "consensusReason": "Two-sided closes are unavailable for 2025 and 2026.",
   "games": 13,
-  "prices": 15422,
-  "closes": 5566,
+  "prices": 15728,
+  "closes": 5485,
   "books": [
     {
       "book": "betmgm",
@@ -20,15 +20,15 @@
     {
       "book": "betrivers",
       "status": "ok",
-      "prices": 2495,
-      "closes": 1071,
-      "matchedPlayers": 297,
-      "unmatchedPlayers": 14
+      "prices": 2338,
+      "closes": 979,
+      "matchedPlayers": 284,
+      "unmatchedPlayers": 13
     },
     {
       "book": "bovada",
       "status": "ok",
-      "prices": 7277,
+      "prices": 7521,
       "closes": 1977,
       "matchedPlayers": 420,
       "unmatchedPlayers": 20
@@ -72,8 +72,8 @@
     {
       "book": "fanduel",
       "status": "ok",
-      "prices": 3296,
-      "closes": 1410,
+      "prices": 3425,
+      "closes": 1419,
       "matchedPlayers": 430,
       "unmatchedPlayers": 16
     },
@@ -89,66 +89,66 @@
     {
       "book": "pinnacle",
       "status": "ok",
-      "prices": 2354,
-      "closes": 1108,
+      "prices": 2444,
+      "closes": 1110,
       "matchedPlayers": 197,
       "unmatchedPlayers": 3
     }
   ],
   "markets": {
-    "player_reception_yds": {
-      "market": "player_reception_yds",
-      "prices": 4248,
-      "closes": 1246
-    },
-    "player_rush_yds": {
-      "market": "player_rush_yds",
-      "prices": 2032,
-      "closes": 584
-    },
     "player_anytime_td": {
       "market": "player_anytime_td",
-      "prices": 3230,
-      "closes": 1294
-    },
-    "player_longest_rush": {
-      "market": "player_longest_rush",
-      "prices": 256,
-      "closes": 138
+      "prices": 3236,
+      "closes": 1267
     },
     "player_pass_attempts": {
       "market": "player_pass_attempts",
       "prices": 356,
-      "closes": 156
+      "closes": 152
     },
     "player_pass_tds": {
       "market": "player_pass_tds",
-      "prices": 476,
-      "closes": 208
+      "prices": 480,
+      "closes": 204
     },
     "player_pass_yds": {
       "market": "player_pass_yds",
-      "prices": 1196,
-      "closes": 208
+      "prices": 1224,
+      "closes": 204
+    },
+    "player_reception_yds": {
+      "market": "player_reception_yds",
+      "prices": 4346,
+      "closes": 1230
+    },
+    "player_rush_yds": {
+      "market": "player_rush_yds",
+      "prices": 2078,
+      "closes": 572
     },
     "player_longest_reception": {
       "market": "player_longest_reception",
-      "prices": 842,
-      "closes": 426
+      "prices": 856,
+      "closes": 412
+    },
+    "player_longest_rush": {
+      "market": "player_longest_rush",
+      "prices": 256,
+      "closes": 134
     },
     "player_pass_completions": {
       "market": "player_pass_completions",
-      "prices": 240,
+      "prices": 248,
       "closes": 104
     },
     "player_receptions": {
       "market": "player_receptions",
-      "prices": 2096,
-      "closes": 976
+      "prices": 2180,
+      "closes": 980
     },
     "player_rush_attempts": {
       "market": "player_rush_attempts",
-      "prices": 374,
+      "prices": 392,
       "closes": 182
     },
     "player_field_goals": {
@@ -157,6 +157,607 @@
       "closes": 44
     }
   },
-  "unmappedMarketLabels": [],
+  "unmappedMarketLabels": [
+    {
+      "label": "bovada: Moneyline",
+      "count": 80
+    },
+    {
+      "label": "bovada: Point Spread",
+      "count": 80
+    },
+    {
+      "label": "bovada: Total",
+      "count": 80
+    },
+    {
+      "label": "betrivers: First Half",
+      "count": 69
+    },
+    {
+      "label": "betrivers: Point Spread - Including Overtime",
+      "count": 68
+    },
+    {
+      "label": "betrivers: 1st Half",
+      "count": 51
+    },
+    {
+      "label": "bovada: Winning Margin",
+      "count": 48
+    },
+    {
+      "label": "bovada: Dynamic Winning Margin",
+      "count": 48
+    },
+    {
+      "label": "bovada: Total Points Range",
+      "count": 48
+    },
+    {
+      "label": "bovada: To Win and Allow 0 Points",
+      "count": 48
+    },
+    {
+      "label": "bovada: Odd/Even Total Points",
+      "count": 48
+    },
+    {
+      "label": "bovada: Correct Score Range",
+      "count": 48
+    },
+    {
+      "label": "bovada: Both teams to score 10 or more points?",
+      "count": 47
+    },
+    {
+      "label": "bovada: Spread",
+      "count": 32
+    },
+    {
+      "label": "bovada: Total Points",
+      "count": 32
+    },
+    {
+      "label": "bovada: First Scoring Play",
+      "count": 32
+    },
+    {
+      "label": "bovada: Both Teams To Score",
+      "count": 32
+    },
+    {
+      "label": "bovada: Both teams to score 14 or more points?",
+      "count": 32
+    },
+    {
+      "label": "bovada: Both teams to score 17 or more points?",
+      "count": 32
+    },
+    {
+      "label": "bovada: Both teams to score 7 or more points?",
+      "count": 32
+    },
+    {
+      "label": "bovada: Double Chance",
+      "count": 32
+    },
+    {
+      "label": "bovada: Total Touchdowns",
+      "count": 31
+    },
+    {
+      "label": "betrivers: 2nd Half Including Overtime",
+      "count": 25
+    },
+    {
+      "label": "betrivers: 1st TD Scorer - Inc. OT",
+      "count": 25
+    },
+    {
+      "label": "betrivers: Player to score a touchdown in the 1st half",
+      "count": 25
+    },
+    {
+      "label": "betrivers: Last TD Scorer",
+      "count": 25
+    },
+    {
+      "label": "bovada: First Touchdown Scorer",
+      "count": 20
+    },
+    {
+      "label": "betrivers: Total Points - Including Overtime",
+      "count": 18
+    },
+    {
+      "label": "bovada: Player to Score 2 or More Touchdowns",
+      "count": 16
+    },
+    {
+      "label": "bovada: First Team To Score",
+      "count": 16
+    },
+    {
+      "label": "bovada: Both teams to score 13 or more points?",
+      "count": 16
+    },
+    {
+      "label": "bovada: Both teams to score 21 or more points?",
+      "count": 16
+    },
+    {
+      "label": "bovada: Both teams to score 24 or more points?",
+      "count": 16
+    },
+    {
+      "label": "bovada: Both teams to score 27 or more points?",
+      "count": 16
+    },
+    {
+      "label": "bovada: Both teams to score 30 or more points?",
+      "count": 16
+    },
+    {
+      "label": "bovada: Half Time / Full Time",
+      "count": 16
+    },
+    {
+      "label": "bovada: Will the game go to Overtime?",
+      "count": 16
+    },
+    {
+      "label": "bovada: Touchdown (Yes/No)",
+      "count": 15
+    },
+    {
+      "label": "bovada: Both teams to score 34 or more points?",
+      "count": 15
+    },
+    {
+      "label": "bovada: Team to Have 1st Field Goal",
+      "count": 13
+    },
+    {
+      "label": "bovada: Player to Score 3 or More Touchdowns",
+      "count": 11
+    },
+    {
+      "label": "bovada: Most Passing Yards",
+      "count": 11
+    },
+    {
+      "label": "bovada: Most Rushing Yards",
+      "count": 11
+    },
+    {
+      "label": "betrivers: 2+ Touchdown To Be Scored By The Player - Including Overtime",
+      "count": 11
+    },
+    {
+      "label": "pinnacle: Touchdowns",
+      "count": 11
+    },
+    {
+      "label": "bovada: First Drive Specials",
+      "count": 10
+    },
+    {
+      "label": "bovada: First Drive Parlays",
+      "count": 10
+    },
+    {
+      "label": "betrivers: Total Points by Cincinnati Bengals - Including Overtime",
+      "count": 10
+    },
+    {
+      "label": "bovada: Most Receiving Yards",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Total Points by Baltimore Ravens - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Player to have at least 0.5 Sacks - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Player to make an Interception - Including Overtime",
+      "count": 8
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 1",
+      "count": 7
+    },
+    {
+      "label": "bovada: Justin Herbert (LAC)",
+      "count": 6
+    },
+    {
+      "label": "bovada: Josh Allen (BUF)",
+      "count": 6
+    },
+    {
+      "label": "betrivers: Quarter 1",
+      "count": 6
+    },
+    {
+      "label": "bovada: Baltimore Ravens",
+      "count": 5
+    },
+    {
+      "label": "bovada: Cincinnati Bengals",
+      "count": 5
+    },
+    {
+      "label": "bovada: Jacoby Brissett (BAL)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Chase Brown (CIN)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Justice Hill (BAL)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Jacksonville Jaguars",
+      "count": 5
+    },
+    {
+      "label": "bovada: Washington Commanders",
+      "count": 5
+    },
+    {
+      "label": "bovada: Jayden Daniels (WAS)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Trevor Lawrence (JAX)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Kansas City Chiefs",
+      "count": 5
+    },
+    {
+      "label": "bovada: Los Angeles Chargers",
+      "count": 5
+    },
+    {
+      "label": "bovada: Patrick Mahomes (KC)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Kenneth Walker (KC)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Buffalo Bills",
+      "count": 5
+    },
+    {
+      "label": "bovada: Miami Dolphins",
+      "count": 5
+    },
+    {
+      "label": "bovada: Ollie Gordon II (MIA)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Cleveland Browns",
+      "count": 5
+    },
+    {
+      "label": "bovada: Indianapolis Colts",
+      "count": 5
+    },
+    {
+      "label": "bovada: Anthony Richardson (IND)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Shedeur Sanders (CLE)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Dylan Sampson (CLE)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Jonathan Taylor (IND)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Los Angeles Rams",
+      "count": 5
+    },
+    {
+      "label": "bovada: Tampa Bay Buccaneers",
+      "count": 5
+    },
+    {
+      "label": "bovada: Baker Mayfield (TB)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Kyren Williams (LAR)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Minnesota Vikings",
+      "count": 5
+    },
+    {
+      "label": "bovada: New York Jets",
+      "count": 5
+    },
+    {
+      "label": "bovada: Aaron Jones (MIN)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Breece Hall (NYJ)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Bijan Robinson (ATL)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Dallas Cowboys",
+      "count": 5
+    },
+    {
+      "label": "bovada: New York Giants",
+      "count": 5
+    },
+    {
+      "label": "bovada: Jaylen Warren (PIT)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Tony Pollard (TEN)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Carolina Panthers",
+      "count": 5
+    },
+    {
+      "label": "bovada: Seattle Seahawks",
+      "count": 5
+    },
+    {
+      "label": "bovada: Chuba Hubbard (CAR)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Arizona Cardinals",
+      "count": 5
+    },
+    {
+      "label": "bovada: Las Vegas Raiders",
+      "count": 5
+    },
+    {
+      "label": "bovada: Chicago Bears",
+      "count": 5
+    },
+    {
+      "label": "bovada: Detroit Lions",
+      "count": 5
+    },
+    {
+      "label": "bovada: D'Andre Swift (CHI)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Jahmyr Gibbs (DET)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Christian McCaffrey (SF)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Denver Broncos",
+      "count": 5
+    },
+    {
+      "label": "bovada: New England Patriots",
+      "count": 5
+    },
+    {
+      "label": "bovada: Rhamondre Stevenson (NE)",
+      "count": 5
+    },
+    {
+      "label": "bovada: RJ Harvey (DEN)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Green Bay Packers",
+      "count": 5
+    },
+    {
+      "label": "bovada: Houston Texans",
+      "count": 5
+    },
+    {
+      "label": "bovada: Josh Jacobs (GB)",
+      "count": 5
+    },
+    {
+      "label": "bovada: Woody Marks (HOU)",
+      "count": 5
+    },
+    {
+      "label": "betrivers: 3+ Touchdown To Be Scored By The Player - Including Overtime",
+      "count": 5
+    },
+    {
+      "label": "fanduel: Total Points",
+      "count": 5
+    },
+    {
+      "label": "fanduel: Spread",
+      "count": 5
+    },
+    {
+      "label": "fanduel: Moneyline",
+      "count": 5
+    },
+    {
+      "label": "bovada: To Score 2+ Touchdowns",
+      "count": 4
+    },
+    {
+      "label": "bovada: Joe Burrow (CIN)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Derrick Henry (BAL)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Samaje Perine (CIN)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Omarion Hampton (LAC)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Kyle McCord (MIA)",
+      "count": 4
+    },
+    {
+      "label": "bovada: James Cook (BUF)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Quinshon Judkins (CLE)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Matthew Stafford (LAR)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Blake Corum (LAR)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Sean Tucker (TB)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Kirk Cousins (MIN)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Braelon Allen (NYJ)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Atlanta Falcons",
+      "count": 4
+    },
+    {
+      "label": "bovada: New Orleans Saints",
+      "count": 4
+    },
+    {
+      "label": "bovada: Spencer Rattler (NOR)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Audric Estime (NOR)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Travis Etienne (NOR)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Dak Prescott (DAL)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Jameis Winston (NYG)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Cam Skattebo (NYG)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Javonte Williams (DAL)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Tyrone Tracy Jr. (NYG)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Pittsburgh Steelers",
+      "count": 4
+    },
+    {
+      "label": "bovada: Tennessee Titans",
+      "count": 4
+    },
+    {
+      "label": "bovada: Cam Ward (TEN)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Drew Allar (PIT)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Rico Dowdle (PIT)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Sam Darnold (SEA)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Zach Charbonnet (SEA)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Fernando Mendoza (LV)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Jeremiyah Love (ARI)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Caleb Williams (CHI)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Brock Purdy (SF)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Tommy DeVito (NE)",
+      "count": 4
+    },
+    {
+      "label": "bovada: Jonah Coleman (DEN)",
+      "count": 4
+    },
+    {
+      "label": "bovada: C.J. Stroud (HOU)",
+      "count": 4
+    }
+  ],
   "notice": "A price that is not in the private store is unavailable. The no-vig consensus is not on the card. This is a comparison, not a pick."
 }

@@ -13,14 +13,14 @@
     {
       "source": "betrivers-public",
       "status": "ok",
-      "detail": "272 new prices, 96 with a player id",
-      "checkedAt": "2026-12-31T03:34:06.089380Z"
+      "detail": "277 new prices, 101 with a player id",
+      "checkedAt": "2026-12-31T20:08:08.035578Z"
     },
     {
       "source": "bovada-public",
       "status": "ok",
-      "detail": "350 new prices, 255 with a player id",
-      "checkedAt": "2026-12-31T03:34:05.538248Z"
+      "detail": "344 new prices, 251 with a player id",
+      "checkedAt": "2026-12-31T20:08:07.342634Z"
     },
     {
       "source": "caesars-public",
@@ -49,8 +49,8 @@
     {
       "source": "fanduel-public",
       "status": "ok",
-      "detail": "126 new prices, 127 with a player id",
-      "checkedAt": "2026-12-31T03:34:06.478006Z"
+      "detail": "135 new prices, 136 with a player id",
+      "checkedAt": "2026-12-31T20:08:08.532377Z"
     },
     {
       "source": "hardrock-public",
@@ -731629,12 +731629,6 @@
       "attemptedAt": "2026-12-17T23:29:31.242337Z"
     },
     {
-      "slot": "T-6h",
-      "kickoff": "2026-12-18T01:00:00Z",
-      "status": "checked",
-      "attemptedAt": "2026-12-17T19:54:44.912472Z"
-    },
-    {
       "slot": "T-24h",
       "kickoff": "2026-12-19T22:00:00Z",
       "status": "checked",
@@ -731867,6 +731861,12 @@
       "kickoff": "2027-01-01T01:00:00Z",
       "status": "checked",
       "attemptedAt": "2026-12-31T03:33:49.940346Z"
+    },
+    {
+      "slot": "T-6h",
+      "kickoff": "2027-01-01T01:00:00Z",
+      "status": "checked",
+      "attemptedAt": "2026-12-31T20:07:50.420307Z"
     }
   ],
   "budget": {
