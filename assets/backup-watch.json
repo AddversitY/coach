@@ -6782,7 +6782,7 @@
    "actual": 3
   }
  ],
- "checkedAt": "2027-01-01T12:41:59.797600Z",
+ "checkedAt": "2027-01-01T20:34:11.266770Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -6790,6 +6790,72 @@
  },
  "notice": "Backups stepping in for a starter ruled out: Coach projection, the first price seen after the news, and closing line value after kickoff. Research, not a pick.",
  "current": [
+  {
+   "team": "BUF",
+   "group": "WR",
+   "out": [
+    {
+     "player": "DJ Moore",
+     "status": "Out",
+     "reportedAt": "2027-01-01T18:37Z",
+     "rating": 84
+    }
+   ],
+   "backup": "Keon Coleman",
+   "backupId": "00-0039901",
+   "backupRating": 76,
+   "backupRecentSnaps": 0.61,
+   "projection": {
+    "player_reception_yds": 42.4,
+    "player_receptions": 3.2
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "CHI",
+   "group": "TE",
+   "out": [
+    {
+     "player": "Sam Roush",
+     "status": "Out",
+     "reportedAt": "2026-12-31T20:33Z",
+     "rating": 64
+    }
+   ],
+   "backup": "Colston Loveland",
+   "backupId": "00-0040126",
+   "backupRating": 94,
+   "backupRecentSnaps": 0.63,
+   "projection": {
+    "player_reception_yds": 33.9,
+    "player_receptions": 3.1
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
+   "team": "DAL",
+   "group": "WR",
+   "out": [
+    {
+     "player": "CeeDee Lamb",
+     "status": "Doubtful",
+     "reportedAt": "2027-01-01T16:59Z",
+     "rating": 98
+    }
+   ],
+   "backup": "KaVontae Turpin",
+   "backupId": "00-0037801",
+   "backupRating": null,
+   "backupRecentSnaps": 0.15,
+   "projection": {
+    "player_reception_yds": 22.9,
+    "player_receptions": 1.7
+   },
+   "prices": [],
+   "eventId": null
+  },
   {
    "team": "NYG",
    "group": "QB",
