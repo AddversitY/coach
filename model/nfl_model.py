@@ -7,7 +7,7 @@ lib/domain/coach_model.dart and covered by model/test_model.py.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date
 from typing import Iterable, Sequence
 
@@ -781,6 +781,9 @@ class WalkForwardResult:
     final_total_scale: float
     final_cover: LogisticFit | None
     final_total: LogisticFit | None
+    # Per test season: [Brier sum, scored covers, log-loss sum]. The ship rule
+    # reads each season on its own, never the pooled number.
+    season_scores: dict[int, list[float]] = field(default_factory=dict)
 
     @property
     def brier(self) -> float | None:
@@ -839,6 +842,7 @@ def walk_forward(
     home_wins = 0
     home_decided = 0
     calibration_rows: list[tuple[float, int]] = []
+    season_scores: dict[int, list[float]] = {}
 
     for season, week in weeks:
         train = [
@@ -907,6 +911,10 @@ def walk_forward(
                 brier_count += 1
                 log_loss_sum += bernoulli_log_loss(probability, outcome)
                 log_loss_count += 1
+                bucket = season_scores.setdefault(season, [0.0, 0, 0.0])
+                bucket[0] += (probability - outcome) ** 2
+                bucket[1] += 1
+                bucket[2] += bernoulli_log_loss(probability, outcome)
                 calibration_rows.append((probability, 1 if covered else 0))
                 home_decided += 1
                 if covered:
@@ -995,6 +1003,7 @@ def walk_forward(
         final_total_scale=total_scale,
         final_cover=_fit_logistic(final_cover_rows, final_cover_labels, COVER_FEATURES),
         final_total=_fit_logistic(final_total_rows, final_total_labels, TOTAL_FEATURES),
+        season_scores=season_scores,
     )
 
 

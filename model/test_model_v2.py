@@ -299,20 +299,113 @@ class NoLookaheadTest(unittest.TestCase):
         self.assertFalse(names_match("Josh Allen", "Jason Allen"))
 
 
+def _seasons(brier_2025, log_2025, brier_2026, log_2026, n=200):
+    return {
+        "2025": {"n": n, "brier": brier_2025, "logLoss": log_2025},
+        "2026": {"n": n, "brier": brier_2026, "logLoss": log_2026},
+    }
+
+
+V1_SEASONS = _seasons(0.251, 0.700, 0.251, 0.700)
+V2_WINS_BOTH = _seasons(0.249, 0.693, 0.249, 0.693)
+
+
 class AdoptionTest(unittest.TestCase):
+    def adopt(self, v1_brier, v1_log, v2_brier, v2_log, games=1200, v1_seasons=V1_SEASONS, v2_seasons=V2_WINS_BOTH):
+        return adopt_v2(
+            v1_brier=v1_brier, v1_log_loss=v1_log, v2_brier=v2_brier, v2_log_loss=v2_log,
+            games=games, v1_seasons=v1_seasons, v2_seasons=v2_seasons,
+        )
+
     def test_both_scores_must_be_strictly_lower_on_enough_games(self):
+        self.assertTrue(self.adopt(0.251, 0.700, 0.249, 0.693))
+        self.assertFalse(self.adopt(0.251, 0.690, 0.249, 0.693))
+        self.assertFalse(self.adopt(0.251, 0.700, 0.249, 0.693, games=ADOPTION_MIN_GAMES - 1))
+        self.assertFalse(self.adopt(0.251, 0.700, 0.251, 0.690))
+
+    def test_a_pooled_win_does_not_carry_a_losing_season(self):
+        # 2025 wins big, 2026 loses on log loss: the pooled number still wins.
+        loses_2026 = _seasons(0.240, 0.670, 0.249, 0.701)
+        self.assertFalse(self.adopt(0.251, 0.700, 0.245, 0.686, v2_seasons=loses_2026))
+        loses_2025_brier = _seasons(0.252, 0.690, 0.240, 0.670)
+        self.assertFalse(self.adopt(0.251, 0.700, 0.245, 0.686, v2_seasons=loses_2025_brier))
+
+    def test_a_tie_in_one_season_fails(self):
+        tie = _seasons(0.251, 0.690, 0.240, 0.670)
+        self.assertFalse(self.adopt(0.251, 0.700, 0.245, 0.686, v2_seasons=tie))
+
+    def test_an_incumbent_v2_stays_unless_v1_wins_each_season(self):
+        v2_loses_2026 = _seasons(0.249, 0.693, 0.252, 0.702)
+        # v2 slips in 2026 but v1 does not win 2025: no switch back.
+        self.assertTrue(self.adopt(0.251, 0.700, 0.250, 0.697, v2_seasons=v2_loses_2026) is False)
         self.assertTrue(
-            adopt_v2(v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.249, v2_log_loss=0.693, games=1200)
+            adopt_v2(
+                v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.250, v2_log_loss=0.697, games=1200,
+                v1_seasons=V1_SEASONS, v2_seasons=v2_loses_2026, incumbent_v2=True,
+            )
         )
+        v2_loses_both = _seasons(0.252, 0.702, 0.252, 0.702)
         self.assertFalse(
-            adopt_v2(v1_brier=0.251, v1_log_loss=0.690, v2_brier=0.249, v2_log_loss=0.693, games=1200)
+            adopt_v2(
+                v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.252, v2_log_loss=0.702, games=1200,
+                v1_seasons=V1_SEASONS, v2_seasons=v2_loses_both, incumbent_v2=True,
+            )
         )
+
+    def test_missing_or_thin_season_scores_fail(self):
+        self.assertFalse(self.adopt(0.251, 0.700, 0.249, 0.693, v1_seasons=None, v2_seasons=None))
         self.assertFalse(
-            adopt_v2(v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.249, v2_log_loss=0.693, games=ADOPTION_MIN_GAMES - 1)
+            self.adopt(0.251, 0.700, 0.249, 0.693, v2_seasons={"2025": V2_WINS_BOTH["2025"]})
         )
-        self.assertFalse(
-            adopt_v2(v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.251, v2_log_loss=0.690, games=1200)
-        )
+        thin = _seasons(0.249, 0.693, 0.249, 0.693, n=10)
+        self.assertFalse(self.adopt(0.251, 0.700, 0.249, 0.693, v2_seasons=thin))
+
+    def test_season_scores_and_fold_weights_come_from_the_walk_forward(self):
+        rows = []
+        for season in (2024, 2025, 2026):
+            for week in range(1, 19):
+                for index in range(16):
+                    rows.append(
+                        _game(
+                            season=season,
+                            week=week,
+                            game_id=f"{season}-{week}-{index}",
+                            # index 2 lands exactly on the market: a push, left out.
+                            margin=3.0 + ((index % 5) - 2) + 0.5 * (index % 3) * (index != 2),
+                            market_margin=3.0,
+                            market_cover=0.53,
+                        )
+                    )
+        result = walk_forward_v2(rows, min_train=80)
+        self.assertEqual(sum(int(block[1]) for block in result.season_scores.values()), result.brier_count)
+        self.assertAlmostEqual(sum(block[0] for block in result.season_scores.values()), result.brier_sum)
+        self.assertAlmostEqual(sum(block[2] for block in result.season_scores.values()), result.log_loss_sum)
+        decided = {season: 0 for season in result.season_scores}
+        for prediction in result.predictions:
+            row = next(r for r in rows if r.game_id == prediction.game_id)
+            if abs(row.margin - row.market_margin) >= 1e-6:
+                decided[prediction.season] += 1
+        self.assertEqual({s: int(b[1]) for s, b in result.season_scores.items()}, decided)
+        self.assertLess(result.brier_count, len(result.predictions))
+        weekly = [fold for fold in result.fold_params if fold["season"] is not None]
+        self.assertEqual(len(weekly), len(result.folds))
+        for fold in weekly:
+            self.assertLess(tuple(fold["trainedThrough"]), (fold["season"], fold["week"]))
+        playoff_rows = list(rows) + [
+            _game(season=2026, week=19, game_id="p1", regular=False, margin=7.0, market_margin=3.0)
+        ]
+        with_playoffs = walk_forward_v2(playoff_rows, min_train=80)
+        playoff = [fold for fold in with_playoffs.fold_params if fold["week"] == 19]
+        self.assertEqual(len(playoff), 1)
+        self.assertFalse(playoff[0]["scored"])
+        self.assertEqual(tuple(playoff[0]["trainedThrough"]), (2026, 18))
+        self.assertEqual(with_playoffs.brier_count, result.brier_count)
+        self.assertEqual(tuple(with_playoffs.fold_params[-1]["trainedThrough"]), (2026, 19))
+        final = result.fold_params[-1]
+        self.assertIsNone(final["season"])
+        self.assertEqual(tuple(final["trainedThrough"]), (2026, 18))
+        self.assertAlmostEqual(final["coverCalibration"]["slope"], result.cover_platt[1])
+        self.assertAlmostEqual(final["scales"]["travel"], result.scales.travel)
 
     def test_a_small_or_losing_slice_does_not_get_the_differs_mark(self):
         thin = ScoreLine(wins=20, losses=10, pushes=0)

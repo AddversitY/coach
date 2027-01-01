@@ -19,7 +19,11 @@ out. Nothing here is a bet, a unit, a bankroll, or an edge.
 
 Game chances use Coach's Line version 2: the no-vig close, plus rest and
 travel when the schedule and the stadium longitude were knowable before
-kickoff, then the published recalibration. A usual quarterback, no weighted
+kickoff, then the recalibration. Every game is graded out of sample: the
+nudge weights and the recalibration come from the walk-forward fit for that
+game's week (assets/nfl-model.json ``v2.walkForward``), which saw only weeks
+before it. A game with no such fit is not graded. Each game line records
+``trainedThrough``, the last week its weights were allowed to see. A usual quarterback, no weighted
 outs, and no saved weather forecast add zero, which is what version 2
 already does on an ordinary week. Priced props use the served chance written
 beside the close. A prop close with no served chance is not scored.
@@ -47,6 +51,22 @@ ALIASES = {'LA': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LAR', 'JAC': 'JAX', 'W
 # close to kickoff. The T-3h capture slot is the earliest one that qualifies.
 MAX_SAVED_CLOSE_MINUTES = 180
 CLOSE_NFLVERSE = 'nflverse'
+# Game lines graded with weights fit only on earlier weeks.
+GAME_SOURCE = 'walk-forward-v2'
+# Graded with the published fit, which had already seen the game. Only used
+# while assets/nfl-model.json predates the walk-forward block.
+LEGACY_SOURCE = 'served-v2'
+SAMPLE_GAMES = 'out-of-sample: weights fit only on earlier weeks'
+SAMPLE_PROPS = 'served before kickoff'
+SAMPLE_LEGACY = 'in-sample: published weights refit on every finished game'
+LEAN_FAMILIES = ('spreads', 'totals')
+LEAN_KEYS = ('leanHits', 'leanMisses', 'leanHitRate')
+LEAN_NOTE = (
+    'Spreads and totals only: the side Coach\'s chance put above 50%, graded at '
+    'the closing line. On a spread the no-vig close is usually near 50%, so this '
+    'is mostly the small nudges and the calibration. It is not a betting record '
+    '(a -110 price needs about 52.4% to break even). This is a comparison, not a pick.'
+)
 CLOSE_SAVED = 'saved-pre-kickoff-snapshot'
 FAMILIES = ('spreads', 'totals', 'h2h', 'props')
 FAMILY_LABELS = {
@@ -225,6 +245,8 @@ def blank_tally():
         'bookCloser': 0,
         'same': 0,
         'waiting': 0,
+        'leanHits': 0,
+        'leanMisses': 0,
     }
 
 
@@ -245,6 +267,10 @@ def add_line(tally, line):
     tally['bookBrier'] += (book - result) ** 2
     tally['coachLogLoss'] += log_loss(coach, result)
     tally['bookLogLoss'] += log_loss(book, result)
+    if coach > 0.5:
+        tally['leanHits' if result == 1 else 'leanMisses'] += 1
+    elif coach < 0.5:
+        tally['leanHits' if result == 0 else 'leanMisses'] += 1
     coach_error = abs(coach - result)
     book_error = abs(book - result)
     if abs(coach_error - book_error) <= 1e-12:
@@ -268,6 +294,15 @@ def finish_tally(tally, *, status, season, week=None, families=None):
         'bookBrier': _round(tally['bookBrier'] / picks) if picks else None,
         'coachLogLoss': _round(tally['coachLogLoss'] / picks) if picks else None,
         'bookLogLoss': _round(tally['bookLogLoss'] / picks) if picks else None,
+        # The side Coach's chance leaned to (above 50%), graded at the close.
+        # A record, not a pick: it is not a bet and says nothing about price.
+        'leanHits': tally['leanHits'],
+        'leanMisses': tally['leanMisses'],
+        'leanHitRate': (
+            _round(tally['leanHits'] / (tally['leanHits'] + tally['leanMisses']))
+            if tally['leanHits'] + tally['leanMisses']
+            else None
+        ),
     }
     if families is not None:
         row['families'] = families
@@ -308,6 +343,16 @@ def sentence(row, *, season, week=None):
             return (
                 f'Week {week} is unavailable. Closing prices are saved, and '
                 "Coach's chance on those lines was not saved."
+            )
+        if row.get('reason') == 'no-fit':
+            if week is None:
+                return (
+                    'This season is unavailable. Closing prices are saved, and '
+                    'no fit from earlier weeks is published yet to grade those games fairly.'
+                )
+            return (
+                f'Week {week} is unavailable. Closing prices are saved, and no fit '
+                'from earlier weeks is published yet to grade those games fairly.'
             )
         if week is None:
             return (
@@ -574,9 +619,83 @@ def _model_bits(model):
         }
     except (KeyError, TypeError, ValueError):
         return None
+    numbers = [
+        parsed['sigma'], parsed['totalSigma'], parsed['marginCap'], parsed['totalCap'],
+        *parsed['scales'], *parsed['totalScales'], *parsed['cover'], *parsed['total'],
+    ]
+    if not all(math.isfinite(value) for value in numbers):
+        return None
     if parsed['sigma'] <= 0 or parsed['totalSigma'] <= 0:
         return None
     return parsed
+
+
+def _week_key(pair):
+    """A ``[season, week]`` pair of whole numbers, or None. Nothing else is read."""
+    if not isinstance(pair, (list, tuple)) or len(pair) != 2:
+        return None
+    if not all(isinstance(value, int) and not isinstance(value, bool) for value in pair):
+        return None
+    return int(pair[0]), int(pair[1])
+
+
+def has_walk_forward(model):
+    """True when the model file publishes walk-forward fits (any newer trainer does)."""
+    block = ((model or {}).get('v2') or {}).get('walkForward')
+    return isinstance(block, dict)
+
+
+def _fold_bits(model):
+    """Walk-forward weights, oldest first, as ``[(trainedThrough, bits)]``.
+
+    Each entry is one fit from model/nfl_model_v2.walk_forward_v2. It saw
+    only games up to and including ``trainedThrough``. An entry that cannot
+    be read is skipped, never guessed.
+    """
+    base = _model_bits(model)
+    if base is None:
+        return []
+    block = ((model or {}).get('v2') or {}).get('walkForward') or {}
+    folds = []
+    for entry in block.get('folds') or []:
+        if not isinstance(entry, dict):
+            continue
+        through = _week_key(entry.get('trainedThrough'))
+        scales = entry.get('scales') or {}
+        cover = entry.get('coverCalibration') or {}
+        total = entry.get('totalCalibration') or {}
+        try:
+            bits = dict(base)
+            bits['scales'] = [float(scales[key]) for key in ('qb', 'injury', 'rest', 'travel')]
+            bits['totalScales'] = [
+                float(scales[key]) for key in ('weather', 'injuryTotal', 'qbTotal')
+            ]
+            bits['cover'] = (float(cover['intercept']), float(cover['slope']))
+            bits['total'] = (float(total['intercept']), float(total['slope']))
+        except (KeyError, TypeError, ValueError):
+            continue
+        numbers = bits['scales'] + bits['totalScales'] + list(bits['cover']) + list(bits['total'])
+        if through is None or not all(math.isfinite(value) for value in numbers):
+            continue
+        bits['trainedThrough'] = through
+        folds.append((through, bits))
+    folds.sort(key=lambda item: item[0])
+    return folds
+
+
+def _bits_for_week(folds, season, week):
+    """The newest fit that ended before this game's week, or None.
+
+    Weeks sort as (season, week), so a fit trained through Week 12 can grade
+    Week 13 and later, and never Week 12 itself.
+    """
+    chosen = None
+    for through, bits in folds:
+        if through < (int(season), int(week)):
+            chosen = bits
+        else:
+            break
+    return chosen
 
 
 def _schedule_index(schedule):
@@ -849,8 +968,46 @@ def _saved_games(closes, schedule):
     return games
 
 
-def game_lines(closes, schedule, model, now, official=None, season=None):
-    bits = _model_bits(model)
+def _usable_close(agreed, market):
+    """A close needs a chance strictly between 0 and 1, and a line on spreads and totals."""
+    if not isinstance(agreed, dict):
+        return False
+    chance = _num(agreed.get('chance'))
+    if chance is None or not math.isfinite(chance) or not 0 < chance < 1:
+        return False
+    if market in ('spreads', 'totals'):
+        line = _num(agreed.get('line'))
+        if line is None or not math.isfinite(line):
+            return False
+    return True
+
+
+def _close_for(verified, stored, saved, kickoff, market):
+    """The close for one market, best source first, as (close, closeSource) or (None, None)."""
+    agreed = ((verified or {}).get('markets') or {}).get(market)
+    if _usable_close(agreed, market):
+        return agreed, CLOSE_NFLVERSE
+    agreed = (stored or {}).get(market)
+    if _usable_close(agreed, market):
+        return agreed, CLOSE_SAVED
+    if saved:
+        agreed = _saved_agreed(saved, kickoff, market, fresh_only=True)
+        if _usable_close(agreed, market):
+            return agreed, CLOSE_SAVED
+    return None, None
+
+
+def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None):
+    """Graded game lines and the weeks still waiting on a result.
+
+    ``no_fit``, when given, collects (season, week, market) for finished
+    games that have a usable close but no walk-forward fit from before their
+    week. Those are
+    left ungraded rather than graded by a fit that already saw them.
+    """
+    legacy = not has_walk_forward(model)
+    folds = _fold_bits(model)
+    published = _model_bits(model) if legacy else None
     results = _result_index(schedule)
     saved_games = _saved_games(closes, schedule)
     official_games = official_markets(official, season)
@@ -874,9 +1031,16 @@ def game_lines(closes, schedule, model, now, official=None, season=None):
             kickoff = datetime.combine(final['date'], time(0, 0), tzinfo=timezone.utc)
         played = home_score is not None and away_score is not None
         finished = played and (kickoff is None or kickoff <= now)
+        # An older model file has no walk-forward fits. Until the trainer
+        # reruns, grade with the published fit and label the line in-sample.
+        bits = published if legacy else _bits_for_week(folds, season_id, week)
         if bits is None:
             if not finished and saved:
                 waiting_keys.add((season_id, week))
+            elif finished and no_fit is not None:
+                for market in ('spreads', 'totals', 'h2h'):
+                    if _close_for(verified, stored, saved, kickoff, market)[0] is not None:
+                        no_fit.add((season_id, week, market))
             continue
         specs = (
             ('spreads', NAMES[home], NAMES[away], True),
@@ -890,14 +1054,7 @@ def game_lines(closes, schedule, model, now, official=None, season=None):
                 if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):
                     waiting_keys.add((season_id, week, market))
                 continue
-            agreed = ((verified or {}).get('markets') or {}).get(market)
-            close_source = CLOSE_NFLVERSE
-            if agreed is None:
-                agreed = (stored or {}).get(market)
-                close_source = CLOSE_SAVED
-            if agreed is None and saved:
-                agreed = _saved_agreed(saved, kickoff, market, fresh_only=True)
-                close_source = CLOSE_SAVED
+            agreed, close_source = _close_for(verified, stored, saved, kickoff, market)
             if agreed is None:
                 continue
             if market == 'spreads':
@@ -942,7 +1099,9 @@ def game_lines(closes, schedule, model, now, official=None, season=None):
                 'book': _round(agreed['chance']),
                 'result': result,
                 'frozen': True,
-                'source': 'served-v2',
+                'source': LEGACY_SOURCE if legacy else GAME_SOURCE,
+                'outOfSample': not legacy,
+                'trainedThrough': None if legacy else list(bits['trainedThrough']),
                 'closeSource': close_source,
             }
             if close_source == CLOSE_SAVED:
@@ -1087,13 +1246,44 @@ def _unsourced_game_row(row):
     return str(row.get('id') or '').startswith('game:') and not row.get('closeSource')
 
 
-def _freeze(previous, fresh):
-    """A stored chance stays. A corrected result may replace a missing one."""
+def _in_sample_game_row(row):
+    """A game line graded before the walk-forward weights existed.
+
+    Those used the published weights, refit on every finished game, so a past
+    week was graded by a fit that had already seen it. Grade them again.
+    """
+    if not str(row.get('id') or '').startswith('game:'):
+        return False
+    return row.get('source') != GAME_SOURCE or row.get('outOfSample') is not True
+
+
+def _newer_fit(fresh, prior):
+    """True when the fresh game line was graded by a newer earlier-weeks fit.
+
+    Both are out of sample. The newest fit allowed for the week is the one the
+    scorecard documents, so a line graded while a refit was late is redone.
+    """
+    if not str(fresh.get('id') or '').startswith('game:'):
+        return False
+    new_cut = _week_key(fresh.get('trainedThrough'))
+    old_cut = _week_key(prior.get('trainedThrough'))
+    if new_cut is None:
+        return False
+    return old_cut is None or new_cut > old_cut
+
+
+def _freeze(previous, fresh, *, regrade_in_sample=True):
+    """A stored chance stays. A corrected result may replace a missing one.
+
+    Once walk-forward fits exist, a stored in-sample game line is graded again.
+    """
     stored = {}
     for row in (previous or {}).get('lines') or []:
         if _unsourced_game_row(row):
             # Written before closeSource existed. Those closes were whatever
             # was saved last, sometimes days before kickoff. Grade them again.
+            continue
+        if regrade_in_sample and _in_sample_game_row(row):
             continue
         if row.get('coach') is not None and row.get('book') is not None and _logic_id(row):
             stored[_logic_id(row)] = row
@@ -1102,9 +1292,14 @@ def _freeze(previous, fresh):
     for row in fresh:
         key = _logic_id(row)
         prior = stored.get(key)
+        if prior is not None and _newer_fit(row, prior):
+            prior = None
         if prior is not None:
             merged = dict(prior)
             merged['frozen'] = True
+            if str(merged.get('id') or '').startswith('game:') and merged.get('source') != GAME_SOURCE:
+                # Kept only while the model file has no walk-forward fits.
+                merged['outOfSample'] = False
             if prior.get('result') not in (0, 1, 'push'):
                 merged['result'] = row['result']
             kept.append(merged)
@@ -1113,6 +1308,8 @@ def _freeze(previous, fresh):
         seen.add(key)
     for key, prior in stored.items():
         if key not in seen and prior.get('result') in (0, 1, 'push'):
+            if str(prior.get('id') or '').startswith('game:') and prior.get('source') != GAME_SOURCE:
+                prior = {**prior, 'outOfSample': False}
             kept.append(prior)
     kept.sort(key=lambda row: (row['season'], row['week'], row['id']))
     return kept
@@ -1125,10 +1322,14 @@ def build_scorecard(
         dated = [game['season'] for game in schedule]
         season = max(dated) if dated else None
     fresh = []
-    game_rows, waiting = game_lines(closes, schedule, model, now, official=official, season=season)
+    no_fit = set()
+    game_rows, waiting = game_lines(
+        closes, schedule, model, now, official=official, season=season, no_fit=no_fit,
+    )
     fresh.extend(game_rows)
     fresh.extend(prop_lines(props, chances))
-    lines = _freeze(previous, fresh)
+    out_of_sample = has_walk_forward(model)
+    lines = _freeze(previous, fresh, regrade_in_sample=out_of_sample)
     saved = _saved_weeks(closes, props, schedule)
     open_families = {}
     for key in waiting:
@@ -1158,6 +1359,10 @@ def build_scorecard(
     season_lines = [row for row in lines if season is None or row['season'] == season]
     weeks_present = {row[1] for row in saved if row[0] == season}
     weeks_present.update(row['week'] for row in season_lines)
+    no_fit_weeks = {}
+    for key in no_fit:
+        no_fit_weeks.setdefault((key[0], key[1]), set()).add(key[2])
+    weeks_present.update(week for season_id, week in no_fit_weeks if season_id == season)
     schedule_weeks = [
         game['week']
         for game in schedule
@@ -1183,6 +1388,8 @@ def build_scorecard(
             status, reason = 'unavailable', 'no-chance'
         elif opened:
             status, reason = 'pending', 'no-result'
+        elif (season, week) in no_fit_weeks:
+            status, reason = 'unavailable', 'no-fit'
         else:
             status, reason = 'unavailable', 'no-close'
         built = _week_row(
@@ -1193,7 +1400,22 @@ def build_scorecard(
             open_families=opened,
         )
         built['reason'] = reason
+        for family in no_fit_weeks.get((season, week), ()):
+            block = built['families'].get(family) or {}
+            if not block.get('picks'):
+                # A close is saved, but no fit from earlier weeks exists to grade it.
+                block['reason'] = 'no-fit'
         built['sentence'] = sentence(built, season=season, week=week)
+        skipped = sorted(
+            family for family in no_fit_weeks.get((season, week), ())
+            if not (built['families'].get(family) or {}).get('picks')
+        )
+        if built.get('status') == 'scored' and skipped:
+            labels = [FAMILY_LABELS[family] for family in skipped]
+            names = labels[0] if len(labels) == 1 else ', '.join(labels[:-1]) + ' and ' + labels[-1]
+            built['sentence'] += (
+                f' {names[0].upper()}{names[1:]} are not graded yet: no fit from earlier weeks is published.'
+            )
         built['closeSources'] = _close_sources(week_lines)
         week_rows.append(built)
     season_open = set()
@@ -1215,6 +1437,9 @@ def build_scorecard(
         elif any(row.get('reason') == 'no-chance' for row in week_rows):
             season_row['reason'] = 'no-chance'
             season_row['status'] = 'unavailable'
+        elif any(row.get('reason') == 'no-fit' for row in week_rows):
+            season_row['reason'] = 'no-fit'
+            season_row['status'] = 'unavailable'
         else:
             season_row['reason'] = 'no-close'
         season_row['sentence'] = sentence(season_row, season=season, week=None)
@@ -1231,18 +1456,48 @@ def build_scorecard(
         'season': season,
         'notice': (
             'Brier and log loss compare Coach\'s chance with the book\'s no-vig '
-            'closing chance on the same line. Lower is better. A week with no '
-            'saved close is unavailable. This is not a pick.'
+            'closing chance on the same line. Lower is better. '
+            + (
+                'Game lines are a walk-forward backtest: each game is graded with '
+                'weights fit only on earlier weeks (the model design itself was set '
+                'in November 2026), using rest and travel only. '
+                if out_of_sample
+                else 'Game lines are still graded with the published weights, which '
+                'already saw those games, so past weeks are in-sample until the '
+                'model is refit. '
+            )
+            + 'A week with no saved close, or no fit from earlier weeks, is '
+            'unavailable. This is a comparison, not a pick.'
         ),
+        'sampleStatus': 'out-of-sample' if out_of_sample else 'in-sample-pending-refit',
+        'modelAsOf': (model or {}).get('asOf'),
+        'sample': {
+            'spreads': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
+            'totals': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
+            'h2h': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
+            'props': SAMPLE_PROPS,
+        },
+        'leanNote': LEAN_NOTE,
         'closeSourceNote': (
             'Each game line says where its close came from: nflverse (the '
             'official closing line and prices) or a saved pre-kickoff snapshot '
             'of the books, used only when that snapshot was taken within '
             f'{MAX_SAVED_CLOSE_MINUTES} minutes of kickoff. Game chances are '
-            "Coach's Line version 2 worked out from the close after the game. "
-            "The published nudge weights and calibration are refit on every completed game "
-            f"in the model file (as of {(model or {}).get('asOf') or 'an unknown date'}), so treat "
-            'game weeks up to that date as in-sample, not as a forecast test.'
+            "Coach's Line version 2 worked out from the close after the game, "
+            'with rest and travel only (quarterback, injury and weather nudges '
+            'are zero because those pre-kickoff inputs were not saved). '
+            + (
+                'They are out of sample: the nudge weights and calibration for each '
+                "game come from the walk-forward fit for that game's week, which saw "
+                'only earlier weeks. Each game line lists trainedThrough, the last '
+                'week its fit was allowed to see. A game with no such fit is not '
+                'graded. This is a backtest of a design chosen in November 2026, '
+                'not a record of live forecasts.'
+                if out_of_sample
+                else 'The model file has no walk-forward fits yet, so these use the '
+                f"published weights (as of {(model or {}).get('asOf') or 'an unknown date'}), "
+                'refit on every completed game: treat them as in-sample.'
+            )
         ),
         'lines': lines,
         'weeks': week_rows,
@@ -1275,6 +1530,11 @@ def _week_row(lines, *, status, season, week, open_families=()):
         families[key] = finish_tally(tally, status=family_status, season=season, week=week)
         families[key].pop('sentence', None)
         families[key].pop('families', None)
+        if key not in LEAN_FAMILIES:
+            # A moneyline "lean" is just the favourite, and a prop's is the
+            # market's own consensus. Neither says anything about Coach.
+            for lean in LEAN_KEYS:
+                families[key].pop(lean, None)
     tally = blank_tally()
     for row in lines:
         add_line(tally, row)
@@ -1282,6 +1542,9 @@ def _week_row(lines, *, status, season, week, open_families=()):
     finished = finish_tally(
         tally, status=overall, season=season, week=week, families=families,
     )
+    for lean in LEAN_KEYS:
+        # Not blended across families.
+        finished.pop(lean, None)
     if week is not None:
         finished['season'] = season
         finished['week'] = week

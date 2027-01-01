@@ -185,6 +185,11 @@ class WalkForwardSplitTest(unittest.TestCase):
             self.assertIsNotNone(fold.train_last)
             self.assertLess(fold.train_last, (fold.season, fold.week))
         self.assertEqual(result.final_cover.names, COVER_FEATURES)
+        # Per-season buckets add up to the pooled score, Brier and log loss alike.
+        self.assertEqual(sum(int(b[1]) for b in result.season_scores.values()), result.brier_count)
+        self.assertAlmostEqual(sum(b[0] for b in result.season_scores.values()), result.brier_sum)
+        self.assertAlmostEqual(sum(b[2] for b in result.season_scores.values()), result.log_loss_sum)
+        self.assertEqual(set(result.season_scores), set(result.seasons))
 
 
 if __name__ == "__main__":

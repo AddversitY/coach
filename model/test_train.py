@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 from datetime import date
 
-from train import acquire_snaps, load_offense, load_schedule, write_document
+from train import acquire_snaps, load_offense, load_schedule, published_v2_adopted, walk_forward_block, write_document
 from weather import historical_weather
 
 
@@ -93,6 +93,52 @@ class TrainingPublicationTest(unittest.TestCase):
             write_document(valid_document(), output)
             self.assertEqual(len(json.loads(output.read_text())["v2"]["players"]), 201)
             self.assertFalse(output.with_suffix(".json.part").exists())
+
+
+def _fold(season, week, through):
+    return {
+        "season": season, "week": week, "trainedThrough": list(through), "trainGames": 500,
+        "scales": {k: 0.1234567891 for k in ("qb", "injury", "rest", "travel", "weather", "injuryTotal", "qbTotal")},
+        "coverCalibration": {"intercept": -0.05, "slope": 0.25},
+        "totalCalibration": {"intercept": 0.0, "slope": 1.0},
+    }
+
+
+class IncumbentTest(unittest.TestCase):
+    def test_reads_whether_the_committed_report_serves_version_two(self):
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "nfl-model.json"
+            self.assertFalse(published_v2_adopted(path))
+            path.write_text(json.dumps({"v2": {"adopted": True}}), encoding="utf-8")
+            self.assertTrue(published_v2_adopted(path))
+            path.write_text(json.dumps({"v2": {"adopted": "yes"}}), encoding="utf-8")
+            self.assertFalse(published_v2_adopted(path))
+            path.write_text("not json", encoding="utf-8")
+            self.assertFalse(published_v2_adopted(path))
+
+
+class WalkForwardBlockTest(unittest.TestCase):
+    def test_keeps_the_newest_two_test_seasons_and_the_published_fit(self):
+        class Result:
+            fold_params = [
+                _fold(2024, 17, (2024, 16)),
+                _fold(2025, 1, (2024, 22)),
+                _fold(2025, 18, (2025, 17)),
+                _fold(2026, 1, (2025, 22)),
+                _fold(2026, 13, (2026, 12)),
+                _fold(None, None, (2026, 13)),
+            ]
+        v2 = {"2025": {"n": 271, "brier": 0.2499538, "logLoss": 0.6930547}}
+        block = walk_forward_block(Result(), {}, v2)
+        kept = [(f["season"], f["week"]) for f in block["folds"]]
+        self.assertEqual(kept, [(2025, 1), (2025, 18), (2026, 1), (2026, 13), (None, None)])
+        self.assertEqual(block["trainedThrough"], [2026, 13])
+        self.assertEqual(block["folds"][0]["scales"]["qb"], 0.123457)
+        self.assertEqual(block["seasonScores"]["v2"]["2025"]["brier"], 0.249954)
+        self.assertIn("each of 2025, 2026 on its own", block["adoptionRule"])
+        # Strict JSON, the same way write_document encodes the report.
+        encoded = json.dumps(block, allow_nan=False)
+        self.assertEqual(json.loads(encoded)["folds"][-1]["trainedThrough"], [2026, 13])
 
 
 if __name__ == "__main__":

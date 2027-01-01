@@ -66,6 +66,7 @@ from nfl_model_v2 import (
     v2_plain,
     walk_forward_v2,
 )
+from gate_math import TEST_SEASONS, season_scores_json
 from weather import historical_weather
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -710,12 +711,17 @@ def version_two(schedule, games, v1) -> dict:
         raise SystemExit(
             f"Version 2 scored only {result.primary.games} games. The feature build looks short."
         )
+    v1_seasons = season_scores_json(v1.season_scores)
+    v2_seasons = season_scores_json(result.season_scores)
     adopted = adopt_v2(
         v1_brier=v1.brier,
         v1_log_loss=v1.log_loss,
         v2_brier=result.brier,
         v2_log_loss=result.log_loss,
         games=result.brier_count,
+        v1_seasons=v1_seasons,
+        v2_seasons=v2_seasons,
+        incumbent_v2=published_v2_adopted(),
     )
     helped = differs_helped(result.flagged)
     edge = has_betting_edge(result.primary)
@@ -846,6 +852,7 @@ def version_two(schedule, games, v1) -> dict:
             "hasEdge": edge,
             "plainEnglish": summary,
         },
+        "walkForward": walk_forward_block(result, v1_seasons, v2_seasons),
         "teams": teams,
         "players": players,
         "forecasts": forecasts,
@@ -874,6 +881,59 @@ def version_two(schedule, games, v1) -> dict:
     )
     print(summary)
     return block
+
+
+def published_v2_adopted(path: Path = OUTPUT) -> bool:
+    """Whether the committed report already serves version 2 (the incumbent)."""
+    try:
+        document = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return bool(((document or {}).get("v2") or {}).get("adopted") is True)
+
+
+def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons: int = 2) -> dict:
+    """The weights each recent week was graded with, for the accuracy scorecard.
+
+    Every fold was fit only on weeks up to ``trainedThrough``, so the
+    scorecard can grade a game with the newest fold that ended before that
+    game's week. The last fold is the published fit. Only folds for the
+    newest ``keep_seasons`` test seasons are kept to hold the file size down;
+    each test week has its own fold, so Week 1 needs nothing older.
+    """
+    folds = list(result.fold_params)
+    newest = max((fold["season"] for fold in folds if fold["season"] is not None), default=None)
+    floor = None if newest is None else newest - keep_seasons + 1
+    kept = [
+        {
+            **fold,
+            "scales": {key: _round(value) for key, value in fold["scales"].items()},
+            "coverCalibration": {key: _round(value) for key, value in fold["coverCalibration"].items()},
+            "totalCalibration": {key: _round(value) for key, value in fold["totalCalibration"].items()},
+        }
+        for fold in folds
+        # A test week's own fold grades it; the published fit (season None) grades later weeks.
+        if floor is None or fold["season"] is None or fold["season"] >= floor
+    ]
+    def rounded(blocks: dict) -> dict:
+        return {
+            season: {"n": block["n"], "brier": _round(block["brier"]), "logLoss": _round(block["logLoss"])}
+            for season, block in blocks.items()
+        }
+    return {
+        "method": (
+            "Week-based walk-forward. Each fold's scales and recalibration were fit only on "
+            "games up to trainedThrough. Same-week games are never used."
+        ),
+        "folds": kept,
+        "trainedThrough": kept[-1]["trainedThrough"] if kept else None,
+        "seasonScores": {"v1": rounded(v1_seasons), "v2": rounded(v2_seasons)},
+        "adoptionRule": (
+            "A switch between version 1 and version 2 on the game cards needs the new one's "
+            "Brier score and log loss to be strictly lower than the current one's in each of "
+            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count."
+        ),
+    }
 
 
 def acquire_snaps(seasons: list[int], cache: Path = CACHE, fetch=download):
