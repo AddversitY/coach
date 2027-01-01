@@ -1,0 +1,66 @@
+I found no blockers and no leak: every game the scorecard grades uses weights fit only on earlier weeks. What's left is mostly about labelling, one deployment-order problem, and how the gate handles noise. I didn't edit anything or run the tests.
+
+**Your question 1, path by path: all out of sample**
+- **Regular weeks.** The fold for test week W is trained through the newest week before W that has finished games, and no other fold falls between those two weeks. So "largest trainedThrough before (s,w)" picks the exact fold the walk-forward scored W with.
+- **The newest fit.** It is trained through the newest finished week. That never grades its own week because the rule is strict.
+- **Thursday games.** The Friday model run (`nfl-model.yml`, cron `0 14 * * 3,5`) produces a newest fit that includes Thursday's game of week w. Week w is still graded with the week-w fold, trained through w-1.
+- **Week 1.** It uses the fit trained through (s-1, 22). The regular-season walk-forward also trains on playoff games, so this is consistent.
+- **Platt recalibration.** It is fit only on raw chances from earlier test weeks (`nfl_model_v2.py:581,615`), so it is out of sample too.
+- **Rest days.** `_rest_days` only uses dates before kickoff.
+- **Team longitudes.** They are not linked to results (see item 6 for a separate problem).
+- **Sigma and caps.** They are fixed constants.
+- **Close revisions.** `_logic_id` ignores the line, so a frozen row keeps its own close, chance and result together.
+- **Coverage.** The committed scorecard has 579 game rows for 2026, all with nflverse closes. That matches your 571 decided plus pushes, so regrading loses no rows.
+
+**Issues**
+
+1. **Should-fix: merge order.** `price-history.yml:60` rebuilds the scorecard every 30 minutes from the committed `assets/nfl-model.json`. That file has no `v2.walkForward` block (asOf 2026-12-07).
+   - If this code merges first, `_fold_bits` returns nothing and `_in_sample_game_row` drops every `served-v2` row.
+   - Every week then shows "no-fit", and that blank scorecard gets committed until the next Tue/Wed/Fri model run.
+   - Fix: commit the regenerated model file in the same change. Or, when the walk-forward block is missing, keep the old rows and show a "regrade pending" reason instead of dropping them (`accuracy_scorecard.py:1193-1201, 1212`).
+
+2. **Should-fix: "out of sample" says more than it can.** The wording is at `accuracy_scorecard.py:1356-1361, 1363-1366, 1368-1378` and the module docstring. Only `notice` reaches the app (`lib/domain/accuracy_scorecard.dart:38`).
+   - The weights are out of sample, but the design isn't: the features, sigma 13, the caps, the ridge penalty, the Platt bounds and the decision to adopt v2 were all set in Nov 2026, after the 2025 games and most of 2026 had been played. This is a walk-forward backtest, not a live forecast record.
+   - The graded model is a cut-down v2. `_margin_residual` (`:792-804`) sets quarterback, injuries and weather to zero. But each fold's Platt fit was trained on raw chances that included those nudges, and that same v2 is what the adoption gate scored. For totals, applying a Platt fit learned with weather to chances without weather can shift the average. This may explain part of the 2025 totals gap and the 121-151 lean.
+   - Fix: say something like "Walk-forward backtest: weights fit only on earlier weeks; model design fixed in Nov 2026. Rest and travel only; quarterback, injuries and weather are zero." Store `modelAsOf` on each row as well. Longer term, consider publishing the walk-forward's own per-game predictions and grading those on nflverse-close games.
+
+3. **Should-fix: the lean record is misleading as built.** The code is at `accuracy_scorecard.py:258-261, 285-293`.
+   - `_week_row` (`:1410-1416`) adds spreads, totals, moneyline and props into one week-level and season-level `leanHitRate`. Your own test (`test_lean_record_counts_the_side_coach_leaned_to`) checks that blended 0.5.
+   - On the moneyline, "the side above 50%" is almost always the book's favourite, so that record is just how often favourites won, and it will look strong.
+   - For props, Coach's chance is the market consensus an hour before kickoff, so the lean is the market's lean.
+   - On spreads, the no-vig close is often exactly 50%, so the lean comes almost entirely from the Platt intercept and the small nudges. 136-135 also sits below the 52.4% needed to break even at -110.
+   - Fix: drop the cross-family and top-level `leanHitRate`, and leave moneyline and props out. For spreads and totals, show the book's lean record on the same games, or only count games where Coach and the book lean different ways. Label it "not a betting record; -110 needs 52.4%", and show the over/under or home/away split.
+
+4. **Should-fix: the per-season gate compares unpaired, noisy numbers.** The code is at `gate_math.py:236-265` and `nfl_model_v2.py:754-757`.
+   - Logic and types are correct: strict on both Brier and log loss, fails when a season is missing, has fewer than 80 games or isn't finite, and accepts string or int season keys.
+   - Keeping the pooled check is sound. Combining it with "and" can only make the rule stricter.
+   - However, v1's season numbers (`nfl_model.py:914-917`) and v2's (`nfl_model_v2.py:610-613`) come from different filters: `_cover_row`/`spread_line`/`cover_model` for v1 versus `market_margin` for v2. They may not cover the same games.
+   - The 2026 gap is about 0.00085 Brier on roughly 190 games, which is noise, and the rule is re-checked every week. Adoption can flip on and off as 2026 games come in.
+   - Fix: compare on the shared game ids and publish the paired difference with a week-block bootstrap standard error. Consider requiring a few consecutive passing runs before switching.
+   - Pre-existing: the gate only scores spread cover. If the game cards show v2's totals chance, nothing checks it, and your scorecard has totals losing to the close in both seasons.
+
+5. **Should-fix (minor): playoff weeks have no folds of their own.** The walk-forward only tests regular weeks (`nfl_model_v2.py:526-532`).
+   - A playoff game regraded later uses the fit trained through (s,17): it misses week 18 and the earlier playoff rounds.
+   - Graded live, the same game used the newest fit, for example trained through (s,19). Both are out of sample but they don't match.
+   - Fix: write a scales-plus-Platt fold for every week that has finished games, including playoffs, without scoring them. Add a test for the playoff case.
+
+6. **Nit, pre-existing: longitudes.** `assemble_v2` sets `team_lon[home]` to the stadium of the team's latest home game (`nfl_model_v2.py:993-994`).
+   - That makes the published `homeLon` wrong after an international game or the neutral-site Super Bowl.
+   - The scorecard also uses the home team's longitude as the game's location (`accuracy_scorecard.py:795`), so international games get the wrong travel value.
+   - This is not a leak.
+   - Fix: use the team's main home stadium, and the venue for the game's location.
+
+7. **Nit: the comment says 2 seasons, the code keeps 3.** `train.py:885-895`: `floor = newest - 2` keeps trainedThrough seasons 2024–2026. That's needed so week 1 of 2025 can be graded, but the docstring says "newest 2 seasons". Say "fits needed to grade the newest 2 seasons".
+
+8. **Nit: wording not updated.**
+   - `v2_plain` (`nfl_model_v2.py:1139-1140`) still says v2 is on the cards "because its chances were closer… than version 1". Add "in each of 2025 and 2026 on its own".
+   - `notice` says weeks are unavailable only when there is no saved close. No-fit weeks are now unavailable too.
+   - The season summary doesn't say when weeks were left out for no-fit.
+
+9. **Nit: missing tests.**
+   - The Friday case: newest fit trained through (s,w) alongside the week-w fold trained through (s,w-1), with a week-w game.
+   - A playoff week.
+   - Two folds with the same trainedThrough.
+   - A paired v1/v2 test on mismatched game sets.
+
+**Verdict:** On leakage, yes, the scorecard is now honestly out of sample in the narrow sense: every graded game's nudge weights and recalibration come from a fit that ended before its week, on every path. The old in-sample rows are regraded, and I found no remaining route by which a game's result reaches its own chance. Your numbers show why this mattered: 2026 spreads and moneyline went from looking better than the close to slightly worse. It is not a live forecast record, though. The model's design and the v2 adoption were chosen after these seasons were seen, and the graded chance is a cut-down v2 (rest and travel only). The labels should say that. The lean record, as built, would mainly show the market's own favourites; it shouldn't ship until it's per-family, without moneyline and props, and shown next to a book baseline. The per-season gate is coded correctly and stricter than before, but it rests on unpaired, noise-sized differences. Honestly stated, the 2025–26 result is that Coach v2 is slightly worse than the no-vig close in every family, and better than v1 by margins within noise. Fix item 1 before merging.

@@ -1,0 +1,7 @@
+Code review request. You are in the root of a Python+Flutter repo (Coach, NFL research app). Read ../out/draft.diff (the uncommitted change, also visible via `git diff`). Do NOT modify files. Review the code for bugs, edge cases, and test gaps. Focus on:
+- tools/accuracy_scorecard.py: _fold_bits/_bits_for_week selection (must use the newest fit with trainedThrough strictly before (season, week)); game_lines no_fit handling; _freeze dropping old 'served-v2' rows; new lean counts in tallies; the new 'no-fit' reason in sentence/week/season status logic; JSON fields added (outOfSample, trainedThrough, sample, leanHits/leanMisses/leanHitRate) not breaking existing consumers (lib/domain/accuracy_scorecard.dart, tools/closing_lines.py, tools/test_prop_pricing.py).
+- model/nfl_model_v2.py: fold_params and season_scores in walk_forward_v2; adopt_v2 now requiring per-season wins via gate_math.beats_main_each_season; import cycle risk (gate_math <- nfl_model_v2).
+- model/nfl_model.py: season_scores on WalkForwardResult.
+- model/train.py: walk_forward_block (keep_seasons floor, rounding, JSON-serializable, allow_nan=False in write_document), and that adopt_v2 gets per-season inputs.
+- Tests: tools/test_accuracy_scorecard.py OutOfSampleTests, model/test_model_v2.py AdoptionTest, model/test_gate_math.py.
+Reply with a concise numbered list: severity (bug/should-fix/nit), file:line, problem, suggested fix. End with "VERDICT: ship" or "VERDICT: fix first".

@@ -1,0 +1,17 @@
+1. **bug** — Historical spreads and moneylines can use stadium data from later weeks. The scorecard takes both longitudes from the latest model, while the trainer uses the actual game venue and the away team’s prior location. Publish the historical travel input or leave the adjustment at zero when it is unavailable. [tools/accuracy_scorecard.py:795](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:795)
+
+2. **bug** — `_freeze` can override the newest eligible fit. A Week 10 row graded through Week 8 stays frozen after a Week 9 fit arrives. Regrade when the eligible cutoff advances, preserve rows at the same cutoff, and test the two-refresh sequence. [tools/accuracy_scorecard.py:1221](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:1221)
+
+3. **bug** — The first refresh against the bundled model drops all 579 existing game grades because that model has no `walkForward` block. Publish the regenerated model and scorecard together so the migration can regrade those rows. [tools/accuracy_scorecard.py:1212](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:1212)
+
+4. **bug** — A stale or one-sided snapshot can trigger `no-fit` and claim a closing price was saved. An official-only week can also disappear when the schedule is missing, and scored props can hide the reason game markets were skipped. Record `no-fit` after validating each market’s close, include those weeks in the output, and expose the reason on mixed weeks. [tools/accuracy_scorecard.py:975](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:975)
+
+5. **should-fix** — Malformed fits can pass parsing. A cutoff of `"2026-9"` becomes `(2, 0)`, and a `NaN` calibration intercept can yield a rounded chance of `1.0`. Require a two-integer cutoff and finite parameters, then fall back to the next eligible fit. [tools/accuracy_scorecard.py:615](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:615)
+
+6. **should-fix** — `keep_seasons=2` retains three cutoff years, including every 2024 fold when the newest year is 2026. Keep folds for the two intended scoring seasons and preserve the predecessor fit needed for Week 1. Add a retention and strict JSON round-trip test. [model/train.py:895](/workspace/oos-scorecard/repo/model/train.py:895)
+
+7. **should-fix** — The new tests reconcile v2’s Brier sum and count, but leave v1’s season buckets and both models’ per-season log-loss sums unchecked. Assert the counts and both loss sums by season with a fixture that includes pushes. [model/test_model_v2.py:345](/workspace/oos-scorecard/repo/model/test_model_v2.py:345)
+
+The cached refit passed both season gates and strict JSON encoding. All 48 focused model tests and 56 read-only tools tests passed. Four tools tests required writable temporary directories. No import cycle or additive JSON incompatibility surfaced in the reviewed consumers.
+
+VERDICT: fix first

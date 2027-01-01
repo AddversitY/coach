@@ -1,0 +1,1492 @@
+diff --git a/docs/SELF_GRADING.md b/docs/SELF_GRADING.md
+index c4db2ec..73fd9e9 100644
+--- a/docs/SELF_GRADING.md
++++ b/docs/SELF_GRADING.md
+@@ -52,4 +52,6 @@ A call is skipped when the remaining-credit header is missing, when remaining cr
+ 
+ The accuracy scorecard (`tools/accuracy_scorecard.py`) takes each game's close from, best first: nflverse (`closeSource: nflverse`), then Coach's own saved book prices (`closeSource: saved-pre-kickoff-snapshot`), used only when the last saved price was at most 180 minutes before kickoff. A market with neither stays unavailable. Saved prices with no week label (the Odds API rows) are placed by team and Eastern date from the schedule; before that fix they were dropped, and the saved price the scorecard did use for Weeks 11 and 12 was a copy of the published snapshot taken 3 to 11 days before kickoff, which is not a close. `fallbackCloses` in the closing-lines file keeps the saved-price stand-ins after those prices age out, and `coverage` counts each week's markets by source.
+ 
+-Game chances are Coach's Line version 2 worked out from the close after the game, and its calibration was fit through November 30, so weeks before that are partly in-sample. This compares chances with the close. It is not a pick.
++Game chances are Coach's Line version 2 worked out from the close after the game, graded out of sample. Until December 2026 every past week was graded with the published weights, which are refit on every finished game, so past weeks were partly in-sample. Now `model/train.py` publishes `v2.walkForward.folds` in `assets/nfl-model.json`: for each recent week, the nudge scales and recalibration that the week-based walk-forward used, each fit only on weeks up to its `trainedThrough`, plus the newest fit. The scorecard grades a game in a week with the newest fit whose `trainedThrough` is before that week, and records `outOfSample` and `trainedThrough` on the line. A finished game with no such fit is not graded (`reason: no-fit`). Lines graded the old way are graded again. Each family also records the lean (the side Coach's chance put above 50%) as hits and misses at the close. That is a record, not a pick.
++
++Version 2 replaces version 1 on the game cards only when its walk-forward Brier score and log loss are both strictly lower than version 1's in 2025 and in 2026, each season on its own (`gate_math.beats_main_each_season`). A pooled win across seasons does not count. Switching back is a model change too: once version 2 is on the cards it stays unless version 1 beats it the same way in each season. If `assets/nfl-model.json` has no walk-forward block yet (a file written before this change), the scorecard keeps grading with the published weights and labels those lines in-sample (`sampleStatus: in-sample-pending-refit`) until the trainer runs again. This compares chances with the close. It is not a pick.
+diff --git a/model/gate_math.py b/model/gate_math.py
+index 810ce64..1c88484 100644
+--- a/model/gate_math.py
++++ b/model/gate_math.py
+@@ -215,6 +215,56 @@ def season_beats(block: dict | None, min_season: int = MIN_SEASON) -> bool:
+     )
+ 
+ 
++def season_scores_json(raw: dict | None) -> dict[str, dict]:
++    """``{season: [brier sum, scored, log-loss sum]}`` as one plain block per season."""
++    out: dict[str, dict] = {}
++    for season, bucket in sorted((raw or {}).items()):
++        try:
++            total_brier, count, total_log = float(bucket[0]), int(bucket[1]), float(bucket[2])
++        except (IndexError, TypeError, ValueError):
++            continue
++        if count <= 0:
++            continue
++        out[str(int(season))] = {
++            "n": count,
++            "brier": total_brier / count,
++            "logLoss": total_log / count,
++        }
++    return out
++
++
++def beats_main_each_season(
++    candidate: dict | None,
++    main: dict | None,
++    seasons=TEST_SEASONS,
++    min_n: int = MIN_SEASON,
++) -> bool:
++    """True only when the candidate beats main in every test season on its own.
++
++    In each season both the Brier score and the log loss have to be strictly
++    lower than main's, on at least ``min_n`` scored games each. A missing
++    season, a missing score, or a tie fails. A pooled win across seasons never
++    counts: one good season cannot carry a bad one.
++    """
++    if not candidate or not main or not seasons:
++        return False
++    for season in seasons:
++        mine = candidate.get(str(season)) or candidate.get(season)
++        theirs = main.get(str(season)) or main.get(season)
++        if not mine or not theirs:
++            return False
++        try:
++            n_mine, n_theirs = int(mine.get("n") or 0), int(theirs.get("n") or 0)
++            values = [float(mine["brier"]), float(mine["logLoss"]), float(theirs["brier"]), float(theirs["logLoss"])]
++        except (KeyError, TypeError, ValueError):
++            return False
++        if n_mine < min_n or n_theirs < min_n or not all(math.isfinite(v) for v in values):
++            return False
++        if not (values[0] < values[2] and values[1] < values[3]):
++            return False
++    return True
++
++
+ def decide_model(markets: dict, required: tuple[str, ...], seasons=TEST_SEASONS) -> str:
+     """``promoted`` only when every required market wins in every test season.
+ 
+diff --git a/model/nfl_model.py b/model/nfl_model.py
+index bd6d6e2..3433a20 100644
+--- a/model/nfl_model.py
++++ b/model/nfl_model.py
+@@ -7,7 +7,7 @@ lib/domain/coach_model.dart and covered by model/test_model.py.
+ 
+ from __future__ import annotations
+ 
+-from dataclasses import dataclass
++from dataclasses import dataclass, field
+ from datetime import date
+ from typing import Iterable, Sequence
+ 
+@@ -781,6 +781,9 @@ class WalkForwardResult:
+     final_total_scale: float
+     final_cover: LogisticFit | None
+     final_total: LogisticFit | None
++    # Per test season: [Brier sum, scored covers, log-loss sum]. The ship rule
++    # reads each season on its own, never the pooled number.
++    season_scores: dict[int, list[float]] = field(default_factory=dict)
+ 
+     @property
+     def brier(self) -> float | None:
+@@ -839,6 +842,7 @@ def walk_forward(
+     home_wins = 0
+     home_decided = 0
+     calibration_rows: list[tuple[float, int]] = []
++    season_scores: dict[int, list[float]] = {}
+ 
+     for season, week in weeks:
+         train = [
+@@ -907,6 +911,10 @@ def walk_forward(
+                 brier_count += 1
+                 log_loss_sum += bernoulli_log_loss(probability, outcome)
+                 log_loss_count += 1
++                bucket = season_scores.setdefault(season, [0.0, 0, 0.0])
++                bucket[0] += (probability - outcome) ** 2
++                bucket[1] += 1
++                bucket[2] += bernoulli_log_loss(probability, outcome)
+                 calibration_rows.append((probability, 1 if covered else 0))
+                 home_decided += 1
+                 if covered:
+@@ -995,6 +1003,7 @@ def walk_forward(
+         final_total_scale=total_scale,
+         final_cover=_fit_logistic(final_cover_rows, final_cover_labels, COVER_FEATURES),
+         final_total=_fit_logistic(final_total_rows, final_total_labels, TOTAL_FEATURES),
++        season_scores=season_scores,
+     )
+ 
+ 
+diff --git a/model/nfl_model_v2.py b/model/nfl_model_v2.py
+index c89bf42..0a57ce4 100644
+--- a/model/nfl_model_v2.py
++++ b/model/nfl_model_v2.py
+@@ -20,6 +20,7 @@ from typing import Sequence
+ 
+ import numpy as np
+ 
++from gate_math import TEST_SEASONS, beats_main_each_season
+ from nfl_model import (
+     BREAK_EVEN_RATE,
+     SPREAD_EDGE_POINTS,
+@@ -404,6 +405,12 @@ class V2Result:
+     total_platt: tuple[float, float]
+     predictions: list[V2Prediction] = field(default_factory=list)
+     folds: list[tuple[int, int, tuple[int, int]]] = field(default_factory=list)
++    # Per test season: [Brier sum, scored covers, log-loss sum].
++    season_scores: dict[int, list[float]] = field(default_factory=dict)
++    # The scales and recalibration each test week was scored with. Every one
++    # was fit only on weeks before ``trainedThrough``'s next week. The last
++    # entry is the published fit, trained through the newest finished week.
++    fold_params: list[dict] = field(default_factory=list)
+ 
+     @property
+     def brier(self) -> float | None:
+@@ -542,8 +549,17 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
+     cover_y: list[int] = []
+     total_raw: list[float] = []
+     total_y: list[int] = []
++    season_scores: dict[int, list[float]] = {}
++    fold_params: list[dict] = []
++    # Playoff weeks are not scored, but a fit is still written for them so a
++    # playoff game is graded with the newest fit from before its own week.
++    every_week = sorted(
++        {(row.season, row.week) for row in ordered if row.market_margin is not None and row.margin is not None}
++        | set(weeks)
++    )
++    test_weeks = set(weeks)
+ 
+-    for season, week in weeks:
++    for season, week in every_week:
+         train = [
+             row
+             for row in ordered
+@@ -553,6 +569,20 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
+         ]
+         if len(train) < min_train:
+             continue
++        if (season, week) not in test_weeks:
++            last_train = max((row.season, row.week) for row in train)
++            entry = _params_entry(
++                season,
++                week,
++                last_train,
++                len(train),
++                _fit_scales(train),
++                fit_platt(cover_raw, cover_y) or (0.0, 1.0),
++                fit_platt(total_raw, total_y) or (0.0, 1.0),
++            )
++            entry["scored"] = False
++            fold_params.append(entry)
++            continue
+         test = [
+             row
+             for row in ordered
+@@ -572,6 +602,9 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
+         cover_fit = fit_platt(cover_raw, cover_y) or (0.0, 1.0)
+         total_fit = fit_platt(total_raw, total_y) or (0.0, 1.0)
+         seasons.add(season)
++        fold_params.append(
++            _params_entry(season, week, last_train, len(train), scales, cover_fit, total_fit)
++        )
+         for row in test:
+             assert row.margin is not None and row.market_margin is not None
+             projected = project_margin(row, scales)
+@@ -595,6 +628,10 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
+                 brier_count += 1
+                 log_loss_sum += bernoulli_log_loss(probability, outcome)
+                 log_loss_count += 1
++                bucket = season_scores.setdefault(season, [0.0, 0, 0.0])
++                bucket[0] += (probability - outcome) ** 2
++                bucket[1] += 1
++                bucket[2] += bernoulli_log_loss(probability, outcome)
+                 calibration_rows.append((probability, 1 if covered else 0))
+                 cover_raw.append(raw)
+                 cover_y.append(1 if covered else 0)
+@@ -643,6 +680,14 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
+             )
+ 
+     final_rows = [row for row in ordered if row.margin is not None and row.market_margin is not None]
++    final_scales = _fit_scales(final_rows)
++    final_cover = fit_platt(cover_raw, cover_y) or (0.0, 1.0)
++    final_total = fit_platt(total_raw, total_y) or (0.0, 1.0)
++    if final_rows:
++        last_final = max((row.season, row.week) for row in final_rows)
++        fold_params.append(
++            _params_entry(None, None, last_final, len(final_rows), final_scales, final_cover, final_total)
++        )
+     return V2Result(
+         primary=primary,
+         flagged=flagged,
+@@ -657,14 +702,37 @@ def walk_forward_v2(rows: Sequence[V2Game], min_train: int = 400) -> V2Result:
+         model_error_sum=model_error_sum,
+         market_error_sum=market_error_sum,
+         seasons=sorted(seasons),
+-        scales=_fit_scales(final_rows),
+-        cover_platt=fit_platt(cover_raw, cover_y) or (0.0, 1.0),
+-        total_platt=fit_platt(total_raw, total_y) or (0.0, 1.0),
++        scales=final_scales,
++        cover_platt=final_cover,
++        total_platt=final_total,
+         predictions=predictions,
+         folds=folds,
++        season_scores=season_scores,
++        fold_params=fold_params,
+     )
+ 
+ 
++def _params_entry(season, week, trained_through, train_games, scales, cover, total) -> dict:
++    """One set of published weights and the last week they were allowed to see."""
++    return {
++        "season": season,
++        "week": week,
++        "trainedThrough": [int(trained_through[0]), int(trained_through[1])],
++        "trainGames": int(train_games),
++        "scales": {
++            "qb": float(scales.qb),
++            "injury": float(scales.injury),
++            "rest": float(scales.rest),
++            "travel": float(scales.travel),
++            "weather": float(scales.weather),
++            "injuryTotal": float(scales.injury_total),
++            "qbTotal": float(scales.qb_total),
++        },
++        "coverCalibration": {"intercept": float(cover[0]), "slope": float(cover[1])},
++        "totalCalibration": {"intercept": float(total[0]), "slope": float(total[1])},
++    }
++
++
+ def differs_helped(flagged: ScoreLine, min_decided: int = DIFFERS_MIN_DECIDED) -> bool:
+     """True only when moving off the market beat a -110 price on a large slice."""
+     if flagged.decided < min_decided or flagged.hit_rate is None or flagged.roi is None:
+@@ -688,14 +756,32 @@ def adopt_v2(
+     v2_brier: float | None,
+     v2_log_loss: float | None,
+     games: int,
++    v1_seasons: dict | None = None,
++    v2_seasons: dict | None = None,
++    seasons=TEST_SEASONS,
+     min_games: int = ADOPTION_MIN_GAMES,
++    incumbent_v2: bool = False,
+ ) -> bool:
+-    """Version 2 goes on the game cards only when both scores are strictly lower."""
++    """Which version is on the game cards. A switch needs a win in each test season.
++
++    Switching to version 2 (``incumbent_v2`` False): the pooled walk-forward
++    has to cover ``min_games`` games with both pooled scores lower, and in
++    every season in ``seasons`` on its own version 2's Brier and log loss both
++    have to be strictly lower than version 1's. Missing per-season scores fail.
++
++    Switching back (``incumbent_v2`` True) is a model change too, so version 2
++    stays unless version 1 beats it the same way in each season on its own.
++    """
++    if incumbent_v2:
++        return not beats_main_each_season(v1_seasons, v2_seasons, seasons)
+     if games < min_games:
+         return False
+     if None in (v1_brier, v1_log_loss, v2_brier, v2_log_loss):
+         return False
+-    return float(v2_brier) < float(v1_brier) and float(v2_log_loss) < float(v1_log_loss)
++    pooled = float(v2_brier) < float(v1_brier) and float(v2_log_loss) < float(v1_log_loss)
++    if not pooled:
++        return False
++    return beats_main_each_season(v2_seasons, v1_seasons, seasons)
+ 
+ 
+ def norm_name(name: str) -> str:
+@@ -1078,7 +1164,7 @@ def v2_plain(result: V2Result, adopted: bool, helped: bool) -> str:
+             "so the games do not say it differs from the books. "
+         )
+     if adopted:
+-        text += "Version 2 is the number on the game cards because its chances were closer to what happened than version 1. "
++        text += "Version 2 is the number on the game cards because its chances were closer to what happened than version 1, in 2025 and in 2026 each on its own. "
+     else:
+         text += "Version 2 was not adopted. The game cards still use version 1. "
+     if result.overs.hit_rate is not None and result.overs.roi is not None:
+diff --git a/model/test_gate_math.py b/model/test_gate_math.py
+index 0987792..56d6187 100644
+--- a/model/test_gate_math.py
++++ b/model/test_gate_math.py
+@@ -2,7 +2,14 @@
+ 
+ import unittest
+ 
+-from gate_math import decide_model, decide_signal, score_column, season_beats
++from gate_math import (
++    beats_main_each_season,
++    decide_model,
++    decide_signal,
++    score_column,
++    season_beats,
++    season_scores_json,
++)
+ 
+ 
+ def _row(season, week, value, baseline, outcome, **extra):
+@@ -60,6 +67,28 @@ class WalkForwardTests(unittest.TestCase):
+         tied = dict(win, brier=win["brierBaseline"])
+         self.assertFalse(season_beats(tied))
+ 
++    def test_a_candidate_has_to_beat_main_in_each_season_on_its_own(self):
++        main = {"2025": {"n": 250, "brier": 0.250, "logLoss": 0.693}, "2026": {"n": 180, "brier": 0.249, "logLoss": 0.691}}
++        both = {"2025": {"n": 250, "brier": 0.249, "logLoss": 0.692}, "2026": {"n": 180, "brier": 0.248, "logLoss": 0.690}}
++        self.assertTrue(beats_main_each_season(both, main))
++        # A big 2025 win cannot carry a small 2026 loss, even if pooled wins.
++        carried = {"2025": {"n": 250, "brier": 0.230, "logLoss": 0.650}, "2026": {"n": 180, "brier": 0.2491, "logLoss": 0.690}}
++        self.assertFalse(beats_main_each_season(carried, main))
++        tied = {**both, "2026": {"n": 180, "brier": 0.248, "logLoss": 0.691}}
++        self.assertFalse(beats_main_each_season(tied, main))
++        self.assertFalse(beats_main_each_season({"2025": both["2025"]}, main))
++        self.assertFalse(beats_main_each_season(None, main))
++        thin = {key: {**value, "n": 10} for key, value in both.items()}
++        self.assertFalse(beats_main_each_season(thin, main))
++        nan = {**both, "2026": {"n": 180, "brier": float("nan"), "logLoss": 0.690}}
++        self.assertFalse(beats_main_each_season(nan, main))
++        self.assertTrue(beats_main_each_season({2025: both["2025"], 2026: both["2026"]}, main))
++
++    def test_season_scores_become_means(self):
++        blocks = season_scores_json({2026: [50.0, 200, 140.0], 2025: [1.0, 0, 1.0]})
++        self.assertEqual(list(blocks), ["2026"])
++        self.assertEqual(blocks["2026"], {"n": 200, "brier": 0.25, "logLoss": 0.7})
++
+     def test_a_signal_needs_two_hundred_bets_and_a_positive_floor(self):
+         self.assertEqual(decide_signal(None, None), "rejected")
+         self.assertEqual(decide_signal(200, 0.0), "rejected")
+diff --git a/model/test_model.py b/model/test_model.py
+index bb7d8c3..2eb6587 100644
+--- a/model/test_model.py
++++ b/model/test_model.py
+@@ -185,6 +185,11 @@ class WalkForwardSplitTest(unittest.TestCase):
+             self.assertIsNotNone(fold.train_last)
+             self.assertLess(fold.train_last, (fold.season, fold.week))
+         self.assertEqual(result.final_cover.names, COVER_FEATURES)
++        # Per-season buckets add up to the pooled score, Brier and log loss alike.
++        self.assertEqual(sum(int(b[1]) for b in result.season_scores.values()), result.brier_count)
++        self.assertAlmostEqual(sum(b[0] for b in result.season_scores.values()), result.brier_sum)
++        self.assertAlmostEqual(sum(b[2] for b in result.season_scores.values()), result.log_loss_sum)
++        self.assertEqual(set(result.season_scores), set(result.seasons))
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/model/test_model_v2.py b/model/test_model_v2.py
+index 430beaa..bf1ea6e 100644
+--- a/model/test_model_v2.py
++++ b/model/test_model_v2.py
+@@ -299,20 +299,113 @@ class NoLookaheadTest(unittest.TestCase):
+         self.assertFalse(names_match("Josh Allen", "Jason Allen"))
+ 
+ 
++def _seasons(brier_2025, log_2025, brier_2026, log_2026, n=200):
++    return {
++        "2025": {"n": n, "brier": brier_2025, "logLoss": log_2025},
++        "2026": {"n": n, "brier": brier_2026, "logLoss": log_2026},
++    }
++
++
++V1_SEASONS = _seasons(0.251, 0.700, 0.251, 0.700)
++V2_WINS_BOTH = _seasons(0.249, 0.693, 0.249, 0.693)
++
++
+ class AdoptionTest(unittest.TestCase):
++    def adopt(self, v1_brier, v1_log, v2_brier, v2_log, games=1200, v1_seasons=V1_SEASONS, v2_seasons=V2_WINS_BOTH):
++        return adopt_v2(
++            v1_brier=v1_brier, v1_log_loss=v1_log, v2_brier=v2_brier, v2_log_loss=v2_log,
++            games=games, v1_seasons=v1_seasons, v2_seasons=v2_seasons,
++        )
++
+     def test_both_scores_must_be_strictly_lower_on_enough_games(self):
++        self.assertTrue(self.adopt(0.251, 0.700, 0.249, 0.693))
++        self.assertFalse(self.adopt(0.251, 0.690, 0.249, 0.693))
++        self.assertFalse(self.adopt(0.251, 0.700, 0.249, 0.693, games=ADOPTION_MIN_GAMES - 1))
++        self.assertFalse(self.adopt(0.251, 0.700, 0.251, 0.690))
++
++    def test_a_pooled_win_does_not_carry_a_losing_season(self):
++        # 2025 wins big, 2026 loses on log loss: the pooled number still wins.
++        loses_2026 = _seasons(0.240, 0.670, 0.249, 0.701)
++        self.assertFalse(self.adopt(0.251, 0.700, 0.245, 0.686, v2_seasons=loses_2026))
++        loses_2025_brier = _seasons(0.252, 0.690, 0.240, 0.670)
++        self.assertFalse(self.adopt(0.251, 0.700, 0.245, 0.686, v2_seasons=loses_2025_brier))
++
++    def test_a_tie_in_one_season_fails(self):
++        tie = _seasons(0.251, 0.690, 0.240, 0.670)
++        self.assertFalse(self.adopt(0.251, 0.700, 0.245, 0.686, v2_seasons=tie))
++
++    def test_an_incumbent_v2_stays_unless_v1_wins_each_season(self):
++        v2_loses_2026 = _seasons(0.249, 0.693, 0.252, 0.702)
++        # v2 slips in 2026 but v1 does not win 2025: no switch back.
++        self.assertTrue(self.adopt(0.251, 0.700, 0.250, 0.697, v2_seasons=v2_loses_2026) is False)
+         self.assertTrue(
+-            adopt_v2(v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.249, v2_log_loss=0.693, games=1200)
+-        )
+-        self.assertFalse(
+-            adopt_v2(v1_brier=0.251, v1_log_loss=0.690, v2_brier=0.249, v2_log_loss=0.693, games=1200)
++            adopt_v2(
++                v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.250, v2_log_loss=0.697, games=1200,
++                v1_seasons=V1_SEASONS, v2_seasons=v2_loses_2026, incumbent_v2=True,
++            )
+         )
++        v2_loses_both = _seasons(0.252, 0.702, 0.252, 0.702)
+         self.assertFalse(
+-            adopt_v2(v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.249, v2_log_loss=0.693, games=ADOPTION_MIN_GAMES - 1)
++            adopt_v2(
++                v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.252, v2_log_loss=0.702, games=1200,
++                v1_seasons=V1_SEASONS, v2_seasons=v2_loses_both, incumbent_v2=True,
++            )
+         )
++
++    def test_missing_or_thin_season_scores_fail(self):
++        self.assertFalse(self.adopt(0.251, 0.700, 0.249, 0.693, v1_seasons=None, v2_seasons=None))
+         self.assertFalse(
+-            adopt_v2(v1_brier=0.251, v1_log_loss=0.700, v2_brier=0.251, v2_log_loss=0.690, games=1200)
++            self.adopt(0.251, 0.700, 0.249, 0.693, v2_seasons={"2025": V2_WINS_BOTH["2025"]})
+         )
++        thin = _seasons(0.249, 0.693, 0.249, 0.693, n=10)
++        self.assertFalse(self.adopt(0.251, 0.700, 0.249, 0.693, v2_seasons=thin))
++
++    def test_season_scores_and_fold_weights_come_from_the_walk_forward(self):
++        rows = []
++        for season in (2024, 2025, 2026):
++            for week in range(1, 19):
++                for index in range(16):
++                    rows.append(
++                        _game(
++                            season=season,
++                            week=week,
++                            game_id=f"{season}-{week}-{index}",
++                            # index 2 lands exactly on the market: a push, left out.
++                            margin=3.0 + ((index % 5) - 2) + 0.5 * (index % 3) * (index != 2),
++                            market_margin=3.0,
++                            market_cover=0.53,
++                        )
++                    )
++        result = walk_forward_v2(rows, min_train=80)
++        self.assertEqual(sum(int(block[1]) for block in result.season_scores.values()), result.brier_count)
++        self.assertAlmostEqual(sum(block[0] for block in result.season_scores.values()), result.brier_sum)
++        self.assertAlmostEqual(sum(block[2] for block in result.season_scores.values()), result.log_loss_sum)
++        decided = {season: 0 for season in result.season_scores}
++        for prediction in result.predictions:
++            row = next(r for r in rows if r.game_id == prediction.game_id)
++            if abs(row.margin - row.market_margin) >= 1e-6:
++                decided[prediction.season] += 1
++        self.assertEqual({s: int(b[1]) for s, b in result.season_scores.items()}, decided)
++        self.assertLess(result.brier_count, len(result.predictions))
++        weekly = [fold for fold in result.fold_params if fold["season"] is not None]
++        self.assertEqual(len(weekly), len(result.folds))
++        for fold in weekly:
++            self.assertLess(tuple(fold["trainedThrough"]), (fold["season"], fold["week"]))
++        playoff_rows = list(rows) + [
++            _game(season=2026, week=19, game_id="p1", regular=False, margin=7.0, market_margin=3.0)
++        ]
++        with_playoffs = walk_forward_v2(playoff_rows, min_train=80)
++        playoff = [fold for fold in with_playoffs.fold_params if fold["week"] == 19]
++        self.assertEqual(len(playoff), 1)
++        self.assertFalse(playoff[0]["scored"])
++        self.assertEqual(tuple(playoff[0]["trainedThrough"]), (2026, 18))
++        self.assertEqual(with_playoffs.brier_count, result.brier_count)
++        self.assertEqual(tuple(with_playoffs.fold_params[-1]["trainedThrough"]), (2026, 19))
++        final = result.fold_params[-1]
++        self.assertIsNone(final["season"])
++        self.assertEqual(tuple(final["trainedThrough"]), (2026, 18))
++        self.assertAlmostEqual(final["coverCalibration"]["slope"], result.cover_platt[1])
++        self.assertAlmostEqual(final["scales"]["travel"], result.scales.travel)
+ 
+     def test_a_small_or_losing_slice_does_not_get_the_differs_mark(self):
+         thin = ScoreLine(wins=20, losses=10, pushes=0)
+diff --git a/model/test_train.py b/model/test_train.py
+index 44ce5d7..14b69a5 100644
+--- a/model/test_train.py
++++ b/model/test_train.py
+@@ -7,7 +7,7 @@ import unittest
+ from unittest.mock import patch
+ from datetime import date
+ 
+-from train import acquire_snaps, load_offense, load_schedule, write_document
++from train import acquire_snaps, load_offense, load_schedule, published_v2_adopted, walk_forward_block, write_document
+ from weather import historical_weather
+ 
+ 
+@@ -95,5 +95,51 @@ class TrainingPublicationTest(unittest.TestCase):
+             self.assertFalse(output.with_suffix(".json.part").exists())
+ 
+ 
++def _fold(season, week, through):
++    return {
++        "season": season, "week": week, "trainedThrough": list(through), "trainGames": 500,
++        "scales": {k: 0.1234567891 for k in ("qb", "injury", "rest", "travel", "weather", "injuryTotal", "qbTotal")},
++        "coverCalibration": {"intercept": -0.05, "slope": 0.25},
++        "totalCalibration": {"intercept": 0.0, "slope": 1.0},
++    }
++
++
++class IncumbentTest(unittest.TestCase):
++    def test_reads_whether_the_committed_report_serves_version_two(self):
++        with TemporaryDirectory() as directory:
++            path = Path(directory) / "nfl-model.json"
++            self.assertFalse(published_v2_adopted(path))
++            path.write_text(json.dumps({"v2": {"adopted": True}}), encoding="utf-8")
++            self.assertTrue(published_v2_adopted(path))
++            path.write_text(json.dumps({"v2": {"adopted": "yes"}}), encoding="utf-8")
++            self.assertFalse(published_v2_adopted(path))
++            path.write_text("not json", encoding="utf-8")
++            self.assertFalse(published_v2_adopted(path))
++
++
++class WalkForwardBlockTest(unittest.TestCase):
++    def test_keeps_the_newest_two_test_seasons_and_the_published_fit(self):
++        class Result:
++            fold_params = [
++                _fold(2024, 17, (2024, 16)),
++                _fold(2025, 1, (2024, 22)),
++                _fold(2025, 18, (2025, 17)),
++                _fold(2026, 1, (2025, 22)),
++                _fold(2026, 13, (2026, 12)),
++                _fold(None, None, (2026, 13)),
++            ]
++        v2 = {"2025": {"n": 271, "brier": 0.2499538, "logLoss": 0.6930547}}
++        block = walk_forward_block(Result(), {}, v2)
++        kept = [(f["season"], f["week"]) for f in block["folds"]]
++        self.assertEqual(kept, [(2025, 1), (2025, 18), (2026, 1), (2026, 13), (None, None)])
++        self.assertEqual(block["trainedThrough"], [2026, 13])
++        self.assertEqual(block["folds"][0]["scales"]["qb"], 0.123457)
++        self.assertEqual(block["seasonScores"]["v2"]["2025"]["brier"], 0.249954)
++        self.assertIn("each of 2025, 2026 on its own", block["adoptionRule"])
++        # Strict JSON, the same way write_document encodes the report.
++        encoded = json.dumps(block, allow_nan=False)
++        self.assertEqual(json.loads(encoded)["folds"][-1]["trainedThrough"], [2026, 13])
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/model/train.py b/model/train.py
+index 264fffb..11f0a42 100644
+--- a/model/train.py
++++ b/model/train.py
+@@ -66,6 +66,7 @@ from nfl_model_v2 import (
+     v2_plain,
+     walk_forward_v2,
+ )
++from gate_math import TEST_SEASONS, season_scores_json
+ from weather import historical_weather
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+@@ -710,12 +711,17 @@ def version_two(schedule, games, v1) -> dict:
+         raise SystemExit(
+             f"Version 2 scored only {result.primary.games} games. The feature build looks short."
+         )
++    v1_seasons = season_scores_json(v1.season_scores)
++    v2_seasons = season_scores_json(result.season_scores)
+     adopted = adopt_v2(
+         v1_brier=v1.brier,
+         v1_log_loss=v1.log_loss,
+         v2_brier=result.brier,
+         v2_log_loss=result.log_loss,
+         games=result.brier_count,
++        v1_seasons=v1_seasons,
++        v2_seasons=v2_seasons,
++        incumbent_v2=published_v2_adopted(),
+     )
+     helped = differs_helped(result.flagged)
+     edge = has_betting_edge(result.primary)
+@@ -846,6 +852,7 @@ def version_two(schedule, games, v1) -> dict:
+             "hasEdge": edge,
+             "plainEnglish": summary,
+         },
++        "walkForward": walk_forward_block(result, v1_seasons, v2_seasons),
+         "teams": teams,
+         "players": players,
+         "forecasts": forecasts,
+@@ -876,6 +883,59 @@ def version_two(schedule, games, v1) -> dict:
+     return block
+ 
+ 
++def published_v2_adopted(path: Path = OUTPUT) -> bool:
++    """Whether the committed report already serves version 2 (the incumbent)."""
++    try:
++        document = json.loads(path.read_text(encoding="utf-8"))
++    except (OSError, ValueError):
++        return False
++    return bool(((document or {}).get("v2") or {}).get("adopted") is True)
++
++
++def walk_forward_block(result, v1_seasons: dict, v2_seasons: dict, keep_seasons: int = 2) -> dict:
++    """The weights each recent week was graded with, for the accuracy scorecard.
++
++    Every fold was fit only on weeks up to ``trainedThrough``, so the
++    scorecard can grade a game with the newest fold that ended before that
++    game's week. The last fold is the published fit. Only folds for the
++    newest ``keep_seasons`` test seasons are kept to hold the file size down;
++    each test week has its own fold, so Week 1 needs nothing older.
++    """
++    folds = list(result.fold_params)
++    newest = max((fold["season"] for fold in folds if fold["season"] is not None), default=None)
++    floor = None if newest is None else newest - keep_seasons + 1
++    kept = [
++        {
++            **fold,
++            "scales": {key: _round(value) for key, value in fold["scales"].items()},
++            "coverCalibration": {key: _round(value) for key, value in fold["coverCalibration"].items()},
++            "totalCalibration": {key: _round(value) for key, value in fold["totalCalibration"].items()},
++        }
++        for fold in folds
++        # A test week's own fold grades it; the published fit (season None) grades later weeks.
++        if floor is None or fold["season"] is None or fold["season"] >= floor
++    ]
++    def rounded(blocks: dict) -> dict:
++        return {
++            season: {"n": block["n"], "brier": _round(block["brier"]), "logLoss": _round(block["logLoss"])}
++            for season, block in blocks.items()
++        }
++    return {
++        "method": (
++            "Week-based walk-forward. Each fold's scales and recalibration were fit only on "
++            "games up to trainedThrough. Same-week games are never used."
++        ),
++        "folds": kept,
++        "trainedThrough": kept[-1]["trainedThrough"] if kept else None,
++        "seasonScores": {"v1": rounded(v1_seasons), "v2": rounded(v2_seasons)},
++        "adoptionRule": (
++            "A switch between version 1 and version 2 on the game cards needs the new one's "
++            "Brier score and log loss to be strictly lower than the current one's in each of "
++            f"{', '.join(str(s) for s in TEST_SEASONS)} on its own. A pooled win does not count."
++        ),
++    }
++
++
+ def acquire_snaps(seasons: list[int], cache: Path = CACHE, fetch=download):
+     """Acquire required participation inputs; never fit silently without them."""
+     for season in seasons:
+diff --git a/tools/accuracy_scorecard.py b/tools/accuracy_scorecard.py
+index 00f1f2c..e7df3a8 100644
+--- a/tools/accuracy_scorecard.py
++++ b/tools/accuracy_scorecard.py
+@@ -19,7 +19,11 @@ out. Nothing here is a bet, a unit, a bankroll, or an edge.
+ 
+ Game chances use Coach's Line version 2: the no-vig close, plus rest and
+ travel when the schedule and the stadium longitude were knowable before
+-kickoff, then the published recalibration. A usual quarterback, no weighted
++kickoff, then the recalibration. Every game is graded out of sample: the
++nudge weights and the recalibration come from the walk-forward fit for that
++game's week (assets/nfl-model.json ``v2.walkForward``), which saw only weeks
++before it. A game with no such fit is not graded. Each game line records
++``trainedThrough``, the last week its weights were allowed to see. A usual quarterback, no weighted
+ outs, and no saved weather forecast add zero, which is what version 2
+ already does on an ordinary week. Priced props use the served chance written
+ beside the close. A prop close with no served chance is not scored.
+@@ -47,6 +51,22 @@ ALIASES = {'LA': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LAR', 'JAC': 'JAX', 'W
+ # close to kickoff. The T-3h capture slot is the earliest one that qualifies.
+ MAX_SAVED_CLOSE_MINUTES = 180
+ CLOSE_NFLVERSE = 'nflverse'
++# Game lines graded with weights fit only on earlier weeks.
++GAME_SOURCE = 'walk-forward-v2'
++# Graded with the published fit, which had already seen the game. Only used
++# while assets/nfl-model.json predates the walk-forward block.
++LEGACY_SOURCE = 'served-v2'
++SAMPLE_GAMES = 'out-of-sample: weights fit only on earlier weeks'
++SAMPLE_PROPS = 'served before kickoff'
++SAMPLE_LEGACY = 'in-sample: published weights refit on every finished game'
++LEAN_FAMILIES = ('spreads', 'totals')
++LEAN_KEYS = ('leanHits', 'leanMisses', 'leanHitRate')
++LEAN_NOTE = (
++    'Spreads and totals only: the side Coach\'s chance put above 50%, graded at '
++    'the closing line. On a spread the no-vig close is usually near 50%, so this '
++    'is mostly the small nudges and the calibration. It is not a betting record '
++    '(a -110 price needs about 52.4% to break even). This is a comparison, not a pick.'
++)
+ CLOSE_SAVED = 'saved-pre-kickoff-snapshot'
+ FAMILIES = ('spreads', 'totals', 'h2h', 'props')
+ FAMILY_LABELS = {
+@@ -225,6 +245,8 @@ def blank_tally():
+         'bookCloser': 0,
+         'same': 0,
+         'waiting': 0,
++        'leanHits': 0,
++        'leanMisses': 0,
+     }
+ 
+ 
+@@ -245,6 +267,10 @@ def add_line(tally, line):
+     tally['bookBrier'] += (book - result) ** 2
+     tally['coachLogLoss'] += log_loss(coach, result)
+     tally['bookLogLoss'] += log_loss(book, result)
++    if coach > 0.5:
++        tally['leanHits' if result == 1 else 'leanMisses'] += 1
++    elif coach < 0.5:
++        tally['leanHits' if result == 0 else 'leanMisses'] += 1
+     coach_error = abs(coach - result)
+     book_error = abs(book - result)
+     if abs(coach_error - book_error) <= 1e-12:
+@@ -268,6 +294,15 @@ def finish_tally(tally, *, status, season, week=None, families=None):
+         'bookBrier': _round(tally['bookBrier'] / picks) if picks else None,
+         'coachLogLoss': _round(tally['coachLogLoss'] / picks) if picks else None,
+         'bookLogLoss': _round(tally['bookLogLoss'] / picks) if picks else None,
++        # The side Coach's chance leaned to (above 50%), graded at the close.
++        # A record, not a pick: it is not a bet and says nothing about price.
++        'leanHits': tally['leanHits'],
++        'leanMisses': tally['leanMisses'],
++        'leanHitRate': (
++            _round(tally['leanHits'] / (tally['leanHits'] + tally['leanMisses']))
++            if tally['leanHits'] + tally['leanMisses']
++            else None
++        ),
+     }
+     if families is not None:
+         row['families'] = families
+@@ -309,6 +344,16 @@ def sentence(row, *, season, week=None):
+                 f'Week {week} is unavailable. Closing prices are saved, and '
+                 "Coach's chance on those lines was not saved."
+             )
++        if row.get('reason') == 'no-fit':
++            if week is None:
++                return (
++                    'This season is unavailable. Closing prices are saved, and '
++                    'no fit from earlier weeks is published yet to grade those games fairly.'
++                )
++            return (
++                f'Week {week} is unavailable. Closing prices are saved, and no fit '
++                'from earlier weeks is published yet to grade those games fairly.'
++            )
+         if week is None:
+             return (
+                 'This season is unavailable. No finished week has a saved '
+@@ -574,11 +619,85 @@ def _model_bits(model):
+         }
+     except (KeyError, TypeError, ValueError):
+         return None
++    numbers = [
++        parsed['sigma'], parsed['totalSigma'], parsed['marginCap'], parsed['totalCap'],
++        *parsed['scales'], *parsed['totalScales'], *parsed['cover'], *parsed['total'],
++    ]
++    if not all(math.isfinite(value) for value in numbers):
++        return None
+     if parsed['sigma'] <= 0 or parsed['totalSigma'] <= 0:
+         return None
+     return parsed
+ 
+ 
++def _week_key(pair):
++    """A ``[season, week]`` pair of whole numbers, or None. Nothing else is read."""
++    if not isinstance(pair, (list, tuple)) or len(pair) != 2:
++        return None
++    if not all(isinstance(value, int) and not isinstance(value, bool) for value in pair):
++        return None
++    return int(pair[0]), int(pair[1])
++
++
++def has_walk_forward(model):
++    """True when the model file publishes walk-forward fits (any newer trainer does)."""
++    block = ((model or {}).get('v2') or {}).get('walkForward')
++    return isinstance(block, dict)
++
++
++def _fold_bits(model):
++    """Walk-forward weights, oldest first, as ``[(trainedThrough, bits)]``.
++
++    Each entry is one fit from model/nfl_model_v2.walk_forward_v2. It saw
++    only games up to and including ``trainedThrough``. An entry that cannot
++    be read is skipped, never guessed.
++    """
++    base = _model_bits(model)
++    if base is None:
++        return []
++    block = ((model or {}).get('v2') or {}).get('walkForward') or {}
++    folds = []
++    for entry in block.get('folds') or []:
++        if not isinstance(entry, dict):
++            continue
++        through = _week_key(entry.get('trainedThrough'))
++        scales = entry.get('scales') or {}
++        cover = entry.get('coverCalibration') or {}
++        total = entry.get('totalCalibration') or {}
++        try:
++            bits = dict(base)
++            bits['scales'] = [float(scales[key]) for key in ('qb', 'injury', 'rest', 'travel')]
++            bits['totalScales'] = [
++                float(scales[key]) for key in ('weather', 'injuryTotal', 'qbTotal')
++            ]
++            bits['cover'] = (float(cover['intercept']), float(cover['slope']))
++            bits['total'] = (float(total['intercept']), float(total['slope']))
++        except (KeyError, TypeError, ValueError):
++            continue
++        numbers = bits['scales'] + bits['totalScales'] + list(bits['cover']) + list(bits['total'])
++        if through is None or not all(math.isfinite(value) for value in numbers):
++            continue
++        bits['trainedThrough'] = through
++        folds.append((through, bits))
++    folds.sort(key=lambda item: item[0])
++    return folds
++
++
++def _bits_for_week(folds, season, week):
++    """The newest fit that ended before this game's week, or None.
++
++    Weeks sort as (season, week), so a fit trained through Week 12 can grade
++    Week 13 and later, and never Week 12 itself.
++    """
++    chosen = None
++    for through, bits in folds:
++        if through < (int(season), int(week)):
++            chosen = bits
++        else:
++            break
++    return chosen
++
++
+ def _schedule_index(schedule):
+     index = {}
+     for game in schedule or []:
+@@ -849,8 +968,46 @@ def _saved_games(closes, schedule):
+     return games
+ 
+ 
+-def game_lines(closes, schedule, model, now, official=None, season=None):
+-    bits = _model_bits(model)
++def _usable_close(agreed, market):
++    """A close needs a chance strictly between 0 and 1, and a line on spreads and totals."""
++    if not isinstance(agreed, dict):
++        return False
++    chance = _num(agreed.get('chance'))
++    if chance is None or not math.isfinite(chance) or not 0 < chance < 1:
++        return False
++    if market in ('spreads', 'totals'):
++        line = _num(agreed.get('line'))
++        if line is None or not math.isfinite(line):
++            return False
++    return True
++
++
++def _close_for(verified, stored, saved, kickoff, market):
++    """The close for one market, best source first, as (close, closeSource) or (None, None)."""
++    agreed = ((verified or {}).get('markets') or {}).get(market)
++    if _usable_close(agreed, market):
++        return agreed, CLOSE_NFLVERSE
++    agreed = (stored or {}).get(market)
++    if _usable_close(agreed, market):
++        return agreed, CLOSE_SAVED
++    if saved:
++        agreed = _saved_agreed(saved, kickoff, market, fresh_only=True)
++        if _usable_close(agreed, market):
++            return agreed, CLOSE_SAVED
++    return None, None
++
++
++def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None):
++    """Graded game lines and the weeks still waiting on a result.
++
++    ``no_fit``, when given, collects (season, week, market) for finished
++    games that have a usable close but no walk-forward fit from before their
++    week. Those are
++    left ungraded rather than graded by a fit that already saw them.
++    """
++    legacy = not has_walk_forward(model)
++    folds = _fold_bits(model)
++    published = _model_bits(model) if legacy else None
+     results = _result_index(schedule)
+     saved_games = _saved_games(closes, schedule)
+     official_games = official_markets(official, season)
+@@ -874,9 +1031,16 @@ def game_lines(closes, schedule, model, now, official=None, season=None):
+             kickoff = datetime.combine(final['date'], time(0, 0), tzinfo=timezone.utc)
+         played = home_score is not None and away_score is not None
+         finished = played and (kickoff is None or kickoff <= now)
++        # An older model file has no walk-forward fits. Until the trainer
++        # reruns, grade with the published fit and label the line in-sample.
++        bits = published if legacy else _bits_for_week(folds, season_id, week)
+         if bits is None:
+             if not finished and saved:
+                 waiting_keys.add((season_id, week))
++            elif finished and no_fit is not None:
++                for market in ('spreads', 'totals', 'h2h'):
++                    if _close_for(verified, stored, saved, kickoff, market)[0] is not None:
++                        no_fit.add((season_id, week, market))
+             continue
+         specs = (
+             ('spreads', NAMES[home], NAMES[away], True),
+@@ -890,14 +1054,7 @@ def game_lines(closes, schedule, model, now, official=None, season=None):
+                 if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):
+                     waiting_keys.add((season_id, week, market))
+                 continue
+-            agreed = ((verified or {}).get('markets') or {}).get(market)
+-            close_source = CLOSE_NFLVERSE
+-            if agreed is None:
+-                agreed = (stored or {}).get(market)
+-                close_source = CLOSE_SAVED
+-            if agreed is None and saved:
+-                agreed = _saved_agreed(saved, kickoff, market, fresh_only=True)
+-                close_source = CLOSE_SAVED
++            agreed, close_source = _close_for(verified, stored, saved, kickoff, market)
+             if agreed is None:
+                 continue
+             if market == 'spreads':
+@@ -942,7 +1099,9 @@ def game_lines(closes, schedule, model, now, official=None, season=None):
+                 'book': _round(agreed['chance']),
+                 'result': result,
+                 'frozen': True,
+-                'source': 'served-v2',
++                'source': LEGACY_SOURCE if legacy else GAME_SOURCE,
++                'outOfSample': not legacy,
++                'trainedThrough': None if legacy else list(bits['trainedThrough']),
+                 'closeSource': close_source,
+             }
+             if close_source == CLOSE_SAVED:
+@@ -1087,14 +1246,45 @@ def _unsourced_game_row(row):
+     return str(row.get('id') or '').startswith('game:') and not row.get('closeSource')
+ 
+ 
+-def _freeze(previous, fresh):
+-    """A stored chance stays. A corrected result may replace a missing one."""
++def _in_sample_game_row(row):
++    """A game line graded before the walk-forward weights existed.
++
++    Those used the published weights, refit on every finished game, so a past
++    week was graded by a fit that had already seen it. Grade them again.
++    """
++    if not str(row.get('id') or '').startswith('game:'):
++        return False
++    return row.get('source') != GAME_SOURCE or row.get('outOfSample') is not True
++
++
++def _newer_fit(fresh, prior):
++    """True when the fresh game line was graded by a newer earlier-weeks fit.
++
++    Both are out of sample. The newest fit allowed for the week is the one the
++    scorecard documents, so a line graded while a refit was late is redone.
++    """
++    if not str(fresh.get('id') or '').startswith('game:'):
++        return False
++    new_cut = _week_key(fresh.get('trainedThrough'))
++    old_cut = _week_key(prior.get('trainedThrough'))
++    if new_cut is None:
++        return False
++    return old_cut is None or new_cut > old_cut
++
++
++def _freeze(previous, fresh, *, regrade_in_sample=True):
++    """A stored chance stays. A corrected result may replace a missing one.
++
++    Once walk-forward fits exist, a stored in-sample game line is graded again.
++    """
+     stored = {}
+     for row in (previous or {}).get('lines') or []:
+         if _unsourced_game_row(row):
+             # Written before closeSource existed. Those closes were whatever
+             # was saved last, sometimes days before kickoff. Grade them again.
+             continue
++        if regrade_in_sample and _in_sample_game_row(row):
++            continue
+         if row.get('coach') is not None and row.get('book') is not None and _logic_id(row):
+             stored[_logic_id(row)] = row
+     kept = []
+@@ -1102,9 +1292,14 @@ def _freeze(previous, fresh):
+     for row in fresh:
+         key = _logic_id(row)
+         prior = stored.get(key)
++        if prior is not None and _newer_fit(row, prior):
++            prior = None
+         if prior is not None:
+             merged = dict(prior)
+             merged['frozen'] = True
++            if str(merged.get('id') or '').startswith('game:') and merged.get('source') != GAME_SOURCE:
++                # Kept only while the model file has no walk-forward fits.
++                merged['outOfSample'] = False
+             if prior.get('result') not in (0, 1, 'push'):
+                 merged['result'] = row['result']
+             kept.append(merged)
+@@ -1113,6 +1308,8 @@ def _freeze(previous, fresh):
+         seen.add(key)
+     for key, prior in stored.items():
+         if key not in seen and prior.get('result') in (0, 1, 'push'):
++            if str(prior.get('id') or '').startswith('game:') and prior.get('source') != GAME_SOURCE:
++                prior = {**prior, 'outOfSample': False}
+             kept.append(prior)
+     kept.sort(key=lambda row: (row['season'], row['week'], row['id']))
+     return kept
+@@ -1125,10 +1322,14 @@ def build_scorecard(
+         dated = [game['season'] for game in schedule]
+         season = max(dated) if dated else None
+     fresh = []
+-    game_rows, waiting = game_lines(closes, schedule, model, now, official=official, season=season)
++    no_fit = set()
++    game_rows, waiting = game_lines(
++        closes, schedule, model, now, official=official, season=season, no_fit=no_fit,
++    )
+     fresh.extend(game_rows)
+     fresh.extend(prop_lines(props, chances))
+-    lines = _freeze(previous, fresh)
++    out_of_sample = has_walk_forward(model)
++    lines = _freeze(previous, fresh, regrade_in_sample=out_of_sample)
+     saved = _saved_weeks(closes, props, schedule)
+     open_families = {}
+     for key in waiting:
+@@ -1158,6 +1359,10 @@ def build_scorecard(
+     season_lines = [row for row in lines if season is None or row['season'] == season]
+     weeks_present = {row[1] for row in saved if row[0] == season}
+     weeks_present.update(row['week'] for row in season_lines)
++    no_fit_weeks = {}
++    for key in no_fit:
++        no_fit_weeks.setdefault((key[0], key[1]), set()).add(key[2])
++    weeks_present.update(week for season_id, week in no_fit_weeks if season_id == season)
+     schedule_weeks = [
+         game['week']
+         for game in schedule
+@@ -1183,6 +1388,8 @@ def build_scorecard(
+             status, reason = 'unavailable', 'no-chance'
+         elif opened:
+             status, reason = 'pending', 'no-result'
++        elif (season, week) in no_fit_weeks:
++            status, reason = 'unavailable', 'no-fit'
+         else:
+             status, reason = 'unavailable', 'no-close'
+         built = _week_row(
+@@ -1193,7 +1400,22 @@ def build_scorecard(
+             open_families=opened,
+         )
+         built['reason'] = reason
++        for family in no_fit_weeks.get((season, week), ()):
++            block = built['families'].get(family) or {}
++            if not block.get('picks'):
++                # A close is saved, but no fit from earlier weeks exists to grade it.
++                block['reason'] = 'no-fit'
+         built['sentence'] = sentence(built, season=season, week=week)
++        skipped = sorted(
++            family for family in no_fit_weeks.get((season, week), ())
++            if not (built['families'].get(family) or {}).get('picks')
++        )
++        if built.get('status') == 'scored' and skipped:
++            labels = [FAMILY_LABELS[family] for family in skipped]
++            names = labels[0] if len(labels) == 1 else ', '.join(labels[:-1]) + ' and ' + labels[-1]
++            built['sentence'] += (
++                f' {names[0].upper()}{names[1:]} are not graded yet: no fit from earlier weeks is published.'
++            )
+         built['closeSources'] = _close_sources(week_lines)
+         week_rows.append(built)
+     season_open = set()
+@@ -1215,6 +1437,9 @@ def build_scorecard(
+         elif any(row.get('reason') == 'no-chance' for row in week_rows):
+             season_row['reason'] = 'no-chance'
+             season_row['status'] = 'unavailable'
++        elif any(row.get('reason') == 'no-fit' for row in week_rows):
++            season_row['reason'] = 'no-fit'
++            season_row['status'] = 'unavailable'
+         else:
+             season_row['reason'] = 'no-close'
+         season_row['sentence'] = sentence(season_row, season=season, week=None)
+@@ -1231,18 +1456,48 @@ def build_scorecard(
+         'season': season,
+         'notice': (
+             'Brier and log loss compare Coach\'s chance with the book\'s no-vig '
+-            'closing chance on the same line. Lower is better. A week with no '
+-            'saved close is unavailable. This is not a pick.'
++            'closing chance on the same line. Lower is better. '
++            + (
++                'Game lines are a walk-forward backtest: each game is graded with '
++                'weights fit only on earlier weeks (the model design itself was set '
++                'in November 2026), using rest and travel only. '
++                if out_of_sample
++                else 'Game lines are still graded with the published weights, which '
++                'already saw those games, so past weeks are in-sample until the '
++                'model is refit. '
++            )
++            + 'A week with no saved close, or no fit from earlier weeks, is '
++            'unavailable. This is a comparison, not a pick.'
+         ),
++        'sampleStatus': 'out-of-sample' if out_of_sample else 'in-sample-pending-refit',
++        'modelAsOf': (model or {}).get('asOf'),
++        'sample': {
++            'spreads': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
++            'totals': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
++            'h2h': SAMPLE_GAMES if out_of_sample else SAMPLE_LEGACY,
++            'props': SAMPLE_PROPS,
++        },
++        'leanNote': LEAN_NOTE,
+         'closeSourceNote': (
+             'Each game line says where its close came from: nflverse (the '
+             'official closing line and prices) or a saved pre-kickoff snapshot '
+             'of the books, used only when that snapshot was taken within '
+             f'{MAX_SAVED_CLOSE_MINUTES} minutes of kickoff. Game chances are '
+-            "Coach's Line version 2 worked out from the close after the game. "
+-            "The published nudge weights and calibration are refit on every completed game "
+-            f"in the model file (as of {(model or {}).get('asOf') or 'an unknown date'}), so treat "
+-            'game weeks up to that date as in-sample, not as a forecast test.'
++            "Coach's Line version 2 worked out from the close after the game, "
++            'with rest and travel only (quarterback, injury and weather nudges '
++            'are zero because those pre-kickoff inputs were not saved). '
++            + (
++                'They are out of sample: the nudge weights and calibration for each '
++                "game come from the walk-forward fit for that game's week, which saw "
++                'only earlier weeks. Each game line lists trainedThrough, the last '
++                'week its fit was allowed to see. A game with no such fit is not '
++                'graded. This is a backtest of a design chosen in November 2026, '
++                'not a record of live forecasts.'
++                if out_of_sample
++                else 'The model file has no walk-forward fits yet, so these use the '
++                f"published weights (as of {(model or {}).get('asOf') or 'an unknown date'}), "
++                'refit on every completed game: treat them as in-sample.'
++            )
+         ),
+         'lines': lines,
+         'weeks': week_rows,
+@@ -1275,6 +1530,11 @@ def _week_row(lines, *, status, season, week, open_families=()):
+         families[key] = finish_tally(tally, status=family_status, season=season, week=week)
+         families[key].pop('sentence', None)
+         families[key].pop('families', None)
++        if key not in LEAN_FAMILIES:
++            # A moneyline "lean" is just the favourite, and a prop's is the
++            # market's own consensus. Neither says anything about Coach.
++            for lean in LEAN_KEYS:
++                families[key].pop(lean, None)
+     tally = blank_tally()
+     for row in lines:
+         add_line(tally, row)
+@@ -1282,6 +1542,9 @@ def _week_row(lines, *, status, season, week, open_families=()):
+     finished = finish_tally(
+         tally, status=overall, season=season, week=week, families=families,
+     )
++    for lean in LEAN_KEYS:
++        # Not blended across families.
++        finished.pop(lean, None)
+     if week is not None:
+         finished['season'] = season
+         finished['week'] = week
+diff --git a/tools/test_accuracy_scorecard.py b/tools/test_accuracy_scorecard.py
+index 4e0a437..6b8b04f 100644
+--- a/tools/test_accuracy_scorecard.py
++++ b/tools/test_accuracy_scorecard.py
+@@ -62,10 +62,26 @@ def model():
+             'coverCalibration': {'intercept': 0, 'slope': 1},
+             'totalCalibration': {'intercept': 0, 'slope': 1},
+             'teams': {'BUF': {'homeLon': -78.8}, 'KC': {'homeLon': -94.5}},
++            'walkForward': {'folds': [fold((2026, 9))]},
+         }
+     }
+ 
+ 
++def fold(through, intercept=0, slope=1, season=None, week=None):
++    return {
++        'season': season,
++        'week': week,
++        'trainedThrough': list(through),
++        'trainGames': 500,
++        'scales': {
++            'qb': 0, 'injury': 0, 'rest': 0, 'travel': 0,
++            'weather': 0, 'injuryTotal': 0, 'qbTotal': 0,
++        },
++        'coverCalibration': {'intercept': intercept, 'slope': slope},
++        'totalCalibration': {'intercept': intercept, 'slope': slope},
++    }
++
++
+ class AccuracyScorecardTests(unittest.TestCase):
+     def test_no_vig_needs_both_sides(self):
+         self.assertAlmostEqual(no_vig(1.91, 1.91), 0.5)
+@@ -87,18 +103,33 @@ class AccuracyScorecardTests(unittest.TestCase):
+                 saved['rows'][1]['line'] = good_line
+                 self.assertEqual(_saved_agreed(saved, kickoff, market, fresh_only=True)['line'], line)
+ 
+-    def test_close_disclosure_uses_the_model_as_of_date(self):
+-        for model_file, date in [({'asOf': '2026-12-03'}, '2026-12-03'), ({}, 'an unknown date')]:
+-            with self.subTest(date=date), patch('accuracy_scorecard.load_json', side_effect=lambda path: model_file if path == 'model' else {}):
+-                card = build_from_files(
+-                    history_path='history', results_path='results', model_path='model',
+-                    props_path='props', chances_path='chances', output_path=None,
+-                    now=NOW, schedule=[], fetch=False,
+-                )
+-                self.assertIn(
+-                    f'(as of {date}), so treat game weeks up to that date as in-sample',
+-                    card['closeSourceNote'],
+-                )
++    def test_close_disclosure_says_game_lines_are_out_of_sample(self):
++        with patch('accuracy_scorecard.load_json', side_effect=lambda path: {'asOf': '2026-12-03'} if path == 'model' else {}):
++            card = build_from_files(
++                history_path='history', results_path='results', model_path='model',
++                props_path='props', chances_path='chances', output_path=None,
++                now=NOW, schedule=[], fetch=False,
++            )
++        # No walk-forward block in this model file: say in-sample plainly.
++        self.assertIn('treat them as in-sample', card['closeSourceNote'])
++        self.assertIn('(as of 2026-12-03)', card['closeSourceNote'])
++        self.assertEqual(card['sampleStatus'], 'in-sample-pending-refit')
++        self.assertIn('not a pick', card['notice'])
++        with patch('accuracy_scorecard.load_json', side_effect=lambda path: model() if path == 'model' else {}):
++            card = build_from_files(
++                history_path='history', results_path='results', model_path='model',
++                props_path='props', chances_path='chances', output_path=None,
++                now=NOW, schedule=[], fetch=False,
++            )
++        self.assertIn('out of sample', card['closeSourceNote'])
++        self.assertIn('saw only earlier weeks', card['closeSourceNote'])
++        self.assertIn('rest and travel only', card['closeSourceNote'])
++        self.assertNotIn('in-sample', card['closeSourceNote'])
++        self.assertIn('walk-forward backtest', card['notice'])
++        self.assertIn('not a pick', card['notice'])
++        self.assertEqual(card['sampleStatus'], 'out-of-sample')
++        self.assertEqual(card['sample']['spreads'], 'out-of-sample: weights fit only on earlier weeks')
++        self.assertEqual(card['sample']['props'], 'served before kickoff')
+ 
+     def test_zero_residual_leaves_the_market_before_calibration(self):
+         self.assertAlmostEqual(shifted_probability(0.62, 0, 13), 0.62)
+@@ -463,5 +494,262 @@ class CloseSourceTests(unittest.TestCase):
+         self.assertEqual(games[0]['kickoff'].isoformat(), '2026-12-04T01:15:00+00:00')
+ 
+ 
++def week10_closes():
++    return [
++        close('spreads', 'Kansas City Chiefs', 1.91, -3.5),
++        close('spreads', 'Buffalo Bills', 1.91, 3.5),
++        close('totals', 'Over', 1.91, 44.5),
++        close('totals', 'Under', 1.91, 44.5),
++    ]
++
++
++def model_with(folds):
++    built = model()
++    built['v2']['walkForward'] = {'folds': folds}
++    return built
++
++
++class OutOfSampleTests(unittest.TestCase):
++    def card(self, folds, previous=None):
++        return build_scorecard(
++            closes=week10_closes(), schedule=[game(24, 17)], model=model_with(folds),
++            props=[], chances=[], previous=previous, now=NOW, season=2026,
++        )
++
++    def test_a_game_line_records_the_fit_that_graded_it(self):
++        card = self.card([fold((2026, 9))])
++        spread = next(row for row in card['lines'] if row['family'] == 'spreads')
++        self.assertTrue(spread['outOfSample'])
++        self.assertEqual(spread['source'], 'walk-forward-v2')
++        self.assertEqual(spread['trainedThrough'], [2026, 9])
++
++    def test_a_fit_that_saw_the_week_never_grades_it(self):
++        # Only fits trained through Week 10 or later: Week 10 stays ungraded.
++        card = self.card([fold((2026, 10)), fold((2026, 11))])
++        self.assertEqual(card['lines'], [])
++        week = next(row for row in card['weeks'] if row['week'] == 10)
++        self.assertEqual(week['status'], 'unavailable')
++        self.assertEqual(week['reason'], 'no-fit')
++        self.assertIn('no fit from earlier weeks', week['sentence'])
++        self.assertIsNone(week['coachBrier'])
++
++    def test_an_empty_walk_forward_block_grades_nothing(self):
++        card = self.card([])
++        self.assertEqual(card['lines'], [])
++        self.assertEqual(card['seasonToDate']['reason'], 'no-fit')
++        self.assertEqual(card['sampleStatus'], 'out-of-sample')
++
++    def test_the_newest_fit_before_the_week_is_used(self):
++        # Through Week 8 pulls the chance down; through Week 9 leaves it alone;
++        # through Week 10 would lean hard and must not be used.
++        folds = [fold((2026, 8), intercept=-1.0), fold((2026, 9)), fold((2026, 10), intercept=2.0)]
++        spread = next(row for row in self.card(folds)['lines'] if row['family'] == 'spreads')
++        self.assertAlmostEqual(spread['coach'], 0.5, places=4)
++        self.assertEqual(spread['trainedThrough'], [2026, 9])
++
++    def test_fits_are_ordered_by_week_not_by_file_order(self):
++        folds = [fold((2026, 9)), fold((2025, 22), intercept=-1.0), fold((2026, 8), intercept=1.0)]
++        spread = next(row for row in self.card(folds)['lines'] if row['family'] == 'spreads')
++        self.assertEqual(spread['trainedThrough'], [2026, 9])
++
++    def test_a_prior_season_fit_grades_week_one(self):
++        schedule = [{**game(24, 17), 'week': 1}]
++        closes = [{**row, 'week': 1, 'eventId': 'nflverse:2026_01_BUF_KC'} for row in week10_closes()]
++        card = build_scorecard(
++            closes=closes, schedule=schedule, model=model_with([fold((2025, 22)), fold((2026, 1))]),
++            props=[], chances=[], previous=None, now=NOW, season=2026,
++        )
++        self.assertTrue(card['lines'])
++        self.assertTrue(all(row['trainedThrough'] == [2025, 22] for row in card['lines']))
++
++    def test_an_old_in_sample_row_is_graded_again(self):
++        stored = self.card([fold((2026, 9))])
++        stored = json.loads(json.dumps(stored))
++        for row in stored['lines']:
++            row['source'] = 'served-v2'
++            row.pop('outOfSample', None)
++            row['coach'] = 0.99
++        fresh = self.card([fold((2026, 9))], previous=stored)
++        self.assertTrue(all(row['coach'] != 0.99 for row in fresh['lines']))
++        self.assertTrue(all(row['outOfSample'] for row in fresh['lines']))
++
++    def test_an_old_in_sample_row_is_not_kept_when_no_fit_exists(self):
++        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
++        for row in stored['lines']:
++            row['source'] = 'served-v2'
++        fresh = self.card([fold((2026, 10))], previous=stored)
++        self.assertEqual(fresh['lines'], [])
++
++    def test_an_out_of_sample_row_stays_frozen(self):
++        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
++        stored['lines'][0]['coach'] = 0.42
++        fresh = self.card([fold((2026, 9), intercept=1.0)], previous=stored)
++        self.assertEqual(fresh['lines'][0]['coach'], 0.42)
++
++    def test_a_malformed_or_non_finite_fit_is_skipped(self):
++        bad_cut = fold((2026, 9))
++        bad_cut['trainedThrough'] = '2026-9'
++        nan = fold((2026, 9), intercept=float('nan'))
++        card = self.card([bad_cut, nan])
++        self.assertEqual(card['lines'], [])
++        good = self.card([fold((2026, 8)), nan])
++        self.assertTrue(all(row['trainedThrough'] == [2026, 8] for row in good['lines']))
++
++    def test_a_newer_earlier_weeks_fit_regrades_a_stored_line(self):
++        stored = json.loads(json.dumps(self.card([fold((2026, 8), intercept=-1.0)])))
++        fresh = self.card([fold((2026, 8), intercept=-1.0), fold((2026, 9))], previous=stored)
++        self.assertTrue(all(row['trainedThrough'] == [2026, 9] for row in fresh['lines']))
++        spread = next(row for row in fresh['lines'] if row['family'] == 'spreads')
++        self.assertAlmostEqual(spread['coach'], 0.5, places=4)
++
++    def test_no_fit_needs_a_usable_close(self):
++        # Only a stale saved snapshot (days before kickoff): that is not a close.
++        stale = [{**row, 'at': '2026-11-12T16:00:00Z'} for row in week10_closes()]
++        card = build_scorecard(
++            closes=stale, schedule=[game(24, 17)], model=model_with([]),
++            props=[], chances=[], previous=None, now=NOW, season=2026,
++        )
++        week = next(row for row in card['weeks'] if row['week'] == 10)
++        self.assertNotEqual(week.get('reason'), 'no-fit')
++
++    def test_a_mixed_week_says_why_game_markets_were_skipped(self):
++        card = build_scorecard(
++            closes=week10_closes(), schedule=[game(24, 17)], model=model_with([]),
++            props=[{
++                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
++                'line': 208.5, 'actual': 187, 'prior': 0.50,
++            }],
++            chances=[{
++                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
++                'line': 208.5, 'coach': 0.60,
++            }],
++            previous=None, now=NOW, season=2026,
++        )
++        week = next(row for row in card['weeks'] if row['week'] == 10)
++        self.assertEqual(week['status'], 'scored')
++        self.assertEqual(week['families']['spreads'].get('reason'), 'no-fit')
++        self.assertEqual(week['families']['totals'].get('reason'), 'no-fit')
++        self.assertNotIn('reason', week['families']['props'])
++
++    def test_a_non_finite_sigma_grades_nothing(self):
++        bad = model_with([fold((2026, 9))])
++        bad['v2']['sigma'] = float('nan')
++        card = build_scorecard(
++            closes=week10_closes(), schedule=[game(24, 17)], model=bad,
++            props=[], chances=[], previous=None, now=NOW, season=2026,
++        )
++        self.assertEqual(card['lines'], [])
++
++    def test_a_stored_close_without_a_line_is_not_a_close(self):
++        document = {'fallbackCloses': [{
++            'season': 2026, 'week': 10, 'away': 'BUF', 'home': 'KC', 'market': 'spreads',
++            'line': None, 'chance': 0.5, 'home_score': 24, 'away_score': 17,
++        }], 'games': []}
++        for folds in ([fold((2026, 9))], []):
++            with self.subTest(folds=len(folds)):
++                card = build_scorecard(
++                    closes=[], schedule=[game(24, 17)], model=model_with(folds),
++                    props=[], chances=[], previous=None, now=NOW, season=2026, official=document,
++                )
++                self.assertEqual([row for row in card['lines'] if row['family'] == 'spreads'], [])
++                week = next(row for row in card['weeks'] if row['week'] == 10)
++                self.assertNotEqual(week.get('reason'), 'no-fit')
++
++    def test_a_kept_legacy_line_is_labelled_in_sample(self):
++        legacy = model()
++        legacy['v2'].pop('walkForward')
++        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
++        for row in stored['lines']:
++            row['source'] = 'served-v2'
++            row.pop('outOfSample', None)
++        card = build_scorecard(
++            closes=week10_closes(), schedule=[game(24, 17)], model=legacy,
++            props=[], chances=[], previous=stored, now=NOW, season=2026,
++        )
++        self.assertTrue(card['lines'])
++        self.assertTrue(all(row['outOfSample'] is False for row in card['lines']))
++
++    def test_a_mixed_week_sentence_names_the_ungraded_markets(self):
++        card = build_scorecard(
++            closes=week10_closes(), schedule=[game(24, 17)], model=model_with([]),
++            props=[{
++                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
++                'line': 208.5, 'actual': 187, 'prior': 0.50,
++            }],
++            chances=[{
++                'season': 2026, 'week': 10, 'playerId': '00-1', 'metric': 'passing_yards',
++                'line': 208.5, 'coach': 0.60,
++            }],
++            previous=None, now=NOW, season=2026,
++        )
++        week = next(row for row in card['weeks'] if row['week'] == 10)
++        self.assertIn('Spreads and totals are not graded yet: no fit from earlier weeks', week['sentence'])
++
++    def test_lean_record_counts_the_side_coach_leaned_to(self):
++        # Home -3.5 wins by 7 and the total of 41 stays under 44.5.
++        card = self.card([fold((2026, 9), intercept=0.4)])
++        week = next(row for row in card['weeks'] if row['week'] == 10)
++        spreads = week['families']['spreads']
++        totals = week['families']['totals']
++        self.assertEqual((spreads['leanHits'], spreads['leanMisses']), (1, 0))
++        self.assertEqual((totals['leanHits'], totals['leanMisses']), (0, 1))
++        self.assertAlmostEqual(spreads['leanHitRate'], 1.0)
++        # Never blended across families, and never for moneylines or props.
++        self.assertNotIn('leanHitRate', week)
++        self.assertNotIn('leanHits', card['seasonToDate'])
++        self.assertNotIn('leanHits', week['families']['h2h'])
++        self.assertNotIn('leanHits', week['families']['props'])
++        self.assertIn('not a betting record', card['leanNote'])
++
++    def test_a_coin_flip_chance_has_no_lean(self):
++        card = self.card([fold((2026, 9))])
++        week = next(row for row in card['weeks'] if row['week'] == 10)
++        spreads = week['families']['spreads']
++        self.assertEqual(spreads['leanHits'] + spreads['leanMisses'], 0)
++        self.assertIsNone(spreads['leanHitRate'])
++
++    def test_a_thursday_refit_does_not_grade_the_rest_of_its_week(self):
++        # Friday's refit: the newest fit saw Thursday of Week 10, and the Week 10
++        # fold saw only Week 9. Sunday of Week 10 uses the Week 10 fold.
++        folds = [fold((2026, 9), season=2026, week=10), fold((2026, 10), intercept=2.0)]
++        card = self.card(folds)
++        self.assertTrue(card['lines'])
++        self.assertTrue(all(row['trainedThrough'] == [2026, 9] for row in card['lines']))
++
++    def test_a_playoff_week_uses_its_own_unscored_fold(self):
++        schedule = [{**game(24, 17), 'week': 19}]
++        closes = [{**row, 'week': 19, 'eventId': 'nflverse:2026_19_BUF_KC'} for row in week10_closes()]
++        folds = [fold((2026, 17)), fold((2026, 18)), fold((2026, 19), intercept=2.0)]
++        card = build_scorecard(
++            closes=closes, schedule=schedule, model=model_with(folds),
++            props=[], chances=[], previous=None, now=NOW, season=2026,
++        )
++        self.assertTrue(card['lines'])
++        self.assertTrue(all(row['trainedThrough'] == [2026, 18] for row in card['lines']))
++
++    def test_an_older_model_file_keeps_in_sample_lines_labelled(self):
++        legacy = model()
++        legacy['v2'].pop('walkForward')
++        stored = json.loads(json.dumps(self.card([fold((2026, 9))])))
++        for row in stored['lines']:
++            row['source'] = 'served-v2'
++            row['outOfSample'] = False
++            row['coach'] = 0.41
++        card = build_scorecard(
++            closes=week10_closes(), schedule=[game(24, 17)], model=legacy,
++            props=[], chances=[], previous=stored, now=NOW, season=2026,
++        )
++        self.assertTrue(card['lines'])
++        self.assertTrue(all(row['coach'] == 0.41 for row in card['lines']))
++        self.assertEqual(card['sampleStatus'], 'in-sample-pending-refit')
++        self.assertIn('in-sample', card['notice'])
++        fresh = build_scorecard(
++            closes=week10_closes(), schedule=[game(24, 17)], model=legacy,
++            props=[], chances=[], previous=None, now=NOW, season=2026,
++        )
++        self.assertTrue(all(row['outOfSample'] is False for row in fresh['lines']))
++        self.assertTrue(all(row['source'] == 'served-v2' for row in fresh['lines']))
++
++
+ if __name__ == '__main__':
+     unittest.main()

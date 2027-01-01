@@ -1,0 +1,18 @@
+You are reviewing a statistics change in the Coach repo (an NFL research app that compares its chances with sportsbook closing prices; it is a comparison, not a pick). You are in the repo root; read files as needed (tools/accuracy_scorecard.py, model/nfl_model_v2.py, model/train.py, model/gate_math.py). The full diff is in ../out/draft.diff. Do NOT edit files.
+
+GOAL of the change: the weekly accuracy scorecard used to grade every past game with the *published* Coach's Line v2 weights (ridge nudge scales + Platt recalibration), which are refit on every completed game, so past weeks were graded in-sample. Now walk_forward_v2 records, for each test week, the scales and Platt fit it used (fit only on weeks strictly before it), plus a final fit (trainedThrough = newest finished week). train.py publishes these as v2.walkForward.folds (newest ~2 seasons). The scorecard grades a game in week (s,w) with the fold whose trainedThrough is the largest value strictly less than (s,w); if none, the game is NOT graded (reason 'no-fit'). Previously frozen rows with source 'served-v2' are dropped and regraded. Rows record outOfSample/trainedThrough. Also adds a 'lean' record (side Coach's chance > 50%) per family.
+
+Also, adopt_v2 (whether v2 goes on game cards instead of v1) used a pooled 2015-2026 comparison; it now also requires v2 to beat v1 strictly on Brier AND log loss in EACH of 2025 and 2026 on its own (gate_math.beats_main_each_season).
+
+Local recomputed results (nflverse cache refreshed today; nflverse closing lines; 2026 = weeks 1-13):
+OUT-OF-SAMPLE (new): 2025 spreads n=271 decided: Coach Brier 0.250159 vs book no-vig close 0.249587; log loss 0.693465 vs 0.692321; lean hit 136-135. Totals n=272: 0.251052 vs 0.250406; LL 0.695252 vs 0.693959; lean 121-151. Moneyline n=271: 0.212407 vs 0.212139.
+2026 spreads n=186: 0.249345 vs 0.249327; LL 0.691837 vs 0.691802; lean 100-86. Totals n=193: 0.250685 vs 0.250120; lean 100-93. ML n=192: 0.212305 vs 0.211904.
+OLD IN-SAMPLE (main code, published weights): 2026 spreads 0.249027 (looked better than book 0.249327), ML 0.211869 (looked better than 0.211904). 2025 spreads 0.250032.
+v1 vs v2 walk-forward (cover chance, decided games): 2025 v1 Brier 0.251254 LL 0.695675, v2 0.249954 / 0.693055; 2026 v1 0.250315 / 0.693836, v2 0.249464 / 0.692074. So the new per-season gate keeps v2 adopted.
+
+Please review, at high rigor, for LEAKAGE and statistical correctness:
+1. Is choosing the fold with max trainedThrough < (season, week) truly out-of-sample for every game, including postseason weeks (walk-forward folds exist only for regular-season test weeks), week 1 of a new season, Thursday games when a refit happens mid-week (final fold trainedThrough = (s,w) when only TNF of week w is final), and any other path (Platt fit on earlier walk-forward raw chances; team longitudes; rest days from schedule)?
+2. Are there other in-sample channels left in the scorecard (e.g. sigma/caps, the closing line itself, the 'frozen' logic, nflverse close revisions)?
+3. Is the per-season adoption rule implemented correctly and is keeping the pooled check as an extra condition sound?
+4. Anything misleading in how numbers would be labelled/presented (plain-language note, 'lean' record)?
+Reply with a numbered list of concrete issues (severity: blocker/should-fix/nit) with file:line and a suggested fix, then a one-paragraph verdict on whether the scorecard is now honestly out-of-sample.

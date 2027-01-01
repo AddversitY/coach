@@ -1,0 +1,9 @@
+1. The adoption gate can switch live cards from v2 back to v1 as soon as v2 misses the new threshold. The published model already serves v2, and this path never requires v1 to beat that incumbent out of sample. [model/train.py:716](/workspace/oos-scorecard/repo/model/train.py:716)
+2. NaN values in the top-level `sigma` and `totalSigma` still pass validation and affect every fold. I reproduced spread and total grades of 2% from otherwise valid folds. [tools/accuracy_scorecard.py:622](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:622)
+3. A stored spread or total close with valid odds and a missing line still counts as `no-fit`. With an eligible fit, that same close crashes grading with a `TypeError`. [tools/accuracy_scorecard.py:897](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:897)
+4. The legacy path preserves old game rows verbatim, so existing `served-v2` rows can still lack `outOfSample: false` after the scorecard is rebuilt. [tools/accuracy_scorecard.py:1278](/workspace/oos-scorecard/repo/tools/accuracy_scorecard.py:1278)
+5. Mixed weeks still hide the missing-fit reason in the app and chat. The generator puts it under `families`, which the Flutter scorecard parser discards. [lib/domain/accuracy_scorecard.dart:104](/workspace/oos-scorecard/repo/lib/domain/accuracy_scorecard.dart:104)
+
+All 43 scorecard tests passed. Full discovery had 68 tools errors and 4 model errors, all from temporary-file restrictions. The approval request for a rerun was rejected. No files changed.
+
+VERDICT: fix first
