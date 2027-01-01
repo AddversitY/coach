@@ -1,0 +1,13 @@
+HTTP/2 200 
+date: Sun, 06 Dec 2026 06:09:51 GMT
+content-type: application/json
+content-length: 604
+access-control-allow-origin: https://addversity.github.io
+cache-control: no-store
+vary: Origin
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=O8UYHptycSFRUA1QpAGq0uYF%2FcKHpzsRn4%2Fewo7mFnyJVKjJfTJxlDgywhmliKvd15Uw4HivXrQhHOua9YYagWzvghns7dnVQJM8YUFOCvEmxllLu6QkfYxseKAp4%2BZLxK2PyTM0UAOENRcbMeLzc64%2FGOLNZ5M9z02Tqzp06krR"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a6591fa02ddc10de-IAD
+alt-svc: h3=":443"; ma=86400
+
