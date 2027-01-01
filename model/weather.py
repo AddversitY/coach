@@ -17,7 +17,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -212,8 +212,10 @@ def _index_hours(payload: dict) -> dict[str, tuple[float | None, float | None, f
 
 def _at_kickoff(indexed: dict, played_on: date, hour: int) -> WeatherObs | None:
     hours = []
+    start = datetime(played_on.year, played_on.month, played_on.day) + timedelta(hours=hour)
     for offset in range(4):
-        stamp = f"{played_on.isoformat()}T{(hour + offset) % 24:02d}:00"
+        # Hours past midnight belong to the next calendar day.
+        stamp = (start + timedelta(hours=offset)).strftime("%Y-%m-%dT%H:00")
         reading = indexed.get(stamp)
         if reading is not None:
             hours.append(reading)

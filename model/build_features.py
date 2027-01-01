@@ -185,6 +185,7 @@ def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
             "away_qb_name": "" if pd.isna(getattr(row, "away_qb_name", None)) else str(row.away_qb_name),
             "roof": "" if pd.isna(getattr(row, "roof", None)) else str(row.roof),
             "stadium": "" if pd.isna(getattr(row, "stadium", None)) else str(row.stadium),
+            "location": "" if pd.isna(getattr(row, "location", None)) else str(row.location),
             "temp": _finite(getattr(row, "temp", None)),
             "wind": _finite(getattr(row, "wind", None)),
             "date": played,
@@ -245,6 +246,7 @@ def contexts_for(schedule_games, extra: dict[str, dict], weather: dict) -> list[
                 temp_f=temp,
                 precip=precip,
                 game_lon=None,
+                neutral=info.get("location") == "Neutral",
             )
         )
     return rows
@@ -289,6 +291,7 @@ def attach_longitudes(contexts: list[GameContext], extra: dict[str, dict], cache
                 temp_f=game.temp_f,
                 precip=game.precip,
                 game_lon=lon,
+                neutral=game.neutral,
             )
         )
     return updated

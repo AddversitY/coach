@@ -374,14 +374,16 @@ def run_team_ratings(games: pd.DataFrame, team_games: pd.DataFrame, params: Para
             neutral = str(g.location) == "Neutral"
             h = tr.snapshot(g.home_team, g.home_qb_id if isinstance(g.home_qb_id, str) else None, season, wi)
             a = tr.snapshot(g.away_team, g.away_qb_id if isinstance(g.away_qb_id, str) else None, season, wi)
+            # pass_def / run_def are EPA allowed (update_game adds them with sign +1),
+            # so a side's expected EPA is its offense plus the opposing defense.
             feat = {
                 "game_id": g.game_id, "season": int(season), "week": int(week),
                 "home_team": g.home_team, "away_team": g.away_team,
                 "home": 0.0 if neutral else 1.0,
-                "f_pass": (h["pass_off"] - a["pass_def"]) - (a["pass_off"] - h["pass_def"]),
-                "f_run": (h["run_off"] - a["run_def"]) - (a["run_off"] - h["run_def"]),
-                "f_pass_sum": (h["pass_off"] - a["pass_def"]) + (a["pass_off"] - h["pass_def"]),
-                "f_run_sum": (h["run_off"] - a["run_def"]) + (a["run_off"] - h["run_def"]),
+                "f_pass": (h["pass_off"] + a["pass_def"]) - (a["pass_off"] + h["pass_def"]),
+                "f_run": (h["run_off"] + a["run_def"]) - (a["run_off"] + h["run_def"]),
+                "f_pass_sum": (h["pass_off"] + a["pass_def"]) + (a["pass_off"] + h["pass_def"]),
+                "f_run_sum": (h["run_off"] + a["run_def"]) + (a["run_off"] + h["run_def"]),
                 "f_qb": h["qb"] - a["qb"],
                 "f_st": h["st"] - a["st"],
                 "f_pts": h["pts"] - a["pts"] + (0.0 if neutral else tr.hfa_pts),

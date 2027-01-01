@@ -295,3 +295,48 @@ class NewIdeaTest(unittest.TestCase):
         reports["both"] = {2025: _score(0.20, 0.62, 0.19, 0.59, 0.23, 0.68),
                            2026: _score(0.20, 0.62, 0.19, 0.59, 0.23, 0.68)}
         self.assertEqual(ship_decision(reports), "both")
+
+
+class DefenseSignTest(unittest.TestCase):
+    """pass_def / run_def are EPA allowed, so a leakier away defense helps the home side."""
+
+    def _one_game(self, away_pass_def, away_run_def=0.0):
+        from unittest.mock import patch
+        from elo_ratings import TeamRatings
+
+        def snapshot(self, team, qb, season, wi):
+            leaky = team == "AWY"
+            return {"pass_off": 0.0, "qb": 0.0, "cast": 0.0,
+                    "pass_def": away_pass_def if leaky else 0.0, "run_off": 0.0,
+                    "run_def": away_run_def if leaky else 0.0, "st": 0.0, "pts": 0.0, "qb_var": 0.01}
+
+        games = tiny_schedule().iloc[:1].copy()
+        games["home_team"], games["away_team"] = "HOM", "AWY"
+        with patch.object(TeamRatings, "snapshot", snapshot):
+            feats, _ = run_team_ratings(games, tiny_team_games(games))
+        return feats.iloc[0]
+
+    def test_a_leaky_away_defense_raises_the_home_edge(self):
+        base, leaky = self._one_game(0.0), self._one_game(0.2, 0.1)
+        self.assertGreater(leaky["f_pass"], base["f_pass"])
+        self.assertAlmostEqual(leaky["f_pass"], 0.2)
+        self.assertAlmostEqual(leaky["f_run"], 0.1)
+        # Expected EPA in the game also rises.
+        self.assertAlmostEqual(leaky["f_pass_sum"], 0.2)
+        self.assertAlmostEqual(leaky["f_run_sum"], 0.1)
+
+    def test_learned_ratings_favor_the_team_facing_a_leaky_defense(self):
+        games = tiny_schedule()
+        team_games = tiny_team_games(games, strong="none")
+        # Every offense facing BBB gains 0.3 EPA per pass.
+        opponent = {}
+        for g in games.itertuples():
+            opponent[(g.game_id, g.home_team)] = g.away_team
+            opponent[(g.game_id, g.away_team)] = g.home_team
+        leak = [opponent[(r.game_id, r.team)] == "BBB" for r in team_games.itertuples()]
+        team_games.loc[leak, "pass_epa"] = 30 * 0.3
+        feats, tr = run_team_ratings(games, team_games)
+        self.assertGreater(tr.dpass.mean["BBB"], 0)
+        late = feats[feats.season == 2021]
+        self.assertTrue((late[late.away_team == "BBB"].f_pass > 0).all())
+        self.assertTrue((late[late.home_team == "BBB"].f_pass < 0).all())
