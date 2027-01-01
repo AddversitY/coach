@@ -1,0 +1,39 @@
+Line movement does not make Coach more accurate, so nothing ships. `beats_main_each_season` is False for spreads, totals and moneylines, and the new feature stays off (`LINE_MOVEMENT_CANDIDATE = False`, which nothing live reads). Nothing was committed or pushed, and no Odds API calls were made.
+
+**Data coverage**
+- **Timed checkpoints:** saved snapshots only start on Nov 19, 2026, so 2025 is unavailable at every checkpoint. In 2026, the number of graded games with a snapshot at the checkpoint and an earlier one to compare against is:
+
+  | T-24h | T-6h | T-3h | T-90m | T-30m | T-10m |
+  |---:|---:|---:|---:|---:|---:|
+  | 14 | 9 | 8 | 1 | 1 | 7 |
+
+  That is far below the gate's floors (120 training rows, 80 scored per season), so no checkpoint could be scored.
+- **Open-to-close:** I re-fetched ESPN's free, logged-out odds data with the repo's own fetcher. The raw replies sit in the gitignored `model/.cache` and aren't committed. ESPN gives no time stamps. 2025 is ESPN BET weekly openers plus late-season DraftKings. 2026 is DraftKings only, and its "open" looks like an early look-ahead line rather than a weekly opener.
+- **Props:** unavailable in both seasons. There are no 2025 prop prices, and none of the 1,797 saved 2026 prop sides has more than one price time.
+
+**Scores against main** (Brier change; negative is better)
+
+| Market | 2025 | 2026 |
+|---|---:|---:|
+| Spreads | +0.0016 | +0.0003 |
+| Totals | −0.0005 | +0.0030 |
+| Moneylines | +0.0012 | +0.0008 |
+
+Log loss moved the same way. The worst result is spreads in 2025, worse by about 2.6 standard errors. Using only the ESPN BET openers leaves 2026 with no data, so that version fails too.
+
+**Leakage checks**
+- Every comparison is scored against game results. Nothing predicts the closing line.
+- No walk-forward fold trained on its own week or a later one.
+- No checkpoint used a snapshot taken after the checkpoint.
+- My replay of main matches all 574 graded 2026 game rows in the scorecard exactly.
+- A placebo that shuffles moves within each week shifted scores as much as the real moves did, so differences this size are mostly noise.
+- One check could not be done: ESPN's close has no time stamp, so I can't prove it was taken before kickoff. If it had been later, it would have helped the candidate, and the candidate didn't gain.
+
+**Tests:** all passing (tools 378, model 216, worker 241). The worker suite first failed 11 tests only because this new worktree had no installed packages. I linked `hosting/node_modules` to the main checkout's copy (same lockfile, same base commit), and the devloop script already leaves that path out of commits.
+
+Changes in `wlm`: a new section at the end of `docs/MATCHUPS.md`, plus these new files:
+- `model/line_movement_retest.py`
+- `model/test_line_movement_retest.py` (22 tests)
+- `research/line-movement-retest/results.json`
+
+The full write-up is in `/workspace/coach-devloop/ideas/line-movement-RESULT.md`.

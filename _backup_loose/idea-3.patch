@@ -1,0 +1,1022 @@
+From 6571f7bf1a8fa639feb2e2348a497f371842e3c7 Mon Sep 17 00:00:00 2001
+From: coach-devloop <devloop@example.invalid>
+Date: Sat, 12 Dec 2026 18:32:29 -0500
+Subject: [PATCH] idea 3
+
+---
+ model/accuracy_replay.py    | 626 ++++++++++++++++++++++++++++++++++++
+ model/nfl_model.py          |  20 +-
+ model/nfl_model_v2.py       |  69 ++++
+ model/paired_scores.py      | 109 +++++--
+ tools/accuracy_scorecard.py |  29 +-
+ 5 files changed, 823 insertions(+), 30 deletions(-)
+ create mode 100644 model/accuracy_replay.py
+
+diff --git a/model/accuracy_replay.py b/model/accuracy_replay.py
+new file mode 100644
+index 0000000..1cade05
+--- /dev/null
++++ b/model/accuracy_replay.py
+@@ -0,0 +1,626 @@
++"""Week-by-week moneyline replay: power de-vig against main on identical games.
++
++Research only (ideas/CONSENSUS.md, mandatory experiment protocol, IDEA 3).
++Nothing here changes a served chance, the published model, the scorecard or
++the app.
++
++* ``build_asof_rows`` holds, per game, both original moneyline prices from
++  one snapshot (``assets/closing-lines.json`` through
++  ``tools/accuracy_scorecard.official_markets``), the home-win result (a tie
++  is a push) and whatever quote timing is known.
++* ``walk_weeks`` builds three forecasts for every game:
++  - ``main``: the scorecard's existing moneyline forecast (``game_lines``),
++    the proportional no-vig chance shifted by version 2's rest and travel
++    points, using the walk-forward fold that ended before the game's week.
++    Travel reads team home grounds rebuilt from earlier weeks only, never
++    the published final team map.
++  - ``power``: ``nfl_model_v2.power_home_probability``. Nothing is fitted.
++  - ``proportional``: ``nfl_model_v2.no_vig_probability``. Nothing is fitted.
++* ``compare_market`` pairs two of them with ``paired_scores.paired_report``
++  (``market="h2h"``) and runs ``gate_math.beats_main_each_season`` on the
++  unrounded scores.
++* ``verified_result`` keeps only pairs whose pregame timing is proven for
++  both sides. The nflverse consensus close carries no receipt time, so a
++  replay on it is retrospective and its release evidence is unavailable.
++
++Run the IDEA 3 experiment (free nflverse files already cached under
++model/.cache; no Odds API call, nothing downloaded):
++
++    python model/accuracy_replay.py --out /tmp/idea-3-results.json
++
++A comparison, not a pick.
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import math
++import sys
++from collections import Counter
++from datetime import datetime, timezone
++from pathlib import Path
++from typing import Callable, Iterable, Sequence
++
++from gate_math import MIN_SEASON, TEST_SEASONS, beats_main_each_season
++from nfl_model import GamePrediction
++from nfl_model_v2 import no_vig_probability, power_home_probability
++from paired_scores import MONEYLINE, gate_blocks, paired_report, report_json
++
++ROOT = Path(__file__).resolve().parents[1]
++TOOLS = ROOT / "tools"
++if str(TOOLS) not in sys.path:
++    sys.path.insert(0, str(TOOLS))
++
++import accuracy_scorecard as scorecard  # noqa: E402
++
++QUOTE_SOURCE = "nflverse-consensus-close"
++SENSITIVITY_SEASONS = (2023, 2024)
++ARMS = ("main", "power", "proportional")
++UNVERIFIED = (
++    "The nflverse consensus close has no receipt time, so no prediction cutoff can be "
++    "proven. Main's walk-forward scales were also fit on rows that read eventual "
++    "starting quarterbacks, archived weather and injury reports whose timing is not checked."
++)
++
++
++def _number(value) -> float | None:
++    if value is None or isinstance(value, bool):
++        return None
++    try:
++        number = float(value)
++    except (TypeError, ValueError):
++        return None
++    return number if math.isfinite(number) else None
++
++
++def _iso(value) -> str | None:
++    return value.isoformat() if isinstance(value, datetime) else None
++
++
++def _parse(value) -> datetime | None:
++    if isinstance(value, datetime):
++        return value
++    if not value:
++        return None
++    try:
++        return datetime.fromisoformat(str(value))
++    except ValueError:
++        return None
++
++
++# --------------------------------------------------------------------------
++# Rows
++# --------------------------------------------------------------------------
++
++
++def build_asof_rows(
++    official: dict,
++    schedule: Sequence[dict],
++    seasons: Iterable[int],
++    *,
++    game_ids: dict[tuple, str] | None = None,
++    receipts: dict[tuple, dict] | None = None,
++) -> dict[tuple, dict]:
++    """One as-of moneyline row per game, keyed ``(season, week, away, home)``.
++
++    ``official`` is the ``assets/closing-lines.json`` document; prices come
++    from ``scorecard.official_markets`` so both originals are read from the
++    same row, before the proportional step. ``schedule`` is the scorecard's
++    schedule (``schedule_from_csv``) for dates and kickoffs. ``receipts``
++    may give ``homeAt`` and ``awayAt`` per game; two sides recorded at
++    different times are never combined (``split_snapshot``). A row with no
++    usable pair of prices is kept with ``unavailable`` set, never filled in.
++    """
++    index = {
++        (game["season"], game["week"], game["away"], game["home"]): game for game in schedule or []
++    }
++    rows: dict[tuple, dict] = {}
++    for season in seasons:
++        for key, game in scorecard.official_markets(official, season).items():
++            market = (game.get("markets") or {}).get("h2h") or {}
++            home_price = _number(market.get("homePrice"))
++            away_price = _number(market.get("awayPrice"))
++            unavailable = None
++            if home_price is None or away_price is None:
++                unavailable = "missing_price"
++            stamp = (receipts or {}).get(key) or {}
++            home_at, away_at = _parse(stamp.get("homeAt")), _parse(stamp.get("awayAt"))
++            received = None
++            if home_at is not None or away_at is not None:
++                if home_at is None or away_at is None or home_at != away_at:
++                    unavailable = unavailable or "split_snapshot"
++                else:
++                    received = home_at
++            home_score, away_score = game.get("home_score"), game.get("away_score")
++            outcome = None
++            decided = False
++            if home_score is not None and away_score is not None and home_score != away_score:
++                outcome = 1.0 if home_score > away_score else 0.0
++                decided = True
++            scheduled = index.get(key) or {}
++            season_id, week, away, home = key
++            rows[key] = {
++                "season": int(season_id),
++                "week": int(week),
++                "away": away,
++                "home": home,
++                "gameId": (game_ids or {}).get(key) or f"{season_id}_{week:02d}_{away}_{home}",
++                "homePrice": home_price,
++                "awayPrice": away_price,
++                "source": QUOTE_SOURCE,
++                "quoteReceivedAt": _iso(received),
++                "kickoff": _iso(scheduled.get("kickoff")),
++                "date": scheduled.get("date"),
++                "played": home_score is not None and away_score is not None,
++                "outcome": outcome,
++                "decided": decided,
++                "unavailable": unavailable,
++            }
++    return rows
++
++
++def home_longitudes_by_week(contexts: Sequence) -> dict[tuple[int, int], dict[str, float]]:
++    """Each week's team home longitudes, built from earlier weeks only.
++
++    The same rule as ``nfl_model_v2.assemble_v2``: after a week is played,
++    a team's home longitude becomes the stadium of its latest home game in
++    that week, when the stadium is known. The map for ``(season, week)``
++    holds only games from weeks before it. ``contexts`` are version 2's game
++    contexts (``season``, ``week``, ``home``, ``game_lon``).
++    """
++    weeks: dict[tuple[int, int], list] = {}
++    for game in contexts:
++        weeks.setdefault((int(game.season), int(game.week)), []).append(game)
++    state: dict[str, float] = {}
++    out: dict[tuple[int, int], dict[str, float]] = {}
++    for key in sorted(weeks):
++        out[key] = dict(state)
++        for game in weeks[key]:
++            if game.game_lon is not None:
++                state[game.home] = float(game.game_lon)
++    out[(10**6, 0)] = dict(state)
++    return out
++
++
++def lons_before(by_week: dict[tuple[int, int], dict[str, float]], season: int, week: int) -> dict[str, float]:
++    """The home longitudes known before ``(season, week)``.
++
++    A week with no version 2 game reads the map of the next week that has
++    one: nothing was played in between.
++    """
++    target = (int(season), int(week))
++    later = [key for key in by_week if key >= target]
++    return dict(by_week[min(later)]) if later else {}
++
++
++def main_probability(row: dict, bits: dict, schedule: Sequence[dict], home_lons: dict[str, float]) -> float | None:
++    """Main's existing moneyline forecast, unrounded.
++
++    Exactly the ``h2h`` branch of ``scorecard.game_lines``: the proportional
++    no-vig chance shifted by the fold's rest and travel points, no
++    calibration. Only the travel map differs: home grounds known before the
++    week instead of the published final map.
++    """
++    chance = scorecard.no_vig(
++        scorecard.american_to_decimal(row["homePrice"]),
++        scorecard.american_to_decimal(row["awayPrice"]),
++    )
++    if chance is None:
++        return None
++    residual, _total = scorecard._margin_residual(
++        bits, schedule, row["away"], row["home"], row["date"], home_lons=home_lons
++    )
++    return scorecard.shifted_probability(chance, residual, bits["sigma"])
++
++
++def walk_weeks(
++    asof: dict[tuple, dict],
++    folds: list,
++    schedule: Sequence[dict],
++    home_lons: dict[tuple[int, int], dict[str, float]],
++    seasons: Iterable[int],
++) -> dict:
++    """Main, power and proportional forecasts for every played game in ``seasons``.
++
++    ``folds`` is ``scorecard._fold_bits(model)``. Each game reads the newest
++    fold trained through a week strictly before its own, and that fold is
++    checked again here. A game with no such fold, or no usable prices, gets
++    no forecast on any side and is counted.
++    """
++    wanted = {int(season) for season in seasons}
++    records: dict[str, list[dict]] = {arm: [] for arm in ARMS}
++    skipped: Counter = Counter()
++    clamped = Counter()
++    for key in sorted(asof):
++        row = asof[key]
++        if row["season"] not in wanted or not row["played"]:
++            continue
++        label = str(row["season"])
++        if row["unavailable"]:
++            skipped[f"{label}:{row['unavailable']}"] += 1
++            continue
++        bits = scorecard._bits_for_week(folds, row["season"], row["week"])
++        if bits is None:
++            skipped[f"{label}:no_fold"] += 1
++            continue
++        if tuple(bits["trainedThrough"]) >= (row["season"], row["week"]):
++            raise RuntimeError(f"fold for {row['gameId']} saw its own week")
++        lons = lons_before(home_lons, row["season"], row["week"])
++        main = main_probability(row, bits, schedule, lons)
++        power = power_home_probability(row["homePrice"], row["awayPrice"])
++        proportional = no_vig_probability(row["homePrice"], row["awayPrice"])
++        if main is None or power is None or proportional is None:
++            skipped[f"{label}:no_forecast"] += 1
++            continue
++        if main in (0.02, 0.98):
++            clamped[label] += 1
++        for arm, probability in (("main", main), ("power", power[0]), ("proportional", proportional)):
++            records[arm].append(
++                {
++                    "season": row["season"],
++                    "week": row["week"],
++                    "gameId": row["gameId"],
++                    "market": MONEYLINE,
++                    "line": None,
++                    "outcome": row["outcome"],
++                    "probability": float(probability),
++                    "homePrice": row["homePrice"],
++                    "awayPrice": row["awayPrice"],
++                    "source": row["source"],
++                    "cutoff": row["quoteReceivedAt"],
++                    "quoteReceivedAt": row["quoteReceivedAt"],
++                    "kickoff": row["kickoff"],
++                    "trainedThrough": list(bits["trainedThrough"]) if arm == "main" else None,
++                    "inputsVerified": False,
++                    "side": arm,
++                }
++            )
++    return {
++        "records": records,
++        "skipped": dict(sorted(skipped.items())),
++        "mainClampedAt2or98": dict(sorted(clamped.items())),
++    }
++
++
++def _predictions(records: Iterable[dict]) -> list[GamePrediction]:
++    return [
++        GamePrediction(
++            season=record["season"],
++            week=record["week"],
++            game_id=record["gameId"],
++            market=record["market"],
++            line=record["line"],
++            outcome=record["outcome"],
++            probability=record["probability"],
++            home_price=record.get("homePrice"),
++            away_price=record.get("awayPrice"),
++            source=record.get("source"),
++            cutoff=record.get("cutoff"),
++        )
++        for record in records
++    ]
++
++
++def compare_market(
++    main_records: Iterable[dict],
++    candidate_records: Iterable[dict],
++    market: str = MONEYLINE,
++    seasons=TEST_SEASONS,
++) -> dict:
++    """Paired scores on identical decided games and the gate verdict.
++
++    Main stays on the left. The gate reads the unrounded per-season scores
++    from ``paired_scores.gate_blocks``. Retrospective: never release evidence.
++    """
++    report = paired_report(
++        _predictions(main_records), _predictions(candidate_records), markets=(market,)
++    )
++    candidate, main = gate_blocks(report, market)
++    passes = beats_main_each_season(candidate, main, seasons=seasons)
++    return {
++        "market": market,
++        "seasons": [int(season) for season in seasons],
++        "passes": bool(passes),
++        "blocks": report["markets"][market]["seasons"],
++        "gateCandidate": candidate,
++        "gateMain": main,
++        "kind": "retrospective",
++        "releaseEvidence": "unavailable",
++        "report": report_json(report, seasons),
++    }
++
++
++def _verified(record: dict) -> str | None:
++    """Why one record's pregame timing is not proven, or None when it is."""
++    received = record.get("quoteReceivedAt")
++    kickoff = record.get("kickoff")
++    try:
++        received_at = datetime.fromisoformat(received) if received else None
++        kickoff_at = datetime.fromisoformat(kickoff) if kickoff else None
++    except (TypeError, ValueError):
++        return "bad_timestamp"
++    if received_at is None or received_at.tzinfo is None:
++        return "no_quote_receipt"
++    if kickoff_at is None or kickoff_at.tzinfo is None:
++        return "no_kickoff"
++    if not received_at < kickoff_at:
++        return "quote_not_before_kickoff"
++    if record.get("inputsVerified") is not True:
++        return "inputs_not_verified"
++    for stamp in record.get("inputsAvailableAt") or []:
++        try:
++            available = datetime.fromisoformat(stamp)
++        except (TypeError, ValueError):
++            return "bad_timestamp"
++        if available.tzinfo is None or available > received_at:
++            return "input_after_cutoff"
++    return None
++
++
++def verified_result(
++    main_records: Iterable[dict],
++    candidate_records: Iterable[dict],
++    market: str = MONEYLINE,
++    seasons=TEST_SEASONS,
++    min_n: int = MIN_SEASON,
++) -> dict:
++    """The gate on verified pairs only. ``passes`` is True only on a verified win.
++
++    A record counts when its quote receipt time is strictly before kickoff,
++    its inputs are marked verified, and every input arrived by that receipt
++    time. Both sides of a pair have to count. A season with fewer than
++    ``min_n`` verified decided pairs leaves the result unavailable.
++    """
++    rejected: Counter = Counter()
++    kept: dict[str, list[dict]] = {"main": [], "candidate": []}
++    for side, records in (("main", main_records), ("candidate", candidate_records)):
++        for record in records:
++            reason = _verified(record)
++            if reason is None:
++                kept[side].append(record)
++            else:
++                rejected[f"{side}:{reason}"] += 1
++    comparison = compare_market(kept["main"], kept["candidate"], market, seasons)
++    blocks = comparison["blocks"]
++    short = [
++        int(season)
++        for season in seasons
++        if (blocks.get(str(season)) or {}).get("status") != "scored"
++        or int((blocks.get(str(season)) or {}).get("n") or 0) < min_n
++    ]
++    if short:
++        return {
++            "status": "unavailable",
++            "passes": False,
++            "reason": (
++                "Too few verified pregame pairs in "
++                + ", ".join(str(season) for season in short)
++                + f" (a season needs {min_n})."
++            ),
++            "rejected": dict(sorted(rejected.items())),
++        }
++    return {
++        "status": "verified",
++        "passes": comparison["passes"],
++        "rejected": dict(sorted(rejected.items())),
++        "blocks": blocks,
++    }
++
++
++def season_summary(comparison: dict, seasons: Sequence[int]) -> dict:
++    out = {}
++    for season in seasons:
++        block = comparison["blocks"].get(str(season)) or {}
++        if block.get("status") != "scored":
++            out[str(season)] = {"status": "unavailable", **{k: block.get(k) for k in ("n", "pushes", "unmatched", "excluded")}}
++            continue
++        out[str(season)] = {
++            "status": "scored",
++            "n": block["n"],
++            "pushes": block["pushes"],
++            "unmatched": block["unmatched"],
++            "excluded": block["excluded"],
++            "weeks": block["weeks"],
++            "mainBrier": block["main"]["brier"],
++            "candidateBrier": block["candidate"]["brier"],
++            "mainLogLoss": block["main"]["logLoss"],
++            "candidateLogLoss": block["candidate"]["logLoss"],
++            "diffBrier": block["difference"]["brier"],
++            "diffLogLoss": block["difference"]["logLoss"],
++            "seBrier": block["standardError"]["brier"],
++            "seLogLoss": block["standardError"]["logLoss"],
++        }
++    return out
++
++
++# --------------------------------------------------------------------------
++# IDEA 3 experiment
++# --------------------------------------------------------------------------
++
++
++def _frozen_download(original: Callable):
++    """train.download without the forced refresh, so every arm reads the same files."""
++
++    def fetch(url, dest, *, force=False):  # noqa: ARG001 - frozen inputs on purpose
++        return original(url, dest, force=False)
++
++    return fetch
++
++
++def _no_network(*_args, **_kwargs):
++    raise RuntimeError("accuracy_replay is offline: a cached file was missing")
++
++
++def _sha256(path: Path) -> str | None:
++    try:
++        return hashlib.sha256(path.read_bytes()).hexdigest()
++    except OSError:
++        return None
++
++
++def _v2_contexts_and_fit(cache: Path):
++    """Version 2's contexts and walk-forward fit, from the cached files only."""
++    import train
++    import weather
++    from nfl_model_v2 import assemble_v2, walk_forward_v2
++
++    train.download = _frozen_download(train.download)
++    weather._request = _no_network
++    schedule = train.load_schedule()
++    latest = int(schedule["season"].max())
++    seasons = list(range(train.FIRST_SEASON, latest + 1))
++    offense = train.load_offense(seasons)
++    outs = train.load_outs(seasons)
++    _team_games, games = train.assemble(schedule, offense, outs)
++    snaps = train.acquire_snaps(seasons, cache, fetch=train.download)
++    extra = train._lookup(schedule)
++    kept = {game.game_id for game in games}
++    weather_obs = train.historical_weather(train.weather_rows(extra, kept), cache / "weather")
++    contexts = train.attach_longitudes(train.contexts_for(games, extra, weather_obs), extra, cache / "weather")
++    quarterbacks = train.load_quarterbacks(cache, seasons)
++    detailed = train.load_out_players(cache, seasons)
++    rows, live = assemble_v2(contexts, quarterbacks, snaps, detailed)
++    fit = walk_forward_v2(rows)
++    return contexts, rows, live, fit
++
++
++def _fold_document(published: dict, fit) -> dict:
++    """A model document whose walk-forward folds are every fold of ``fit``.
++
++    Rounded exactly as ``train.walk_forward_block`` rounds published folds,
++    so the scorecard reads them through the same ``_fold_bits`` path.
++    """
++    from train import _round
++
++    folds = [
++        {
++            **fold,
++            "scales": {key: _round(value) for key, value in fold["scales"].items()},
++            "coverCalibration": {key: _round(value) for key, value in fold["coverCalibration"].items()},
++            "totalCalibration": {key: _round(value) for key, value in fold["totalCalibration"].items()},
++        }
++        for fold in fit.fold_params
++    ]
++    v2 = dict(published["v2"])
++    v2["walkForward"] = {"folds": folds}
++    return {**published, "v2": v2}
++
++
++def run_idea3(cache: Path) -> dict:
++    """Power de-vig against main and against proportional, on the moneyline."""
++    model_path = ROOT / "assets" / "nfl-model.json"
++    closing_path = ROOT / "assets" / "closing-lines.json"
++    published = json.loads(model_path.read_text())
++    official = json.loads(closing_path.read_text())
++    games_csv = cache / "games.csv"
++    schedule = scorecard.schedule_from_csv(games_csv.read_text())
++
++    contexts, v2_rows, live, fit = _v2_contexts_and_fit(cache)
++    home_lons = home_longitudes_by_week(contexts)
++    game_ids = {}
++    for game in contexts:
++        game_ids[(int(game.season), int(game.week), scorecard.alias(game.away), scorecard.alias(game.home))] = game.game_id
++
++    # Reproduction checks: the rebuilt final map and the regenerated folds
++    # against what main publishes.
++    final_map = home_lons[(10**6, 0)]
++    published_map = {team: (row or {}).get("homeLon") for team, row in published["v2"]["teams"].items()}
++    map_diffs = {
++        team: [published_map.get(team), None if final_map.get(team) is None else round(final_map[team], 4)]
++        for team in sorted(set(published_map) | set(final_map))
++        if published_map.get(team) != (None if final_map.get(team) is None else round(final_map[team], 4))
++    }
++    regenerated_doc = _fold_document(published, fit)
++    published_folds = scorecard._fold_bits(published)
++    regenerated_folds = scorecard._fold_bits(regenerated_doc)
++    regen_by_week = {through: bits for through, bits in regenerated_folds}
++    fold_mismatch = 0
++    keys = ("scales", "totalScales", "cover", "total")
++    for through, bits in published_folds:
++        other = regen_by_week.get(through)
++        if other is None or any(list(bits[k]) != list(other[k]) for k in keys):
++            fold_mismatch += 1
++
++    all_seasons = sorted(set(SENSITIVITY_SEASONS) | set(TEST_SEASONS))
++    asof = build_asof_rows(official, schedule, all_seasons, game_ids=game_ids)
++
++    # Primary: main exactly as the scorecard grades it, from the published folds.
++    primary = walk_weeks(asof, published_folds, schedule, home_lons, TEST_SEASONS)
++    # Sensitivity: the same rule with folds regenerated from the cached files.
++    sensitivity = walk_weeks(asof, regenerated_folds, schedule, home_lons, all_seasons)
++
++    def comparisons(walked: dict, seasons_shown) -> dict:
++        records = walked["records"]
++        out = {}
++        for name, left, right in (
++            ("power_vs_main", "main", "power"),
++            ("power_vs_proportional", "proportional", "power"),
++            ("proportional_vs_main", "main", "proportional"),
++        ):
++            result = compare_market(records[left], records[right], MONEYLINE, TEST_SEASONS)
++            full = paired_report(
++                _predictions(records[left]),
++                _predictions(records[right]),
++                markets=(MONEYLINE,),
++                required_seasons=seasons_shown,
++            )
++            out[name] = {
++                "main": left,
++                "candidate": right,
++                "gatePasses": result["passes"],
++                "seasons": season_summary(
++                    {"blocks": full["markets"][MONEYLINE]["seasons"]}, seasons_shown
++                ),
++                "verified": verified_result(records[left], records[right], MONEYLINE, TEST_SEASONS),
++                "excludedPairs": full["excludedPairs"],
++                "unmatched": len(full["unmatched"]),
++            }
++        return out
++
++    return {
++        "idea": 3,
++        "kind": "retrospective",
++        "releaseEvidence": "unavailable",
++        "note": UNVERIFIED,
++        "frozenInputs": {
++            "gamesCsvSha256": _sha256(games_csv),
++            "closingLinesSha256": _sha256(closing_path),
++            "modelSha256": _sha256(model_path),
++            "v2Rows": len(v2_rows),
++            "publishedTrainedThrough": published["v2"]["walkForward"].get("trainedThrough"),
++            "publishedFolds": len(published_folds),
++            "regeneratedFolds": len(regenerated_folds),
++            "publishedFoldsNotReproduced": fold_mismatch,
++            "homeLonFinalMapDifferences": map_diffs,
++        },
++        "primary": {
++            "folds": "published assets/nfl-model.json walkForward folds",
++            "skipped": primary["skipped"],
++            "mainClampedAt2or98": primary["mainClampedAt2or98"],
++            "comparisons": comparisons(primary, list(TEST_SEASONS)),
++        },
++        "sensitivity": {
++            "folds": "regenerated with walk_forward_v2 from the cached files",
++            "skipped": sensitivity["skipped"],
++            "mainClampedAt2or98": sensitivity["mainClampedAt2or98"],
++            "comparisons": comparisons(sensitivity, all_seasons),
++        },
++    }
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description="IDEA 3 moneyline replay (research only)")
++    parser.add_argument("--cache", default=str(Path(__file__).resolve().parent / ".cache"))
++    parser.add_argument("--out", default=None)
++    args = parser.parse_args()
++    result = run_idea3(Path(args.cache))
++    text = json.dumps(result, indent=2, default=str)
++    if args.out:
++        Path(args.out).write_text(text + "\n")
++    print(text)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/model/nfl_model.py b/model/nfl_model.py
+index 04db762..c51d9f8 100644
+--- a/model/nfl_model.py
++++ b/model/nfl_model.py
+@@ -759,19 +759,29 @@ def _total_row(game: RatedGame, total_intercept: float, total_scale: float) -> d
+ class GamePrediction:
+     """One walk-forward forecast, kept so two versions can be paired game by game.
+ 
+-    ``market`` is ``spread`` or ``total``. ``line`` is the home betting number
+-    for a spread (negative means the home team lays points) and the closing
+-    number for a total. ``probability`` is the home-cover or over chance.
+-    ``outcome`` is 1.0, 0.0, or None for a push.
++    ``market`` is ``spread``, ``total`` or ``h2h`` (moneyline). ``line`` is
++    the home betting number for a spread (negative means the home team lays
++    points), the closing number for a total, and None for a moneyline.
++    ``probability`` is the home-cover, over or home-win chance. ``outcome`` is
++    1.0, 0.0, or None for a push (a tie on a moneyline).
++
++    ``home_price`` and ``away_price`` are the two original American prices
++    from one snapshot, ``source`` names that snapshot's source and ``cutoff``
++    its receipt time (ISO text) when known. A moneyline forecast needs both
++    prices and a source; spreads and totals leave them None as before.
+     """
+ 
+     season: int
+     week: int
+     game_id: str
+     market: str
+-    line: float
++    line: float | None
+     outcome: float | None
+     probability: float
++    home_price: float | None = None
++    away_price: float | None = None
++    source: str | None = None
++    cutoff: str | None = None
+ 
+ 
+ @dataclass
+diff --git a/model/nfl_model_v2.py b/model/nfl_model_v2.py
+index 1722331..e6fd9f9 100644
+--- a/model/nfl_model_v2.py
++++ b/model/nfl_model_v2.py
+@@ -15,6 +15,7 @@ shape were chosen before the backtest. They are not searched.
+ from __future__ import annotations
+ 
+ import math
++import numbers
+ from dataclasses import dataclass, field
+ from typing import Sequence
+ 
+@@ -136,6 +137,74 @@ def no_vig_probability(american: float, other_american: float) -> float | None:
+     return side / (side + other)
+ 
+ 
++# Power de-vig (research only, ideas/CONSENSUS.md IDEA 3). Not served: no
++# card, scorecard row or published file reads it until it passes the gate.
++POWER_BISECTION_STEPS = 200
++POWER_MAX_DOUBLINGS = 64
++
++
++def _american(value) -> float | None:
++    """A finite American price as a float. True, False and text are refused."""
++    if value is None or isinstance(value, bool) or not isinstance(value, numbers.Real):
++        return None
++    number = float(value)
++    return number if math.isfinite(number) else None
++
++
++def power_home_probability(home_odds, away_odds) -> tuple[float, float] | None:
++    """Home and away win chances with the fee removed by the power method.
++
++    ``h`` and ``a`` are the raw implied chances of the two American prices
++    (``implied_probability``). The exponent ``k > 0`` solves
++    ``h**k + a**k = 1`` by deterministic bisection; the upper bound doubles
++    until the root is bracketed. Returns ``(h**k, a**k)``, or None for a
++    missing side, a malformed price (``|odds| < 100``, not a number, not
++    finite) or a chance that is not strictly between 0 and 1.
++
++    No travel, injury, spread-implied chance, fitted weight or calibration
++    is added. A comparison, not a pick.
++    """
++    home_price = _american(home_odds)
++    away_price = _american(away_odds)
++    if home_price is None or away_price is None:
++        return None
++    h = implied_probability(home_price)
++    a = implied_probability(away_price)
++    if h is None or a is None:
++        return None
++    if not (math.isfinite(h) and math.isfinite(a) and 0.0 < h < 1.0 and 0.0 < a < 1.0):
++        return None
++    if h + a == 1.0:
++        return h, a
++
++    def excess(k: float) -> float:
++        return h**k + a**k - 1.0
++
++    low, high = 0.0, 1.0
++    doublings = 0
++    while excess(high) > 0.0:
++        low = high
++        high *= 2.0
++        doublings += 1
++        if doublings > POWER_MAX_DOUBLINGS:
++            return None
++    for _ in range(POWER_BISECTION_STEPS):
++        middle = 0.5 * (low + high)
++        if middle <= low or middle >= high:
++            break
++        if excess(middle) > 0.0:
++            low = middle
++        else:
++            high = middle
++    k = 0.5 * (low + high)
++    if not math.isfinite(k) or k <= 0.0:
++        return None
++    home, away = h**k, a**k
++    if not (math.isfinite(home) and math.isfinite(away) and 0.0 < home < 1.0 and 0.0 < away < 1.0):
++        return None
++    return home, away
++
++
+ def position_weight(position: str) -> float:
+     key = (position or "").strip().upper()
+     if key in QB_POSITIONS:
+diff --git a/model/paired_scores.py b/model/paired_scores.py
+index e14e2b1..f443424 100644
+--- a/model/paired_scores.py
++++ b/model/paired_scores.py
+@@ -49,6 +49,11 @@ from gate_math import MIN_SEASON, TEST_SEASONS, beats_main_each_season
+ from nfl_model import bernoulli_log_loss
+ 
+ MARKETS = ("spread", "total")
++# The moneyline (research only, ideas/CONSENSUS.md IDEA 3). It is paired only
++# when a caller asks for it; the defaults above are unchanged. A moneyline has
++# no line, so it pairs on both original prices and their source instead.
++MONEYLINE = "h2h"
++KNOWN_MARKETS = ("spread", "total", MONEYLINE)
+ BOOTSTRAP_DRAWS = 2000
+ BOOTSTRAP_SEED = 20251
+ # The first NFL season. A season key below this, or a week below 1, is broken.
+@@ -117,8 +122,18 @@ def _finite(value) -> bool:
+         return False
+ 
+ 
+-def invalid_reason(row) -> str | None:
+-    """Why one forecast cannot be paired, or None when it can."""
++def _american(value) -> bool:
++    """An original American price: finite, not True or False, and at least 100 either way."""
++    return _finite(value) and abs(float(value)) >= 100.0
++
++
++def invalid_reason(row, markets=MARKETS) -> str | None:
++    """Why one forecast cannot be paired, or None when it can.
++
++    ``markets`` lists the markets this pairing reads (spread and total by
++    default). Only a moneyline may have no line, and it must have none; it
++    needs both original American prices and their source instead.
++    """
+     season, week = _season_week(row)
+     if season is None:
+         return "bad_season"
+@@ -126,9 +141,20 @@ def invalid_reason(row) -> str | None:
+         return "bad_week"
+     if not str(getattr(row, "game_id", "") or "").strip():
+         return "missing_game_id"
+-    if getattr(row, "market", None) not in MARKETS:
++    market = getattr(row, "market", None)
++    if market not in markets or market not in KNOWN_MARKETS:
+         return "unknown_market"
+-    if not _finite(getattr(row, "line", None)):
++    if market == MONEYLINE:
++        if getattr(row, "line", None) is not None:
++            return "line_on_moneyline"
++        if not _american(getattr(row, "home_price", None)) or not _american(
++            getattr(row, "away_price", None)
++        ):
++            return "missing_price"
++        source = getattr(row, "source", None)
++        if not isinstance(source, str) or not source.strip():
++            return "missing_source"
++    elif not _finite(getattr(row, "line", None)):
+         return "missing_line"
+     probability = getattr(row, "probability", None)
+     if not _finite(probability) or not 0.0 <= float(probability) <= 1.0:
+@@ -149,7 +175,7 @@ def _entry(key, side: str, reason: str | None = None) -> dict:
+     return out
+ 
+ 
+-def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
++def _index(rows: Iterable, side: str, excluded: list[dict], markets=MARKETS) -> tuple[dict, set]:
+     """Valid forecasts by key, and the keys that were thrown out.
+ 
+     Invalid rows and every copy of a duplicate key are excluded.
+@@ -157,7 +183,7 @@ def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
+     found: dict[tuple, list] = {}
+     dropped: set = set()
+     for row in rows:
+-        reason = invalid_reason(row)
++        reason = invalid_reason(row, markets)
+         key = _key(row)
+         if reason is not None:
+             excluded.append(_entry(key, side, reason))
+@@ -175,21 +201,45 @@ def _index(rows: Iterable, side: str, excluded: list[dict]) -> tuple[dict, set]:
+     return kept, dropped
+ 
+ 
+-def _line(row) -> float:
+-    """The closing line as a float, with -0.0 read as 0.0.
++def _line(row) -> float | None:
++    """The closing line as a float, with -0.0 read as 0.0. None for a moneyline.
+ 
+     Both versions record a spread as the home betting number (negative means
+     the home team lays points), so only the sign of zero needs normalizing.
+     Two lines pair only when they are then exactly equal.
+     """
++    if getattr(row, "market", None) == MONEYLINE:
++        return None
+     return float(row.line) + 0.0
+ 
+ 
+-def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
+-    """Pair two lists of forecasts. Returns pairs, pushes, unmatched and excluded rows."""
++def _price(value) -> float | None:
++    return None if value is None else float(value) + 0.0
++
++
++def _snapshot(row) -> tuple:
++    """Both original prices, their source and the cutoff, as one comparable tuple.
++
++    Spreads and totals leave all four None, so they pair exactly as before.
++    """
++    return (
++        _price(getattr(row, "home_price", None)),
++        _price(getattr(row, "away_price", None)),
++        getattr(row, "source", None),
++        getattr(row, "cutoff", None),
++    )
++
++
++def pair_predictions(main: Iterable, candidate: Iterable, markets=MARKETS) -> dict:
++    """Pair two lists of forecasts. Returns pairs, pushes, unmatched and excluded rows.
++
++    ``markets`` defaults to spread and total. Pass ``KNOWN_MARKETS`` or
++    ``("h2h",)`` to pair moneylines, which must agree on both original prices,
++    their source and the cutoff.
++    """
+     excluded: list[dict] = []
+-    left, left_dropped = _index(main, "main", excluded)
+-    right, right_dropped = _index(candidate, "candidate", excluded)
++    left, left_dropped = _index(main, "main", excluded, markets)
++    right, right_dropped = _index(candidate, "candidate", excluded, markets)
+     pairs: list[dict] = []
+     pushes: list[dict] = []
+     unmatched: list[dict] = []
+@@ -210,6 +260,16 @@ def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
+         if _line(a) != _line(b):
+             excluded.append(_entry(key, "both", "line_mismatch"))
+             continue
++        snap_a, snap_b = _snapshot(a), _snapshot(b)
++        if snap_a[:2] != snap_b[:2]:
++            excluded.append(_entry(key, "both", "price_mismatch"))
++            continue
++        if snap_a[2] != snap_b[2]:
++            excluded.append(_entry(key, "both", "source_mismatch"))
++            continue
++        if snap_a[3] != snap_b[3]:
++            excluded.append(_entry(key, "both", "cutoff_mismatch"))
++            continue
+         if (a.outcome is None) != (b.outcome is None) or (
+             a.outcome is not None and float(a.outcome) != float(b.outcome)
+         ):
+@@ -226,6 +286,8 @@ def pair_predictions(main: Iterable, candidate: Iterable) -> dict:
+             "main": float(a.probability),
+             "candidate": float(b.probability),
+         }
++        if market == MONEYLINE:
++            row["homePrice"], row["awayPrice"], row["source"], row["cutoff"] = snap_a
+         (pushes if a.outcome is None else pairs).append(row)
+     return {"pairs": pairs, "pushes": pushes, "unmatched": unmatched, "excluded": excluded}
+ 
+@@ -309,16 +371,21 @@ def paired_report(
+     draws: int = BOOTSTRAP_DRAWS,
+     seed: int = BOOTSTRAP_SEED,
+     required_seasons=TEST_SEASONS,
++    markets=MARKETS,
+ ) -> dict:
+-    """Season-by-season paired scores for both markets.
++    """Season-by-season paired scores for each market in ``markets``.
+ 
+-    Every season in ``required_seasons`` is reported for every market, and so
+-    is any other season with a pair or a push. A season with no scored pair
+-    is ``unavailable``, never left out.
++    ``markets`` defaults to spread and total; pass ``("h2h",)`` for the
++    moneyline. Every season in ``required_seasons`` is reported for every
++    market, and so is any other season with a pair or a push. A season with
++    no scored pair is ``unavailable``, never left out.
+     """
+-    paired = pair_predictions(main, candidate)
++    wanted = tuple(markets)
++    paired = pair_predictions(main, candidate, wanted)
+     markets: dict[str, dict] = {}
+-    for index, market in enumerate(MARKETS):
++    for market in wanted:
++        # A market keeps its own bootstrap stream whatever else is asked for.
++        index = KNOWN_MARKETS.index(market) if market in KNOWN_MARKETS else len(KNOWN_MARKETS)
+         rows = [row for row in paired["pairs"] if row["market"] == market]
+         push_rows = [row for row in paired["pushes"] if row["market"] == market]
+         seasons = sorted(
+@@ -355,6 +422,12 @@ def paired_report(
+             "Paired by season, week, game ID and market. A pair needs the same closing "
+             "line and the same result in both versions. Differences are candidate minus "
+             "main. Standard errors resample whole weeks."
++            + (
++                " A moneyline has no line: a pair needs the same two original prices, "
++                "the same source and the same cutoff, and a tie is a push."
++                if MONEYLINE in wanted
++                else ""
++            )
+         ),
+         "bootstrap": {"draws": int(draws), "seed": int(seed), "unit": "week"},
+         "markets": markets,
+diff --git a/tools/accuracy_scorecard.py b/tools/accuracy_scorecard.py
+index 6ff46c0..84129c6 100644
+--- a/tools/accuracy_scorecard.py
++++ b/tools/accuracy_scorecard.py
+@@ -830,10 +830,17 @@ def _consensus(pairs):
+     return {'line': best, 'chance': chance, 'source': 'books'}
+ 
+ 
+-def _margin_residual(bits, schedule, away, home, kickoff_day):
++def _margin_residual(bits, schedule, away, home, kickoff_day, home_lons=None):
++    """Rest and travel points for one game, scaled and capped as version 2 does.
++
++    ``home_lons`` (team to home longitude) replaces the published final
++    team map when given, so a replay can use home grounds known before the
++    game's week. The live scorecard leaves it None and is unchanged.
++    """
++    lons = bits['lon'] if home_lons is None else home_lons
+     home_rest = rest_points(_rest_days(schedule, home, kickoff_day))
+     away_rest = rest_points(_rest_days(schedule, away, kickoff_day))
+-    travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
++    travel = travel_points(lons.get(away), lons.get(home))
+     # Quarterback and injuries stay zero: those snapshots were not saved.
+     # Weather stays zero: no pre-kickoff forecast was saved for the total.
+     parts = scale_and_cap(
+@@ -887,12 +894,20 @@ def official_markets(document, season):
+         )
+         if total is not None and chance is not None:
+             markets['totals'] = {'line': total, 'chance': chance, 'source': CLOSE_NFLVERSE}
+-        chance = no_vig(
+-            american_to_decimal(row.get('homeMoneyline')),
+-            american_to_decimal(row.get('awayMoneyline')),
+-        )
++        home_price = _num(row.get('homeMoneyline'))
++        away_price = _num(row.get('awayMoneyline'))
++        chance = no_vig(american_to_decimal(home_price), american_to_decimal(away_price))
+         if chance is not None:
+-            markets['h2h'] = {'line': None, 'chance': chance, 'source': CLOSE_NFLVERSE}
++            # Both original prices are kept from the same row, before the
++            # proportional no-vig step, so a later reader never has to
++            # rebuild them from a rounded chance.
++            markets['h2h'] = {
++                'line': None,
++                'chance': chance,
++                'source': CLOSE_NFLVERSE,
++                'homePrice': home_price,
++                'awayPrice': away_price,
++            }
+         found[(int(season), week, away, home)] = {
+             'home_score': _score(row.get('homeScore')),
+             'away_score': _score(row.get('awayScore')),
+-- 
+2.47.3
+

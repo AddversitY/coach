@@ -1,0 +1,21 @@
+All five review items are now addressed, but the travel correction **has not passed the gate** and stays off. This worktree has no local nflverse training files, so the offline experiment reports `status: unavailable` ("Missing 40 trainer files … starting with games.csv") and `passed: false` for both spreads and moneylines. Production still builds the incumbent path (`train.py` calls `attach_longitudes` with `venue_travel=False`).
+
+Tests pass: tools 364, model 136, worker 241. The feature registry check passes. Nothing is committed, and nothing made a network or odds call.
+
+The reviewer's line numbers point at the committed step-6 code. Most of the fixes were already sitting uncommitted in the working tree from an earlier pass. I checked each one against the code and made one further change, to item 2.
+
+1. **Future venue data in the baseline: fixed.** The `main` arm no longer reads the published model or its final team longitudes. It replays the incumbent venue logic week by week through `weekly_travel`, so only earlier weeks set a team's home base. `test_future_venue_cannot_change_either_arm_or_market` moves a later venue and checks that both arms' spread and moneyline chances for the earlier game stay the same. It also blocks reads of the saved model.
+
+2. **Gate against the incumbent: fixed, with one more change from me.** The earlier pass already used the full inputs (quarterback, injury, rest) and unrounded in-memory weekly fits. But it still scored the candidate with the incumbent's fitted weights and calibration, which were trained on the old travel numbers. That isn't what would ship, so it couldn't show the correction helps. Now each arm runs its own full walk-forward (`_walk` / `_paired_chances` in `tools/accuracy_scorecard.py`). The candidate is the incumbent's games with only the travel column replaced. Both arms are graded on the same decided games.
+   - The updated full-fit test checks that both arms have identical quarterback, injury and rest inputs and that each uses its own full-precision fit.
+   - A new test checks that a candidate given the incumbent's own travel numbers scores exactly the same as `main`.
+
+3. **Same home-base history: fixed.** Both paths now build from the trainer's completed-game list (`train.assemble`, which includes playoffs) and share one base-update rule in `weekly_travel`. A game only sets a base if it has a final score, a venue, and is a true home site. The parity test gives both paths the same schedule, including a postponed Jacksonville home game with no score and a completed playoff home game. The `main` branch also required no final score, but that changes nothing in production because the trainer already drops unscored games.
+
+4. **Unresolved international venues: fixed by marking them unavailable.** Croke Park and Olympic Stadium Berlin aren't in `STADIUMS`. Rather than add coordinates I hadn't verified, those games are marked travel-unavailable, dropped from both arms, and listed under `travelUnavailable` in the report. A test covers both games.
+
+5. **Date line: fixed for the candidate only.** The longitude difference now wraps across the date line, with the 0.35-per-zone coefficient and ±1 cap unchanged. The wrap applies only to the candidate; the incumbent's numbers are untouched. Both candidate paths now share this one function. Tests cover San Francisco–Melbourne in both directions and points close to the date line.
+
+**One caveat for the gate run:** the `main` arm looks up stadium coordinates offline, using only saved coordinates. If that cache is missing stadiums the live trainer would have looked up, the baseline's travel numbers won't fully match the incumbent's. Check this before trusting a pass or fail.
+
+To get a real result, the trainer files need to be in `model/.cache`. Then run `python3 tools/accuracy_scorecard.py --travel-experiment`.

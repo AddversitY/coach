@@ -1,0 +1,24 @@
+I fixed all three review items and didn't commit. All tests pass with `runtests.sh`: tools 357 OK, model 168 OK, worker 241/241. I agree with all three items, so there's no pushback.
+
+**1. Betting flags now depend on closing-line value only**
+- I added `signal_flags()` in `model/train.py`. A flag turns on only when `gate_math.decide_signal` promotes it: at least 200 scored bets that beat the close, with the low end of the range above zero. It never looks at hit rates or returns at −110.
+- The history file has only closing numbers, so training has no such evidence. `hasEdge` (v1 and v2) and `differsHelped` are therefore always off.
+- I deleted the old −110 rules (`has_betting_edge`, `differs_helped`) from `nfl_model_v2.py`, plus the one test in `test_model_v2.py` that asserted the old rule turned a flag on.
+- I removed the staking text from the generated report:
+  - the `"stake"` and `breakEvenHitRate` fields;
+  - "Bet only when…" (now a plain description of the slice);
+  - v1's summary text in `nfl_model.py`, which talked about profit, the −110 price and "beat break-even, so an edge".
+- The new v1 summary says it's a comparison, not a pick, that closing-line value is unavailable, and that no signal is shown until the 200-bet rule is met.
+- The measured `hitRate` and `roi` numbers are still in the report, since the app reads them.
+- New tests in `test_train.py`: a sample at 61.5% that would have been profitable leaves both flags off. They also stay off at 199 bets, or with a lower bound of 0, below 0, missing, or not a number. Qualifying evidence turns on only its own flag.
+
+**2. Corrected summary text**
+- The v2 summary no longer says only earlier weeks can move the forecast. It now says earlier weeks set the size of each adjustment and the recalibration, while the test game's own inputs include its eventual starting quarterbacks and weather recorded after kickoff.
+- The paired report now discloses that v1 uses injury-report "Out" counts whose timing was never checked against kickoff. This appears in the report label in `paired_scores.py`, in the v2 summary, and in the new v1 summary.
+
+**3. Stricter matching and validation in `paired_scores.py`**
+- The `1e-6` tolerance is gone. Lines must be exactly equal after turning −0.0 into 0.0. Both versions already record spreads as the home team's number by exact negation, so the zero sign is the only thing that needed normalizing.
+- True/False values are now rejected as a probability, line or result, and weeks outside 1–22 are rejected.
+- New fixtures cover: lines off by 5e-7 or 1e-9 (spread and total), boolean probability on either side, boolean line, boolean result, and weeks 99 and 23. Each one is excluded with its reason, and both versions' Brier, log loss and the difference match a clean baseline exactly. A separate test checks that −0.0 and 0.0 pair. I confirmed the new cases fail against the old `paired_scores.py`.
+
+**One thing I left alone:** in `lib/domain/coach_model.dart:526`, `differsAllowed` is hard-coded to `true` whenever v1 is on the game cards, so the flag isn't checked on that path. It doesn't apply now because the published report serves v2 with both flags off. I didn't change it because it's outside these items and Flutter isn't installed here to test it. It's worth a follow-up if v1 could ever be served again.

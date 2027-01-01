@@ -1,0 +1,377 @@
+{
+  "label": "Retrospective comparison, not release evidence. Version 2's history uses the eventual starting quarterbacks without a pregame timestamp, archived rain that includes hours after kickoff, and injury reports whose timing is not checked. Version 1's history uses injury-report Out counts whose publication time was never checked against kickoff.",
+  "unverified": "The nflverse consensus close has no receipt time, so no prediction cutoff can be proven. Main's history also reads eventual starting quarterbacks, archived weather and injury reports whose timing is not checked.",
+  "frozen": {
+    "gamesCsvSha256": "b06ee353a1440a3c120ac0e79a6cd61203be9c6165d9476ab2964b048ed3bd6c",
+    "seasons": [
+      2014,
+      2026
+    ],
+    "v2Rows": 3489,
+    "trainedThrough": [
+      2026,
+      14
+    ]
+  },
+  "forecastReceiptFiles": 0,
+  "gamesWithVerifiedForecast": 0,
+  "weatherAdjustedGames": {},
+  "unavailableInputs": {
+    "2015": {
+      "games": 110
+    },
+    "2016": {
+      "games": 256
+    },
+    "2017": {
+      "games": 256
+    },
+    "2018": {
+      "games": 256
+    },
+    "2019": {
+      "games": 256
+    },
+    "2020": {
+      "games": 256
+    },
+    "2021": {
+      "games": 272
+    },
+    "2022": {
+      "games": 271
+    },
+    "2023": {
+      "games": 272
+    },
+    "2024": {
+      "games": 272
+    },
+    "2025": {
+      "games": 272
+    },
+    "2026": {
+      "games": 194,
+      "weather": 1
+    }
+  },
+  "reasons": {
+    "A": {
+      "2015": {
+        "main": 109,
+        "zero_adjustment": 1
+      },
+      "2016": {
+        "main": 254,
+        "zero_adjustment": 2
+      },
+      "2017": {
+        "main": 252,
+        "price_unavailable": 1,
+        "zero_adjustment": 3
+      },
+      "2018": {
+        "main": 255,
+        "zero_adjustment": 1
+      },
+      "2019": {
+        "main": 256
+      },
+      "2020": {
+        "main": 250,
+        "zero_adjustment": 6
+      },
+      "2021": {
+        "main": 267,
+        "zero_adjustment": 5
+      },
+      "2022": {
+        "main": 268,
+        "zero_adjustment": 3
+      },
+      "2023": {
+        "main": 264,
+        "zero_adjustment": 8
+      },
+      "2024": {
+        "main": 267,
+        "zero_adjustment": 5
+      },
+      "2025": {
+        "main": 270,
+        "zero_adjustment": 2
+      },
+      "2026": {
+        "main": 193,
+        "zero_adjustment": 1
+      }
+    },
+    "B": {
+      "2015": {
+        "weather_unavailable": 110
+      },
+      "2016": {
+        "weather_unavailable": 256
+      },
+      "2017": {
+        "price_unavailable": 1,
+        "weather_unavailable": 255
+      },
+      "2018": {
+        "weather_unavailable": 256
+      },
+      "2019": {
+        "weather_unavailable": 256
+      },
+      "2020": {
+        "weather_unavailable": 256
+      },
+      "2021": {
+        "weather_unavailable": 272
+      },
+      "2022": {
+        "weather_unavailable": 271
+      },
+      "2023": {
+        "weather_unavailable": 272
+      },
+      "2024": {
+        "weather_unavailable": 272
+      },
+      "2025": {
+        "weather_unavailable": 272
+      },
+      "2026": {
+        "weather_unavailable": 194
+      }
+    }
+  },
+  "comparisons": {
+    "A_vs_main": {
+      "passes": true,
+      "seasons": {
+        "2023": {
+          "status": "scored",
+          "n": 270,
+          "pushes": 2,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.24332534050842092,
+          "candidateBrier": 0.24361183213781523,
+          "mainLogLoss": 0.6795823468215041,
+          "candidateLogLoss": 0.680155605054613,
+          "diffBrier": 0.0002864916293942896,
+          "diffLogLoss": 0.0005732582331088704,
+          "seBrier": 0.0001648236738210635,
+          "seLogLoss": 0.0003297824348873376
+        },
+        "2024": {
+          "status": "scored",
+          "n": 269,
+          "pushes": 3,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.2517752488926217,
+          "candidateBrier": 0.251821538722201,
+          "mainLogLoss": 0.6969539483691609,
+          "candidateLogLoss": 0.6970464749199251,
+          "diffBrier": 4.628982957921909e-05,
+          "diffLogLoss": 9.252655076415283e-05,
+          "seBrier": 0.00012699612499301,
+          "seLogLoss": 0.0002541285647830707
+        },
+        "2025": {
+          "status": "scored",
+          "n": 272,
+          "pushes": 0,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.2483438534977206,
+          "candidateBrier": 0.24834325111398659,
+          "mainLogLoss": 0.6899583592357351,
+          "candidateLogLoss": 0.6899572249563163,
+          "diffBrier": -6.023837340052296e-07,
+          "diffLogLoss": -1.134279418835149e-06,
+          "seBrier": 5.917944480887009e-07,
+          "seLogLoss": 1.1143399542478867e-06
+        },
+        "2026": {
+          "status": "scored",
+          "n": 194,
+          "pushes": 0,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.24898990886711808,
+          "candidateBrier": 0.2489446549612014,
+          "mainLogLoss": 0.6910030523471989,
+          "candidateLogLoss": 0.6909125353528426,
+          "diffBrier": -4.525390591666239e-05,
+          "diffLogLoss": -9.051699435641948e-05,
+          "seBrier": 4.4301740651009654e-05,
+          "seLogLoss": 8.861247062002957e-05
+        }
+      },
+      "verified": {
+        "status": "unavailable",
+        "passes": false,
+        "reason": "Too few verified pregame pairs in 2025, 2026 (a season needs 80).",
+        "rejected": {
+          "candidate:no_quote_receipt": 2942,
+          "main:no_quote_receipt": 2943
+        }
+      }
+    },
+    "B_vs_main": {
+      "passes": false,
+      "seasons": {
+        "2023": {
+          "status": "scored",
+          "n": 270,
+          "pushes": 2,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.24332534050842092,
+          "candidateBrier": 0.25006922521405484,
+          "mainLogLoss": 0.6795823468215041,
+          "candidateLogLoss": 0.6932856626453788,
+          "diffBrier": 0.006743884705633928,
+          "diffLogLoss": 0.013703315823874651,
+          "seBrier": 0.002616756074168459,
+          "seLogLoss": 0.005315182953048876
+        },
+        "2024": {
+          "status": "scored",
+          "n": 269,
+          "pushes": 3,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.2517752488926217,
+          "candidateBrier": 0.2497794477784836,
+          "mainLogLoss": 0.6969539483691609,
+          "candidateLogLoss": 0.6927062239462437,
+          "diffBrier": -0.0019958011141381253,
+          "diffLogLoss": -0.004247724422917146,
+          "seBrier": 0.0025963403940754267,
+          "seLogLoss": 0.0053187749917544755
+        },
+        "2025": {
+          "status": "scored",
+          "n": 272,
+          "pushes": 0,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.2483438534977206,
+          "candidateBrier": 0.25040563983710107,
+          "mainLogLoss": 0.6899583592357351,
+          "candidateLogLoss": 0.6939590876085675,
+          "diffBrier": 0.0020617863393804846,
+          "diffLogLoss": 0.004000728372832352,
+          "seBrier": 0.002452713060877022,
+          "seLogLoss": 0.005032641215046987
+        },
+        "2026": {
+          "status": "scored",
+          "n": 194,
+          "pushes": 0,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.24898990886711808,
+          "candidateBrier": 0.2501703662851181,
+          "mainLogLoss": 0.6910030523471989,
+          "candidateLogLoss": 0.6934878917970824,
+          "diffBrier": 0.0011804574179999745,
+          "diffLogLoss": 0.002484839449883401,
+          "seBrier": 0.003542832184238126,
+          "seLogLoss": 0.007201732958677444
+        }
+      },
+      "verified": {
+        "status": "unavailable",
+        "passes": false,
+        "reason": "Too few verified pregame pairs in 2025, 2026 (a season needs 80).",
+        "rejected": {
+          "candidate:no_quote_receipt": 2942,
+          "main:no_quote_receipt": 2943
+        }
+      }
+    },
+    "B_vs_A": {
+      "passes": false,
+      "seasons": {
+        "2023": {
+          "status": "scored",
+          "n": 270,
+          "pushes": 2,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.24361183213781523,
+          "candidateBrier": 0.25006922521405484,
+          "mainLogLoss": 0.680155605054613,
+          "candidateLogLoss": 0.6932856626453788,
+          "diffBrier": 0.006457393076239639,
+          "diffLogLoss": 0.013130057590765782,
+          "seBrier": 0.0026041216988854977,
+          "seLogLoss": 0.005290101949508254
+        },
+        "2024": {
+          "status": "scored",
+          "n": 269,
+          "pushes": 3,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.251821538722201,
+          "candidateBrier": 0.2497794477784836,
+          "mainLogLoss": 0.6970464749199251,
+          "candidateLogLoss": 0.6927062239462437,
+          "diffBrier": -0.002042090943717344,
+          "diffLogLoss": -0.004340250973681299,
+          "seBrier": 0.002531681172184494,
+          "seLogLoss": 0.005187894491555073
+        },
+        "2025": {
+          "status": "scored",
+          "n": 272,
+          "pushes": 0,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.24834325111398659,
+          "candidateBrier": 0.25040563983710107,
+          "mainLogLoss": 0.6899572249563163,
+          "candidateLogLoss": 0.6939590876085675,
+          "diffBrier": 0.00206238872311449,
+          "diffLogLoss": 0.004001862652251187,
+          "seBrier": 0.002452734803683756,
+          "seLogLoss": 0.005032682936704879
+        },
+        "2026": {
+          "status": "scored",
+          "n": 194,
+          "pushes": 0,
+          "unmatched": 0,
+          "excluded": 0,
+          "mainBrier": 0.2489446549612014,
+          "candidateBrier": 0.2501703662851181,
+          "mainLogLoss": 0.6909125353528426,
+          "candidateLogLoss": 0.6934878917970824,
+          "diffBrier": 0.0012257113239166368,
+          "diffLogLoss": 0.0025753564442398203,
+          "seBrier": 0.0035390806125334324,
+          "seLogLoss": 0.00719417187492283
+        }
+      },
+      "verified": {
+        "status": "unavailable",
+        "passes": false,
+        "reason": "Too few verified pregame pairs in 2025, 2026 (a season needs 80).",
+        "rejected": {
+          "candidate:no_quote_receipt": 2942,
+          "main:no_quote_receipt": 2942
+        }
+      }
+    }
+  },
+  "bFolds": {
+    "count": 196,
+    "withFit": 0
+  }
+}

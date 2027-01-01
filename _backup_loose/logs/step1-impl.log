@@ -1,0 +1,33 @@
+Step 1 is done: v1 and v2 can now be compared game by game instead of by season totals. All tests pass and nothing is committed.
+
+**Changes**
+- **`model/nfl_model.py`**: v1's walk-forward now keeps every individual forecast it scores, pushes included, for both spread and total. Each record holds season, week, game ID, market, closing line, result (1, 0 or push) and probability.
+- **`model/nfl_model_v2.py`**: v2 keeps the same records in the same shape. v2 stores the spread as an expected home margin, so I flip its sign to match v1's betting number before comparing lines.
+- **New `model/paired_scores.py`**:
+  - Pairs forecasts by season, week, game ID and market. A pair only counts if both versions saw the same closing line and the same result.
+  - Lists games only one version forecast as unmatched.
+  - Lists rejected rows with a reason: a duplicate, a blank or broken row, a line or result that differs between versions, or the other version's copy of a rejected row.
+  - Counts pushes but leaves them out of the scores.
+  - For each season and market, reports v1 and v2 Brier and log loss on the same games, the difference (v2 minus v1, so negative means v2 did better), and standard errors from resampling whole weeks. The resampling uses a fixed seed, and each season gets its own random stream, so the same input always gives the same numbers. With fewer than two weeks the error shows as unavailable.
+  - Can hand the paired season scores to `gate_math.beats_main_each_season`.
+- **`model/train.py`**: after the v2 walk-forward, it prints the paired comparison per season and whether v2 beats v1 on the paired spread games. It also adds a `v2.walkForward.pairedScores` block to the model JSON, which lists the unmatched and rejected games for 2025 and 2026 only. It does not touch `adopt_v2`, so the shipping rule and model outputs are unchanged. This is evaluation tooling, not a model change, so no gate run or `step-1-EXPERIMENT.md` was needed.
+
+**Tests** (14 new, in `model/test_paired_scores.py`)
+- Two lists with equal counts but different game IDs pair only the shared games and report the rest as unmatched.
+- The same game ID in a different week or market is not treated as the same forecast.
+- Pushes are counted but not scored.
+- Each kind of rejected row is excluded with the right reason.
+- Identical predictions give exactly zero differences and zero standard errors.
+- Scores match a hand calculation.
+- The bootstrap is reproducible, changes with the seed, and gives the same answer when every game in a week is doubled (it resamples weeks, not games).
+- One week, or a season of only pushes, shows as unavailable.
+- The gate reads the paired scores correctly.
+- The published JSON block is strict JSON.
+- Run on a shared synthetic slate, v1 and v2 agree on every line and result, and the paired scores match each version's own season scores.
+- Changing a game's result does not change any forecast in that same week, for either version.
+
+**Test counts:** tools 357 (unchanged), model 147 (was 133), worker 241 (unchanged); all pass.
+
+I did not run `train.py` on real nflverse data because it downloads files and there's no local cache, so there are no real paired numbers yet. The next refresh will print them.
+
+**Decision for you:** the adoption rule still compares season totals. Switching it to these paired scores would change the shipping rule, so I left it for a separate step.

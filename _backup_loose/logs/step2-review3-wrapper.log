@@ -1,0 +1,43 @@
+TOOLS: Ran 371 tests in 2.059s OK 
+MODEL: Ran 133 tests in 2.971s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+285-    A missing count or a missing interval is rejected. The low end has to be
+286-    above zero. This does not make the result a pick.
+287-    """
+288-    if scored_bets is None or clv_low is None:
+289-        return "rejected"
+290-    try:
+291-        count = int(scored_bets)
+292-        low = float(clv_low)
+293-    except (TypeError, ValueError):
+294-        return "rejected"
+295-    if count < minimum or not math.isfinite(low) or low <= 0:
+296-        return "rejected"
+
+exec
+/bin/bash -lc 'git status --short' in /workspace/coach-devloop/wt2
+ succeeded in 0ms:
+?? hosting/node_modules
+
+exec
+/bin/bash -lc "python3 -c 'import json; f=json.load(open(\"research/feature-registry.json\")); print({k:v[\"status\"] for k,v in f[\"features\"].items() if k.startswith(\"weather_\")})'" in /workspace/coach-devloop/wt2
+ succeeded in 0ms:
+{'weather_wind': 'rejected', 'weather_temp': 'rejected', 'weather_precip': 'rejected'}
+
+codex
+VERDICT: FIX
+
+1. Wire both entry points to verified pregame forecast evidence. Open-Meteo’s Previous Runs response has no `availableAt` field, so a clean historical rebuild stamps each download with today’s receipt time and discards every forecast for a completed game. The two entry points also use different receipt directories, and the loader skips tomorrow’s games, so collecting receipts cannot support a day-ahead cutoff as written. Use a shared source of verified publication times or saved pregame responses, and test a historical replay with a provider-shaped response. [Forecast loader](/workspace/coach-devloop/wt2/tools/wind_forecast.py:206) · [Feature-gate loader](/workspace/coach-devloop/wt2/tools/feature_gate.py:508) · [Open-Meteo Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api)
+
+2. Supply real pregame roof confirmations. The nflverse schedule has no `roof_confirmed_at` column, so both loaders classify every retractable-roof game marked `open` or `closed` as unavailable. Read timestamped roof decisions from an actual source so confirmed closures remain neutral and late or unverified decisions remain unavailable. Test against the real schedule schema. [Roof replay](/workspace/coach-devloop/wt2/tools/wind_forecast.py:175) · [nflverse schedule CSV](https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv)
+
+3. Reject negative and non-finite replay cutoffs. With `cutoff_hours=-1`, the loader accepts a forecast received 30 minutes after kickoff. Validate the cutoff before applying it to forecasts or roof decisions, and add a regression test for a post-kickoff receipt. [Forecast cutoff](/workspace/coach-devloop/wt2/tools/wind_forecast.py:285)
+tokens used
+80,141
+VERDICT: FIX
+
+1. Wire both entry points to verified pregame forecast evidence. Open-Meteo’s Previous Runs response has no `availableAt` field, so a clean historical rebuild stamps each download with today’s receipt time and discards every forecast for a completed game. The two entry points also use different receipt directories, and the loader skips tomorrow’s games, so collecting receipts cannot support a day-ahead cutoff as written. Use a shared source of verified publication times or saved pregame responses, and test a historical replay with a provider-shaped response. [Forecast loader](/workspace/coach-devloop/wt2/tools/wind_forecast.py:206) · [Feature-gate loader](/workspace/coach-devloop/wt2/tools/feature_gate.py:508) · [Open-Meteo Previous Runs API](https://open-meteo.com/en/docs/previous-runs-api)
+
+2. Supply real pregame roof confirmations. The nflverse schedule has no `roof_confirmed_at` column, so both loaders classify every retractable-roof game marked `open` or `closed` as unavailable. Read timestamped roof decisions from an actual source so confirmed closures remain neutral and late or unverified decisions remain unavailable. Test against the real schedule schema. [Roof replay](/workspace/coach-devloop/wt2/tools/wind_forecast.py:175) · [nflverse schedule CSV](https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv)
+
+3. Reject negative and non-finite replay cutoffs. With `cutoff_hours=-1`, the loader accepts a forecast received 30 minutes after kickoff. Validate the cutoff before applying it to forecasts or roof decisions, and add a regression test for a post-kickoff receipt. [Forecast cutoff](/workspace/coach-devloop/wt2/tools/wind_forecast.py:285)

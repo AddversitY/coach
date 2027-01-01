@@ -1,0 +1,3275 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /workspace/coach-devloop/wt3
+model: gpt-6.2-sol
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a26a3e-9e05-7742-9c81-9f94d799edaa
+--------
+user
+A reviewer found problems in your work on step 3 in this worktree (see git diff main...HEAD plus working tree). Fix the real problems below (push back in your summary only if one is wrong). Keep all tests passing (tools >=357, model >=133, worker 241). Do not commit. STANDING RULES (must follow): No paid services or signups; free data only. The Odds API stays on the free 500 plan - never burn its quota or make live odds calls. Never commit keys/secrets. Frame outputs as "a comparison, not a pick"; no bankroll, units, Kelly or edge claims. Never invent numbers; show "unavailable". A model change ships only if it wins week-based walk-forward on BOTH 2025 and 2026 with strictly better Brier AND log loss in each season (model/gate_math.py beats_main_each_season). A betting signal is promoted only after 200 scored bets that beat the close with the low end of the range above zero. Do not sign in to any sportsbook. Do not touch /workspace/home-collector. No Cloudflare deploys, no git push, no network calls that need credentials. The line-movement / opening-line retest is scheduled separately for Dec 14: do not do it.
+NOTE: Fix all 4 items; keep one focused patch.
+
+REVIEW:
+VERDICT: FIX
+
+1. **Reject stale QB reports carried into later games** (`model/pregame_availability.py:82–117`). The collector attaches the same injury status to multiple upcoming games. The saved Brock Purdy report from November 27 is accepted for both Weeks 12 and 13. Require game-specific evidence or timely corroboration before carrying an absence across an intervening game. Add a regression test.
+
+2. **Reject ambiguous quarterback availability** (`model/pregame_availability.py:153–158, 189–197`). Conflicting simultaneous Out and Active reports are discarded, allowing the original QB alert to produce a rated swap. A backup listed Doubtful also receives a projection. Preserve conflicts as blocking evidence, apply the QB absence rules consistently, and test both cases.
+
+3. **Keep non-quarterback injuries after trick plays** (`model/pregame_availability.py:256–264`). The existing dropback loader includes non-QBs who have thrown passes. Treating every historical passer as a quarterback silently removes legitimate receiver and running-back absences. Use verified position or QB identity for exclusion. Add a test where a receiver with one previous pass attempt retains his injury weight.
+
+4. **Normalize postseason game types consistently** (`model/pregame_availability.py:67–69, 130–131`). Schedule rounds are converted to `POST`, while injury reports retain `WC`, `DIV`, `CON`, or `SB`. This rejects matching postseason reports even with the correct game ID. Normalize both sources and test a matching playoff fixture alongside a mismatched one.
+tokens used
+60,927
+VERDICT: FIX
+
+1. **Reject stale QB reports carried into later games** (`model/pregame_availability.py:82–117`). The collector attaches the same injury status to multiple upcoming games. The saved Brock Purdy report from November 27 is accepted for both Weeks 12 and 13. Require game-specific evidence or timely corroboration before carrying an absence across an intervening game. Add a regression test.
+
+2. **Reject ambiguous quarterback availability** (`model/pregame_availability.py:153–158, 189–197`). Conflicting simultaneous Out and Active reports are discarded, allowing the original QB alert to produce a rated swap. A backup listed Doubtful also receives a projection. Preserve conflicts as blocking evidence, apply the QB absence rules consistently, and test both cases.
+
+3. **Keep non-quarterback injuries after trick plays** (`model/pregame_availability.py:256–264`). The existing dropback loader includes non-QBs who have thrown passes. Treating every historical passer as a quarterback silently removes legitimate receiver and running-back absences. Use verified position or QB identity for exclusion. Add a test where a receiver with one previous pass attempt retains his injury weight.
+
+4. **Normalize postseason game types consistently** (`model/pregame_availability.py:67–69, 130–131`). Schedule rounds are converted to `POST`, while injury reports retain `WC`, `DIV`, `CON`, or `SB`. This rejects matching postseason reports even with the correct game ID. Normalize both sources and test a matching playoff fixture alongside a mismatched one.
+codex
+I’ll read the handoff and review the step 3 diff, then fix the four availability issues and run the tools, model, and worker test suites.
+exec
+/bin/bash -lc 'cat docs/HANDOFF_CURSOR.md' in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+# Handoff to Cursor (November 28, 2026)
+
+Vincent Mamone (GitHub `AddversitY`) is handing Coach to Cursor. This page is
+the starting point: what Coach is, how it is built, how to run and test it,
+what has been measured against the sportsbooks, and what to do next. It is
+[HANDOFF_CODEX.md](HANDOFF_CODEX.md) (Nov 23) brought up to date with `main`
+on Nov 28. It links to the detailed docs instead of repeating them.
+
+Where something could not be checked it says **unknown**.
+
+## Who you are working for
+
+- Vincent is not a programmer and mostly reads on his phone. Use plain words,
+  short sentences, and one question at a time. He is in US Eastern time.
+- He has said to push and merge on your own once tests pass (open a PR,
+  let CI go green, merge it, then tell him in one or two plain sentences).
+- Goal in his words: a simple chat interface with depth equal to or better
+  than Outlier, OddsJam and PropsBot.AI. What matters most is the best
+  parlays and straight bets, and suggestions that are more reliable than
+  asking a standard AI.
+
+## Rules (Vincent's, do not break)
+
+1. **Free data only.** No paid data plans, trials or signups without his yes.
+   The Odds API stays on the free 500-credit plan; don't add calls outside the
+   caps in `tools/line_timing.py` and the backend quota.
+2. **NFL only.**
+3. **Never commit keys or passwords.** Only variable names go in the repo.
+   Secrets live as Windows user env vars, Cloudflare Worker secrets and GitHub
+   Actions secrets.
+4. **Never invent numbers.** Missing data shows as "unavailable".
+5. **Model changes ship only if they win a week-based walk-forward test in
+   both the 2025 and 2026 seasons** (Brier and log loss), or for betting
+   signals, only if they beat the **closing line** (positive CLV) out of
+   sample. Otherwise write it up and leave it off. Elo ratings are shown as an
+   extra metric only.
+6. Scraping logged-out sportsbook and public-betting pages is allowed by
+   Vincent. Signed-in scraping is not the plan.
+
+## What Coach is
+
+An NFL betting research assistant you chat with. Ask about a game, spread,
+total, moneyline, player prop or parlay, and Coach answers with forecasts,
+evidence, ratings and saved sportsbook prices, framed as "a comparison, not
+a pick".
+
+- Public app: https://addversity.github.io/coach/ (Flutter web on GitHub Pages)
+- Repo: https://github.com/AddversitY/coach (default branch `main`)
+- Worker: https://coach-research.dds-dge.workers.dev
+
+## Architecture
+
+| Part | Where | What it does |
+| --- | --- | --- |
+| Flutter app | `lib/`, `test/` | The chat UI (web, Windows, iOS from one codebase). Answers are built in Dart from bundled `assets/*.json` plus live Worker routes. Flutter **3.47.7**. |
+| Cloudflare Worker | `hosting/` (`worker.mjs`, `wrangler.jsonc`, name `coach-research`) | Workers AI interprets questions, a SQLite Durable Object (`CoachState`) stores state, and a `*/2` cron collects logged-out props from FanDuel, Bovada and BetRivers. Serves `/v1/book-prices`, `/v1/ingest`, `/health`. |
+| Odds API | `backend/` (local Dart server), `tools/price_history.py`, `tools/line_timing.py` | Game prices from 10 books incl. Pinnacle (one region, 3 credits per call) at T-24h/6h/3h/90m/30m/~10m. |
+| Python models | `model/` | nflverse data (CC BY 4.0) into Coach's Line, prop projections, Elo ratings, backtests. Writes JSON into `assets/` and `research/`. |
+| Python tools | `tools/` | Evidence refresh, price history, closing lines, self-grade, line shopping, QB news, weather and Kalshi watch, home DraftKings collector. |
+| GitHub Actions | `.github/workflows/` | `price-history.yml` (every 30 min), `news-watch.yml` (every 10 min), `niche-watch.yml` (hourly), `refresh-evidence.yml` (daily), `nfl-model.yml` (PRs + weekly refit Tue/Wed/Fri, see [WEEKLY_REFRESH.md](WEEKLY_REFRESH.md)), `data-freshness.yml` (daily, opens an issue when a rating input is behind), `publish-preview.yml` (Pages on push to main), `ios-build.yml`. The bots commit refreshed `assets/*.json` straight to `main`. |
+
+Key data files in `assets/`: `nfl-model.json` (Coach's Line), `price-history.json`,
+`closing-lines.json`, `accuracy-scorecard.json`, `suggestion-log.json`,
+`line-shop.json`, `qb-news.json`, `prediction-markets.json` (Kalshi),
+`weather-watch.json`, `elo-ratings.json`, `prop-closes.json`, `self-grade.json`.
+
+## Run, test, deploy
+
+```bash
+# Flutter (needs Flutter 3.47.7; not in a bare cloud box)
+flutter pub get && flutter analyze && flutter test
+
+# Worker tests (Node 22+)
+cd hosting && npm ci && npm test
+
+# Python tools and models (pip install -r model/requirements.txt first)
+python -m unittest discover -s tools -t tools
+python -m unittest discover -s model -t model
+```
+
+- Last run on `main` (Nov 28): tools 176/176 pass; hosting 155/157 pass.
+  The 2 failures are in `hosting/answer-quality.test.mjs` and were already
+  failing on Nov 23 (not yet fixed; a good first task). Flutter and model
+  suites were not run in the cloud box (no Flutter 3.47.7 / model deps).
+- Windows setup: `.\tools\setup.ps1` then `.\tools\flutter.ps1 run -d windows`.
+  More in [DEVELOPMENT.md](../DEVELOPMENT.md).
+- Web deploy: automatic. Merging to `main` runs `publish-preview.yml`.
+- Worker deploy: manual with Vincent's Cloudflare login,
+  `wrangler deploy --config hosting/wrangler.jsonc`. See
+  [hosting/README.md](../hosting/README.md).
+- CI on pull requests: `nfl-model.yml` and `ios-build.yml`.
+
+## Ratings (Elo)
+
+[ELO_RATINGS.md](ELO_RATINGS.md). Kalman-filter Elo for every team and every
+snap-taking player (`model/elo_*.py`): QB vs supporting cast, pass/run offense
+and defense, special teams, receiver vs passer vs the defense covering him,
+offensive and defensive line play, kickers, punters, and line-vs-line
+matchups. A 40-99 "overall" mixes the on-field rating with measured traits.
+PR #46 added angles: situations (3rd down, red zone, blitz, play-action),
+head-coach scheme, QB-receiver chemistry and O-line continuity, travel and
+rest, referees, injuries.
+
+**Result:** the ratings track the books closely but do **not** beat the
+closing line on games (2015-2026) or on 1,404 2026 props. They show in answers
+as "Coach ratings" only and do not change any chance Coach serves. Current
+ratings: `research/elo-ratings/ratings_current.json`.
+
+## What has been measured against the books
+
+Short version: **no edge over the closing line has been shown yet.** Coach is
+about as accurate as the closing price, not better.
+
+| Test | Result | Doc |
+| --- | --- | --- |
+| 2026 season scorecard (922 lines, mostly props, as of Nov 28) | Coach Brier 0.25032 vs books 0.25030, log loss 0.69358 vs 0.69357, a tie | `assets/accuracy-scorecard.json`, [SELF_GRADING.md](SELF_GRADING.md) |
+| Game model v2 cover chance | Brier 0.2502 vs flat 0.25, no edge | [MODEL.md](MODEL.md) |
+| EndzoneAPI props 2024-26 (1,453) | Books 0.2464, model alone 0.2772, served blend 0.2462 | `research/endzone-eval/` |
+| Served prop chance | Held near the no-vig price (`propModelWeight = 0.05`) because the model alone loses | [PROP_SPECIALIST.md](PROP_SPECIALIST.md) |
+| Line shopping vs Pinnacle (PropLine sample) | Soft openers flagged +2% lost to the close, -1.6% CLV (n=69) | [LINE_SHOPPING.md](LINE_SHOPPING.md) |
+| Coach suggestions, live log (Nov 28) | -3.4% CLV (n=269, 90% range -4.1% to -2.7%), beat the close 20% of the time | [SUGGESTION_CLV.md](SUGGESTION_CLV.md) |
+| Opening lines 2008-21 | Model gap 4+ at opener +0.6% CLV (not significant) | [OPENING_LINES.md](OPENING_LINES.md) |
+| Non-QB starter outs | Lines barely move (WR 0.5, OL 0.25, CB 0.2 pts); negative CLV | [FREE_SIGNALS.md](FREE_SIGNALS.md) |
+| 18 public-bias tests | None passed | `research/endzone-eval/public_bias_results_2026-11-22.txt` |
+| Niche angles (9 ideas, PR #48) | Mostly no edge; Denver visitor unders and wind/cold kicker unders are proxy-line leads | [NICHE_EDGES.md](NICHE_EDGES.md) |
+| Backup projections (PR #49) | Beat backups' own averages; real-price sample too small (6 props) | [BACKUP_PLAYERS.md](BACKUP_PLAYERS.md) |
+| Same-game parlay correlation | QB+WR1 lift 1.29, QB+TE1 1.21; no free SGP prices to test against | [SGP_CORRELATION.md](SGP_CORRELATION.md) |
+
+Watch out for look-ahead: comparing to a Pinnacle open that was posted later
+falsely showed +3.4%, and using the actual starter at the opener gave +3.0%.
+
+### Leads worth chasing
+
+1. **QB news.** Knowing the starting QB before the line moves is worth about
+   +2.3% to +4.4% CLV (upper bound from the backtest). `tools/qb_news.py`
+   logs ESPN injury changes with QB Elo and the price when first seen.
+   [QB_NEWS.md](QB_NEWS.md).
+2. **Early wind unders.** Forecast wind 15+ mph, under at the opener: +1-2%
+   CLV, not yet significant. `tools/weather_watch.py`.
+3. **Kalshi as a free sharp reference.** Public API, no key. One hour before
+   kickoff its Brier was 0.2069 vs book close 0.2074. Saved in
+   `assets/prediction-markets.json`. Polymarket is also reachable.
+4. **Visiting players at Denver, unders** (yards and receptions). Under lift
+   +6.3% (2007-14) and +2.9% (2015-21) on a proxy line (player's 10-game
+   median); the same Denver defense away from altitude shows nothing. Not yet
+   tested on real closing lines. [NICHE_EDGES.md](NICHE_EDGES.md).
+5. **Kicking-points unders in 15+ mph wind or 32°F or colder.** Under lift
+   +4.6% / +4.7% on a proxy line, strongest for strong-legged kickers. No free
+   kicker prop prices yet, so live alerts are logged without a price.
+6. Smaller leads: milestone overs in the last two weeks (+7.0% / +4.2% lift),
+   and betting against a team likely to rest starters in the final week
+   (+5.0% / +5.6% CLV, only 40 games).
+
+### Niche edge tests (PR #48, Nov 23)
+
+Nine ideas in [NICHE_EDGES.md](NICHE_EDGES.md) (`model/niche_backtest.py`,
+`model/player_angles_backtest.py`). No edge: sticky prop lines (lost badly),
+dome/turf/altitude game totals, revenge games, short weeks and Thanksgiving,
+first-quarter/first-half scripting, teams out of the race. Slow books
+(BetWay, Courtside, Dabble barely follow Pinnacle) still lose after the
+margin at every real sportsbook. Leads are listed above. Live logs, hourly in
+`niche-watch.yml`: `assets/niche-watch.json`, `assets/public-splits.json`
+(signals only, never shown in the app), `assets/book-lag.json`, all scored by
+`tools/edge_log.py`.
+
+### Backup players stepping in (PR #49, Nov 23)
+
+[BACKUP_PLAYERS.md](BACKUP_PLAYERS.md). When a starting QB/RB/WR/TE is newly
+ruled out, Coach projects his backup (`model/backup_backtest.py`; fitted
+share of the missing starter's volume: QB 0.72, RB carries 0.43, WR targets
+0.20, TE targets 0.31). On 265 step-ins in 2021-25 the projection beat the
+backup's own recent average in every market but one, but ran high for backup
+QBs and RBs (207 vs 166 passing yards). Real-price test: only 6 props, says
+nothing. `tools/backup_watch.py` runs in the 10-minute news watch, logs the
+first price after the news to `assets/backup-watch.json`, and grades it by
+CLV. Game answers show a "Next man up" line marked as research.
+
+### Live grading toward ~200 bets
+
+Every flagged bet (line shop, QB news, Coach suggestions) is saved with the
+price and time shown, then graded by closing line value. A flag type becomes a
+real pick only after **200 scored bets** with the low end of the 90% CLV range
+above zero. As of Nov 23: suggestions have 97 graded (-2.8% CLV), line shop
+and QB news have 0 live graded. Niche angles and backup step-ins started logging Nov 23.
+
+Live counts on Nov 28 (from the files below):
+
+| Log | Scored | CLV (90% range) | Status |
+| --- | --- | --- | --- |
+| Suggestions | 269 | -3.4% (-4.1 to -2.7) | fails, below zero |
+| Line shop (soft book vs Pinnacle no-vig) | 11 | **+4.0% (+2.3 to +5.8)**, beat close 91% | most promising, needs 200 |
+| Niche angles | 253 | -5.6% (-6.1 to -5.2) | fails (mostly Thanksgiving short-week rows) |
+| Slow books (book-lag) | 10 | -1.8% (-3.7 to +0.1) | too few |
+| QB news | 0 (4 alerts) | none yet | waiting |
+| Backup step-ins | 0 (9 current) | none yet | waiting |
+
+Files: `assets/suggestion-log.json`,
+`assets/line-shop.json`, `assets/qb-news.json`, `assets/niche-watch.json`,
+`assets/book-lag.json`, `assets/backup-watch.json`.
+
+## Pending: desktop DraftKings collector
+
+DraftKings, BetMGM and Caesars block every free server (Actions, Worker, cloud
+boxes). Only Vincent's home connection works. `tools/home_collector.py`
+([HOME_COLLECTOR.md](HOME_COLLECTOR.md)) runs on his always-on Windows desktop
+every 5 minutes and pushes DraftKings props into the Worker's
+`/v1/book-prices` store (it merges with the cron's FanDuel/Bovada/BetRivers
+rows). A dry run there got 199 prices (DraftKings needs an `Accept-Language`
+header). Caesars returns 403 even from home; BetMGM is untested.
+
+**Still not running (checked Nov 28):** the Worker's `/v1/book-prices` has
+1,120 rows, all FanDuel (467), Bovada (356) and BetRivers (297), and **no
+DraftKings rows**. Vincent still needs to set `BOOK_PROPS_INGEST_SECRET` as
+a Windows user variable and run the Coach setup script
+(`Documents\Coach\finish_setup.ps1`, which creates the scheduled task, makes a
+new secret and walks through pasting it into GitHub and Cloudflare). If the
+secret is rotated, the GitHub Actions secret and the Worker secret must both
+get the new value. Check: `/v1/book-prices` has no `draftkings` rows until this
+is done.
+
+## Open ideas (not started unless noted)
+
+Backup players, prop line anchoring, public-money fade, turf/stadium splits,
+revenge spots and slow books were all tested on Nov 23 (sections above).
+What is left:
+
+- **Public-money fade, properly:** `tools/public_splits.py` now saves free
+  SportsBettingDime signals going forward; a real test needs a season of them.
+- **Kicker prop prices:** needed to test the wind/cold kicking under.
+- **Book blind spots:** niche props (longest reception, kicking points,
+  tackles). `tools/book_props.py` now publishes `unmappedMarketLabels` so the
+  labels can be mapped after a game-day run. [NICHE_PROPS.md](NICHE_PROPS.md).
+- Show a fair same-game-parlay price in parlay answers.
+- Refit `propModelWeight` as more two-sided closes arrive.
+
+## Cross-line prop comparison (November 28, 2026)
+
+`prop-consensus` still needs 3 books on the exact same line. `prop-crossline` reads main and alternate lines already saved in `/v1/book-prices`, takes the margin out, and fits a curve (normal for yards, attempts and completions; Poisson for receptions and passing touchdowns). It names a price that pays at least 3% more than the fair chance read off the other books, when that chance is between 10% and 90%. A yards price with no ladder for that player stays unavailable. A main line that disagrees with that book's own other lines is named too. The words stay "Best price vs other books". The log is `assets/prop-crossline.json`, graded like prop-consensus (Pinnacle no-vig close, otherwise the book median). Scored bets on November 28: 0. It is not a pick. The served chance does not change. Collectors now keep alternate lines (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script). This changes `hosting/worker.mjs`, so the live prices do not include the new lines until the Worker is deployed.
+
+## Slow book (November 28, 2026)
+
+`assets/book-lag.json` already measured a different rule: a book still on a number after any two other books moved. That log has 10 scored bets, closing-line value -1.8% (-3.7 to +0.1). It does not clear the bar.
+
+`tools/slow_book.py` is the separate comparison. A sharp move is Pinnacle when Pinnacle posted both sides. Kalshi is used only when a Kalshi price series is in the saved rows. Otherwise the reference is the median of at least 3 other books. The sentence is "This book hasn't moved yet." It is a comparison, not a pick. The log is `assets/slow-book.json`, graded by closing line value the same way. This changes `hosting/worker.mjs`.
+
+Measured on the price history saved through 2026-11-27T14:12:56.889530Z. Kalshi series: unavailable. Scored closing-line bets: 0. Pinnacle follow times were measured for 8 book-and-market rows (37 moves, 23 still open in that count). The median of those median hours is 10.93, shortest 8.32, longest 18.41. The other-books reference was measured for 14 rows. The median of those median hours is 13.23, shortest 4.47, longest 33.46. At that run, 13 current flags were against Pinnacle and 41 were against the other books. These hours are not a claim that the stale price wins.
+
+## Star and popular-team unders (November 28, 2026)
+
+Logged test only. Not shown as a pick. `assets/star-unders.json`. Closing-line value is unavailable: the saved Endzone history quote is the closing price, and there is no earlier price. The line-shop log is game moneylines and spreads, so prop-under closing-line value there is unavailable.
+
+Profit of betting the under at the saved closing price. Stars (prior-season fantasy rank, top 12 QB and TE, top 24 RB and WR): 2024 n=67, mean -0.4084 (90% range -0.5812 to -0.2378), under hit rate 0.3134 against a no-vig under chance of 0.4943. 2025 n=200, mean -0.0761 (-0.1843 to 0.0372), hit rate 0.49 against 0.4972. No 2026 rows in those history-price files. All star rows n=267, mean -0.1595 (-0.2514 to -0.0624). The closing number was higher than the opening number (against the under): stars 2025 mean close-minus-open 0.3 (0.025 to 0.57).
+
+Popular teams (DAL, GB, PIT, KC, SF, PHI): 2024 n=12, mean -0.048 (-0.5227 to 0.4202). 2025 n=32, mean -0.0101 (-0.2836 to 0.2698). All n=44, mean -0.0205 (-0.2611 to 0.1988).
+
+Fair closes with no price, so profit is unavailable. Star under hit rate: 2024 n=63, 0.4444 against 0.5018. 2025 n=295, 0.5525 against 0.5031. 2026 n=36, 0.6389 against 0.5097. Popular teams: 2025 n=271, 0.4797 against 0.5024. 2026 n=19, 0.5789 against 0.5119. Unders on stars do not beat the close.
+
+## Usage when a top player is out (November 28, 2026)
+
+Week-by-week check on the free nflverse stats, 2025 and 2026. The share forecast is compared with the player's own recent average (Brier 0.25 and log loss 0.6931 for a coin flip at that average). It does not win both seasons, so it does not change a served number. `assets/usage-redistribution.json`. Closing-line value is unavailable: these games are not paired with a prop price.
+
+Receiving targets when the top receiver is out: 2025 n=558, Brier 0.2667 against 0.25, log loss 0.7525 against 0.6931. 2026 n=455, Brier 0.2634 against 0.25, log loss 0.7452 against 0.6931. Carries when the top back is out: 2025 n=197, Brier 0.2819, log loss 0.802. 2026 n=101, Brier 0.2696, log loss 0.7852. Targets when the top tight end is out: 2025 n=846, Brier 0.3007, log loss 0.8414. 2026 n=205, Brier 0.2914, log loss 0.8035. Quarterback attempts when the top receiver is out: 2025 n=40, Brier 0.19 against 0.25, log loss 0.5458 against 0.6931. 2026 n=49, Brier 0.2394 against 0.25, log loss 0.7198 against 0.6931. The 2026 log loss did not win.
+
+In past games without the top player, the next receiver averaged 20.8% of the remaining work over 388 games, the third receiver 13.9% over 367, the top tight end 18.2% over 197, and the next back 47.3% over 210. That sentence is context on an injury listing. It is a comparison, not a pick. This changes `hosting/worker.mjs`.
+
+## Wind and kickers (November 28, 2026)
+
+A passing, kicking, or game-total answer now carries the pre-kickoff forecast: wind, temperature, and rain. The sentence says the chance is not changed. A dome or a closed roof stays out. The live card reads Open-Meteo (wind, temperature, and rain). The National Weather Service hourly forecast still supplies wind and temperature when Open-Meteo is down; rain on that path stays unavailable.
+
+The test uses the free Open-Meteo Historical Forecast API, the model run from about a day before kickoff (`previous_day1`). It does not use the archive and it does not use the wind recorded on game day. Outdoor games only. The closing number is scored as a 50% chance. A push is left out. Week-based walk-forward, trained only on earlier weeks, 2024 included so 2025 week 1 has history. A season wins only with at least 30 games and a better Brier score and a better log loss than 0.5.
+
+Totals, 2025: n=180, Brier 0.2511 vs 0.25, log loss 0.6954 vs 0.6931, does not beat the close. Totals, 2026: n=115, Brier 0.2477 vs 0.25, log loss 0.6885 vs 0.6931, beats the close. Passing yards, 2025: n=21, Brier 0.2746 vs 0.25, log loss 0.7434 vs 0.6931, does not beat the close (also under 30 games). Passing yards, 2026: n=47, Brier 0.2444 vs 0.25, log loss 0.6818 vs 0.6931, beats the close. Field goals made: unavailable. No free closing line for field goals made is in the saved samples. It does not pass both seasons, so the served chance is not changed. The log is `assets/wind-forecast.json`. Going forward, `tools/weather_watch.py` keeps saving the pre-kickoff Open-Meteo forecast (wind, temperature, rain) for upcoming outdoor games. This changes `hosting/worker.mjs`. Book collectors are unchanged.
+
+Saved price history through the current file has no kicker rows. Collectors now keep a posted "kicking points" or "field goals made" price (FanDuel, Bovada, BetRivers, and the home DraftKings/BetMGM script) and the prop comparison can read it. A longest-field-goal label is not that market. Until a book posts one, the kicker price is unavailable.
+
+## Feature gate (November 29, 2026)
+
+Player efficiency, injuries, rest, and weather were scored one at a time in `tools/feature_gate.py`. The write-up is `research/feature-registry.json`. This is a comparison, not a pick. A feature is promoted only when Brier and log loss both beat the closing no-vig chance in 2025 and in 2026. Closing-line value is unavailable, so nothing is a betting signal.
+
+`travel_zones` is the only promotion. 2025 win n=271, Brier 0.21208 against 0.21214, log loss 0.60923 against 0.60938. 2025 cover n=271, Brier 0.24925 against 0.24959, log loss 0.69164 against 0.69232. 2026 win n=166, Brier 0.21369 against 0.21421, log loss 0.617 against 0.61782. 2026 cover n=160, Brier 0.24864 against 0.25025, log loss 0.69035 against 0.69365. The stored weight is -0.0544322 on the closing win chance (mean 0.08701186, scale 1.57739165, 1232 completed rows). It is not added on top of Coach's Line, which already has a travel term. The card number is unchanged.
+
+Every other feature was rejected. Yards after contact and charted yards per route are unavailable: those columns are not in the free play-by-play files. 2025 prop closes are unavailable in the saved prop file. The full table is in the registry.
+
+Required inputs, 2025: 272 played games, injury 272 available, rest 272 available, weather 180 available and 92 neutral, none unavailable. 2026: 168 played games, injury 168 available, rest 167 available and 1 unavailable (`2026_11_MIN_SF`, Estadio Banorte is not in the stadium list), weather 115 available, 52 neutral, 1 unavailable (same game). A missing input widens the shown band from 13 to 14.95 and does not change the served chance.
+
+## Next steps (in order)
+
+1. Fix the 2 failing tests in `hosting/answer-quality.test.mjs`.
+2. Keep the line-shop log growing toward 200 scored bets; it is the only
+   live log with CLV above zero so far (n=11). Don't promote it to a pick
+   before the 200-bet gate.
+3. Help Vincent finish the home DraftKings collector (section above), one
+   step at a time, so prop prices include DraftKings.
+4. When QB-news and backup step-in alerts get scored, check their CLV.
+5. After a game-day run, map any new `unmappedMarketLabels`. Kicker labels
+   that say "kicking points" or "field goals made" are already kept. A
+   kicker price is still unavailable until a book posts one.
+6. Refit `propModelWeight` as more two-sided closes arrive
+   (`assets/self-grade.json` has 861 prop closes; gate is 1,000).
+
+## GitHub state (checked Nov 28, 2026)
+
+- Every branch on GitHub points at a commit that is already in `main`
+  (checked each branch tip against merged PR heads). Nothing is waiting to
+  be merged. Since PR #49 the only new commits on `main` are the bots' data
+  refreshes.
+- Old open PRs #7 and #8 were closed on Nov 28: their work went into `main`
+  through PR #10.
+- Old `claude/*`, `cursor/*` and `codex/*` branches are all merged; ignore
+  them. Work on a new branch and open a PR into `main`.
+
+## Other docs
+
+- [HANDOFF_CODEX.md](HANDOFF_CODEX.md): the Nov 23 version of this page.
+- [HANDOFF_CLAUDE.md](HANDOFF_CLAUDE.md): Cursor's Nov 22 handoff (book
+  layouts, rules, EndzoneAPI and public-bias details).
+- [COACH_WORKSPACE.md](COACH_WORKSPACE.md): current product shape.
+- [HANDOFF.md](HANDOFF.md): older, long handoff from the first Codex era.
+  Historical sections do not override this page.
+- [BOOK_PROPS.md](BOOK_PROPS.md), [PROVIDERS.md](PROVIDERS.md),
+  [GAME_ANALYSIS.md](GAME_ANALYSIS.md), [PROP_CHANCE.md](PROP_CHANCE.md).
+
+exec
+/bin/bash -lc "rg --files -g 'AGENTS.md' -g '*availability*' -g 'pyproject.toml' -g 'package.json' -g 'Makefile' -g 'pytest.ini'" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+hosting/price-availability.mjs
+hosting/package.json
+test/ai_availability_test.dart
+hosting/price-availability.test.mjs
+model/test_pregame_availability.py
+model/pregame_availability.py
+AGENTS.md
+
+exec
+/bin/bash -lc 'git status --short --branch && git diff --stat main...HEAD && git diff --stat && git diff --cached --stat' in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+## step-3
+?? hosting/node_modules
+ model/pregame_availability.py      | 328 +++++++++++++++++++++++++++++++++++++
+ model/test_pregame_availability.py | 164 +++++++++++++++++++
+ 2 files changed, 492 insertions(+)
+
+exec
+/bin/bash -lc 'git diff main...HEAD -- model/pregame_availability.py model/test_pregame_availability.py' in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+diff --git a/model/pregame_availability.py b/model/pregame_availability.py
+new file mode 100644
+index 0000000..9f65394
+--- /dev/null
++++ b/model/pregame_availability.py
+@@ -0,0 +1,328 @@
++"""Build offline NFL availability inputs and coverage from saved reports.
++
++Run `python model/pregame_availability.py --cache model/.cache` for 2025 and
++2026. The cache can contain nflverse injuries, play-by-play and snap counts.
++JSON null means unavailable. Injury lists contain the observed non-QB Out
++reports and may be incomplete. Coverage counts team-games, with separate
++counts for rejected report rows and missing player history.
++"""
++
++from __future__ import annotations
++
++import argparse
++import csv
++import json
++import sys
++from collections import Counter, defaultdict, deque
++from contextlib import redirect_stdout
++from dataclasses import dataclass
++from datetime import datetime, timezone
++from math import isfinite
++from pathlib import Path
++from zoneinfo import ZoneInfo
++
++from build_features import FIRST_SEASON, load_quarterbacks, load_snaps
++from nfl_model import canon_team
++from nfl_model_v2 import (
++    QB_POSITIONS, QbAppearance, SnapAppearance, _shrunk_epa, injury_points,
++    names_match, norm_name, qb_swap_points,
++)
++
++ROOT = Path(__file__).resolve().parents[1]
++EASTERN = ZoneInfo("America/New_York")
++QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "physically unable to perform"}
++GAME_STATUSES = {"out", "doubtful", "questionable", "probable", "available", "active"}
++GAME_TYPES = {"REG", "WC", "DIV", "CON", "SB", "POST"}
++
++
++def _timestamp(value: str) -> datetime | None:
++    """Require an explicit timezone and at least minute-level precision."""
++    value = value.strip()
++    if value[13:14] != ":":
++        return None
++    try:
++        stamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
++    except ValueError:
++        return None
++    return stamp.astimezone(timezone.utc) if stamp.tzinfo is not None else None
++
++
++@dataclass(frozen=True)
++class Fixture:
++    game_id: str
++    season: int
++    week: int
++    phase: str
++    home: str
++    away: str
++    kickoff: datetime | None
++
++    @classmethod
++    def from_schedule(cls, row: dict) -> Fixture:
++        try:
++            kickoff = datetime.strptime(f"{row['gameday']} {row['gametime']}", "%Y-%m-%d %H:%M")
++            kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
++        except (KeyError, ValueError):
++            kickoff = None
++        return cls(row["game_id"], int(row["season"]), int(row["week"]),
++                   "REG" if row["game_type"] == "REG" else "POST",
++                   canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
++
++
++def _time_rejection(kickoff: datetime | None, *stamps: datetime | None) -> str | None:
++    if kickoff is None:
++        return "missing_kickoff"
++    if any(stamp is None for stamp in stamps):
++        return "unverified_timestamp"
++    if any(stamp >= kickoff for stamp in stamps):
++        return "at_or_after_kickoff"
++    return None
++
++
++def _qb_reports(fixtures, alerts, audit):
++    match = defaultdict(list)
++    for game in fixtures:
++        match[game.home, game.away, game.kickoff].append(game)
++    reports = defaultdict(list)
++    for alert in alerts:
++        kickoff = _timestamp(alert.get("kickoff") or "")
++        if kickoff is None:
++            audit["unknown"]["qb-news"]["unverified_fixture"] += 1
++            continue
++        home, away, team = (canon_team(alert.get(key) or "") for key in ("home", "away", "team"))
++        games = match.get((home, away, kickoff), [])
++        if len(games) != 1 or team not in (home, away) or alert.get("game_id") not in (None, games[0].game_id):
++            # NFL regular and postseason games in January and February belong to the prior season.
++            day = kickoff.astimezone(EASTERN).date()
++            audit[day.year - (day.month <= 2)]["qb-news"]["wrong_or_ambiguous_game"] += 1
++            continue
++        game = games[0]
++        logged = _timestamp(alert.get("loggedAt") or "")
++        reported = _timestamp(alert.get("reportedAt") or "")
++        reason = _time_rejection(game.kickoff, logged, reported)
++        if reason is None and reported > logged:
++            reason = "report_after_observation"
++        starter = (alert.get("starter") or "").strip()
++        status = (alert.get("status") or "").strip().lower()
++        if reason is None and (not starter or status not in QB_ABSENCE_STATUSES):
++            reason = "missing_starter_absence"
++        if reason:
++            audit[game.season]["qb-news"][reason] += 1
++            continue
++        reports[game.game_id, team].append({
++            "reportedStarter": starter, "projectedBackup": (alert.get("backup") or "").strip() or None,
++            "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
++            "source": "qb-news",
++        })
++    return reports
++
++
++def _injury_reports(fixtures, rows, bundled_outs, audit):
++    by_week = defaultdict(list)
++    for game in fixtures:
++        for team in (game.home, game.away):
++            by_week[game.season, game.week, team, game.phase].append(game)
++
++    by_player = defaultdict(list)
++    for row in rows:
++        season, week = int(row["season"]), int(row["week"])
++        team = canon_team(row["team"])
++        phase = row.get("season_type") or row.get("game_type")
++        games = by_week.get((season, week, team, phase), [])
++        game_id = row.get("game_id")
++        if game_id:
++            games = [game for game in games if game.game_id == game_id]
++        if len(games) != 1:
++            audit[season]["nflverse"]["wrong_or_ambiguous_game"] += 1
++            continue
++        game = games[0]
++        # nflverse date_modified is the source's update time for this report.
++        stamp = _timestamp(row.get("date_modified") or "")
++        reason = _time_rejection(game.kickoff, stamp)
++        name = (row.get("full_name") or "").strip()
++        status = (row.get("report_status") or "").strip().lower()
++        if reason is None and (not name or status not in GAME_STATUSES):
++            reason = "missing_player_or_game_status"
++        if reason:
++            audit[season]["nflverse"][reason] += 1
++            continue
++        position = (row.get("position") or "").strip().upper()
++        by_player[season, game.game_id, team, norm_name(name)].append((stamp, status, position, name))
++
++    reports = defaultdict(dict)
++    for (season, game_id, team, key), entries in by_player.items():
++        stamp = max(row[0] for row in entries)
++        latest = {row[1:] for row in entries if row[0] == stamp}
++        if len({(status, position) for status, position, _ in latest}) != 1:
++            audit[season]["nflverse"]["conflicting_player_status"] += 1
++            continue
++        status, position, name = min(latest)
++        reports[game_id, team][key] = {
++            "player": name, "position": position, "status": status,
++            "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
++        }
++
++    # The bundled weekly list strips timestamps. Only an independently timed
++    # version of the same record can establish when that status was available.
++    for season, week, team, name, position in bundled_outs:
++        team = canon_team(team)
++        games = by_week.get((season, week, team, "REG"), [])
++        if len(games) != 1:
++            audit[season]["nfl-outs"]["wrong_or_ambiguous_game"] += 1
++            continue
++        report = reports[games[0].game_id, team].get(norm_name(name))
++        if not report or report["status"] != "out" or report["position"] != position.strip().upper():
++            audit[season]["nfl-outs"]["unverified_timestamp"] += 1
++        elif "nfl-outs" not in report["sources"]:
++            report["sources"].append("nfl-outs")
++    return reports
++
++
++def _quarterback(reports, injuries, history, league):
++    if not reports:
++        return None, "no_timely_qb_alert"
++    starters = {norm_name(row["reportedStarter"]) for row in reports}
++    paired = [row for row in reports if row["projectedBackup"]]
++    backups = {norm_name(row["projectedBackup"]) for row in paired}
++    if len(starters) != 1 or len(backups) > 1 or starters & backups:
++        return None, "ambiguous_starter"
++    if not paired:
++        return reports[0], "missing_projected_backup"
++    report = min(paired, key=lambda row: row["observedAt"])
++    for injury in injuries:
++        if injury["status"] == "out" and names_match(report["projectedBackup"], injury["player"]):
++            return None, "projected_backup_out"
++        if (injury["status"] not in QB_ABSENCE_STATUSES and injury["reportedAt"] >= report["reportedAt"]
++                and names_match(report["reportedStarter"], injury["player"])):
++            return None, "conflicting_starter_status"
++    candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
++                  for field in ("reportedStarter", "projectedBackup")]
++    if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
++        return None, "ambiguous_starter"
++    if not all(candidates):
++        return report, "missing_prior_qb_history"
++    (starter,), (backup,) = candidates
++    starter_epa = _shrunk_epa(*history[starter][1:], *league)
++    backup_epa = _shrunk_epa(*history[backup][1:], *league)
++    return dict(report, starterEpa=starter_epa, backupEpa=backup_epa,
++                swapPoints=qb_swap_points(backup, starter, backup_epa, starter_epa)), None
++
++
++def build_pregame_availability(
++    schedule, *, seasons, qb_news: dict, nfl_outs: dict, injury_rows,
++    quarterbacks: list[QbAppearance], snaps: list[SnapAppearance],
++) -> dict:
++    """Build by schedule identity and kickoff, advancing participation one week at a time."""
++    weeks = defaultdict(list)
++    fixtures = [Fixture.from_schedule(row) for row in schedule
++                if int(row["season"]) in seasons and row["game_type"] in GAME_TYPES]
++    for game in fixtures:
++        weeks[game.season, game.week].append(game)
++
++    audit = defaultdict(lambda: defaultdict(Counter))
++    # The other QB-news sections are current snapshots. Only the archived
++    # alerts identify a fixture and preserve an observation time per entry.
++    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), audit)
++    injuries = _injury_reports(fixtures, (row for row in injury_rows if int(row["season"]) in seasons),
++                               (row for row in nfl_outs.get("outs", []) if row[0] in seasons), audit)
++
++    qb_weeks, snap_weeks = defaultdict(list), defaultdict(list)
++    for row in quarterbacks:
++        if row.player_id and row.dropbacks > 0 and isfinite(row.dropbacks) and isfinite(row.epa_sum):
++            qb_weeks[row.season, row.week].append(row)
++    for row in snaps:
++        if norm_name(row.name) and row.snap_share > 0 and isfinite(row.snap_share):
++            snap_weeks[row.season, row.week].append(row)
++
++    qb_history = defaultdict(dict)
++    qb_totals = defaultdict(lambda: (0.0, 0.0))
++    snap_history = defaultdict(lambda: deque(maxlen=8))
++    league_dropbacks = league_epa = 0.0
++    coverage = {season: {"teamGames": 0, "qbProjected": 0, "qbRated": 0, "injuryReports": 0, "absences": 0,
++                         "absencesWithSnapHistory": 0, "missing": Counter(),
++                         "rejectedReports": audit[season]} for season in sorted(seasons)}
++    output = []
++    for week in sorted(weeks.keys() | qb_weeks.keys() | snap_weeks.keys()):
++        for game in weeks.get(week, []):
++            summary = coverage[game.season]
++            teams = {}
++            for team in (game.home, game.away):
++                summary["teamGames"] += 1
++                reports = injuries.get((game.game_id, team), {})
++                outs = [row for row in reports.values() if row["status"] == "out"]
++                qb_alerts = alerts.get((game.game_id, team), [])
++                history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
++                qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
++                qb_names = list(qb_history[team].values()) + [name for row in qb_alerts for name in
++                           (row["reportedStarter"], row["projectedBackup"]) if name]
++                non_qb = []
++                for row in sorted(outs, key=lambda row: norm_name(row["player"])):
++                    key = norm_name(row["player"])
++                    prior = snap_history.get((team, key), ())
++                    if (row["position"] in QB_POSITIONS or any(pos in QB_POSITIONS for _, pos in prior)
++                            or any(names_match(row["player"], name) for name in qb_names)):
++                        continue
++                    share = sum(value for value, _ in prior) / len(prior) if prior else None
++                    position = row["position"] or next((pos for _, pos in reversed(prior) if pos), "")
++                    non_qb.append(dict(row, position=position, snapShare=share,
++                                       injuryPoints=injury_points(position, share) if share is not None else None))
++                    summary["absences"] += 1
++                    summary["absencesWithSnapHistory"] += share is not None
++                    if share is None:
++                        summary["missing"]["missing_prior_snap_history"] += 1
++                injury_reason = None if reports else "no_timely_injury_report"
++                if game.kickoff is None:
++                    reason = injury_reason = "missing_kickoff"
++                summary["qbProjected"] += bool(qb and qb["projectedBackup"])
++                summary["qbRated"] += reason is None
++                summary["injuryReports"] += injury_reason is None
++                for field, missing in (("qb", reason), ("injuries", injury_reason)):
++                    if missing:
++                        summary["missing"][f"{field}.{missing}"] += 1
++                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if reports else None,
++                               "injuryReason": injury_reason}
++            output.append({"gameId": game.game_id, "season": game.season, "week": game.week,
++                           "kickoff": game.kickoff.isoformat() if game.kickoff else None, "teams": teams})
++
++        for row in qb_weeks.get(week, []):
++            dropbacks, epa_sum = qb_totals[row.player_id]
++            qb_totals[row.player_id] = dropbacks + row.dropbacks, epa_sum + row.epa_sum
++            league_dropbacks += row.dropbacks
++            league_epa += row.epa_sum
++            if row.name:
++                qb_history[canon_team(row.team)][row.player_id] = row.name
++        for row in snap_weeks.get(week, []):
++            snap_history[canon_team(row.team), norm_name(row.name)].append(
++                (min(row.snap_share, 1.0), row.position.strip().upper()))
++
++    return {"games": output, "coverage": coverage, "unassignedRejectedReports": audit.get("unknown", {})}
++
++
++def _csv(path: Path):
++    with path.open(newline="", encoding="utf-8-sig") as handle:
++        yield from csv.DictReader(handle)
++
++
++def main() -> None:
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--schedule", type=Path, default=ROOT / "tools" / "nfl-games-source.csv")
++    parser.add_argument("--cache", type=Path, default=ROOT / "model" / ".cache")
++    parser.add_argument("--seasons", type=int, nargs="+", default=[2025, 2026])
++    args = parser.parse_args()
++    injury_paths = [args.cache / f"injuries_{year}.csv" for year in sorted(set(args.seasons))]
++    history_seasons = list(range(FIRST_SEASON, max(args.seasons) + 1))
++    with redirect_stdout(sys.stderr):
++        quarterbacks = load_quarterbacks(args.cache, history_seasons)
++        snaps = load_snaps(args.cache, history_seasons)
++    result = build_pregame_availability(
++        _csv(args.schedule), seasons=set(args.seasons),
++        qb_news=json.loads((ROOT / "assets" / "qb-news.json").read_text(encoding="utf-8")),
++        nfl_outs=json.loads((ROOT / "assets" / "nfl-outs.json").read_text(encoding="utf-8")),
++        injury_rows=(row for path in injury_paths if path.exists() for row in _csv(path)),
++        quarterbacks=quarterbacks, snaps=snaps,
++    )
++    print(json.dumps(result, indent=2, allow_nan=False))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/model/test_pregame_availability.py b/model/test_pregame_availability.py
+new file mode 100644
+index 0000000..05381b7
+--- /dev/null
++++ b/model/test_pregame_availability.py
+@@ -0,0 +1,164 @@
++import unittest
++
++from nfl_model_v2 import QbAppearance, SnapAppearance, _shrunk_epa, injury_points, qb_swap_points
++from pregame_availability import build_pregame_availability
++
++
++GAME = {"game_id": "2025_02_BUF_KC", "season": 2025, "week": 2, "game_type": "REG",
++        "home_team": "KC", "away_team": "BUF", "gameday": "2025-09-14", "gametime": "13:00",
++        "home_qb_id": "eventual", "home_qb_name": "Eventual Starter"}
++ALERT = {"team": "KC", "home": "KC", "away": "BUF", "kickoff": "2025-09-14T17:00Z",
++         "starter": "Sam Starter", "backup": "Ben Backup", "status": "Out",
++         "reportedAt": "2025-09-14T11:00-04:00", "loggedAt": "2025-09-14T16:00Z",
++         "starterRating": 99, "backupRating": 40}
++INJURY = {"season": 2025, "week": 2, "team": "KC", "season_type": "REG", "full_name": "Will Receiver",
++          "position": "WR", "report_status": "Out", "date_modified": "2025-09-14T16:30Z"}
++OUT = [2025, 2, "KC", "Will Receiver", "WR"]
++QBS = [QbAppearance(2024, 18, "KC", "starter", "S.Starter", 90, 18),
++       QbAppearance(2025, 1, "KC", "backup", "B.Backup", 30, -3)]
++SNAPS = [SnapAppearance(2024, 18, "KC", "Will Receiver", "WR", 0.6),
++         SnapAppearance(2025, 1, "KC", "Will Receiver", "WR", 0.8)]
++
++
++def build(*, schedule=(GAME,), alerts=(ALERT,), injuries=(INJURY,), outs=(OUT,), qbs=QBS, snaps=SNAPS):
++    return build_pregame_availability(
++        schedule, seasons={2025, 2026}, qb_news={"alerts": alerts}, nfl_outs={"outs": outs},
++        injury_rows=injuries, quarterbacks=qbs, snaps=snaps,
++    )
++
++
++class PregameAvailabilityTest(unittest.TestCase):
++    def test_timely_reports_use_prior_qb_strength_and_snap_share(self):
++        result = build()
++        game = result["games"][0]
++        self.assertEqual(game["kickoff"], "2025-09-14T17:00:00+00:00")
++        kc = game["teams"]["KC"]
++        qb = kc["quarterback"]
++        self.assertEqual(qb["reportedStarter"], "Sam Starter")
++        self.assertEqual(qb["projectedBackup"], "Ben Backup")
++        starter = _shrunk_epa(90, 18, 120, 15)
++        backup = _shrunk_epa(30, -3, 120, 15)
++        self.assertEqual((qb["starterEpa"], qb["backupEpa"]), (starter, backup))
++        self.assertEqual(qb["swapPoints"], qb_swap_points("backup", "starter", backup, starter))
++        self.assertIsNone(kc["qbReason"])
++        (injury,) = kc["injuries"]
++        self.assertEqual(injury["player"], "Will Receiver")
++        self.assertAlmostEqual(injury["snapShare"], 0.7)
++        self.assertAlmostEqual(injury["injuryPoints"], injury_points("WR", 0.7))
++        self.assertEqual(injury["sources"], ["nflverse", "nfl-outs"])
++        self.assertIsNone(game["teams"]["BUF"]["injuries"])
++
++    def test_rejects_late_untimed_or_inconsistent_reports(self):
++        result = build(alerts=[dict(ALERT, loggedAt="2025-09-14T17:00Z"),
++                               dict(ALERT, reportedAt="2025-09-14T17:01Z"),
++                               dict(ALERT, reportedAt="2025-09-14T16:59Z"),
++                               dict(ALERT, loggedAt="2025-09-14T16:00")],
++                       injuries=[dict(INJURY, date_modified=stamp) for stamp in
++                                 ("2025-09-14T17:00Z", "2025-09-14T17:01Z", "2025-09-14", "")])
++        kc = result["games"][0]["teams"]["KC"]
++        self.assertIsNone(kc["quarterback"])
++        self.assertIsNone(kc["injuries"])
++        rejected = result["coverage"][2025]["rejectedReports"]
++        self.assertEqual(rejected["qb-news"], {"at_or_after_kickoff": 2, "report_after_observation": 1,
++                                              "unverified_timestamp": 1})
++        self.assertEqual(rejected["nflverse"], {"at_or_after_kickoff": 2, "unverified_timestamp": 2})
++        self.assertEqual(rejected["nfl-outs"], {"unverified_timestamp": 1})
++
++    def test_wrong_fixture_or_team_never_matches(self):
++        result = build(alerts=[dict(ALERT, team="NYJ"), dict(ALERT, away="NYJ"),
++                               dict(ALERT, home="BUF", away="KC"), dict(ALERT, kickoff="2025-09-14T17:01Z")],
++                       injuries=[dict(INJURY, team="NYJ"), dict(INJURY, week=1),
++                                 dict(INJURY, season_type="POST"), dict(INJURY, game_id="2025_02_NYJ_KC")],
++                       outs=[[2025, 3, "KC", "Will Receiver", "WR"]])
++        kc = result["games"][0]["teams"]["KC"]
++        self.assertIsNone(kc["quarterback"])
++        self.assertIsNone(kc["injuries"])
++        rejected = result["coverage"][2025]["rejectedReports"]
++        self.assertEqual(rejected["qb-news"]["wrong_or_ambiguous_game"], 4)
++        self.assertEqual(rejected["nflverse"]["wrong_or_ambiguous_game"], 4)
++        self.assertEqual(rejected["nfl-outs"]["wrong_or_ambiguous_game"], 1)
++
++    def test_weekly_report_requires_a_unique_game(self):
++        other = dict(GAME, game_id="2025_02_NYJ_KC", away_team="NYJ", gameday="2025-09-15")
++        result = build(schedule=[GAME, other], injuries=[INJURY, dict(INJURY, game_id=GAME["game_id"])])
++        first, second = (game["teams"]["KC"] for game in result["games"])
++        self.assertEqual(len(first["injuries"]), 1)
++        self.assertIsNone(second["injuries"])
++        self.assertEqual(result["coverage"][2025]["rejectedReports"]["nflverse"]["wrong_or_ambiguous_game"], 1)
++
++    def test_ambiguous_starter_or_backup_is_unavailable(self):
++        for other in (dict(ALERT, starter="Other Starter"), dict(ALERT, backup="Other Backup")):
++            with self.subTest(other=other):
++                result = build(alerts=[ALERT, other])
++                kc = result["games"][0]["teams"]["KC"]
++                self.assertIsNone(kc["quarterback"])
++                self.assertEqual(kc["qbReason"], "ambiguous_starter")
++        result = build(qbs=QBS + [QbAppearance(2025, 1, "KC", "other", "B.Backup", 5, 1)])
++        self.assertEqual(result["games"][0]["teams"]["KC"]["qbReason"], "ambiguous_starter")
++
++    def test_eventual_starter_and_current_or_later_participation_have_no_effect(self):
++        baseline = build()
++        changed = build(
++            schedule=[dict(GAME, home_qb_id="backup", home_qb_name="B.Backup", away_qb_id="other")],
++            qbs=QBS + [QbAppearance(2025, 2, "KC", "backup", "Ben Backup", 100, 200),
++                        QbAppearance(2025, 3, "BUF", "future", "New QB", 100, 100)],
++            snaps=SNAPS + [SnapAppearance(2025, 2, "KC", "Will Receiver", "WR", 1.0),
++                           SnapAppearance(2025, 3, "KC", "Will Receiver", "WR", 0.1)],
++        )
++        self.assertEqual(baseline, changed)
++        kc = build(alerts=[], qbs=QBS)["games"][0]["teams"]["KC"]
++        self.assertIsNone(kc["quarterback"])
++
++    def test_qb_absences_and_duplicate_reports_do_not_add_injury_weights(self):
++        qb = dict(INJURY, full_name="Sam Starter", position="QB")
++        mislabeled = dict(INJURY, full_name="S.Starter", position="RB")
++        result = build(alerts=[ALERT, ALERT], injuries=[INJURY, INJURY, qb, mislabeled],
++                       outs=[OUT, OUT, [2025, 2, "KC", "Sam Starter", "QB"]],
++                       snaps=SNAPS + [SnapAppearance(2025, 1, "KC", "Sam Starter", "QB", 1.0)])
++        kc = result["games"][0]["teams"]["KC"]
++        self.assertLess(kc["quarterback"]["swapPoints"], 0)
++        self.assertEqual([injury["player"] for injury in kc["injuries"]], ["Will Receiver"])
++        self.assertEqual(result["coverage"][2025]["absences"], 1)
++
++    def test_backup_also_reported_out_does_not_trigger_a_guess(self):
++        result = build(injuries=[INJURY, dict(INJURY, full_name="Ben Backup", position="QB")])
++        kc = result["games"][0]["teams"]["KC"]
++        self.assertIsNone(kc["quarterback"])
++        self.assertEqual(kc["qbReason"], "projected_backup_out")
++
++    def test_conflicting_pregame_starter_status_blocks_projection(self):
++        active = dict(INJURY, full_name="Sam Starter", position="QB", report_status="Available")
++        kc = build(injuries=[active])["games"][0]["teams"]["KC"]
++        self.assertIsNone(kc["quarterback"])
++        self.assertEqual(kc["qbReason"], "conflicting_starter_status")
++        older = dict(active, date_modified="2025-09-14T14:00Z")
++        kc = build(injuries=[older])["games"][0]["teams"]["KC"]
++        self.assertIsNone(kc["qbReason"])
++
++    def test_latest_eligible_status_controls_and_conflicts_are_unavailable(self):
++        earlier = dict(INJURY, date_modified="2025-09-14T16:15Z")
++        cleared = dict(INJURY, report_status="Questionable")
++        late = dict(INJURY, date_modified="2025-09-14T17:01Z")
++        kc = build(injuries=[earlier, cleared, late])["games"][0]["teams"]["KC"]
++        self.assertEqual(kc["injuries"], [])
++        result = build(injuries=[INJURY, cleared])
++        self.assertIsNone(result["games"][0]["teams"]["KC"]["injuries"])
++        self.assertEqual(result["coverage"][2025]["rejectedReports"]["nflverse"]["conflicting_player_status"], 1)
++
++    def test_coverage_and_missing_reasons_are_season_specific(self):
++        other = dict(GAME, game_id="2026_02_BUF_KC", season=2026, gameday="2026-09-13", gametime="")
++        result = build(schedule=[GAME, other], qbs=[], snaps=[])
++        kc = result["games"][0]["teams"]["KC"]
++        self.assertEqual(kc["qbReason"], "missing_prior_qb_history")
++        self.assertNotIn("swapPoints", kc["quarterback"])
++        self.assertIsNone(kc["injuries"][0]["snapShare"])
++        self.assertIsNone(kc["injuries"][0]["injuryPoints"])
++        first, second = (result["coverage"][season] for season in (2025, 2026))
++        self.assertEqual((first["teamGames"], second["teamGames"]), (2, 2))
++        self.assertEqual((first["qbProjected"], first["qbRated"], first["injuryReports"]), (1, 0, 1))
++        self.assertEqual(first["missing"]["missing_prior_snap_history"], 1)
++        self.assertEqual(second["missing"], {"qb.missing_kickoff": 2, "injuries.missing_kickoff": 2})
++
++
++if __name__ == "__main__":
++    unittest.main()
+
+exec
+/bin/bash -lc 'ls -ld hosting/node_modules && cat hosting/package.json model/requirements.txt && python --version && node --version && npm --version && ls -a' in /workspace/coach-devloop/wt3
+ exited 127 in 0ms:
+lrwxrwxrwx 1 box box 50 Dec 12 07:21 hosting/node_modules -> /workspace/coach-devloop/repo/hosting/node_modules
+{"name":"coach-research-service","private":true,"type":"module","scripts":{"test":"node --test *.test.mjs"},"engines":{"node":">=22"},"dependencies":{"fast-xml-parser":"5.12.1"}}pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+pyarrow>=15
+scipy>=1.10
+/bin/bash: line 1: python: command not found
+
+exec
+/bin/bash -lc "rg -n 'pregame_availability|collect_injur|injury-history|injury_history|beats_main_each_season|load_qb_dropbacks' model tools docs .github && find model tools hosting -name AGENTS.md -print" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+model/test_pregame_availability.py:4:from pregame_availability import build_pregame_availability
+model/test_pregame_availability.py:24:    return build_pregame_availability(
+docs/SELF_GRADING.md:57:Version 2 replaces version 1 on the game cards only when its walk-forward Brier score and log loss are both strictly lower than version 1's in 2025 and in 2026, each season on its own (`gate_math.beats_main_each_season`). A pooled win across seasons does not count. Switching back is a model change too: once version 2 is on the cards it stays unless version 1 beats it the same way in each season. If `assets/nfl-model.json` has no walk-forward block yet (a file written before this change), the scorecard keeps grading with the published weights and labels those lines in-sample (`sampleStatus: in-sample-pending-refit`) until the trainer runs again. This compares chances with the close. It is not a pick.
+model/test_gate_math.py:6:    beats_main_each_season,
+model/test_gate_math.py:73:        self.assertTrue(beats_main_each_season(both, main))
+model/test_gate_math.py:76:        self.assertFalse(beats_main_each_season(carried, main))
+model/test_gate_math.py:78:        self.assertFalse(beats_main_each_season(tied, main))
+model/test_gate_math.py:79:        self.assertFalse(beats_main_each_season({"2025": both["2025"]}, main))
+model/test_gate_math.py:80:        self.assertFalse(beats_main_each_season(None, main))
+model/test_gate_math.py:82:        self.assertFalse(beats_main_each_season(thin, main))
+model/test_gate_math.py:84:        self.assertFalse(beats_main_each_season(nan, main))
+model/test_gate_math.py:85:        self.assertTrue(beats_main_each_season({2025: both["2025"], 2026: both["2026"]}, main))
+model/gate_math.py:236:def beats_main_each_season(
+model/nfl_model_v2.py:23:from gate_math import TEST_SEASONS, beats_main_each_season
+model/nfl_model_v2.py:776:        return not beats_main_each_season(v1_seasons, v2_seasons, seasons)
+model/nfl_model_v2.py:784:    return beats_main_each_season(v2_seasons, v1_seasons, seasons)
+model/pregame_availability.py:3:Run `python model/pregame_availability.py --cache model/.cache` for 2025 and
+model/pregame_availability.py:211:def build_pregame_availability(
+model/pregame_availability.py:317:    result = build_pregame_availability(
+
+exec
+/bin/bash -lc "rg -n 'reportedAt|loggedAt|def .*alert|_injuries|for game in' tools/qb_news.py && sed -n '1,340p' tools/qb_news.py" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+49:def fetch_injuries(fetch=None):
+103:def build_alerts(ratings, statuses, history, now):
+132:                'loggedAt': now.isoformat().replace('+00:00', 'Z'),
+136:                'reportedAt': status[1],
+168:def starter_alerts(ratings, statuses):
+190:                               'status': status[0], 'reportedAt': status[1], 'chanceToPlay': chance,
+195:def merge(log, alerts):
+246:        payload = json.loads(Path(args.injuries).read_text()) if args.injuries else fetch_injuries()
+"""Quarterback news watch: flag a starter ruled out, and whether the line has caught up.
+
+The opening-line backtest (docs/OPENING_LINES.md) found that quarterback
+changes are where lines move most (2.05 points open to close against 1.30)
+and that betting the side a change favors at the opener had +2.3% to +4.4%
+closing line value in 2008-2021, if the news was known before the line moved.
+
+This script runs with the price capture. For each upcoming game it checks the
+free ESPN injury feed for the team's current starter (from
+assets/elo-ratings.json). If the starter is Out, Doubtful, on injured reserve
+or suspended, it writes an alert with:
+
+- the backup (the team's other quarterback with the most snaps) and both
+  Coach skill ratings, as a rough size of the drop;
+- the spread saved before the report and the newest saved spread, so you can
+  see whether the line already moved;
+- the best price on the other team at the newest snapshot.
+
+Each alert's price is kept and later scored against Pinnacle's close with
+tools/line_shop.py. An alert is research. It becomes a pick only after alerts
+like it beat the closing line on 200 bets (the same gate as line shopping).
+"""
+
+import json
+import statistics
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import line_shop
+
+SCHEMA = 'coach-qb-news-v1'
+ESPN_INJURIES = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries'
+OUT_STATUSES = {'out', 'doubtful', 'injured reserve', 'suspension', 'physically unable to perform'}
+HORIZON_DAYS = 8
+MAX_ALERTS = 2000
+
+TEAM_NAMES = None
+
+
+def _names():
+    global TEAM_NAMES
+    if TEAM_NAMES is None:
+        import line_timing
+        TEAM_NAMES = dict(line_timing.TEAMS)
+    return TEAM_NAMES
+
+
+def fetch_injuries(fetch=None):
+    fetch = fetch or (lambda url: urllib.request.urlopen(
+        urllib.request.Request(url, headers={'User-Agent': 'CoachResearch/1.0'}), timeout=30).read())
+    return json.loads(fetch(ESPN_INJURIES))
+
+
+def quarterback_statuses(payload, positions=('QB',)):
+    """{team code: {player name: (status, reported at)}} for the given positions (all when None)."""
+    out = {}
+    for team in (payload or {}).get('injuries') or []:
+        code = _names().get(team.get('displayName'))
+        if not code:
+            continue
+        for item in team.get('injuries') or []:
+            athlete = item.get('athlete') or {}
+            if positions is not None and ((athlete.get('position') or {}).get('abbreviation')) not in positions:
+                continue
+            out.setdefault(code, {})[athlete.get('displayName') or ''] = (
+                str(item.get('status') or ''), item.get('date'))
+    return out
+
+
+def _normal(name):
+    return ''.join(ch for ch in str(name).lower() if ch.isalnum())
+
+
+def _status_for(statuses, name):
+    target = _normal(name)
+    for listed, value in statuses.items():
+        lowered = _normal(listed)
+        if lowered == target or lowered.startswith(target) or target.startswith(lowered):
+            return value
+    return None
+
+
+def _home_spread(rows):
+    """Median home spread across books for one snapshot."""
+    values = [row['line'] for row in rows if row.get('market') == 'spreads' and row.get('line') is not None
+              and line_shop._side(row) == 'home']
+    return statistics.median(values) if values else None
+
+
+def _game_snapshots(observations, team, now):
+    games = {}
+    for row in observations:
+        if team not in (row.get('home'), row.get('away')):
+            continue
+        kickoff = line_shop._parse(row.get('kickoff'))
+        if kickoff is None or kickoff <= now or kickoff - now > timedelta(days=HORIZON_DAYS):
+            continue
+        games.setdefault(line_shop._game(row), {}).setdefault(row.get('at'), []).append(row)
+    return games
+
+
+def build_alerts(ratings, statuses, history, now):
+    observations = [row for row in (history.get('observations') or []) if row.get('decimal')]
+    players = [p for p in ratings.get('players') or [] if p.get('p') == 'QB']
+    alerts = []
+    for team in ratings.get('teams') or []:
+        code, starter = team.get('t'), team.get('qb')
+        if not code or not starter:
+            continue
+        status = _status_for(statuses.get(code, {}), starter)
+        if not status or status[0].lower() not in OUT_STATUSES:
+            continue
+        reported_at = line_shop._parse(status[1])
+        starter_row = next((p for p in players if p.get('t') == code and _normal(p.get('n')) == _normal(starter)), None)
+        backups = [
+            p for p in players if p.get('t') == code and _normal(p.get('n')) != _normal(starter)
+            and not ((_status_for(statuses.get(code, {}), p.get('n')) or ('',))[0].lower() in OUT_STATUSES)
+        ]
+        backup = max(backups, key=lambda p: p.get('s') or 0) if backups else None
+        for game, snaps in _game_snapshots(observations, code, now).items():
+            times = sorted(snaps)
+            before = [t for t in times if reported_at and line_shop._parse(t) and line_shop._parse(t) < reported_at]
+            latest = times[-1]
+            home = game[1] == code
+            # Best price on the other team at the newest snapshot.
+            other_side = 'away' if home else 'home'
+            offers = [row for row in snaps[latest] if row.get('market') == 'spreads'
+                      and line_shop._side(row) == other_side and row.get('book') != line_shop.SHARP_BOOK]
+            best = max(offers, key=lambda row: (row['line'], row['decimal'])) if offers else None
+            alerts.append({
+                'loggedAt': now.isoformat().replace('+00:00', 'Z'),
+                'team': code,
+                'starter': starter,
+                'status': status[0],
+                'reportedAt': status[1],
+                'backup': backup.get('n') if backup else None,
+                'starterRating': starter_row.get('o') if starter_row else None,
+                'backupRating': backup.get('o') if backup else None,
+                'away': game[0], 'home': game[1], 'kickoff': snaps[latest][0].get('kickoff'),
+                'homeSpreadBeforeReport': _home_spread(snaps[before[-1]]) if before else None,
+                'homeSpreadNow': _home_spread(snaps[latest]),
+                'priceAt': latest,
+                'bet': None if best is None else {
+                    'market': 'spreads', 'side': other_side, 'outcome': best.get('outcome'),
+                    'line': best['line'], 'book': best['book'], 'decimal': best['decimal'],
+                },
+            })
+    return alerts
+
+
+# Starter groups other than quarterback, and how many Coach players count as starters.
+# The line move is the 2017-2021 out-of-sample average from research/news/backtest.json
+# (points against the injured team, open to close). Betting the other side at the
+# opener had negative closing line value for every one of these groups, so these
+# are information, not bets.
+STARTER_GROUPS = {
+    'WR': (('WR',), 2, 0.49), 'RB': (('RB', 'HB', 'FB'), 1, 1.13), 'TE': (('TE',), 1, 0.06),
+    'OL': (('T', 'G', 'C', 'OL'), 5, 0.25), 'DL': (('DL', 'DT', 'DE', 'NT'), 3, 0.57),
+    'LB': (('LB',), 2, 0.11), 'CB': (('CB', 'DB'), 2, 0.23), 'S': (('S',), 2, -0.04),
+}
+# Share of Questionable starters who played, 2012-2021, by last practice status
+# (research/news/backtest.json). ESPN's feed has no practice status, so the
+# overall rate is used.
+QUESTIONABLE_PLAYED = {'did not practice': 0.41, 'limited': 0.74, 'full': 0.90, 'unknown': 0.73}
+
+
+def starter_alerts(ratings, statuses):
+    """Non-quarterback starters listed Out, Doubtful or Questionable, with the expected line move."""
+    alerts = []
+    players = ratings.get('players') or []
+    for group, (positions, count, move) in STARTER_GROUPS.items():
+        by_team = {}
+        for player in players:
+            if player.get('p') in positions:
+                by_team.setdefault(player.get('t'), []).append(player)
+        for team, roster in by_team.items():
+            for player in sorted(roster, key=lambda p: -(p.get('s') or 0))[:count]:
+                status = _status_for(statuses.get(team, {}), player.get('n'))
+                if not status:
+                    continue
+                label = status[0].lower()
+                if label in OUT_STATUSES:
+                    chance = 0.0
+                elif label == 'questionable':
+                    chance = QUESTIONABLE_PLAYED['unknown']
+                else:
+                    continue
+                alerts.append({'team': team, 'player': player.get('n'), 'group': group, 'rating': player.get('o'),
+                               'status': status[0], 'reportedAt': status[1], 'chanceToPlay': chance,
+                               'expectedLineMovePoints': round(move * (1 - chance), 2)})
+    return sorted(alerts, key=lambda a: -a['expectedLineMovePoints'])
+
+
+def merge(log, alerts):
+    rows = log.setdefault('alerts', [])
+    seen = {(a['team'], a['starter'], a['home'], a['away'], a['kickoff']) for a in rows}
+    added = 0
+    for alert in alerts:
+        key = (alert['team'], alert['starter'], alert['home'], alert['away'], alert['kickoff'])
+        if key in seen:
+            continue  # Keep the first sighting: that is the price we could have taken.
+        rows.append(alert)
+        seen.add(key)
+        added += 1
+    del rows[:-MAX_ALERTS]
+    return added
+
+
+def score(log, history, now):
+    observations = [row for row in (history.get('observations') or []) if row.get('decimal')]
+    closes, last_at = line_shop._closing_fair(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
+    values = []
+    for alert in log.get('alerts') or []:
+        kickoff = line_shop._parse(alert.get('kickoff'))
+        bet = alert.get('bet')
+        if not bet or kickoff is None or kickoff > now:
+            continue
+        flag = {**bet, 'away': alert['away'], 'home': alert['home'], 'kickoff': alert['kickoff'], 'player': ''}
+        close_at = line_shop._parse(last_at.get((line_shop._game(flag), flag['market'], '')))
+        price_at = line_shop._parse(alert.get('priceAt'))
+        if close_at is not None and price_at is not None and close_at <= price_at:
+            alert['clv'] = None  # The close has to be saved after the price.
+        else:
+            alert['clv'] = line_shop.clv_of(flag, closes)
+        values.append(alert['clv'])
+    summary = line_shop.summarize(values)
+    passes, reason = line_shop.gate(summary)
+    return {'clv': summary, 'passes': passes, 'reason': reason}
+
+
+def main(argv=None):
+    import argparse
+    parser = argparse.ArgumentParser(description='Watch for starting quarterbacks ruled out.')
+    parser.add_argument('--ratings', default='assets/elo-ratings.json')
+    parser.add_argument('--history', default='assets/price-history.json')
+    parser.add_argument('--output', default='assets/qb-news.json')
+    parser.add_argument('--injuries', help='A saved ESPN injuries response (for tests).')
+    args = parser.parse_args(argv)
+    now = datetime.now(timezone.utc)
+    path = Path(args.output)
+    log = json.loads(path.read_text()) if path.exists() else {'schema': SCHEMA, 'alerts': []}
+    history = json.loads(Path(args.history).read_text())
+    ratings = json.loads(Path(args.ratings).read_text())
+    try:
+        payload = json.loads(Path(args.injuries).read_text()) if args.injuries else fetch_injuries()
+        alerts = build_alerts(ratings, quarterback_statuses(payload), history, now)
+        log['starters'] = starter_alerts(ratings, quarterback_statuses(payload, positions=None))
+        log['source'] = {'status': 'ok', 'checkedAt': now.isoformat().replace('+00:00', 'Z')}
+    except Exception as error:  # noqa: BLE001 - an unavailable feed is recorded, not invented
+        alerts = []
+        log['source'] = {'status': 'unavailable', 'detail': type(error).__name__,
+                         'checkedAt': now.isoformat().replace('+00:00', 'Z')}
+    added = merge(log, alerts)
+    log['schema'] = SCHEMA
+    log['notice'] = ('A starting quarterback listed out, the line before and after, and the price on the '
+                     'other side when Coach first saw it. Research, not a pick.')
+    log['current'] = alerts
+    log['summary'] = score(log, history, now)
+    path.write_text(json.dumps(log, indent=1) + '\n')
+    print(json.dumps({'current': len(alerts), 'added': added, 'scored': log['summary']['clv']['n']}))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
+
+exec
+/bin/bash -lc "rg -n 'def load_quarterbacks|def load_snaps|def injury_points|class QbAppearance|class SnapAppearance|QB_POSITIONS|def names_match' model/build_features.py model/nfl_model_v2.py && sed -n '1,210p' model/build_features.py && rg -n 'Brock Purdy|2026_1[123]_.*SF' assets/qb-news.json tools/nfl-games-source.csv" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+model/nfl_model_v2.py:98:QB_POSITIONS = {"QB", "QUARTERBACK"}
+model/nfl_model_v2.py:143:    if key in QB_POSITIONS:
+model/nfl_model_v2.py:148:def injury_points(position: str, snap_share: float) -> float:
+model/nfl_model_v2.py:793:def names_match(left: str, right: str) -> bool:
+model/nfl_model_v2.py:841:class QbAppearance:
+model/nfl_model_v2.py:852:class SnapAppearance:
+model/build_features.py:54:def load_quarterbacks(cache: Path, seasons: list[int]) -> list[QbAppearance]:
+model/build_features.py:107:def load_snaps(cache: Path, seasons: list[int]) -> list[SnapAppearance]:
+"""Turn cached nflverse files into the rows version 2 trains on.
+
+No Odds API call. Weather comes from model/weather.py.
+"""
+
+from __future__ import annotations
+
+import sys
+from datetime import date
+from pathlib import Path
+
+import pandas as pd
+import pyarrow.parquet as pq
+
+from nfl_model import canon_team, nflverse_home_spread
+from nfl_model_v2 import (
+    GameContext,
+    OutAppearance,
+    QbAppearance,
+    SnapAppearance,
+    no_vig_probability,
+)
+from weather import forecast_games, historical_weather, open_roof
+
+FIRST_SEASON = 2014
+
+
+def _clock(value) -> tuple[int, int]:
+    text = str(value or "").strip()
+    if ":" not in text:
+        return 13, 0
+    hour, minute = text.split(":", 1)
+    try:
+        return int(hour), int(minute[:2])
+    except ValueError:
+        return 13, 0
+
+
+def _finite(value) -> float | None:
+    try:
+        if value is None or pd.isna(value):
+            return None
+    except TypeError:
+        return None
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if number != number:
+        return None
+    return number
+
+
+def load_quarterbacks(cache: Path, seasons: list[int]) -> list[QbAppearance]:
+    rows: list[QbAppearance] = []
+    columns = [
+        "game_id",
+        "season",
+        "week",
+        "season_type",
+        "posteam",
+        "passer_player_id",
+        "passer_player_name",
+        "qb_dropback",
+        "epa",
+    ]
+    for season in seasons:
+        path = cache / f"play_by_play_{season}.parquet"
+        if not path.exists():
+            continue
+        print(f"Reading quarterback dropbacks {season}", flush=True)
+        schema = set(pq.read_schema(path).names)
+        use = [name for name in columns if name in schema]
+        if "passer_player_id" not in use or "epa" not in use or "qb_dropback" not in use:
+            continue
+        frame = pq.read_table(path, columns=use).to_pandas()
+        if "season_type" in frame.columns:
+            frame = frame[frame["season_type"].isin(["REG", "POST"])]
+        frame = frame[frame["qb_dropback"].fillna(0).astype(float) == 1]
+        frame = frame[frame["epa"].notna() & frame["posteam"].notna() & frame["passer_player_id"].notna()]
+        frame["team"] = frame["posteam"].map(canon_team)
+        frame["player_id"] = frame["passer_player_id"].astype(str)
+        frame = frame[frame["player_id"].str.len() > 0]
+        if "passer_player_name" not in frame.columns:
+            frame["passer_player_name"] = ""
+        grouped = frame.groupby(["season", "week", "team", "player_id"], as_index=False).agg(
+            dropbacks=("epa", "size"),
+            epa_sum=("epa", "sum"),
+            name=("passer_player_name", "first"),
+        )
+        for row in grouped.itertuples(index=False):
+            rows.append(
+                QbAppearance(
+                    season=int(row.season),
+                    week=int(row.week),
+                    team=str(row.team),
+                    player_id=str(row.player_id),
+                    name=str(row.name or ""),
+                    dropbacks=float(row.dropbacks),
+                    epa_sum=float(row.epa_sum),
+                )
+            )
+        del frame
+    return rows
+
+
+def load_snaps(cache: Path, seasons: list[int]) -> list[SnapAppearance]:
+    rows: list[SnapAppearance] = []
+    for season in seasons:
+        path = cache / f"snap_counts_{season}.csv"
+        if not path.exists():
+            continue
+        frame = pd.read_csv(path, low_memory=False)
+        if "player" not in frame.columns or "team" not in frame.columns:
+            continue
+        for row in frame.itertuples(index=False):
+            offense = _finite(getattr(row, "offense_pct", None)) or 0.0
+            defense = _finite(getattr(row, "defense_pct", None)) or 0.0
+            share = max(offense, defense)
+            if share > 1.5:
+                share = share / 100.0
+            if share <= 0:
+                continue
+            rows.append(
+                SnapAppearance(
+                    season=int(row.season),
+                    week=int(row.week),
+                    team=canon_team(str(row.team)),
+                    name=str(row.player),
+                    position=str(getattr(row, "position", "") or ""),
+                    snap_share=share,
+                )
+            )
+    return rows
+
+
+def load_outs(cache: Path, seasons: list[int]) -> list[OutAppearance]:
+    rows: list[OutAppearance] = []
+    for season in seasons:
+        path = cache / f"injuries_{season}.csv"
+        if not path.exists():
+            continue
+        frame = pd.read_csv(path, low_memory=False)
+        if "report_status" not in frame.columns or "full_name" not in frame.columns:
+            continue
+        status = frame["report_status"].fillna("").astype(str).str.strip().str.lower()
+        frame = frame[status.isin(["out", "doubtful"])]
+        for row in frame.itertuples(index=False):
+            name = str(getattr(row, "full_name", "") or "").strip()
+            if not name:
+                continue
+            rows.append(
+                OutAppearance(
+                    season=int(row.season),
+                    week=int(row.week),
+                    team=canon_team(str(row.team)),
+                    name=name,
+                    position=str(getattr(row, "position", "") or ""),
+                )
+            )
+    return rows
+
+
+def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
+    extra = {}
+    for row in schedule.itertuples(index=False):
+        if int(row.season) < FIRST_SEASON:
+            continue
+        hour, minute = _clock(getattr(row, "gametime", None))
+        played = row.played_on if isinstance(row.played_on, date) else pd.Timestamp(row.gameday).date()
+        home_odds = _finite(getattr(row, "home_spread_odds", None))
+        away_odds = _finite(getattr(row, "away_spread_odds", None))
+        over_odds = _finite(getattr(row, "over_odds", None))
+        under_odds = _finite(getattr(row, "under_odds", None))
+        cover = None
+        over = None
+        if home_odds is not None and away_odds is not None:
+            cover = no_vig_probability(home_odds, away_odds)
+        if over_odds is not None and under_odds is not None:
+            over = no_vig_probability(over_odds, under_odds)
+        extra[str(row.game_id)] = {
+            "home_qb_id": "" if pd.isna(getattr(row, "home_qb_id", None)) else str(row.home_qb_id),
+            "away_qb_id": "" if pd.isna(getattr(row, "away_qb_id", None)) else str(row.away_qb_id),
+            "home_qb_name": "" if pd.isna(getattr(row, "home_qb_name", None)) else str(row.home_qb_name),
+            "away_qb_name": "" if pd.isna(getattr(row, "away_qb_name", None)) else str(row.away_qb_name),
+            "roof": "" if pd.isna(getattr(row, "roof", None)) else str(row.roof),
+            "stadium": "" if pd.isna(getattr(row, "stadium", None)) else str(row.stadium),
+            "temp": _finite(getattr(row, "temp", None)),
+            "wind": _finite(getattr(row, "wind", None)),
+            "date": played,
+            "hour": hour,
+            "minute": minute,
+            "cover": 0.5 if cover is None else cover,
+            "over": 0.5 if over is None else over,
+            "home": canon_team(str(row.home_team)),
+            "away": canon_team(str(row.away_team)),
+            "week": int(row.week),
+            "season": int(row.season),
+            "game_type": str(row.game_type),
+            "home_score": _finite(getattr(row, "home_score", None)),
+        }
+    return extra
+
+
+def contexts_for(schedule_games, extra: dict[str, dict], weather: dict) -> list[GameContext]:
+    rows = []
+    for game in schedule_games:
+        info = extra.get(game.game_id)
+        if info is None or game.spread_line is None:
+            continue
+assets/qb-news.json:57:   "starter": "Brock Purdy",
+assets/qb-news.json:107:   "starter": "Brock Purdy",
+tools/nfl-games-source.csv:6344:2022_14_TB_SF,2022,REG,14,2022-12-11,Sunday,16:25,TB,7,SF,35,Home,28,42,0,2022121109,59043,,202212110sfo,,401437897,6084,6,7,175,-196,3.5,-107,-103,38,104,-117,0,outdoors,grass,54,8,00-0019596,00-0037834,Tom Brady,Brock Purdy,Todd Bowles,Kyle Shanahan,Brad Allen,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6347:2022_15_SF_SEA,2022,REG,15,2022-12-15,Thursday,20:15,SF,21,SEA,13,Home,-8,34,0,2022121500,59046,,202212150sea,,401437901,6087,4,4,-169,152,-3,-115,104,43,-109,-103,1,outdoors,fieldturf,,,00-0037834,00-0030565,Brock Purdy,Geno Smith,Kyle Shanahan,Pete Carroll,Alex Kemp,SEA00,Lumen Field
+tools/nfl-games-source.csv:6372:2022_16_WAS_SF,2022,REG,16,2022-12-24,Saturday,16:05,WAS,20,SF,37,Home,17,57,0,2022122408,59071,,202212240sfo,,401437926,6112,6,9,241,-279,6.5,-107,-103,37.5,-114,102,0,outdoors,grass,54,2,00-0031800,00-0037834,Taylor Heinicke,Brock Purdy,Ron Rivera,Kyle Shanahan,Jerome Boger,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6389:2022_17_SF_LV,2022,REG,17,2023-01-01,Sunday,16:05,SF,37,LV,34,Home,-3,71,1,2023010110,59089,,202301010rai,,401437943,6130,8,8,-453,371,-10,-103,-107,41.5,-107,-105,0,dome,grass,,,00-0037834,00-0035264,Brock Purdy,Jarrett Stidham,Kyle Shanahan,Josh McDaniels,Clay Martin,VEG00,Allegiant Stadium
+tools/nfl-games-source.csv:6407:2022_18_ARI_SF,2022,REG,18,2023-01-08,Sunday,16:25,ARI,13,SF,38,Home,25,51,0,2023010815,59109,,202301080sfo,,401437962,6150,7,7,753,-1061,14,100,-111,40,-107,-105,1,outdoors,grass,57,2,00-0035040,00-0037834,David Blough,Brock Purdy,Kliff Kingsbury,Kyle Shanahan,Adrian Hill,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6410:2022_19_SEA_SF,2022,WC,19,2023-01-14,Saturday,16:30,SEA,23,SF,41,Home,18,64,0,2023011400,59159,,202301140sfo,,401438000,6151,6,6,367,-447,10,-123,112,42,-102,-110,1,outdoors,grass,57,11,00-0030565,00-0037834,Geno Smith,Brock Purdy,Pete Carroll,Kyle Shanahan,Alex Kemp,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6419:2022_20_DAL_SF,2022,DIV,20,2023-01-22,Sunday,18:30,DAL,12,SF,19,Home,7,31,0,2023012201,59168,,202301220sfo,,401438006,6160,6,8,164,-183,3.5,-107,-103,46.5,-105,-107,0,outdoors,grass,55,19,00-0033077,00-0037834,Dak Prescott,Brock Purdy,Mike McCarthy,Kyle Shanahan,Bill Vinovich,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6420:2022_21_SF_PHI,2022,CON,21,2023-01-29,Sunday,15:00,SF,7,PHI,31,Home,24,38,0,2023012900,59169,,202301290phi,,401438009,6161,7,8,133,-147,2.5,105,-116,45,-114,101,0,outdoors,grass,52,14,00-0037834,00-0036389,Brock Purdy,Jalen Hurts,Kyle Shanahan,Nick Sirianni,John Hussey,PHI00,Lincoln Financial Field
+tools/nfl-games-source.csv:6430:2023_01_SF_PIT,2023,REG,1,2023-09-10,Sunday,13:00,SF,30,PIT,7,Home,-23,37,0,2023091006,59180,,202309100pit,,401547405,,7,7,-120,100,-1.5,-108,-112,41.5,-110,-110,0,outdoors,"",,,00-0037834,00-0038102,Brock Purdy,Kenny Pickett,Kyle Shanahan,Mike Tomlin,Alex Kemp,PIT00,Acrisure Stadium
+tools/nfl-games-source.csv:6449:2023_02_SF_LA,2023,REG,2,2023-09-17,Sunday,16:05,SF,30,LA,23,Home,-7,53,0,2023091709,59199,,202309170ram,,401547422,,7,7,-340,270,-7.5,-105,-115,45,-110,-110,1,dome,"",,,00-0037834,00-0026498,Brock Purdy,Matthew Stafford,Kyle Shanahan,Sean McVay,Brad Allen,LAX01,SoFi Stadium
+tools/nfl-games-source.csv:6455:2023_03_NYG_SF,2023,REG,3,2023-09-21,Thursday,20:15,NYG,12,SF,30,Home,18,42,0,2023092100,59205,,202309210sfo,,401547426,,4,4,400,-535,10.5,-105,-115,43.5,-108,-112,0,outdoors,grass,77,13,00-0035710,00-0037834,Daniel Jones,Brock Purdy,Brian Daboll,Kyle Shanahan,Shawn Hochuli,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6484:2023_04_ARI_SF,2023,REG,4,2023-10-01,Sunday,16:25,ARI,16,SF,35,Home,19,51,0,2023100112,59234,,202310010sfo,,401547454,,7,10,700,-1100,15,-108,-112,44,-105,-115,1,outdoors,grass,75,9,00-0033949,00-0037834,Joshua Dobbs,Brock Purdy,Jonathan Gannon,Kyle Shanahan,Clete Blakeman,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6499:2023_05_DAL_SF,2023,REG,5,2023-10-08,Sunday,20:20,DAL,10,SF,42,Home,32,52,0,2023100811,59249,,202310080sfo,,401547354,,7,7,150,-180,3.5,-115,-105,45,-105,-115,0,outdoors,grass,78,10,00-0033077,00-0037834,Dak Prescott,Brock Purdy,Mike McCarthy,Kyle Shanahan,Alan Eck,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6506:2023_06_SF_CLE,2023,REG,6,2023-10-15,Sunday,13:00,SF,17,CLE,19,Home,2,36,0,2023101504,59256,,202310150cle,,401547476,,7,14,-470,360,-9.5,-115,-105,36,-110,-110,0,outdoors,grass,53,15,00-0037834,00-0033275,Brock Purdy,Phillip Walker,Kyle Shanahan,Kevin Stefanski,John Hussey,CLE00,FirstEnergy Stadium
+tools/nfl-games-source.csv:6528:2023_07_SF_MIN,2023,REG,7,2023-10-23,Monday,20:15,SF,17,MIN,22,Home,5,39,0,2023102300,59278,,202310230min,,401547495,,8,8,-325,260,-7,-105,-115,44.5,-110,-110,0,dome,sportturf,,,00-0037834,00-0029604,Brock Purdy,Kirk Cousins,Kyle Shanahan,Kevin O'Connell,Carl Cheffers,MIN01,U.S. Bank Stadium
+tools/nfl-games-source.csv:6542:2023_08_CIN_SF,2023,REG,8,2023-10-29,Sunday,16:25,CIN,31,SF,17,Home,-14,48,0,2023102912,59292,,202310290sfo,,401547503,,14,6,170,-205,4,-105,-115,44,-110,-110,0,outdoors,grass,74,10,00-0036442,00-0037834,Joe Burrow,Brock Purdy,Zac Taylor,Kyle Shanahan,Ron Torbert,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6563:2023_10_SF_JAX,2023,REG,10,2023-11-12,Sunday,13:00,SF,34,JAX,3,Home,-31,37,0,2023111203,59313,,202311120jax,,401547532,,14,14,-170,142,-3,-112,-108,44.5,-112,-108,0,outdoors,grass,59,11,00-0037834,00-0036971,Brock Purdy,Trevor Lawrence,Kyle Shanahan,Doug Pederson,Brad Allen,JAX00,TIAA Bank Stadium
+tools/nfl-games-source.csv:6582:2023_11_TB_SF,2023,REG,11,2023-11-19,Sunday,16:05,TB,14,SF,27,Home,13,41,0,2023111908,59332,,202311190sfo,,401547549,,7,7,625,-950,13.5,-110,-110,41.5,-108,-112,0,outdoors,grass,65,10,00-0034855,00-0037834,Baker Mayfield,Brock Purdy,Todd Bowles,Kyle Shanahan,Craig Wrolstad,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6589:2023_12_SF_SEA,2023,REG,12,2023-11-23,Thursday,20:20,SF,31,SEA,13,Home,-18,44,0,2023112302,59339,,202311230sea,,401547553,,4,4,-355,280,-7,-112,-108,43.5,-115,-105,1,outdoors,fieldturf,39,4,00-0037834,00-0030565,Brock Purdy,Geno Smith,Kyle Shanahan,Pete Carroll,Tra Blake,SEA00,Lumen Field
+tools/nfl-games-source.csv:6613:2023_13_SF_PHI,2023,REG,13,2023-12-03,Sunday,16:25,SF,42,PHI,19,Home,-23,61,0,2023120309,59363,,202312030phi,,401547276,,10,7,-148,124,-3,-105,-115,46.5,-108,-112,0,outdoors,grass,52,44,00-0037834,00-0036389,Brock Purdy,Jalen Hurts,Kyle Shanahan,Nick Sirianni,Alex Kemp,PHI00,Lincoln Financial Field
+tools/nfl-games-source.csv:6625:2023_14_SEA_SF,2023,REG,14,2023-12-10,Sunday,16:05,SEA,16,SF,28,Home,12,44,0,2023121008,59375,,202312100sfo,,401547589,,10,7,650,-1000,14.5,-110,-110,44.5,-110,-110,1,outdoors,grass,63,5,00-0035704,00-0037834,Drew Lock,Brock Purdy,Pete Carroll,Kyle Shanahan,Brad Rogers,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6642:2023_15_SF_ARI,2023,REG,15,2023-12-17,Sunday,16:05,SF,45,ARI,29,Home,-16,74,0,2023121704,59391,,202312170crd,,401547596,,7,14,-750,525,-12.5,-110,-110,48,-110,-110,1,open,grass,,,00-0037834,00-0035228,Brock Purdy,Kyler Murray,Kyle Shanahan,Jonathan Gannon,Scott Novak,PHO00,State Farm Stadium
+tools/nfl-games-source.csv:6662:2023_16_BAL_SF,2023,REG,16,2023-12-25,Monday,20:15,BAL,33,SF,19,Home,-14,52,0,2023122502,59412,,202312250sfo,,401547622,,8,8,275,-345,6.5,-105,-115,47.5,-112,-108,0,outdoors,grass,56,8,00-0034796,00-0037834,Lamar Jackson,Brock Purdy,John Harbaugh,Kyle Shanahan,Bill Vinovich,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6674:2023_17_SF_WAS,2023,REG,17,2023-12-31,Sunday,13:00,SF,27,WAS,10,Home,-17,37,0,2023123110,59424,,202312310was,,401547635,,6,7,-1050,675,-14,-115,-105,49,-112,-108,0,outdoors,grass,48,7,00-0037834,00-0037077,Brock Purdy,Sam Howell,Kyle Shanahan,Ron Rivera,Ron Torbert,WAS00,FedExField
+tools/nfl-games-source.csv:6702:2023_20_GB_SF,2023,DIV,20,2024-01-20,Saturday,20:15,GB,21,SF,24,Home,3,45,0,2024012001,59501,,202401200sfo,,401547756,,6,13,360,-470,10.5,-112,-108,50.5,-105,-115,0,outdoors,grass,59,8,00-0036264,00-0037834,Jordan Love,Brock Purdy,Matt LaFleur,Kyle Shanahan,Alex Kemp,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6706:2023_21_DET_SF,2023,CON,21,2024-01-28,Sunday,18:30,DET,31,SF,34,Home,3,65,0,2024012801,59505,,202401280sfo,,401547380,,7,8,260,-325,7.5,-120,100,52.5,-110,-110,0,outdoors,grass,69,5,00-0033106,00-0037834,Jared Goff,Brock Purdy,Dan Campbell,Kyle Shanahan,Clete Blakeman,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6707:2023_22_SF_KC,2023,SB,22,2024-02-11,Sunday,18:30,SF,22,KC,25,Neutral,3,47,1,2024021100,59506,,202402110kan,,401547378,,14,14,-120,100,-1.5,-110,-110,47,-110,-110,0,dome,grass,,,00-0037834,00-0033873,Brock Purdy,Patrick Mahomes,Kyle Shanahan,Andy Reid,Bill Vinovich,VEG00,Allegiant Stadium
+tools/nfl-games-source.csv:6723:2024_01_NYJ_SF,2024,REG,1,2024-09-09,Monday,20:15,NYJ,19,SF,32,Home,13,51,0,2024090900,59523,,202409090sfo,,401671696,6464,7,7,150,-180,3.5,-115,-105,43,-108,-112,0,outdoors,grass,76,10,00-0023459,00-0037834,Aaron Rodgers,Brock Purdy,Robert Saleh,Kyle Shanahan,Carl Cheffers,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6731:2024_02_SF_MIN,2024,REG,2,2024-09-15,Sunday,13:00,SF,17,MIN,23,Home,6,40,0,2024091506,59531,,202409150min,,401671645,6472,6,7,-218,180,-4.5,-112,-108,46.5,-108,-112,0,dome,sportturf,,,00-0037834,00-0034869,Brock Purdy,Sam Darnold,Kyle Shanahan,Kevin O'Connell,Brad Allen,MIN01,U.S. Bank Stadium
+tools/nfl-games-source.csv:6752:2024_03_SF_LA,2024,REG,3,2024-09-22,Sunday,16:25,SF,24,LA,27,Home,3,51,0,2024092211,59552,,202409220ram,,401671772,6493,7,7,-258,210,-6,-108,-112,44.5,-110,-110,1,dome,matrixturf,,,00-0037834,00-0026498,Brock Purdy,Matthew Stafford,Kyle Shanahan,Sean McVay,Clete Blakeman,LAX01,SoFi Stadium
+tools/nfl-games-source.csv:6766:2024_04_NE_SF,2024,REG,4,2024-09-29,Sunday,16:05,NE,13,SF,30,Home,17,43,0,2024092909,59566,,202409290sfo,,401671758,6507,10,7,410,-550,10.5,-112,-108,41.5,-110,-110,0,outdoors,grass,71,5,00-0033119,00-0037834,Jacoby Brissett,Brock Purdy,Jerod Mayo,Kyle Shanahan,Scott Novak,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6781:2024_05_ARI_SF,2024,REG,5,2024-10-06,Sunday,16:05,ARI,24,SF,23,Home,-1,47,0,2024100608,59581,,202410060sfo,,401671756,6522,7,7,260,-325,7,-105,-115,48.5,-108,-112,1,outdoors,grass,89,3,00-0035228,00-0037834,Kyler Murray,Brock Purdy,Jonathan Gannon,Kyle Shanahan,Land Clark,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6786:2024_06_SF_SEA,2024,REG,6,2024-10-10,Thursday,20:15,SF,36,SEA,24,Home,-12,60,0,2024101000,59586,,202410100sea,,401671819,6527,4,4,-198,164,-3.5,-118,-102,49,-110,-110,1,outdoors,fieldturf,59,10,00-0037834,00-0030565,Brock Purdy,Geno Smith,Kyle Shanahan,Mike Macdonald,Craig Wrolstad,SEA00,Lumen Field
+tools/nfl-games-source.csv:6811:2024_07_KC_SF,2024,REG,7,2024-10-20,Sunday,16:25,KC,28,SF,18,Home,-10,46,0,2024102010,59611,,202410200sfo,,401671777,6552,13,10,120,-142,2.5,-105,-115,47.5,-110,-110,0,outdoors,grass,78,3,00-0033873,00-0037834,Patrick Mahomes,Brock Purdy,Andy Reid,Kyle Shanahan,Alan Eck,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6829:2024_08_DAL_SF,2024,REG,8,2024-10-27,Sunday,20:20,DAL,24,SF,30,Home,6,54,0,2024102713,59629,,202410270sfo,,401671795,6570,14,7,195,-238,5.5,-105,-115,48,-110,-110,0,outdoors,grass,69,9,00-0033077,00-0037834,Dak Prescott,Brock Purdy,Mike McCarthy,Kyle Shanahan,Bill Vinovich,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6853:2024_10_SF_TB,2024,REG,10,2024-11-10,Sunday,13:00,SF,23,TB,20,Home,-3,43,0,2024111006,59653,,202411100tam,,401671742,6594,14,6,-298,240,-6.5,-118,-102,50.5,-112,-108,0,outdoors,grass,85,9,00-0037834,00-0034855,Brock Purdy,Baker Mayfield,Kyle Shanahan,Todd Bowles,Shawn Smith,TAM00,Raymond James Stadium
+tools/nfl-games-source.csv:6870:2024_11_SEA_SF,2024,REG,11,2024-11-17,Sunday,16:05,SEA,20,SF,17,Home,-3,37,0,2024111708,59669,,202411170sfo,,401671757,6610,14,7,215,-265,6,-110,-110,49,-112,-108,1,outdoors,grass,59,4,00-0030565,00-0037834,Geno Smith,Brock Purdy,Mike Macdonald,Kyle Shanahan,Brad Rogers,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6901:2024_13_SF_BUF,2024,REG,13,2024-12-01,Sunday,20:20,SF,10,BUF,35,Home,25,45,0,2024120110,59701,,202412010buf,,401671781,6642,7,14,270,-340,6.5,-102,-118,45,-110,-110,0,outdoors,a_turf,28,11,00-0037834,00-0034857,Brock Purdy,Josh Allen,Kyle Shanahan,Sean McDermott,Alex Kemp,BUF00,New Era Field
+tools/nfl-games-source.csv:6913:2024_14_CHI_SF,2024,REG,14,2024-12-08,Sunday,16:25,CHI,13,SF,38,Home,25,51,0,2024120809,59713,,202412080sfo,,401671774,6654,10,7,136,-162,3,-110,-110,43.5,-108,-112,0,outdoors,grass,65,4,00-0039918,00-0037834,Caleb Williams,Brock Purdy,Matt Eberflus,Kyle Shanahan,Ron Torbert,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6916:2024_15_LA_SF,2024,REG,15,2024-12-12,Thursday,20:15,LA,12,SF,6,Home,-6,18,0,2024121200,59716,,202412120sfo,,401671818,6657,4,4,130,-155,3,-118,-102,48.5,-110,-110,1,outdoors,grass,53,4,00-0026498,00-0037834,Matthew Stafford,Brock Purdy,Sean McVay,Kyle Shanahan,Clay Martin,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:6945:2024_16_SF_MIA,2024,REG,16,2024-12-22,Sunday,16:25,SF,17,MIA,29,Home,12,46,0,2024122212,59745,,202412220mia,,401671874,6686,10,7,-125,105,-2,-108,-112,44,-108,-112,0,outdoors,grass,73,12,00-0037834,00-0036212,Brock Purdy,Tua Tagovailoa,Kyle Shanahan,Mike McDaniel,Scott Novak,MIA00,Hard Rock Stadium
+tools/nfl-games-source.csv:6963:2024_17_DET_SF,2024,REG,17,2024-12-30,Monday,20:15,DET,40,SF,34,Home,-6,74,0,2024123000,59763,,202412300sfo,,401671698,6704,8,8,-230,190,-4,-112,-108,50.5,-110,-110,0,outdoors,grass,,,00-0033106,00-0037834,Jared Goff,Brock Purdy,Dan Campbell,Kyle Shanahan,Shawn Hochuli,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7004:2025_01_SF_SEA,2025,REG,1,2025-09-07,Sunday,16:05,SF,17,SEA,13,Home,-4,30,0,2025090709,59854,,202509070sea,28429,401772831,6745,7,7,-135,114,-2.5,-105,-115,43.5,-112,-108,1,outdoors,fieldturf,67,6,00-0037834,00-0034869,Brock Purdy,Sam Darnold,Kyle Shanahan,Mike Macdonald,Shawn Hochuli,SEA00,Lumen Field
+tools/nfl-games-source.csv:7051:2025_04_JAX_SF,2025,REG,4,2025-09-28,Sunday,16:05,JAX,26,SF,21,Home,-5,47,0,2025092809,59901,,202509280sfo,28476,401772848,6792,7,7,150,-180,3.5,-120,100,45.5,-108,-112,0,outdoors,grass,72,7,00-0036971,00-0037834,Trevor Lawrence,Brock Purdy,Liam Coen,Kyle Shanahan,Clete Blakeman,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7151:2025_11_SF_ARI,2025,REG,11,2025-11-16,Sunday,16:05,SF,41,ARI,22,Home,-19,63,0,2025111608,60001,,202511160crd,28577,401772885,6892,7,7,-192,160,-3.5,-105,-115,48.5,-112,-108,1,closed,grass,,,00-0037834,00-0033119,Brock Purdy,Jacoby Brissett,Kyle Shanahan,Jonathan Gannon,Carl Cheffers,PHO00,State Farm Stadium
+tools/nfl-games-source.csv:7170:2025_12_CAR_SF,2025,REG,12,2025-11-24,Monday,20:15,CAR,9,SF,20,Home,11,29,0,2025112400,60020,,202511240sfo,28595,401772820,6911,8,8,310,-395,7.5,-115,-105,48.5,-105,-115,0,outdoors,grass,58,3,00-0039150,00-0037834,Bryce Young,Brock Purdy,Dave Canales,Kyle Shanahan,Alex Kemp,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7176:2025_13_SF_CLE,2025,REG,13,2025-11-30,Sunday,13:00,SF,26,CLE,8,Home,-18,34,0,2025113001,60026,,202511300cle,28601,401772785,6917,6,7,-250,205,-5.5,-108,-112,35.5,-112,-108,0,outdoors,grass,35,20,00-0037834,00-0040668,Brock Purdy,Shedeur Sanders,Kyle Shanahan,Kevin Stefanski,Brad Allen,CLE00,FirstEnergy Stadium
+tools/nfl-games-source.csv:7214:2025_15_TEN_SF,2025,REG,15,2025-12-14,Sunday,16:25,TEN,24,SF,37,Home,13,61,0,2025121412,60064,,202512140sfo,28639,401772907,6955,7,14,600,-900,12.5,-108,-112,44.5,-112,-108,0,outdoors,grass,54,4,00-0040676,00-0037834,Cam Ward,Brock Purdy,Brian Callahan,Kyle Shanahan,Craig Wrolstad,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7232:2025_16_SF_IND,2025,REG,16,2025-12-22,Monday,20:15,SF,48,IND,27,Home,-21,75,0,2025122200,60082,,202512220clt,28657,401772824,6973,8,8,-225,185,-4.5,-105,-115,46.5,-118,-102,0,closed,fieldturf,,,00-0037834,00-0022942,Brock Purdy,Philip Rivers,Kyle Shanahan,Shane Steichen,Ron Torbert,IND00,Lucas Oil Stadium
+tools/nfl-games-source.csv:7247:2025_17_CHI_SF,2025,REG,17,2025-12-28,Sunday,20:20,CHI,38,SF,42,Home,4,80,0,2025122811,60097,,202512280sfo,28672,401772935,6988,8,6,170,-205,3.5,-105,-115,51.5,-112,-108,0,outdoors,grass,53,5,00-0039918,00-0037834,Caleb Williams,Brock Purdy,Ben Johnson,Kyle Shanahan,Alex Moore,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7250:2025_18_SEA_SF,2025,REG,18,2026-01-03,Saturday,20:00,SEA,13,SF,3,Home,-10,16,0,2026010301,60113,,202601030sfo,28687,401772961,7004,6,6,-148,124,-2.5,-120,100,47.5,-105,-115,1,outdoors,grass,57,8,00-0034869,00-0037834,Sam Darnold,Brock Purdy,Mike Macdonald,Kyle Shanahan,Bill Vinovich,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7268:2025_19_SF_PHI,2025,WC,19,2026-01-11,Sunday,16:30,SF,23,PHI,19,Home,-4,42,0,2026011101,60167,,202601110phi,,401772980,7009,8,7,215,-265,6,-115,-105,44.5,-115,-105,0,outdoors,grass,46,22,00-0037834,00-0036389,Brock Purdy,Jalen Hurts,Kyle Shanahan,Nick Sirianni,Alan Eck,PHI00,Lincoln Financial Field
+tools/nfl-games-source.csv:7272:2025_20_SF_SEA,2025,DIV,20,2026-01-17,Saturday,20:00,SF,6,SEA,41,Home,35,47,0,2026011701,60171,,202601170sea,,401772984,7013,6,14,245,-305,6.5,-102,-118,44.5,-118,-102,1,outdoors,fieldturf,46,5,00-0037834,00-0034869,Brock Purdy,Sam Darnold,Kyle Shanahan,Mike Macdonald,John Hussey,SEA00,Lumen Field
+tools/nfl-games-source.csv:7279:2026_01_SF_LA,2026,REG,1,2026-09-10,Thursday,20:35,SF,27,LA,7,Neutral,-20,34,0,2026091100,60179,,202609100ram,30607,401872657,7020,7,7,180,-218,3.5,-105,-115,47.5,-105,-115,1,dome,grass,57,4,00-0037834,00-0026498,Brock Purdy,Matthew Stafford,Kyle Shanahan,Sean McVay,Alex Kemp,MEL00,Melbourne Cricket Ground
+tools/nfl-games-source.csv:7307:2026_02_MIA_SF,2026,REG,2,2026-09-20,Sunday,16:25,MIA,13,SF,35,Home,22,48,0,2026092012,60207,,202609200sfo,30634,401872942,7048,7,10,600,-900,12.5,-105,-115,44.5,-105,-115,0,outdoors,grass,69,5,00-0038128,00-0037834,Malik Willis,Brock Purdy,Jeff Hafley,Kyle Shanahan,Shawn Smith,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7320:2026_03_ARI_SF,2026,REG,3,2026-09-27,Sunday,16:05,ARI,30,SF,36,Home,6,66,0,2026092709,60220,,202609270sfo,30648,401872958,7061,7,7,310,-395,7.5,-110,-110,48.5,-108,-112,1,outdoors,grass,70,4,00-0033119,00-0037834,Jacoby Brissett,Brock Purdy,Jonathan Gannon,Kyle Shanahan,Brad Allen,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7339:2026_04_DEN_SF,2026,REG,4,2026-10-04,Sunday,16:25,DEN,14,SF,24,Home,10,38,0,2026100412,60239,,202610040sfo,,401872975,7080,7,7,140,-166,3,-115,-105,48.5,-115,-105,0,outdoors,grass,87,4,00-0039732,00-0037834,Bo Nix,Brock Purdy,Sean Payton,Kyle Shanahan,Ron Torbert,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7354:2026_05_SF_SEA,2026,REG,5,2026-10-11,Sunday,16:25,SF,32,SEA,29,Home,-3,61,0,2026101111,60254,,202610110sea,30682,401872992,7095,7,7,140,-166,3,-110,-110,46.5,-115,-105,1,outdoors,"",,,00-0037834,00-0035704,Brock Purdy,Drew Lock,Kyle Shanahan,Mike Macdonald,,SEA00,Lumen Field
+tools/nfl-games-source.csv:7370:2026_06_WAS_SF,2026,REG,6,2026-10-19,Monday,20:15,WAS,,SF,,Home,,,,2026101900,60270,,202610190sfo,30698,401873008,7111,8,8,350,-455,7.5,-110,-110,52.5,-115,-105,0,outdoors,grass,,,00-0039910,00-0037834,Jayden Daniels,Brock Purdy,Dan Quinn,Kyle Shanahan,,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7373:2026_07_SF_ATL,2026,REG,7,2026-10-25,Sunday,13:00,SF,,ATL,,Home,,,,2026102501,,,202610250atl,,401873017,7114,6,7,,,,,,,,,0,"",fieldturf,,,00-0037834,00-0039917,Brock Purdy,Michael Penix Jr.,Kyle Shanahan,Raheem Morris,,ATL97,Mercedes-Benz Stadium
+tools/nfl-games-source.csv:7439:2026_11_MIN_SF,2026,REG,11,2026-11-22,Sunday,20:20,MIN,,SF,,Neutral,,,,2026112210,,,202611220sfo,,401873077,7180,7,7,,,,,,,,,0,outdoors,grass,,,,,,,Kevin O'Connell,Kyle Shanahan,,MEX00,Estadio Banorte
+tools/nfl-games-source.csv:7454:2026_12_SEA_SF,2026,REG,12,2026-11-29,Sunday,16:25,SEA,,SF,,Home,,,,2026112908,,,202611290sfo,,401873091,7195,14,7,,,,,,,,,1,outdoors,grass,,,,,,,Mike Macdonald,Kyle Shanahan,,SFO01,Levi's Stadium
+tools/nfl-games-source.csv:7462:2026_13_SF_NYG,2026,REG,13,2026-12-06,Sunday,13:00,SF,,NYG,,Home,,,,2026120604,,,202612060nyg,,401873095,7203,7,7,,,,,,,,,0,outdoors,fieldturf,,,,,,,Kyle Shanahan,John Harbaugh,,NYC01,MetLife Stadium
+
+exec
+/bin/bash -lc 'command -v python3 node npm uv; python3 --version; node --version; npm --version; ls -a; ls -a /workspace/coach-devloop' in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+/usr/bin/python3
+/usr/local/bin/node
+/usr/local/bin/npm
+/usr/local/bin/uv
+Python 3.13.5
+v24.22.3
+11.21.1
+.
+..
+.agents
+.aws
+.codex
+.cursor
+.env.example
+.git
+.gitattributes
+.github
+.gitignore
+.metadata
+AGENTS.md
+DEVELOPMENT.md
+PRODUCT_PLAN.md
+README.md
+analysis_options.yaml
+assets
+backend
+docs
+hosting
+ios
+lib
+model
+pubspec.lock
+pubspec.yaml
+research
+test
+tools
+web
+windows
+.
+..
+LOG.md
+PLAN.md
+fix.sh
+fix_codex.sh
+impl_codex.sh
+impl_prompt.sh
+logs
+plan_prompt.txt
+repo
+review.sh
+review_astra.sh
+review_astra_frozen.sh
+rules.txt
+runtests.sh
+save.sh
+step-1-NOTES.md
+step-1.diff
+step-1.patch
+step-2-NOTES.md
+step-2.diff
+step-2.patch
+step-3.diff
+step-5-NOTES.md
+step-5.diff
+step-5.patch
+stepsec.py
+wt1
+wt2
+wt3
+wt5
+
+exec
+/bin/bash -lc "rg -n -B 3 -A 9 'Brock Purdy' assets/qb-news.json; sed -n '785,875p' model/nfl_model_v2.py; rg -n 'step 3|STEP 3|availability' /workspace/coach-devloop/PLAN.md" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+54-  {
+55-   "loggedAt": "2026-11-28T03:16:01.633328Z",
+56-   "team": "SF",
+57:   "starter": "Brock Purdy",
+58-   "status": "Out",
+59-   "reportedAt": "2026-11-27T22:25Z",
+60-   "backup": null,
+61-   "starterRating": 98,
+62-   "backupRating": null,
+63-   "away": "SEA",
+64-   "home": "SF",
+65-   "kickoff": "2026-11-29T21:25:00Z",
+66-   "homeSpreadBeforeReport": -2.75,
+--
+104-  {
+105-   "loggedAt": "2026-11-28T19:54:27.657584Z",
+106-   "team": "SF",
+107:   "starter": "Brock Purdy",
+108-   "status": "Out",
+109-   "reportedAt": "2026-11-27T22:25Z",
+110-   "backup": null,
+111-   "starterRating": 98,
+112-   "backupRating": null,
+113-   "away": "SF",
+114-   "home": "NYG",
+115-   "kickoff": "2026-12-06T18:00:00Z",
+116-   "homeSpreadBeforeReport": 6.5,
+
+
+def norm_name(name: str) -> str:
+    text = (name or "").lower().replace("'", "").replace("’", "").replace(".", " ")
+    text = text.replace("-", " ")
+    return " ".join(text.split())
+
+
+def names_match(left: str, right: str) -> bool:
+    """Full names must agree. An initial ("J. Love") may match the full name."""
+    a = norm_name(left)
+    b = norm_name(right)
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    a_parts = a.split()
+    b_parts = b.split()
+    if len(a_parts) < 2 or len(b_parts) < 2 or a_parts[-1] != b_parts[-1]:
+        return False
+    first_a, first_b = a_parts[0], b_parts[0]
+    if len(first_a) <= 2 and first_b.startswith(first_a[0]):
+        return True
+    if len(first_b) <= 2 and first_a.startswith(first_b[0]):
+        return True
+    return False
+
+
+@dataclass(frozen=True)
+class GameContext:
+    season: int
+    week: int
+    game_id: str
+    home: str
+    away: str
+    regular: bool
+    margin: float | None
+    total_points: float | None
+    market_margin: float | None
+    market_total: float | None
+    market_cover: float
+    market_over: float
+    home_qb_id: str
+    away_qb_id: str
+    home_qb_name: str
+    away_qb_name: str
+    home_rest: float
+    away_rest: float
+    open_roof: bool
+    wind: float | None
+    temp_f: float | None
+    precip: float | None
+    game_lon: float | None
+
+
+@dataclass(frozen=True)
+class QbAppearance:
+    season: int
+    week: int
+    team: str
+    player_id: str
+    name: str
+    dropbacks: float
+    epa_sum: float
+
+
+@dataclass(frozen=True)
+class SnapAppearance:
+    season: int
+    week: int
+    team: str
+    name: str
+    position: str
+    snap_share: float
+
+
+@dataclass(frozen=True)
+class OutAppearance:
+    season: int
+    week: int
+    team: str
+    name: str
+    position: str
+
+
+@dataclass
+class LiveQb:
+    player_id: str
+    name: str
+    epa: float
+    dropbacks: float
+49:- New `model/pregame_availability.py`
+50:- New `model/test_pregame_availability.py`
+
+exec
+/bin/bash -lc "python3 -c 'import pandas, numpy, sklearn, pyarrow, scipy; print(pandas.__version__)'; ls -ad /tmp/*venv* /workspace/coach-devloop/repo/.[a-z]*venv /workspace/coach-devloop/repo/model/.cache model/.cache; cat /workspace/coach-devloop/runtests.sh" in /workspace/coach-devloop/wt3
+ succeeded in 1020ms:
+3.0.6
+ls: cannot access '/tmp/*venv*': No such file or directory
+ls: cannot access '/workspace/coach-devloop/repo/.[a-z]*venv': No such file or directory
+ls: cannot access '/workspace/coach-devloop/repo/model/.cache': No such file or directory
+ls: cannot access 'model/.cache': No such file or directory
+#!/bin/bash
+# usage: runtests.sh <repo dir>
+cd "$1" || exit 2
+t=$(python3 -m unittest discover -s tools -t tools 2>&1 | grep -E "^(Ran|OK|FAILED)" | tr '\n' ' ')
+m=$(python3 -m unittest discover -s model -t model 2>&1 | grep -E "^(Ran|OK|FAILED)" | tr '\n' ' ')
+w=$(cd hosting && node --test *.test.mjs 2>&1 | grep -E "^(# |ℹ )(tests|pass|fail)" | tr '\n' ' ')
+echo "TOOLS: $t"; echo "MODEL: $m"; echo "WORKER: $w"
+
+exec
+/bin/bash -lc 'cat assets/qb-news.json | head -170; cat AGENTS.md' in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+{
+ "schema": "coach-qb-news-v1",
+ "alerts": [
+  {
+   "loggedAt": "2026-11-23T21:15:34.904321Z",
+   "team": "SEA",
+   "starter": "Sam Darnold",
+   "status": "Out",
+   "reportedAt": "2026-11-16T18:03Z",
+   "backup": "Drew Lock",
+   "starterRating": 80,
+   "backupRating": 75,
+   "away": "SEA",
+   "home": "SF",
+   "kickoff": "2026-11-29T21:25:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": -3.0,
+   "priceAt": "2026-11-23T19:26:30.417658Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "San Francisco 49ers",
+    "line": -3.0,
+    "book": "ballybet",
+    "decimal": 1.93
+   },
+   "clv": null
+  },
+  {
+   "loggedAt": "2026-11-23T21:15:34.904321Z",
+   "team": "NE",
+   "starter": "Drake Maye",
+   "status": "Out",
+   "reportedAt": "2026-11-23T20:26Z",
+   "backup": null,
+   "starterRating": 85,
+   "backupRating": null,
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "homeSpreadBeforeReport": -1.5,
+   "homeSpreadNow": -1.5,
+   "priceAt": "2026-11-23T19:26:30.417658Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Los Angeles Chargers",
+    "line": -1.0,
+    "book": "betmgm",
+    "decimal": 1.93
+   },
+   "clv": null
+  },
+  {
+   "loggedAt": "2026-11-28T03:16:01.633328Z",
+   "team": "SF",
+   "starter": "Brock Purdy",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:25Z",
+   "backup": null,
+   "starterRating": 98,
+   "backupRating": null,
+   "away": "SEA",
+   "home": "SF",
+   "kickoff": "2026-11-29T21:25:00Z",
+   "homeSpreadBeforeReport": -2.75,
+   "homeSpreadNow": -2.75,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Seattle Seahawks",
+    "line": 3.0,
+    "book": "betmgm",
+    "decimal": 1.89
+   },
+   "clv": null
+  },
+  {
+   "loggedAt": "2026-11-28T03:16:01.633328Z",
+   "team": "LAC",
+   "starter": "Justin Herbert",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:24Z",
+   "backup": null,
+   "starterRating": 60,
+   "backupRating": null,
+   "away": "NE",
+   "home": "LAC",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "homeSpreadBeforeReport": 1.75,
+   "homeSpreadNow": 1.75,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New England Patriots",
+    "line": -1.5,
+    "book": "fanduel",
+    "decimal": 1.91
+   },
+   "clv": null
+  },
+  {
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "team": "SF",
+   "starter": "Brock Purdy",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:25Z",
+   "backup": null,
+   "starterRating": 98,
+   "backupRating": null,
+   "away": "SF",
+   "home": "NYG",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "homeSpreadBeforeReport": 6.5,
+   "homeSpreadNow": 6.5,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "New York Giants",
+    "line": 6.5,
+    "book": "ballybet",
+    "decimal": 1.91
+   },
+   "clv": null
+  },
+  {
+   "loggedAt": "2026-11-28T19:54:27.657584Z",
+   "team": "LAC",
+   "starter": "Justin Herbert",
+   "status": "Out",
+   "reportedAt": "2026-11-27T22:24Z",
+   "backup": null,
+   "starterRating": 60,
+   "backupRating": null,
+   "away": "LAC",
+   "home": "TB",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "homeSpreadBeforeReport": -5.5,
+   "homeSpreadNow": -5.5,
+   "priceAt": "2026-11-27T14:12:34.917108Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Tampa Bay Buccaneers",
+    "line": -5.5,
+    "book": "draftkings",
+    "decimal": 1.91
+   },
+   "clv": null
+  },
+  {
+   "loggedAt": "2026-11-29T01:03:31.859483Z",
+   "team": "NE",
+   "starter": "Drake Maye",
+   "status": "Out",
+   "reportedAt": "2026-11-23T20:26Z",
+   "backup": null,
+   "starterRating": 86,
+   "backupRating": null,
+   "away": "BUF",
+   "home": "NE",
+   "kickoff": "2026-12-06T21:25:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 12.5,
+   "priceAt": "2026-11-28T21:51:06.096900Z",
+   "bet": {
+    "market": "spreads",
+# Agent notes
+
+Start with [docs/HANDOFF_CURSOR.md](docs/HANDOFF_CURSOR.md) (newest, Nov 28):
+what Coach is, how to run and test it, what has been measured against the
+sportsbooks, and what is open. [docs/HANDOFF_CODEX.md](docs/HANDOFF_CODEX.md)
+is the Nov 23 version.
+
+Rules: free data only, NFL only, never commit secrets, never invent numbers,
+and ship a model change only if it beats the current one (or the closing line)
+in out-of-sample tests.
+
+exec
+/bin/bash -lc "sed -n '35,90p' /workspace/coach-devloop/PLAN.md; rg -n 'urlopen|fetch_injuries|subprocess\\.|requests\\.' tools/test_* model/test_* hosting/*.test.mjs | head -95" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+Extend the existing free Open-Meteo previous-day forecast loader. Reuse stadium coordinates and roof rules from `model/weather.py`.
+
+Record wind speed, temperature, rain, snowfall, forecast timing and source for each eligible game. Distinguish rain from total precipitation. Report coverage separately for each season and weather variable.
+
+Closed roofs remain neutral. Missing forecasts stay unavailable. Exclude observed game-day weather and the opening-line study in `model/wind_backtest.py`.
+
+**Automated test** — Feed local forecast fixtures containing snow without rain, freezing temperatures, missing values, closed roofs and conflicting observed weather. Verify the previous-day forecast wins, midnight rollover works and missing snow remains unavailable.
+
+## 3. Establish trustworthy pregame quarterback and injury inputs
+
+**Implementer — Sol**  
+**Type — Plain data change**
+
+**Files**
+- New `model/pregame_availability.py`
+- New `model/test_pregame_availability.py`
+
+Reuse `model/build_features.py` and the existing v2 player helpers. Match `assets/qb-news.json`, `assets/nfl-outs.json` and eligible free nflverse reports to the correct game and team.
+
+Require evidence that reports were available before kickoff. Calculate player strength and snap shares from earlier weeks only. Record coverage and reasons for missing data separately for each season.
+
+Never substitute the eventual starting quarterback or that game's participation.
+
+**Automated test** — Accept timely reports and reject late reports, ambiguous starters and wrong-game records. Changing the eventual starter or current-week snaps must leave pregame inputs unchanged. Prevent double-counting quarterback absences.
+
+## 4. Test forecast-based totals under a dedicated gate
+
+**Implementer — Opus**  
+**Type — Model change requiring the per-season gate**
+
+**Files**
+- `model/nfl_model_v2.py`
+- `model/train.py`
+- `model/test_model_v2.py`
+- New `model/totals_replay.py`
+- New `model/test_totals_replay.py`
+
+After patches 1–3, test one controlled change. Replace historical observed weather in totals training with eligible previous-day forecasts. Keep quarterback, injury and other model assumptions fixed between candidates.
+
+Refit coefficients and calibration using earlier weeks only. Export individual over probabilities, input provenance, closing prices and `trainedThrough`.
+
+Compare the candidate with incumbent v2, the existing reduced scorecard calculation and the actual two-sided no-vig close. Report rain and snow diagnostics separately without inventing weights.
+
+Require a separate totals gate. Any version switch affecting spreads and totals must pass both markets.
+
+**Automated test** — Confirm outdoor weather reaches the calculated probability, closed roofs remove the weather adjustment and later results cannot change earlier forecasts. Reject a spread-only improvement, a pooled improvement with one losing season, ties and missing seasons.
+
+## 5. Separate Coach prop forecasts from sportsbook consensus
+
+**Implementer — Sol**  
+**Type — Plain scoring and workflow change**
+
+**Files**
+- `.github/workflows/price-history.yml`
+- `tools/accuracy_scorecard.py`
+- `tools/test_accuracy_scorecard.py`
+tools/test_home_collector.py:173:        def urlopen(request, timeout=0):
+tools/test_home_collector.py:180:             mock.patch('urllib.request.urlopen', urlopen):
+tools/test_refresh_research.py:71:        return subprocess.CompletedProcess(command, 0, "", "")
+tools/test_refresh_research.py:96:                        raise subprocess.CalledProcessError(1, command, stderr="synthetic source failure")
+tools/test_refresh_research.py:104:            raise subprocess.TimeoutExpired(command, options["timeout"])
+tools/test_refresh_research.py:105:        with self.assertRaises(subprocess.TimeoutExpired):
+tools/test_build_outs.py:56:        original = urllib.request.urlopen
+tools/test_build_outs.py:57:        urllib.request.urlopen = broken
+tools/test_build_outs.py:62:            urllib.request.urlopen = original
+
+codex
+The saved Purdy alerts share one report timestamp across two games. I’ll use the team’s previous kickoff to detect carryover and require a newer, game-matched injury report to corroborate it. I’ll also keep conflicting statuses available to the QB check.
+apply patch
+patch: completed
+/workspace/coach-devloop/wt3/model/pregame_availability.py
+diff --git a/model/pregame_availability.py b/model/pregame_availability.py
+index 9f6539448c95ee0c07d193dc6d3bb20c40ed423d..5dad72df78f43c7388d11ab567bacec2c1ecabb7
+--- a/model/pregame_availability.py
++++ b/model/pregame_availability.py
+@@ -31,8 +31,13 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ EASTERN = ZoneInfo("America/New_York")
+ QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "physically unable to perform"}
+-GAME_STATUSES = {"out", "doubtful", "questionable", "probable", "available", "active"}
+-GAME_TYPES = {"REG", "WC", "DIV", "CON", "SB", "POST"}
++GAME_STATUSES = QB_ABSENCE_STATUSES | {"questionable", "probable", "available", "active"}
++POSTSEASON_ROUNDS = {"WC", "DIV", "CON", "SB"}
++GAME_TYPES = {"REG", "POST"} | POSTSEASON_ROUNDS
++
++
++def _game_phase(game_type: str) -> str:
++    return "POST" if game_type in POSTSEASON_ROUNDS else game_type
+ 
+ 
+ def _timestamp(value: str) -> datetime | None:
+@@ -52,7 +57,7 @@
+     game_id: str
+     season: int
+     week: int
+-    phase: str
++    game_type: str
+     home: str
+     away: str
+     kickoff: datetime | None
+@@ -64,8 +69,7 @@
+             kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
+         except (KeyError, ValueError):
+             kickoff = None
+-        return cls(row["game_id"], int(row["season"]), int(row["week"]),
+-                   "REG" if row["game_type"] == "REG" else "POST",
++        return cls(row["game_id"], int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
+                    canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
+ 
+ 
+@@ -79,10 +83,16 @@
+     return None
+ 
+ 
+-def _qb_reports(fixtures, alerts, audit):
++def _qb_reports(fixtures, alerts, injuries, audit):
+     match = defaultdict(list)
+-    for game in fixtures:
++    last_kickoff = {}
++    previous_kickoff = {}
++    timed_fixtures = sorted((game for game in fixtures if game.kickoff is not None), key=lambda game: game.kickoff)
++    for game in timed_fixtures:
+         match[game.home, game.away, game.kickoff].append(game)
++        for team in (game.home, game.away):
++            previous_kickoff[game.game_id, team] = last_kickoff.get(team)
++            last_kickoff[team] = game.kickoff
+     reports = defaultdict(list)
+     for alert in alerts:
+         kickoff = _timestamp(alert.get("kickoff") or "")
+@@ -109,11 +119,26 @@
+         if reason:
+             audit[game.season]["qb-news"][reason] += 1
+             continue
+-        reports[game.game_id, team].append({
++        key = game.game_id, team
++        report = {
+             "reportedStarter": starter, "projectedBackup": (alert.get("backup") or "").strip() or None,
+             "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
+             "source": "qb-news",
+-        })
++        }
++        previous = previous_kickoff[key]
++        if previous is not None and reported <= previous:
++            # The collector can attach one team-level status to several price fixtures.
++            # Only a newer injury report for this game can corroborate that carryover.
++            corroborated = max((injury for injury in injuries.get(key, {}).values()
++                                if injury["status"] in QB_ABSENCE_STATUSES
++                                and injury["reportedAt"] > previous.isoformat()
++                                and names_match(starter, injury["player"])),
++                               key=lambda injury: injury["reportedAt"], default=None)
++            if corroborated is None:
++                audit[game.season]["qb-news"]["stale_qb_report"] += 1
++                continue
++            report.update(status=corroborated["status"], corroboratedAt=corroborated["reportedAt"])
++        reports[key].append(report)
+     return reports
+ 
+ 
+@@ -121,17 +146,17 @@
+     by_week = defaultdict(list)
+     for game in fixtures:
+         for team in (game.home, game.away):
+-            by_week[game.season, game.week, team, game.phase].append(game)
++            by_week[game.season, game.week, team, _game_phase(game.game_type)].append(game)
+ 
+     by_player = defaultdict(list)
+     for row in rows:
+         season, week = int(row["season"]), int(row["week"])
+         team = canon_team(row["team"])
+-        phase = row.get("season_type") or row.get("game_type")
+-        games = by_week.get((season, week, team, phase), [])
++        game_type = (row.get("season_type") or row.get("game_type") or "").strip().upper()
++        games = by_week.get((season, week, team, _game_phase(game_type)), [])
+         game_id = row.get("game_id")
+-        if game_id:
+-            games = [game for game in games if game.game_id == game_id]
++        games = [game for game in games if (not game_id or game.game_id == game_id)
++                 and (game_type == game.game_type or "POST" in (game_type, game.game_type))]
+         if len(games) != 1:
+             audit[season]["nflverse"]["wrong_or_ambiguous_game"] += 1
+             continue
+@@ -153,10 +178,10 @@
+     for (season, game_id, team, key), entries in by_player.items():
+         stamp = max(row[0] for row in entries)
+         latest = {row[1:] for row in entries if row[0] == stamp}
++        status, position, name = min(latest)
+         if len({(status, position) for status, position, _ in latest}) != 1:
+             audit[season]["nflverse"]["conflicting_player_status"] += 1
+-            continue
+-        status, position, name = min(latest)
++            status = None  # Keep unresolved evidence for the quarterback checks.
+         reports[game_id, team][key] = {
+             "player": name, "position": position, "status": status,
+             "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
+@@ -186,15 +211,21 @@
+     backups = {norm_name(row["projectedBackup"]) for row in paired}
+     if len(starters) != 1 or len(backups) > 1 or starters & backups:
+         return None, "ambiguous_starter"
+-    if not paired:
+-        return reports[0], "missing_projected_backup"
+-    report = min(paired, key=lambda row: row["observedAt"])
++    report = min(paired or reports, key=lambda row: max(row["observedAt"], row.get("corroboratedAt", "")))
++    starter_reported_at = report.get("corroboratedAt", report["reportedAt"])
+     for injury in injuries:
+-        if injury["status"] == "out" and names_match(report["projectedBackup"], injury["player"]):
+-            return None, "projected_backup_out"
+-        if (injury["status"] not in QB_ABSENCE_STATUSES and injury["reportedAt"] >= report["reportedAt"]
+-                and names_match(report["reportedStarter"], injury["player"])):
++        status = injury["status"]
++        if names_match(report["projectedBackup"], injury["player"]):
++            if status is None:
++                return None, "conflicting_backup_status"
++            if status in QB_ABSENCE_STATUSES:
++                return None, "projected_backup_out"
++        if (names_match(report["reportedStarter"], injury["player"])
++                and (status is None or (status not in QB_ABSENCE_STATUSES
++                                        and injury["reportedAt"] >= starter_reported_at))):
+             return None, "conflicting_starter_status"
++    if not paired:
++        return report, "missing_projected_backup"
+     candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
+                   for field in ("reportedStarter", "projectedBackup")]
+     if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
+@@ -215,16 +246,16 @@
+     """Build by schedule identity and kickoff, advancing participation one week at a time."""
+     weeks = defaultdict(list)
+     fixtures = [Fixture.from_schedule(row) for row in schedule
+-                if int(row["season"]) in seasons and row["game_type"] in GAME_TYPES]
++                if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES]
+     for game in fixtures:
+         weeks[game.season, game.week].append(game)
+ 
+     audit = defaultdict(lambda: defaultdict(Counter))
+     # The other QB-news sections are current snapshots. Only the archived
+     # alerts identify a fixture and preserve an observation time per entry.
+-    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), audit)
+     injuries = _injury_reports(fixtures, (row for row in injury_rows if int(row["season"]) in seasons),
+                                (row for row in nfl_outs.get("outs", []) if row[0] in seasons), audit)
++    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), injuries, audit)
+ 
+     qb_weeks, snap_weeks = defaultdict(list), defaultdict(list)
+     for row in quarterbacks:
+@@ -253,8 +284,7 @@
+                 qb_alerts = alerts.get((game.game_id, team), [])
+                 history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
+                 qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
+-                qb_names = list(qb_history[team].values()) + [name for row in qb_alerts for name in
+-                           (row["reportedStarter"], row["projectedBackup"]) if name]
++                qb_names = [name for row in qb_alerts for name in (row["reportedStarter"], row["projectedBackup"]) if name]
+                 non_qb = []
+                 for row in sorted(outs, key=lambda row: norm_name(row["player"])):
+                     key = norm_name(row["player"])
+@@ -270,7 +300,8 @@
+                     summary["absencesWithSnapHistory"] += share is not None
+                     if share is None:
+                         summary["missing"]["missing_prior_snap_history"] += 1
+-                injury_reason = None if reports else "no_timely_injury_report"
++                has_injury_report = any(row["status"] is not None for row in reports.values())
++                injury_reason = None if has_injury_report else "no_timely_injury_report"
+                 if game.kickoff is None:
+                     reason = injury_reason = "missing_kickoff"
+                 summary["qbProjected"] += bool(qb and qb["projectedBackup"])
+@@ -279,7 +310,7 @@
+                 for field, missing in (("qb", reason), ("injuries", injury_reason)):
+                     if missing:
+                         summary["missing"][f"{field}.{missing}"] += 1
+-                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if reports else None,
++                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if has_injury_report else None,
+                                "injuryReason": injury_reason}
+             output.append({"gameId": game.game_id, "season": game.season, "week": game.week,
+                            "kickoff": game.kickoff.isoformat() if game.kickoff else None, "teams": teams})
+
+apply patch
+patch: completed
+/workspace/coach-devloop/wt3/model/pregame_availability.py
+diff --git a/model/pregame_availability.py b/model/pregame_availability.py
+index 9f6539448c95ee0c07d193dc6d3bb20c40ed423d..b5a12b65d52cc9ecaafc1bbec98882dad0dc4608
+--- a/model/pregame_availability.py
++++ b/model/pregame_availability.py
+@@ -31,8 +31,13 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ EASTERN = ZoneInfo("America/New_York")
+ QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "physically unable to perform"}
+-GAME_STATUSES = {"out", "doubtful", "questionable", "probable", "available", "active"}
+-GAME_TYPES = {"REG", "WC", "DIV", "CON", "SB", "POST"}
++GAME_STATUSES = QB_ABSENCE_STATUSES | {"questionable", "probable", "available", "active"}
++POSTSEASON_ROUNDS = {"WC", "DIV", "CON", "SB"}
++GAME_TYPES = {"REG", "POST"} | POSTSEASON_ROUNDS
++
++
++def _game_phase(game_type: str) -> str:
++    return "POST" if game_type in POSTSEASON_ROUNDS else game_type
+ 
+ 
+ def _timestamp(value: str) -> datetime | None:
+@@ -52,7 +57,7 @@
+     game_id: str
+     season: int
+     week: int
+-    phase: str
++    game_type: str
+     home: str
+     away: str
+     kickoff: datetime | None
+@@ -64,8 +69,7 @@
+             kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
+         except (KeyError, ValueError):
+             kickoff = None
+-        return cls(row["game_id"], int(row["season"]), int(row["week"]),
+-                   "REG" if row["game_type"] == "REG" else "POST",
++        return cls(row["game_id"], int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
+                    canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
+ 
+ 
+@@ -79,10 +83,16 @@
+     return None
+ 
+ 
+-def _qb_reports(fixtures, alerts, audit):
++def _qb_reports(fixtures, alerts, injuries, audit):
+     match = defaultdict(list)
+-    for game in fixtures:
++    last_kickoff = {}
++    previous_kickoff = {}
++    timed_fixtures = sorted((game for game in fixtures if game.kickoff is not None), key=lambda game: game.kickoff)
++    for game in timed_fixtures:
+         match[game.home, game.away, game.kickoff].append(game)
++        for team in (game.home, game.away):
++            previous_kickoff[game.game_id, team] = last_kickoff.get(team)
++            last_kickoff[team] = game.kickoff
+     reports = defaultdict(list)
+     for alert in alerts:
+         kickoff = _timestamp(alert.get("kickoff") or "")
+@@ -109,11 +119,26 @@
+         if reason:
+             audit[game.season]["qb-news"][reason] += 1
+             continue
+-        reports[game.game_id, team].append({
++        key = game.game_id, team
++        report = {
+             "reportedStarter": starter, "projectedBackup": (alert.get("backup") or "").strip() or None,
+             "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
+             "source": "qb-news",
+-        })
++        }
++        previous = previous_kickoff[key]
++        if previous is not None and reported <= previous:
++            # The collector can attach one team-level status to several price fixtures.
++            # Only a newer injury report for this game can corroborate that carryover.
++            corroborated = max((injury for injury in injuries.get(key, {}).values()
++                                if injury["status"] in QB_ABSENCE_STATUSES
++                                and injury["reportedAt"] > previous.isoformat()
++                                and names_match(starter, injury["player"])),
++                               key=lambda injury: injury["reportedAt"], default=None)
++            if corroborated is None:
++                audit[game.season]["qb-news"]["stale_qb_report"] += 1
++                continue
++            report.update(corroboratedAt=corroborated["reportedAt"], corroboratedStatus=corroborated["status"])
++        reports[key].append(report)
+     return reports
+ 
+ 
+@@ -121,17 +146,17 @@
+     by_week = defaultdict(list)
+     for game in fixtures:
+         for team in (game.home, game.away):
+-            by_week[game.season, game.week, team, game.phase].append(game)
++            by_week[game.season, game.week, team, _game_phase(game.game_type)].append(game)
+ 
+     by_player = defaultdict(list)
+     for row in rows:
+         season, week = int(row["season"]), int(row["week"])
+         team = canon_team(row["team"])
+-        phase = row.get("season_type") or row.get("game_type")
+-        games = by_week.get((season, week, team, phase), [])
++        game_type = (row.get("season_type") or row.get("game_type") or "").strip().upper()
++        games = by_week.get((season, week, team, _game_phase(game_type)), [])
+         game_id = row.get("game_id")
+-        if game_id:
+-            games = [game for game in games if game.game_id == game_id]
++        games = [game for game in games if (not game_id or game.game_id == game_id)
++                 and (game_type == game.game_type or "POST" in (game_type, game.game_type))]
+         if len(games) != 1:
+             audit[season]["nflverse"]["wrong_or_ambiguous_game"] += 1
+             continue
+@@ -153,10 +178,10 @@
+     for (season, game_id, team, key), entries in by_player.items():
+         stamp = max(row[0] for row in entries)
+         latest = {row[1:] for row in entries if row[0] == stamp}
++        status, position, name = min(latest)
+         if len({(status, position) for status, position, _ in latest}) != 1:
+             audit[season]["nflverse"]["conflicting_player_status"] += 1
+-            continue
+-        status, position, name = min(latest)
++            status = None  # Keep unresolved evidence for the quarterback checks.
+         reports[game_id, team][key] = {
+             "player": name, "position": position, "status": status,
+             "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
+@@ -186,15 +211,21 @@
+     backups = {norm_name(row["projectedBackup"]) for row in paired}
+     if len(starters) != 1 or len(backups) > 1 or starters & backups:
+         return None, "ambiguous_starter"
+-    if not paired:
+-        return reports[0], "missing_projected_backup"
+-    report = min(paired, key=lambda row: row["observedAt"])
++    report = min(paired or reports, key=lambda row: max(row["observedAt"], row.get("corroboratedAt", "")))
++    starter_reported_at = report.get("corroboratedAt", report["reportedAt"])
+     for injury in injuries:
+-        if injury["status"] == "out" and names_match(report["projectedBackup"], injury["player"]):
+-            return None, "projected_backup_out"
+-        if (injury["status"] not in QB_ABSENCE_STATUSES and injury["reportedAt"] >= report["reportedAt"]
+-                and names_match(report["reportedStarter"], injury["player"])):
++        status = injury["status"]
++        if names_match(report["projectedBackup"], injury["player"]):
++            if status is None:
++                return None, "conflicting_backup_status"
++            if status in QB_ABSENCE_STATUSES:
++                return None, "projected_backup_out"
++        if (names_match(report["reportedStarter"], injury["player"])
++                and (status is None or (status not in QB_ABSENCE_STATUSES
++                                        and injury["reportedAt"] >= starter_reported_at))):
+             return None, "conflicting_starter_status"
++    if not paired:
++        return report, "missing_projected_backup"
+     candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
+                   for field in ("reportedStarter", "projectedBackup")]
+     if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
+@@ -215,16 +246,16 @@
+     """Build by schedule identity and kickoff, advancing participation one week at a time."""
+     weeks = defaultdict(list)
+     fixtures = [Fixture.from_schedule(row) for row in schedule
+-                if int(row["season"]) in seasons and row["game_type"] in GAME_TYPES]
++                if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES]
+     for game in fixtures:
+         weeks[game.season, game.week].append(game)
+ 
+     audit = defaultdict(lambda: defaultdict(Counter))
+     # The other QB-news sections are current snapshots. Only the archived
+     # alerts identify a fixture and preserve an observation time per entry.
+-    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), audit)
+     injuries = _injury_reports(fixtures, (row for row in injury_rows if int(row["season"]) in seasons),
+                                (row for row in nfl_outs.get("outs", []) if row[0] in seasons), audit)
++    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), injuries, audit)
+ 
+     qb_weeks, snap_weeks = defaultdict(list), defaultdict(list)
+     for row in quarterbacks:
+@@ -253,8 +284,7 @@
+                 qb_alerts = alerts.get((game.game_id, team), [])
+                 history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
+                 qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
+-                qb_names = list(qb_history[team].values()) + [name for row in qb_alerts for name in
+-                           (row["reportedStarter"], row["projectedBackup"]) if name]
++                qb_names = [name for row in qb_alerts for name in (row["reportedStarter"], row["projectedBackup"]) if name]
+                 non_qb = []
+                 for row in sorted(outs, key=lambda row: norm_name(row["player"])):
+                     key = norm_name(row["player"])
+@@ -270,7 +300,8 @@
+                     summary["absencesWithSnapHistory"] += share is not None
+                     if share is None:
+                         summary["missing"]["missing_prior_snap_history"] += 1
+-                injury_reason = None if reports else "no_timely_injury_report"
++                has_injury_report = any(row["status"] is not None for row in reports.values())
++                injury_reason = None if has_injury_report else "no_timely_injury_report"
+                 if game.kickoff is None:
+                     reason = injury_reason = "missing_kickoff"
+                 summary["qbProjected"] += bool(qb and qb["projectedBackup"])
+@@ -279,7 +310,7 @@
+                 for field, missing in (("qb", reason), ("injuries", injury_reason)):
+                     if missing:
+                         summary["missing"][f"{field}.{missing}"] += 1
+-                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if reports else None,
++                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if has_injury_report else None,
+                                "injuryReason": injury_reason}
+             output.append({"gameId": game.game_id, "season": game.season, "week": game.week,
+                            "kickoff": game.kickoff.isoformat() if game.kickoff else None, "teams": teams})
+
+apply patch
+patch: completed
+/workspace/coach-devloop/wt3/model/test_pregame_availability.py
+diff --git a/model/pregame_availability.py b/model/pregame_availability.py
+index 9f6539448c95ee0c07d193dc6d3bb20c40ed423d..b5a12b65d52cc9ecaafc1bbec98882dad0dc4608
+--- a/model/pregame_availability.py
++++ b/model/pregame_availability.py
+@@ -31,8 +31,13 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ EASTERN = ZoneInfo("America/New_York")
+ QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "physically unable to perform"}
+-GAME_STATUSES = {"out", "doubtful", "questionable", "probable", "available", "active"}
+-GAME_TYPES = {"REG", "WC", "DIV", "CON", "SB", "POST"}
++GAME_STATUSES = QB_ABSENCE_STATUSES | {"questionable", "probable", "available", "active"}
++POSTSEASON_ROUNDS = {"WC", "DIV", "CON", "SB"}
++GAME_TYPES = {"REG", "POST"} | POSTSEASON_ROUNDS
++
++
++def _game_phase(game_type: str) -> str:
++    return "POST" if game_type in POSTSEASON_ROUNDS else game_type
+ 
+ 
+ def _timestamp(value: str) -> datetime | None:
+@@ -52,7 +57,7 @@
+     game_id: str
+     season: int
+     week: int
+-    phase: str
++    game_type: str
+     home: str
+     away: str
+     kickoff: datetime | None
+@@ -64,8 +69,7 @@
+             kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
+         except (KeyError, ValueError):
+             kickoff = None
+-        return cls(row["game_id"], int(row["season"]), int(row["week"]),
+-                   "REG" if row["game_type"] == "REG" else "POST",
++        return cls(row["game_id"], int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
+                    canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
+ 
+ 
+@@ -79,10 +83,16 @@
+     return None
+ 
+ 
+-def _qb_reports(fixtures, alerts, audit):
++def _qb_reports(fixtures, alerts, injuries, audit):
+     match = defaultdict(list)
+-    for game in fixtures:
++    last_kickoff = {}
++    previous_kickoff = {}
++    timed_fixtures = sorted((game for game in fixtures if game.kickoff is not None), key=lambda game: game.kickoff)
++    for game in timed_fixtures:
+         match[game.home, game.away, game.kickoff].append(game)
++        for team in (game.home, game.away):
++            previous_kickoff[game.game_id, team] = last_kickoff.get(team)
++            last_kickoff[team] = game.kickoff
+     reports = defaultdict(list)
+     for alert in alerts:
+         kickoff = _timestamp(alert.get("kickoff") or "")
+@@ -109,11 +119,26 @@
+         if reason:
+             audit[game.season]["qb-news"][reason] += 1
+             continue
+-        reports[game.game_id, team].append({
++        key = game.game_id, team
++        report = {
+             "reportedStarter": starter, "projectedBackup": (alert.get("backup") or "").strip() or None,
+             "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
+             "source": "qb-news",
+-        })
++        }
++        previous = previous_kickoff[key]
++        if previous is not None and reported <= previous:
++            # The collector can attach one team-level status to several price fixtures.
++            # Only a newer injury report for this game can corroborate that carryover.
++            corroborated = max((injury for injury in injuries.get(key, {}).values()
++                                if injury["status"] in QB_ABSENCE_STATUSES
++                                and injury["reportedAt"] > previous.isoformat()
++                                and names_match(starter, injury["player"])),
++                               key=lambda injury: injury["reportedAt"], default=None)
++            if corroborated is None:
++                audit[game.season]["qb-news"]["stale_qb_report"] += 1
++                continue
++            report.update(corroboratedAt=corroborated["reportedAt"], corroboratedStatus=corroborated["status"])
++        reports[key].append(report)
+     return reports
+ 
+ 
+@@ -121,17 +146,17 @@
+     by_week = defaultdict(list)
+     for game in fixtures:
+         for team in (game.home, game.away):
+-            by_week[game.season, game.week, team, game.phase].append(game)
++            by_week[game.season, game.week, team, _game_phase(game.game_type)].append(game)
+ 
+     by_player = defaultdict(list)
+     for row in rows:
+         season, week = int(row["season"]), int(row["week"])
+         team = canon_team(row["team"])
+-        phase = row.get("season_type") or row.get("game_type")
+-        games = by_week.get((season, week, team, phase), [])
++        game_type = (row.get("season_type") or row.get("game_type") or "").strip().upper()
++        games = by_week.get((season, week, team, _game_phase(game_type)), [])
+         game_id = row.get("game_id")
+-        if game_id:
+-            games = [game for game in games if game.game_id == game_id]
++        games = [game for game in games if (not game_id or game.game_id == game_id)
++                 and (game_type == game.game_type or "POST" in (game_type, game.game_type))]
+         if len(games) != 1:
+             audit[season]["nflverse"]["wrong_or_ambiguous_game"] += 1
+             continue
+@@ -153,10 +178,10 @@
+     for (season, game_id, team, key), entries in by_player.items():
+         stamp = max(row[0] for row in entries)
+         latest = {row[1:] for row in entries if row[0] == stamp}
++        status, position, name = min(latest)
+         if len({(status, position) for status, position, _ in latest}) != 1:
+             audit[season]["nflverse"]["conflicting_player_status"] += 1
+-            continue
+-        status, position, name = min(latest)
++            status = None  # Keep unresolved evidence for the quarterback checks.
+         reports[game_id, team][key] = {
+             "player": name, "position": position, "status": status,
+             "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
+@@ -186,15 +211,21 @@
+     backups = {norm_name(row["projectedBackup"]) for row in paired}
+     if len(starters) != 1 or len(backups) > 1 or starters & backups:
+         return None, "ambiguous_starter"
+-    if not paired:
+-        return reports[0], "missing_projected_backup"
+-    report = min(paired, key=lambda row: row["observedAt"])
++    report = min(paired or reports, key=lambda row: max(row["observedAt"], row.get("corroboratedAt", "")))
++    starter_reported_at = report.get("corroboratedAt", report["reportedAt"])
+     for injury in injuries:
+-        if injury["status"] == "out" and names_match(report["projectedBackup"], injury["player"]):
+-            return None, "projected_backup_out"
+-        if (injury["status"] not in QB_ABSENCE_STATUSES and injury["reportedAt"] >= report["reportedAt"]
+-                and names_match(report["reportedStarter"], injury["player"])):
++        status = injury["status"]
++        if names_match(report["projectedBackup"], injury["player"]):
++            if status is None:
++                return None, "conflicting_backup_status"
++            if status in QB_ABSENCE_STATUSES:
++                return None, "projected_backup_out"
++        if (names_match(report["reportedStarter"], injury["player"])
++                and (status is None or (status not in QB_ABSENCE_STATUSES
++                                        and injury["reportedAt"] >= starter_reported_at))):
+             return None, "conflicting_starter_status"
++    if not paired:
++        return report, "missing_projected_backup"
+     candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
+                   for field in ("reportedStarter", "projectedBackup")]
+     if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
+@@ -215,16 +246,16 @@
+     """Build by schedule identity and kickoff, advancing participation one week at a time."""
+     weeks = defaultdict(list)
+     fixtures = [Fixture.from_schedule(row) for row in schedule
+-                if int(row["season"]) in seasons and row["game_type"] in GAME_TYPES]
++                if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES]
+     for game in fixtures:
+         weeks[game.season, game.week].append(game)
+ 
+     audit = defaultdict(lambda: defaultdict(Counter))
+     # The other QB-news sections are current snapshots. Only the archived
+     # alerts identify a fixture and preserve an observation time per entry.
+-    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), audit)
+     injuries = _injury_reports(fixtures, (row for row in injury_rows if int(row["season"]) in seasons),
+                                (row for row in nfl_outs.get("outs", []) if row[0] in seasons), audit)
++    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), injuries, audit)
+ 
+     qb_weeks, snap_weeks = defaultdict(list), defaultdict(list)
+     for row in quarterbacks:
+@@ -253,8 +284,7 @@
+                 qb_alerts = alerts.get((game.game_id, team), [])
+                 history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
+                 qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
+-                qb_names = list(qb_history[team].values()) + [name for row in qb_alerts for name in
+-                           (row["reportedStarter"], row["projectedBackup"]) if name]
++                qb_names = [name for row in qb_alerts for name in (row["reportedStarter"], row["projectedBackup"]) if name]
+                 non_qb = []
+                 for row in sorted(outs, key=lambda row: norm_name(row["player"])):
+                     key = norm_name(row["player"])
+@@ -270,7 +300,8 @@
+                     summary["absencesWithSnapHistory"] += share is not None
+                     if share is None:
+                         summary["missing"]["missing_prior_snap_history"] += 1
+-                injury_reason = None if reports else "no_timely_injury_report"
++                has_injury_report = any(row["status"] is not None for row in reports.values())
++                injury_reason = None if has_injury_report else "no_timely_injury_report"
+                 if game.kickoff is None:
+                     reason = injury_reason = "missing_kickoff"
+                 summary["qbProjected"] += bool(qb and qb["projectedBackup"])
+@@ -279,7 +310,7 @@
+                 for field, missing in (("qb", reason), ("injuries", injury_reason)):
+                     if missing:
+                         summary["missing"][f"{field}.{missing}"] += 1
+-                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if reports else None,
++                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if has_injury_report else None,
+                                "injuryReason": injury_reason}
+             output.append({"gameId": game.game_id, "season": game.season, "week": game.week,
+                            "kickoff": game.kickoff.isoformat() if game.kickoff else None, "teams": teams})
+diff --git a/model/test_pregame_availability.py b/model/test_pregame_availability.py
+index 05381b71d7df85fb4c4abb19564588ab5bac12b1..4f6474b7f5bff221d9c7060e83d1eaceec816825
+--- a/model/test_pregame_availability.py
++++ b/model/test_pregame_availability.py
+@@ -11,6 +11,9 @@
+          "starter": "Sam Starter", "backup": "Ben Backup", "status": "Out",
+          "reportedAt": "2025-09-14T11:00-04:00", "loggedAt": "2025-09-14T16:00Z",
+          "starterRating": 99, "backupRating": 40}
++NEXT_GAME = dict(GAME, game_id="2025_03_KC_NYG", week=3, home_team="NYG", away_team="KC",
++                 gameday="2025-09-21")
++CARRIED_ALERT = dict(ALERT, home="NYG", away="KC", kickoff="2025-09-21T17:00Z")
+ INJURY = {"season": 2025, "week": 2, "team": "KC", "season_type": "REG", "full_name": "Will Receiver",
+           "position": "WR", "report_status": "Out", "date_modified": "2025-09-14T16:30Z"}
+ OUT = [2025, 2, "KC", "Will Receiver", "WR"]
+@@ -78,6 +81,23 @@
+         self.assertEqual(rejected["nflverse"]["wrong_or_ambiguous_game"], 4)
+         self.assertEqual(rejected["nfl-outs"]["wrong_or_ambiguous_game"], 1)
+ 
++    def test_postseason_reports_match_round_or_post_and_require_the_right_fixture(self):
++        for week, round_type in enumerate(("WC", "DIV", "CON", "SB"), start=19):
++            game = dict(GAME, game_id=f"2025_{week}_BUF_KC", week=week, game_type=round_type,
++                        gameday="2026-01-25")
++            report = dict(INJURY, week=week, game_id=game["game_id"], date_modified="2026-01-25T16:30Z")
++            for game_type in (round_type, "POST"):
++                with self.subTest(round_type=round_type, report_type=game_type):
++                    result = build(schedule=[game], injuries=[dict(report, season_type="", game_type=game_type)],
++                                   alerts=[], outs=[])
++                    self.assertEqual(result["games"][0]["teams"]["KC"]["injuries"][0]["player"], "Will Receiver")
++            wrong_round = "DIV" if round_type == "WC" else "WC"
++            mismatched = [dict(report, season_type=wrong_round), dict(report, season_type="REG"),
++                          dict(report, season_type=round_type, game_id=f"2025_{week}_NYJ_KC")]
++            result = build(schedule=[game], injuries=mismatched, alerts=[], outs=[])
++            self.assertIsNone(result["games"][0]["teams"]["KC"]["injuries"])
++            self.assertEqual(result["coverage"][2025]["rejectedReports"]["nflverse"]["wrong_or_ambiguous_game"], 3)
++
+     def test_weekly_report_requires_a_unique_game(self):
+         other = dict(GAME, game_id="2025_02_NYJ_KC", away_team="NYJ", gameday="2025-09-15")
+         result = build(schedule=[GAME, other], injuries=[INJURY, dict(INJURY, game_id=GAME["game_id"])])
+@@ -86,6 +106,32 @@
+         self.assertIsNone(second["injuries"])
+         self.assertEqual(result["coverage"][2025]["rejectedReports"]["nflverse"]["wrong_or_ambiguous_game"], 1)
+ 
++    def test_qb_report_is_stale_after_an_intervening_game_even_if_logged_again(self):
++        seen_again = dict(CARRIED_ALERT, loggedAt="2025-09-21T16:00Z")
++        result = build(schedule=[NEXT_GAME, GAME], alerts=[ALERT, CARRIED_ALERT, seen_again])
++        first, second = (game["teams"]["KC"] for game in result["games"])
++        self.assertIsNone(first["qbReason"])
++        self.assertIsNone(second["quarterback"])
++        self.assertEqual(result["coverage"][2025]["rejectedReports"]["qb-news"]["stale_qb_report"], 2)
++
++    def test_later_game_requires_a_fresh_qb_alert_or_a_timely_matching_injury_report(self):
++        report = dict(INJURY, week=3, full_name="Sam Starter", position="QB", report_status="Doubtful",
++                      game_id=NEXT_GAME["game_id"], date_modified="2025-09-20T16:30Z")
++        result = build(schedule=[GAME, NEXT_GAME], alerts=[CARRIED_ALERT], injuries=[report])
++        kc = result["games"][1]["teams"]["KC"]
++        self.assertIsNone(kc["qbReason"])
++        self.assertEqual(kc["quarterback"]["corroboratedAt"], "2025-09-20T16:30:00+00:00")
++        self.assertEqual(kc["quarterback"]["corroboratedStatus"], "doubtful")
++        for other in (dict(report, date_modified="2025-09-14T16:30Z"),
++                      dict(report, date_modified="2025-09-21T17:00Z"), dict(report, report_status="Active"),
++                      dict(report, full_name="Some Other QB"), dict(report, game_id=GAME["game_id"])):
++            with self.subTest(report=other):
++                result = build(schedule=[GAME, NEXT_GAME], alerts=[CARRIED_ALERT], injuries=[other])
++                self.assertIsNone(result["games"][1]["teams"]["KC"]["quarterback"])
++        fresh = dict(CARRIED_ALERT, reportedAt="2025-09-21T15:00Z", loggedAt="2025-09-21T16:00Z")
++        result = build(schedule=[GAME, NEXT_GAME], alerts=[fresh], injuries=[])
++        self.assertIsNone(result["games"][1]["teams"]["KC"]["qbReason"])
++
+     def test_ambiguous_starter_or_backup_is_unavailable(self):
+         for other in (dict(ALERT, starter="Other Starter"), dict(ALERT, backup="Other Backup")):
+             with self.subTest(other=other):
+@@ -120,11 +166,33 @@
+         self.assertEqual([injury["player"] for injury in kc["injuries"]], ["Will Receiver"])
+         self.assertEqual(result["coverage"][2025]["absences"], 1)
+ 
+-    def test_backup_also_reported_out_does_not_trigger_a_guess(self):
+-        result = build(injuries=[INJURY, dict(INJURY, full_name="Ben Backup", position="QB")])
+-        kc = result["games"][0]["teams"]["KC"]
+-        self.assertIsNone(kc["quarterback"])
+-        self.assertEqual(kc["qbReason"], "projected_backup_out")
++    def test_injured_receiver_who_threw_a_pass_keeps_his_injury_weight(self):
++        passer = QbAppearance(2025, 1, "KC", "receiver", "W.Receiver", 1, 0.5)
++        result = build(qbs=QBS + [passer])
++        (injury,) = result["games"][0]["teams"]["KC"]["injuries"]
++        self.assertEqual(injury["player"], "Will Receiver")
++        self.assertAlmostEqual(injury["injuryPoints"], injury_points("WR", 0.7))
++
++    def test_backup_with_an_absence_status_does_not_trigger_a_guess(self):
++        for status in ("Out", "Doubtful", "Injured Reserve", "Suspension", "Physically Unable to Perform"):
++            with self.subTest(status=status):
++                backup = dict(INJURY, full_name="Ben Backup", position="QB", report_status=status)
++                result = build(injuries=[INJURY, backup])
++                kc = result["games"][0]["teams"]["KC"]
++                self.assertIsNone(kc["quarterback"])
++                self.assertEqual(kc["qbReason"], "projected_backup_out")
++
++    def test_simultaneous_out_and_active_reports_block_either_quarterback(self):
++        for player, reason in (("Sam Starter", "conflicting_starter_status"),
++                               ("Ben Backup", "conflicting_backup_status")):
++            with self.subTest(player=player):
++                out = dict(INJURY, full_name=player, position="QB")
++                result = build(injuries=[INJURY, out, dict(out, report_status="Active")])
++                kc = result["games"][0]["teams"]["KC"]
++                self.assertIsNone(kc["quarterback"])
++                self.assertEqual(kc["qbReason"], reason)
++                self.assertEqual([injury["player"] for injury in kc["injuries"]], ["Will Receiver"])
++                self.assertEqual(result["coverage"][2025]["rejectedReports"]["nflverse"]["conflicting_player_status"], 1)
+ 
+     def test_conflicting_pregame_starter_status_blocks_projection(self):
+         active = dict(INJURY, full_name="Sam Starter", position="QB", report_status="Available")
+
+exec
+/bin/bash -lc 'git diff --check && git status --short && git diff --stat' in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+ M model/pregame_availability.py
+ M model/test_pregame_availability.py
+?? hosting/node_modules
+ model/pregame_availability.py      | 89 +++++++++++++++++++++++++-------------
+ model/test_pregame_availability.py | 78 ++++++++++++++++++++++++++++++---
+ 2 files changed, 133 insertions(+), 34 deletions(-)
+
+exec
+/bin/bash -lc 'npm test' in /workspace/coach-devloop/wt3/hosting
+exec
+/bin/bash -lc 'python3 -m unittest discover -s tools -t tools' in /workspace/coach-devloop/wt3
+exec
+/bin/bash -lc 'python3 -m unittest discover -s model -t model -p test_pregame_availability.py -v' in /workspace/coach-devloop/wt3
+ succeeded in 994ms:
+
+> test
+> node --test *.test.mjs
+
+✔ accuracy-audit.test.mjs (101.054327ms)
+✔ answer-quality.test.mjs (722.925925ms)
+✔ book-collect.test.mjs (84.758187ms)
+✔ book-ingest.test.mjs (204.750872ms)
+✔ book-preference.test.mjs (111.928734ms)
+✔ final-results.test.mjs (126.104937ms)
+✔ football-forecast.test.mjs (96.335523ms)
+✔ game-analysis.test.mjs (351.962544ms)
+✔ game-context.test.mjs (173.299483ms)
+✔ head-to-head.test.mjs (194.437357ms)
+✔ live-sources.test.mjs (195.463312ms)
+✔ market-lines.test.mjs (121.728331ms)
+✔ official-inactives.test.mjs (98.468884ms)
+✔ official-injuries.test.mjs (77.801729ms)
+✔ price-availability.test.mjs (66.881776ms)
+✔ production-forecast.test.mjs (134.390702ms)
+✔ prop-consensus.test.mjs (74.982131ms)
+✔ prop-crossline.test.mjs (73.667246ms)
+✔ prop-prices-answer.test.mjs (287.378243ms)
+✔ refresh-state.test.mjs (247.756428ms)
+✔ regime-weights.test.mjs (187.160985ms)
+✔ research-comparison.test.mjs (90.166948ms)
+✔ slow-book.test.mjs (107.289927ms)
+✔ star-unders.test.mjs (90.409341ms)
+✔ suggestion-log.test.mjs (73.573ms)
+✔ usage-redistribution.test.mjs (109.450034ms)
+✔ visual-evidence.test.mjs (166.027009ms)
+✔ weather-feed.test.mjs (175.240886ms)
+✔ wind-context.test.mjs (110.399916ms)
+✔ worker.test.mjs (261.710657ms)
+✔ workload-forecast.test.mjs (139.674472ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 866.805772
+
+ succeeded in 1333ms:
+test_ambiguous_starter_or_backup_is_unavailable (test_pregame_availability.PregameAvailabilityTest.test_ambiguous_starter_or_backup_is_unavailable) ... ok
+test_backup_with_an_absence_status_does_not_trigger_a_guess (test_pregame_availability.PregameAvailabilityTest.test_backup_with_an_absence_status_does_not_trigger_a_guess) ... ok
+test_conflicting_pregame_starter_status_blocks_projection (test_pregame_availability.PregameAvailabilityTest.test_conflicting_pregame_starter_status_blocks_projection) ... ok
+test_coverage_and_missing_reasons_are_season_specific (test_pregame_availability.PregameAvailabilityTest.test_coverage_and_missing_reasons_are_season_specific) ... ok
+test_eventual_starter_and_current_or_later_participation_have_no_effect (test_pregame_availability.PregameAvailabilityTest.test_eventual_starter_and_current_or_later_participation_have_no_effect) ... ok
+test_injured_receiver_who_threw_a_pass_keeps_his_injury_weight (test_pregame_availability.PregameAvailabilityTest.test_injured_receiver_who_threw_a_pass_keeps_his_injury_weight) ... ok
+test_later_game_requires_a_fresh_qb_alert_or_a_timely_matching_injury_report (test_pregame_availability.PregameAvailabilityTest.test_later_game_requires_a_fresh_qb_alert_or_a_timely_matching_injury_report) ... ok
+test_latest_eligible_status_controls_and_conflicts_are_unavailable (test_pregame_availability.PregameAvailabilityTest.test_latest_eligible_status_controls_and_conflicts_are_unavailable) ... ok
+test_postseason_reports_match_round_or_post_and_require_the_right_fixture (test_pregame_availability.PregameAvailabilityTest.test_postseason_reports_match_round_or_post_and_require_the_right_fixture) ... ok
+test_qb_absences_and_duplicate_reports_do_not_add_injury_weights (test_pregame_availability.PregameAvailabilityTest.test_qb_absences_and_duplicate_reports_do_not_add_injury_weights) ... ok
+test_qb_report_is_stale_after_an_intervening_game_even_if_logged_again (test_pregame_availability.PregameAvailabilityTest.test_qb_report_is_stale_after_an_intervening_game_even_if_logged_again) ... ok
+test_rejects_late_untimed_or_inconsistent_reports (test_pregame_availability.PregameAvailabilityTest.test_rejects_late_untimed_or_inconsistent_reports) ... ok
+test_simultaneous_out_and_active_reports_block_either_quarterback (test_pregame_availability.PregameAvailabilityTest.test_simultaneous_out_and_active_reports_block_either_quarterback) ... ok
+test_timely_reports_use_prior_qb_strength_and_snap_share (test_pregame_availability.PregameAvailabilityTest.test_timely_reports_use_prior_qb_strength_and_snap_share) ... ok
+test_weekly_report_requires_a_unique_game (test_pregame_availability.PregameAvailabilityTest.test_weekly_report_requires_a_unique_game) ... ok
+test_wrong_fixture_or_team_never_matches (test_pregame_availability.PregameAvailabilityTest.test_wrong_fixture_or_team_never_matches) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.006s
+
+OK
+
+ succeeded in 2636ms:
+.....................................................................................................................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 357 tests in 2.192s
+
+OK
+Closing lines not refreshed: [Errno 2] No such file or directory: '/tmp/tmpmsow55s2/missing.csv'
+Closing lines not refreshed: the schedule file looked wrong.
+2026-11-22T22:50:00Z DraftKings HTTP [200] 4; 4 prices for 1 games. pushed (HTTP 200).
+book prices unavailable
+book prices unavailable
+{"games": 1, "windy": 0, "candidate": 1}
+
+exec
+/bin/bash -lc "rg -n 'node --test|node-version|force-exit|241|tests passed' hosting/.npmrc hosting/README.md .github /workspace/coach-devloop/LOG.md /workspace/coach-devloop/logs -g '*.md' -g '*.yml' -g '*.txt' | head -90; sed -n '1,90p' hosting/official-injuries.test.mjs; sed -n '1,75p' hosting/worker.test.mjs; ls -a hosting" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+rg: hosting/.npmrc: No such file or directory (os error 2)
+hosting/README.md:26:before interpretation can succeed. Run `node --test hosting/*.test.mjs`.
+/workspace/coach-devloop/LOG.md:1:2026-12-12 06:05:17 Step 1 (v1 vs v2 paired scores): Opus impl, Sol 3 reviews, tests tools 357/model 159/worker 241 pass, reviewer still FIX (4 items) after 2 rounds. step-1.patch saved.
+/workspace/coach-devloop/LOG.md:2:2026-12-12 06:05:17 PLAN.md by Astra high; baseline tests tools 357/model 133/worker 241
+/workspace/coach-devloop/LOG.md:6:2026-12-12 06:50:26 Step 2: tests TOOLS: Ran 371 tests in 1.991s OK  MODEL: Ran 133 tests in 2.995s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  ; Sol review 3 = FIX (3 open items). step-2.patch saved as NOT READY.
+/workspace/coach-devloop/LOG.md:9:2026-12-12 06:57:56 Step 1 after extra fix: tests tools 357/model 164/worker 241; Sol review 4 FIX (3 new items). step-1.patch re-saved.
+/workspace/coach-devloop/LOG.md:15:2026-12-12 07:21:10 Step 5: tests tools 363/model 133/worker 241; Astra review 3 FIX (3 open items). step-5.patch saved as NOT READY.
+/workspace/coach-devloop/LOG.md:18:2026-12-12 07:33:38 Step 3 tests tools 357/model 144/worker 241; Astra review 1 = FIX (4 items: stale QB reports carried forward, ambiguous QB availability, non-QB passers dropped, postseason game types). Sol fix round 1.
+/workspace/coach-devloop/logs/step1-tests.txt:3:WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+/workspace/coach-devloop/logs/step2-tests.txt:3:WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+/workspace/coach-devloop/logs/step5-tests.txt:3:WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+/workspace/coach-devloop/logs/step3-tests.txt:3:WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+.github/workflows/publish-preview.yml:49:          node-version: '24'
+.github/workflows/publish-preview.yml:53:        run: node --test hosting/*.test.mjs
+.github/workflows/price-history.yml:83:          node-version: '24'
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {officialInjuryReports,collectOfficialInjuries} from './official-injuries.mjs';
+const now=Date.UTC(2026,10,15,12),event={id:'nflverse:2026_11_BUF_KC',homeCode:'KC',awayCode:'BUF',startsAt:'2026-11-16T01:15:00Z'};
+const index={events:[event],players:[{id:'p',name:'Recorded Player',position:'WR',team:'BUF',events:[event.id]}]};
+const table=rows=>'<table><thead>Player Position Injuries Practice Status Game Status</thead><tbody>'+rows+'</tbody></table>';
+const row=(name,status)=>`<tr><td>${name}</td><td>WR</td><td>Knee</td><td>Limited Participation in Practice</td><td>${status}</td></tr>`;
+const html=()=>`2026 NFL Injury Report Injuries - WEEK 11<h2 class="d3-o-section-title">SUNDAY, NOVEMBER 15TH</h2><section class="nfl-o-injury-report__unit"><span class="nfl-c-matchup-strip__team-abbreviation">BUF</span><span class="nfl-c-matchup-strip__team-abbreviation">KC</span>${table(row('Recorded Player','Out'))}${table('')}</section>`;
+test('official designations require exact season/week/matchup/day/name and retain unknown publication time',()=>{
+ const found=officialInjuryReports(html(),index,now);assert.equal(found.observations.length,1);const o=found.observations[0];assert.equal(o.confirmed,true);assert.equal(o.value.status,'Out');assert.equal(o.value.publishedAt,null);assert.equal(o.value.reportedUpdatedAt,null);
+ for(const text of [html().replace('WEEK 11','WEEK 10'),html().replace('2026 NFL','2025 NFL'),html().replace('NOVEMBER 15TH','NOVEMBER 16TH'),html().replace('>BUF<','>DAL<'),html().replace('Recorded Player','Other Player'),html().replace('>Out<','><')])assert.equal(officialInjuryReports(text,index,now).observations.length,0);
+ assert.equal(officialInjuryReports(html(),{...index,contextPlayers:[{...index.players[0],id:'duplicate'}]},now).observations.length,0);
+});
+test('official injury refresh stays bounded and an unavailable source cannot become confirmation',async()=>{
+ let calls=0;const fetch=async()=>{calls++;return html();};const first=await collectOfficialInjuries(index,null,now,fetch);
+ assert.equal(first.source.state,'official_designations');assert.equal(calls,1);
+ const previous={sources:[first.source],observations:first.observations};await collectOfficialInjuries(index,previous,now+60000,fetch);assert.equal(calls,1);
+ const failed=await collectOfficialInjuries(index,previous,now+13*60000,async()=>{throw Error('offline');});assert.equal(failed.observations.length,0);assert.equal(failed.source.state,'unavailable');
+});
+import test from 'node:test';
+import {deterministicGameRoute} from './worker.mjs';
+import assert from 'node:assert/strict';
+import worker,{CoachState,SYSTEM,answerWithBestPrice,normalizeInjuries,validatePlan,retrieve,parseModel,boundedJson,published,resetSourceCacheForTests} from './worker.mjs';
+
+const time=Date.now(),at=new Date(time).toISOString();
+const event={id:'e',home:'Buffalo Bills',away:'Kansas City Chiefs',startsAt:new Date(time+3600000).toISOString()};
+const player={id:'p',name:'Recorded Player',team:'BUF',events:['e'],position:'QB',games:[]};
+const source={index:{events:[event],players:[player],cutoff:at.slice(0,10)},snapshot:{props:{quotes:[]}}};
+test('team-only prompts select visual game research without inference or stealing specialized questions',()=>{
+ for(const q of ['Bills','Buffalo Bills','Tell me about the Bills'])assert.equal(deterministicGameRoute(q,source.index),true);
+ for(const q of ['Bills injuries','Bills weather','Unknown Team'])assert.equal(deterministicGameRoute(q,source.index),false);
+});
+
+test('missing subjects, missing player markets and unsupported scopes clarify before any quota or inference call',async()=>{
+ const original=globalThis.fetch;let calls=0;
+ try{
+  resetSourceCacheForTests();
+  globalThis.fetch=async url=>Response.json(String(url).includes('coach-index.json')?{...source.index,schemaVersion:1,retrievedAt:at}:{schemaVersion:1});
+  const env={AI:{run:async()=>{calls++;throw Error('No inference expected');}}};
+  for(const question of ['Lakers total over 221.5','Recorded Player under 245.5','Bills first-half spread -3.5']){
+   const response=await worker.fetch(new Request('https://coach.test/v1/plan',{method:'POST',headers:{Origin:'https://addversity.github.io','Content-Type':'application/json'},body:JSON.stringify({question,context:{eventId:event.id}})}),env);
+   assert.equal(response.status,200);const result=await response.json();assert.equal(result.tool,'clarify');assert.equal(result.query,question);
+  }
+  assert.equal(calls,0);
+  const scoped=await worker.fetch(new Request('https://coach.test/v1/coach',{method:'POST',headers:{Origin:'https://addversity.github.io','Content-Type':'application/json'},body:JSON.stringify({question:'Bills first-half spread -3.5'})}),env);
+  assert.equal(scoped.status,200);assert.equal((await scoped.json()).failureReason,'unsupported_scope');assert.equal(calls,0);
+ }finally{globalThis.fetch=original;resetSourceCacheForTests();}
+});
+
+test('planner cannot invent players, lines, odds or flip sides',()=>{
+  assert.throws(()=>validatePlan({tool:'joint_probability',query:'Recorded Player over 250.5 passing yards'},'Recorded Player over 245.5 passing yards',source.index),/number/);
+  assert.throws(()=>validatePlan({tool:'joint_probability',query:'Recorded Player under 245.5 passing yards'},'Recorded Player over 245.5 passing yards',source.index),/side/);
+  assert.throws(()=>validatePlan({tool:'run_code',query:'anything'},'anything',source.index));
+  assert.deepEqual(validatePlan({tool:'stress_test',query:'stress it'},'stress it',source.index),{tool:'clarify',query:'stress it'});
+});
+test('injury facts require exact name and club, remain unofficial, and never fabricate scratches',()=>{
+  const raw={injuries:[{team:{abbreviation:'BUF'},injuries:[{status:'Out',date:at,athlete:{displayName:'Recorded Player'}}]}]};
+  const result=normalizeInjuries(raw,source.index,at);assert.equal(result.length,1);assert.equal(result[0].confirmed,false);
+  raw.injuries[0].team.abbreviation='KC';assert.equal(normalizeInjuries(raw,source.index,at).length,0);
+});
+test('retrieval ignores fake client facts and exposes missing availability',()=>{
+  const result=retrieve('Recorded Player',{playerId:'p'},source,null,time);
+  assert.equal(result.player_evidence[0].id,'p');assert.equal(result.team_evidence[0].sources[0].state,'unavailable');
+  assert.match(result.team_evidence[0].priceNotice,/not guaranteed current/);
+});
+test('bounded request reader cancels excessive bodies and JSON parser rejects prose',async()=>{
+  await assert.rejects(boundedJson(new Response('x'.repeat(33000)),32000),/large/);
+  assert.throws(()=>parseModel({response:'Pretend odds are +999'}));
+});
+test('durable quota reservations enforce account and per-IP limits atomically',async()=>{
+  const values=new Map();let queue=Promise.resolve();
+  const storage={get:async k=>structuredClone(values.get(k)),put:async(k,v)=>{values.set(k,structuredClone(v));},
+    transaction(fn){const next=queue.then(()=>fn(storage));queue=next.catch(()=>{});return next;}};
+  const state=new CoachState({storage},{MAX_MODEL_CALLS_PER_DAY:'3',MAX_MODEL_CALLS_PER_IP_HOUR:'2'});
+  const reserve=ip=>state.fetch(new Request('https://internal/reserve',{method:'POST',body:JSON.stringify({ip,now:time})}));
+  const same=await Promise.all([reserve('one'),reserve('one'),reserve('one')]);assert.deepEqual(same.map(r=>r.status),[200,200,429]);
+  assert.equal((await reserve('two')).status,200);assert.equal((await reserve('three')).status,429);
+});
+test('calculated game analysis has its own per-connection and daily caps',async()=>{
+  const values=new Map();let queue=Promise.resolve();
+  const storage={get:async k=>structuredClone(values.get(k)),put:async(k,v)=>{values.set(k,structuredClone(v));},
+    transaction(fn){const next=queue.then(()=>fn(storage));queue=next.catch(()=>{});return next;}};
+  const state=new CoachState({storage},{MAX_ANALYSES_PER_DAY:'3',MAX_ANALYSES_PER_IP_HOUR:'2'});
+  const reserve=ip=>state.fetch(new Request('https://internal/analysis-reserve',{method:'POST',body:JSON.stringify({ip,now:time})}));
+  const same=await Promise.all([reserve('one'),reserve('one'),reserve('one')]);assert.deepEqual(same.map(r=>r.status),[200,200,429]);
+  assert.equal((await reserve('two')).status,200);assert.equal((await reserve('three')).status,429);
+  // The AI quota ledger is separate and untouched.
+  assert.equal(values.get('quota'),undefined);
+});
+test('public model routes reject other origins before inference and do not expose secrets',async()=>{
+  let calls=0;
+  const result=await worker.fetch(new Request('https://coach.example/v1/coach',{method:'POST',headers:{Origin:'https://evil.example'},body:JSON.stringify({question:'test'})}),{AI:{run(){calls++;}},ALLOWED_ORIGIN:'https://addversity.github.io'});
+  assert.equal(result.status,403);assert.equal(calls,0);
+  const health=await worker.fetch(new Request('https://coach.example/health'),{AI:{},STATE:{},SOME_SECRET:'never-show'});
+.
+..
+README.md
+accuracy-audit.mjs
+accuracy-audit.test.mjs
+ai-diagnostics.mjs
+answer-quality.mjs
+answer-quality.test.mjs
+book-collect.mjs
+book-collect.test.mjs
+book-ingest.test.mjs
+book-preference.mjs
+book-preference.test.mjs
+calibration-trial.mjs
+evaluation-state.mjs
+final-results.mjs
+final-results.test.mjs
+fixtures
+football-forecast.test.mjs
+forecast-evaluation.mjs
+game-analysis.mjs
+game-analysis.test.mjs
+game-context.mjs
+game-context.test.mjs
+head-to-head.mjs
+head-to-head.test.mjs
+live-sources.mjs
+live-sources.test.mjs
+market-lines.mjs
+market-lines.test.mjs
+node_modules
+official-inactives.mjs
+official-inactives.test.mjs
+official-injuries.mjs
+official-injuries.test.mjs
+package-lock.json
+package.json
+price-availability.mjs
+price-availability.test.mjs
+production-forecast.mjs
+production-forecast.test.mjs
+prop-consensus.mjs
+prop-consensus.test.mjs
+prop-crossline.mjs
+prop-crossline.test.mjs
+prop-prices-answer.test.mjs
+refresh-state.test.mjs
+regime-weights.mjs
+regime-weights.test.mjs
+research-comparison.mjs
+research-comparison.test.mjs
+research-summary.mjs
+selection-focus.mjs
+shadow-forecast.mjs
+slow-book.mjs
+slow-book.test.mjs
+star-unders.mjs
+star-unders.test.mjs
+suggestion-log.mjs
+suggestion-log.test.mjs
+usage-redistribution.mjs
+usage-redistribution.test.mjs
+visual-evidence.mjs
+visual-evidence.test.mjs
+weather-feed.test.mjs
+wind-context.mjs
+wind-context.test.mjs
+worker.mjs
+worker.test.mjs
+workload-forecast.mjs
+workload-forecast.test.mjs
+workload-scoring.mjs
+wrangler.jsonc
+
+exec
+/bin/bash -lc 'python3 -m unittest discover -s model -t model' in /workspace/coach-devloop/wt3
+ succeeded in 4145ms:
+.....................................................................................................................................................
+----------------------------------------------------------------------
+Ran 149 tests in 2.962s
+
+OK
+Home field advantage fit at 2.00 points.
+Home field advantage fit at 2.00 points.
+
+exec
+/bin/bash -lc "python3 model/pregame_availability.py | python3 -c 'import json, sys; data = json.load(sys.stdin); print([(row[\"gameId\"], row[\"teams\"][\"SF\"][\"qbReason\"]) for row in data[\"games\"] if row[\"gameId\"] in {\"2026_12_SEA_SF\", \"2026_13_SF_NYG\"}]); print(dict(data[\"coverage\"][\"2026\"][\"rejectedReports\"][\"qb-news\"]))'" in /workspace/coach-devloop/wt3
+exec
+/bin/bash -lc 'node --test --test-reporter=tap *.test.mjs | tail -12' in /workspace/coach-devloop/wt3/hosting
+exec
+/bin/bash -lc "command -V node; ls -l /usr/local/bin/node /usr/bin/node; node -p 'process.execPath'; node --help | rg 'test-(reporter|isolation)'" in /workspace/coach-devloop/wt3
+exec
+/bin/bash -lc 'node --test --test-isolation=none *.test.mjs | tail -12' in /workspace/coach-devloop/wt3/hosting
+ succeeded in 9ms:
+node is /usr/local/bin/node
+lrwxrwxrwx. 1 nobody nogroup  19 Dec  9 09:43 /usr/bin/node -> /usr/local/bin/node
+-rwxr-xr-x. 1 nobody nogroup 102 Dec  9 09:43 /usr/local/bin/node
+/usr/local/lib/nodejs/node
+  --experimental-test-isolation, --test-isolation=...
+  --test-reporter=...         report test output using the given
+  --test-reporter-destination=...
+
+ succeeded in 736ms:
+  duration_ms: 174.421397
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 823.829178
+
+ succeeded in 944ms:
+✔ Coach uses plain language and stays on the requested game, player and league (0.205241ms)
+✔ live workload inputs and predictions match independently generated Python fixtures (1.01975ms)
+✔ missing history, future/stale models and outside-window captures remain unavailable (0.598346ms)
+✔ workload grading preserves absent/traded identities, actual zeros and score corrections (1.448745ms)
+ℹ tests 241
+ℹ suites 0
+ℹ pass 241
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1021.369241
+
+ succeeded in 1342ms:
+[('2026_12_SEA_SF', 'missing_projected_backup'), ('2026_13_SF_NYG', 'no_timely_qb_alert')]
+{'wrong_or_ambiguous_game': 2, 'stale_qb_report': 6}
+
+exec
+/bin/bash -lc 'git diff -- model/pregame_availability.py' in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+diff --git a/model/pregame_availability.py b/model/pregame_availability.py
+index 9f65394..b5a12b6 100644
+--- a/model/pregame_availability.py
++++ b/model/pregame_availability.py
+@@ -31,8 +31,13 @@ from nfl_model_v2 import (
+ ROOT = Path(__file__).resolve().parents[1]
+ EASTERN = ZoneInfo("America/New_York")
+ QB_ABSENCE_STATUSES = {"out", "doubtful", "injured reserve", "suspension", "physically unable to perform"}
+-GAME_STATUSES = {"out", "doubtful", "questionable", "probable", "available", "active"}
+-GAME_TYPES = {"REG", "WC", "DIV", "CON", "SB", "POST"}
++GAME_STATUSES = QB_ABSENCE_STATUSES | {"questionable", "probable", "available", "active"}
++POSTSEASON_ROUNDS = {"WC", "DIV", "CON", "SB"}
++GAME_TYPES = {"REG", "POST"} | POSTSEASON_ROUNDS
++
++
++def _game_phase(game_type: str) -> str:
++    return "POST" if game_type in POSTSEASON_ROUNDS else game_type
+ 
+ 
+ def _timestamp(value: str) -> datetime | None:
+@@ -52,7 +57,7 @@ class Fixture:
+     game_id: str
+     season: int
+     week: int
+-    phase: str
++    game_type: str
+     home: str
+     away: str
+     kickoff: datetime | None
+@@ -64,8 +69,7 @@ class Fixture:
+             kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
+         except (KeyError, ValueError):
+             kickoff = None
+-        return cls(row["game_id"], int(row["season"]), int(row["week"]),
+-                   "REG" if row["game_type"] == "REG" else "POST",
++        return cls(row["game_id"], int(row["season"]), int(row["week"]), row["game_type"].strip().upper(),
+                    canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
+ 
+ 
+@@ -79,10 +83,16 @@ def _time_rejection(kickoff: datetime | None, *stamps: datetime | None) -> str |
+     return None
+ 
+ 
+-def _qb_reports(fixtures, alerts, audit):
++def _qb_reports(fixtures, alerts, injuries, audit):
+     match = defaultdict(list)
+-    for game in fixtures:
++    last_kickoff = {}
++    previous_kickoff = {}
++    timed_fixtures = sorted((game for game in fixtures if game.kickoff is not None), key=lambda game: game.kickoff)
++    for game in timed_fixtures:
+         match[game.home, game.away, game.kickoff].append(game)
++        for team in (game.home, game.away):
++            previous_kickoff[game.game_id, team] = last_kickoff.get(team)
++            last_kickoff[team] = game.kickoff
+     reports = defaultdict(list)
+     for alert in alerts:
+         kickoff = _timestamp(alert.get("kickoff") or "")
+@@ -109,11 +119,26 @@ def _qb_reports(fixtures, alerts, audit):
+         if reason:
+             audit[game.season]["qb-news"][reason] += 1
+             continue
+-        reports[game.game_id, team].append({
++        key = game.game_id, team
++        report = {
+             "reportedStarter": starter, "projectedBackup": (alert.get("backup") or "").strip() or None,
+             "status": status, "reportedAt": reported.isoformat(), "observedAt": logged.isoformat(),
+             "source": "qb-news",
+-        })
++        }
++        previous = previous_kickoff[key]
++        if previous is not None and reported <= previous:
++            # The collector can attach one team-level status to several price fixtures.
++            # Only a newer injury report for this game can corroborate that carryover.
++            corroborated = max((injury for injury in injuries.get(key, {}).values()
++                                if injury["status"] in QB_ABSENCE_STATUSES
++                                and injury["reportedAt"] > previous.isoformat()
++                                and names_match(starter, injury["player"])),
++                               key=lambda injury: injury["reportedAt"], default=None)
++            if corroborated is None:
++                audit[game.season]["qb-news"]["stale_qb_report"] += 1
++                continue
++            report.update(corroboratedAt=corroborated["reportedAt"], corroboratedStatus=corroborated["status"])
++        reports[key].append(report)
+     return reports
+ 
+ 
+@@ -121,17 +146,17 @@ def _injury_reports(fixtures, rows, bundled_outs, audit):
+     by_week = defaultdict(list)
+     for game in fixtures:
+         for team in (game.home, game.away):
+-            by_week[game.season, game.week, team, game.phase].append(game)
++            by_week[game.season, game.week, team, _game_phase(game.game_type)].append(game)
+ 
+     by_player = defaultdict(list)
+     for row in rows:
+         season, week = int(row["season"]), int(row["week"])
+         team = canon_team(row["team"])
+-        phase = row.get("season_type") or row.get("game_type")
+-        games = by_week.get((season, week, team, phase), [])
++        game_type = (row.get("season_type") or row.get("game_type") or "").strip().upper()
++        games = by_week.get((season, week, team, _game_phase(game_type)), [])
+         game_id = row.get("game_id")
+-        if game_id:
+-            games = [game for game in games if game.game_id == game_id]
++        games = [game for game in games if (not game_id or game.game_id == game_id)
++                 and (game_type == game.game_type or "POST" in (game_type, game.game_type))]
+         if len(games) != 1:
+             audit[season]["nflverse"]["wrong_or_ambiguous_game"] += 1
+             continue
+@@ -153,10 +178,10 @@ def _injury_reports(fixtures, rows, bundled_outs, audit):
+     for (season, game_id, team, key), entries in by_player.items():
+         stamp = max(row[0] for row in entries)
+         latest = {row[1:] for row in entries if row[0] == stamp}
++        status, position, name = min(latest)
+         if len({(status, position) for status, position, _ in latest}) != 1:
+             audit[season]["nflverse"]["conflicting_player_status"] += 1
+-            continue
+-        status, position, name = min(latest)
++            status = None  # Keep unresolved evidence for the quarterback checks.
+         reports[game_id, team][key] = {
+             "player": name, "position": position, "status": status,
+             "reportedAt": stamp.isoformat(), "sources": ["nflverse"],
+@@ -186,15 +211,21 @@ def _quarterback(reports, injuries, history, league):
+     backups = {norm_name(row["projectedBackup"]) for row in paired}
+     if len(starters) != 1 or len(backups) > 1 or starters & backups:
+         return None, "ambiguous_starter"
+-    if not paired:
+-        return reports[0], "missing_projected_backup"
+-    report = min(paired, key=lambda row: row["observedAt"])
++    report = min(paired or reports, key=lambda row: max(row["observedAt"], row.get("corroboratedAt", "")))
++    starter_reported_at = report.get("corroboratedAt", report["reportedAt"])
+     for injury in injuries:
+-        if injury["status"] == "out" and names_match(report["projectedBackup"], injury["player"]):
+-            return None, "projected_backup_out"
+-        if (injury["status"] not in QB_ABSENCE_STATUSES and injury["reportedAt"] >= report["reportedAt"]
+-                and names_match(report["reportedStarter"], injury["player"])):
++        status = injury["status"]
++        if names_match(report["projectedBackup"], injury["player"]):
++            if status is None:
++                return None, "conflicting_backup_status"
++            if status in QB_ABSENCE_STATUSES:
++                return None, "projected_backup_out"
++        if (names_match(report["reportedStarter"], injury["player"])
++                and (status is None or (status not in QB_ABSENCE_STATUSES
++                                        and injury["reportedAt"] >= starter_reported_at))):
+             return None, "conflicting_starter_status"
++    if not paired:
++        return report, "missing_projected_backup"
+     candidates = [[pid for pid, (name, _, _) in history.items() if names_match(report[field], name)]
+                   for field in ("reportedStarter", "projectedBackup")]
+     if any(len(ids) > 1 for ids in candidates) or (candidates[0] and candidates[0] == candidates[1]):
+@@ -215,16 +246,16 @@ def build_pregame_availability(
+     """Build by schedule identity and kickoff, advancing participation one week at a time."""
+     weeks = defaultdict(list)
+     fixtures = [Fixture.from_schedule(row) for row in schedule
+-                if int(row["season"]) in seasons and row["game_type"] in GAME_TYPES]
++                if int(row["season"]) in seasons and row["game_type"].strip().upper() in GAME_TYPES]
+     for game in fixtures:
+         weeks[game.season, game.week].append(game)
+ 
+     audit = defaultdict(lambda: defaultdict(Counter))
+     # The other QB-news sections are current snapshots. Only the archived
+     # alerts identify a fixture and preserve an observation time per entry.
+-    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), audit)
+     injuries = _injury_reports(fixtures, (row for row in injury_rows if int(row["season"]) in seasons),
+                                (row for row in nfl_outs.get("outs", []) if row[0] in seasons), audit)
++    alerts = _qb_reports(fixtures, qb_news.get("alerts", []), injuries, audit)
+ 
+     qb_weeks, snap_weeks = defaultdict(list), defaultdict(list)
+     for row in quarterbacks:
+@@ -253,8 +284,7 @@ def build_pregame_availability(
+                 qb_alerts = alerts.get((game.game_id, team), [])
+                 history = {pid: (name, *qb_totals[pid]) for pid, name in qb_history[team].items()}
+                 qb, reason = _quarterback(qb_alerts, reports.values(), history, (league_dropbacks, league_epa))
+-                qb_names = list(qb_history[team].values()) + [name for row in qb_alerts for name in
+-                           (row["reportedStarter"], row["projectedBackup"]) if name]
++                qb_names = [name for row in qb_alerts for name in (row["reportedStarter"], row["projectedBackup"]) if name]
+                 non_qb = []
+                 for row in sorted(outs, key=lambda row: norm_name(row["player"])):
+                     key = norm_name(row["player"])
+@@ -270,7 +300,8 @@ def build_pregame_availability(
+                     summary["absencesWithSnapHistory"] += share is not None
+                     if share is None:
+                         summary["missing"]["missing_prior_snap_history"] += 1
+-                injury_reason = None if reports else "no_timely_injury_report"
++                has_injury_report = any(row["status"] is not None for row in reports.values())
++                injury_reason = None if has_injury_report else "no_timely_injury_report"
+                 if game.kickoff is None:
+                     reason = injury_reason = "missing_kickoff"
+                 summary["qbProjected"] += bool(qb and qb["projectedBackup"])
+@@ -279,7 +310,7 @@ def build_pregame_availability(
+                 for field, missing in (("qb", reason), ("injuries", injury_reason)):
+                     if missing:
+                         summary["missing"][f"{field}.{missing}"] += 1
+-                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if reports else None,
++                teams[team] = {"quarterback": qb, "qbReason": reason, "injuries": non_qb if has_injury_report else None,
+                                "injuryReason": injury_reason}
+             output.append({"gameId": game.game_id, "season": game.season, "week": game.week,
+                            "kickoff": game.kickoff.isoformat() if game.kickoff else None, "teams": teams})
+
+exec
+/bin/bash -lc "git diff --check && git diff --numstat && git log -1 --format='%h %s' && git status --short" in /workspace/coach-devloop/wt3
+ succeeded in 0ms:
+60	29	model/pregame_availability.py
+73	5	model/test_pregame_availability.py
+74b14f9 step 3
+ M model/pregame_availability.py
+ M model/test_pregame_availability.py
+?? hosting/node_modules
+
+exec
+/bin/bash -lc 'set -o pipefail
+node --test --test-isolation=none *.test.mjs | tail -8' in /workspace/coach-devloop/wt3/hosting
+ succeeded in 638ms:
+ℹ tests 241
+ℹ suites 0
+ℹ pass 241
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 716.572857
+
+codex
+Fixed all four issues in [pregame_availability.py](/workspace/coach-devloop/wt3/model/pregame_availability.py) and added [regression tests](/workspace/coach-devloop/wt3/model/test_pregame_availability.py).
+
+- The saved Brock Purdy report is accepted for Week 12 and rejected for Week 13. Carryover now requires fresh evidence for the later game.
+- Conflicting QB reports and backup absence designations, including Doubtful, block a projection.
+- A receiver who threw a trick-play pass keeps his injury weight.
+- Matching playoff reports are accepted, and mismatched rounds or game IDs are rejected.
+
+All tests passed: 357 tools, 149 model, and 241 worker. The patch is limited to offline availability data and is left uncommitted.
+tokens used
+68,891
+Fixed all four issues in [pregame_availability.py](/workspace/coach-devloop/wt3/model/pregame_availability.py) and added [regression tests](/workspace/coach-devloop/wt3/model/test_pregame_availability.py).
+
+- The saved Brock Purdy report is accepted for Week 12 and rejected for Week 13. Carryover now requires fresh evidence for the later game.
+- Conflicting QB reports and backup absence designations, including Doubtful, block a projection.
+- A receiver who threw a trick-play pass keeps his injury weight.
+- Matching playoff reports are accepted, and mismatched rounds or game IDs are rejected.
+
+All tests passed: 357 tools, 149 model, and 241 worker. The patch is limited to offline availability data and is left uncommitted.

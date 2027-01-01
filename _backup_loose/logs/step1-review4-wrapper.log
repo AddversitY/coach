@@ -1,0 +1,43 @@
+TOOLS: Ran 357 tests in 1.968s OK 
+MODEL: Ran 164 tests in 4.540s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+from nfl_model_v2 import has_betting_edge, differs_helped
+from paired_scores import pair_predictions, paired_report, report_json
+p = GamePrediction(2025, 1, \"2025_01_BUF_BAL\", \"spread\", -3.0, 1.0, 0.6)
+for label, a, b in (
+    (\"Different lines\", p, replace(p, line=-3.0000005)),
+    (\"Out-of-range regular-season week\", replace(p, week=99), replace(p, week=99)),
+    (\"Boolean probabilities\", replace(p, probability=True), replace(p, probability=False)),
+):
+    result = pair_predictions([a], [b])
+    print(label, len(result[\"pairs\"]), \"scored\", len(result[\"excluded\"]), \"excluded\")
+report = paired_report([replace(p, season=None)], [p])
+print(\"Raw exclusion\", report[\"excluded\"])
+print(\"Published exclusion\", report_json(report)[\"excluded\"])
+print(\"Legacy flags without CLV inputs\", has_betting_edge(ScoreLine(130, 70, 0)), differs_helped(ScoreLine(130, 70, 0)))
+'" in /workspace/coach-devloop/wt1
+ succeeded in 1178ms:
+Different lines 1 scored 0 excluded
+Out-of-range regular-season week 1 scored 0 excluded
+Boolean probabilities 1 scored 0 excluded
+Raw exclusion [{'season': None, 'week': 1, 'gameId': '2025_01_BUF_BAL', 'market': 'spread', 'side': 'main', 'reason': 'bad_season'}]
+Published exclusion []
+Legacy flags without CLV inputs True True
+
+codex
+VERDICT: FIX
+
+1. Enforce the closing-line-value gate on published signal flags. The trainer still sets `hasEdge` and `differsHelped` from hypothetical returns at −110, and the app uses those flags to prioritize Coach’s line and highlight differences. Keep them off unless at least 200 scored bets have a positive lower bound on closing-line value. Remove the staking instructions and conditional edge claims from the generated report. Add a regression test showing that a profitable retrospective sample without qualifying closing-line evidence leaves both flags off. [train.py](/workspace/coach-devloop/wt1/model/train.py:722) · [Coach model](/workspace/coach-devloop/wt1/lib/domain/coach_model.dart:525)
+
+2. Correct the walk-forward summary. It says only earlier weeks can move the forecast, yet v2 uses the test game’s eventual starter and weather recorded after kickoff. Earlier weeks constrain fitting and calibration. The paired report should also disclose that v1 uses injury reports whose timing was never checked against kickoff. [nfl_model_v2.py](/workspace/coach-devloop/wt1/model/nfl_model_v2.py:1204) · [train.py](/workspace/coach-devloop/wt1/model/train.py:208)
+
+3. Reject mismatched lines and malformed forecasts before scoring. The matcher accepts different closing lines within `1e-6`, and the validator accepts boolean probabilities and week 99. Require equality after normalizing the spread sign, reject invalid inputs, and add fixtures that verify each case is excluded from the sample and both scores. [paired_scores.py validation](/workspace/coach-devloop/wt1/model/paired_scores.py:90) · [line matching](/workspace/coach-devloop/wt1/model/paired_scores.py:192)
+tokens used
+98,532
+VERDICT: FIX
+
+1. Enforce the closing-line-value gate on published signal flags. The trainer still sets `hasEdge` and `differsHelped` from hypothetical returns at −110, and the app uses those flags to prioritize Coach’s line and highlight differences. Keep them off unless at least 200 scored bets have a positive lower bound on closing-line value. Remove the staking instructions and conditional edge claims from the generated report. Add a regression test showing that a profitable retrospective sample without qualifying closing-line evidence leaves both flags off. [train.py](/workspace/coach-devloop/wt1/model/train.py:722) · [Coach model](/workspace/coach-devloop/wt1/lib/domain/coach_model.dart:525)
+
+2. Correct the walk-forward summary. It says only earlier weeks can move the forecast, yet v2 uses the test game’s eventual starter and weather recorded after kickoff. Earlier weeks constrain fitting and calibration. The paired report should also disclose that v1 uses injury reports whose timing was never checked against kickoff. [nfl_model_v2.py](/workspace/coach-devloop/wt1/model/nfl_model_v2.py:1204) · [train.py](/workspace/coach-devloop/wt1/model/train.py:208)
+
+3. Reject mismatched lines and malformed forecasts before scoring. The matcher accepts different closing lines within `1e-6`, and the validator accepts boolean probabilities and week 99. Require equality after normalizing the spread sign, reject invalid inputs, and add fixtures that verify each case is excluded from the sample and both scores. [paired_scores.py validation](/workspace/coach-devloop/wt1/model/paired_scores.py:90) · [line matching](/workspace/coach-devloop/wt1/model/paired_scores.py:192)

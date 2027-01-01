@@ -1,0 +1,43 @@
+TOOLS: Ran 360 tests in 2.004s OK 
+MODEL: Ran 133 tests in 3.887s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+    72	        environment: env.known ? env : null,
+    73	        lognormalYards: true,
+    74	        tune: servedPropTune,
+    75	        spreads: spreads,
+    76	        scripts: scripts,
+    77	        shareBook: usage,
+    78	        marketWeight: propModelWeight,
+    79	      );
+    80	      final chance = served?.chance;
+    81	      if (chance == null || chance <= 0 || chance >= 1) continue;
+    82	      chances.add({
+    83	        'season': season,
+    84	        'week': week,
+    85	        'playerId': id,
+    86	        'metric': metric,
+    87	        'line': line.toDouble(),
+    88	        'coach': double.parse(chance.toStringAsFixed(6)),
+    89	      });
+    90	    }
+.github/workflows/price-history.yml:79:            python tools/prop_pricing.py --book-prices "$RUNNER_TEMP/book-prices.json" --log assets/prop-pricing.json || echo "Prop pricing skipped."
+.github/workflows/price-history.yml:83:            python tools/prop_pricing.py --log assets/prop-pricing.json || echo "Prop pricing skipped."
+.github/workflows/price-history.yml:88:          python tools/accuracy_scorecard.py \
+.github/workflows/price-history.yml:93:            --prop-chances assets/prop-served-chances.json \
+.github/workflows/price-history.yml:94:            --live-props assets/prop-pricing.json \
+.github/workflows/price-history.yml:97:      - name: Record the prop-pricing closing-line gate in the feature registry
+.github/workflows/price-history.yml:124:          git add assets/price-history.json assets/closing-lines.json assets/self-grade.json assets/line-moves.json assets/book-price-coverage.json assets/accuracy-scorecard.json assets/line-shop.json assets/suggestion-log.json assets/prop-consensus.json assets/prop-crossline.json assets/prop-pricing.json research/feature-registry.json assets/slow-book.json
+
+codex
+VERDICT: FIX
+
+1. **Match duplicate forecasts to their corresponding closes** (`tools/accuracy_scorecard.py:1175–1222`). The forecast lookup keeps the last probability, while the close selection independently prefers Pinnacle. I verified 12 mismatched pairs in the bundled data, affecting Brier and log loss. Select the matching forecast and close together, correct affected frozen rows, and add a regression test with two distinct forecasts for the same line.
+
+2. **Correct legacy probability-source migration** (`tools/accuracy_scorecard.py:1290–1307`). Legacy `served-prop` rows identify the closing source, so they can contain sportsbook consensus. The migration automatically credits them to Coach and overrides correctly rebuilt consensus rows. Reconstruct provenance from the saved inputs, leave unverifiable forecasts unavailable, and test both legacy source labels with overlapping inputs.
+tokens used
+64,651
+VERDICT: FIX
+
+1. **Match duplicate forecasts to their corresponding closes** (`tools/accuracy_scorecard.py:1175–1222`). The forecast lookup keeps the last probability, while the close selection independently prefers Pinnacle. I verified 12 mismatched pairs in the bundled data, affecting Brier and log loss. Select the matching forecast and close together, correct affected frozen rows, and add a regression test with two distinct forecasts for the same line.
+
+2. **Correct legacy probability-source migration** (`tools/accuracy_scorecard.py:1290–1307`). Legacy `served-prop` rows identify the closing source, so they can contain sportsbook consensus. The migration automatically credits them to Coach and overrides correctly rebuilt consensus rows. Reconstruct provenance from the saved inputs, leave unverifiable forecasts unavailable, and test both legacy source labels with overlapping inputs.

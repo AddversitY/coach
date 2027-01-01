@@ -1,0 +1,26 @@
+I fixed all three review items. I pushed back on part of item 2, because no free historical source exists for it. All tests pass (tools 372, model 133, worker 241). Nothing is committed, and I made no Odds API calls or credentialed network calls.
+
+**1. Forecast evidence (`tools/wind_forecast.py`, `tools/feature_gate.py`)**
+- **What counts as evidence:** Open-Meteo's response doesn't say when a forecast was published (I checked their docs page), so I removed the made-up `availableAt` field. The only proof a forecast existed before kickoff is now our own clock when we saved the response. For each hour, replay uses the latest saved response in hand by the cutoff. Hours the provider returned as null don't count.
+- **One shared folder:** both entry points now read and write `model/.cache/forecast-receipts`.
+- **Day-ahead collection:** the loader now downloads for any game that hasn't kicked off within the next 2 days, including tomorrow's games, so a 24-hour cutoff can be met. `measure()` sends upcoming games to the loader only so their responses get saved; they stay out of the report.
+- **No more historical downloads:** a download made after a game can never count, so a rebuild now replays from saved pregame responses only.
+- **New test:** it uses a response shaped like the provider's. It saves the response the day before, then replays after the game with a 24-hour cutoff. Both entry points produce the same reading, and nothing is downloaded.
+
+**2. Roof decisions: fixed going forward, pushback on history**
+- **Fix:** `replay_roof` no longer trusts the schedule's `open`/`closed`. nflverse fills that in after the game and leaves it blank before. A retractable roof now counts only if a saved decision was received by the cutoff. Decisions live in `forecast-receipts/roof-decisions.json`, each with the source URL and our receipt time.
+- **Recording one:** run `python3 tools/wind_forecast.py record-roof GAME_ID open|closed SOURCE_URL`. It stamps the current time and can't be backdated.
+- **Tests:** they use the real nflverse header and cover:
+  - a confirmed closure stays neutral;
+  - a late or missing decision stays unavailable;
+  - a later reversal doesn't change an earlier replay;
+  - a blank-roof upcoming game works once a decision is saved.
+- **Pushback:** I found no free, timestamped source of past roof decisions. So the 2025–26 retractable-roof games played before now (about 70) stay unavailable, which follows the never-invent-numbers rule. Only decisions recorded from now on will count. Also, decisions are often announced close to kickoff, so even future games may miss a 24-hour cutoff.
+
+**3. Cutoff validation**
+- `replay_cutoff()` raises an error for a cutoff that is negative, NaN, ±inf, a bool or a string. All four entry points (`kickoff_forecast`, `replay_roof`, `load_forecasts`, `measure`) check it before using it.
+- The regression test has a forecast received 30 minutes after kickoff. A cutoff of 0 rejects it, and a cutoff of −1 raises an error instead of letting it in.
+
+I also broke each fix on purpose (cutoff check, roof cutoff, trusting the schedule's roof, separate folders, no day-ahead fetch, backdated responses), and the tests failed every time.
+
+**Needs a decision:** `assets/wind-forecast.json` (n=180 for 2025) was built by the old method from downloads made after the games. Its scores aren't pregame evidence. It doesn't change the served chance, and I didn't regenerate it because that needs network and is outside these items. Rebuilt with the new rules, its history would show as unavailable until pregame forecasts and roof decisions build up. Do you want it regenerated or labeled?

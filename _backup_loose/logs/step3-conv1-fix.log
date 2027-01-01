@@ -1,0 +1,17 @@
+I fixed all four review items in `model/pregame_availability.py` and added regression tests. Nothing is committed. The full suite passes: tools 357/357, model 159/159, worker 241/241. That includes the CLI test the reviewer's sandbox couldn't run. Each new test fails on the old code and passes now.
+
+1. **Saved kickoffs that disagree with the schedule (item 1).** Saved price events are now matched to schedule games even when they use their own event IDs. An event matches a game if it has the same home and away teams and its time is within 3.5 days of that game. If an event could belong to two games, both are rejected. Any disagreement marks the game `conflicting_kickoff`. The regression test uses the real `2026_11_PIT_PHI` event (saved at 18:00 and 18:05 UTC; schedule says 21:25 UTC). The 20:00 UTC QB alert and injury report are now rejected. The alert is logged as `wrong_or_ambiguous_game`, because a game with a disputed kickoff can't be matched — conflicts were already handled that way.
+
+2. **Stale alerts when the previous game has no kickoff time (item 2).** Each team's previous game is now found by season and week, so games without a kickoff time still count. If only the date is known, an alert has to be reported after the end of that day (Eastern time) to count as new. If the previous game has no date at all, nothing can be shown to be newer, so a carried-over alert is rejected as `stale_qb_report`.
+
+3. **QB identity checks (item 3).** Injury rows now keep the nflverse player ID (`gsis_id`), which also appears in the output as `playerId`. A same-name injury row counts as the quarterback only if its ID matches that QB's earlier history. When no usable ID is available, it must be listed as a QB. The same rule decides whether a row is dropped from the injury list as a QB duplicate, so a receiver named `S.Starter` now keeps his injury weight. I changed one existing test: its mislabeled `S.Starter` RB row now carries the QB's ID. Without the ID, item 3 says that row should stay in the injury list.
+
+4. **Names with two initials (item 4).** Leading initials are now joined, so `C.J. Stroud` matches `C.Stroud` and `J.J. McCarthy` matches `J.McCarthy`. Tests also confirm three things are rejected as `ambiguous_starter`: a starter named as his own backup, two different history IDs matching one name, and an abbreviated name matching two players.
+
+**Pushback on item 1: the fix is correct but costs a lot of real coverage.** On the saved prices plus the bundled schedule, 31 of 272 games in 2026 are now marked `conflicting_kickoff`, up from 3. Only a handful are real schedule disagreements (PIT–PHI, JAX–NYG, TEN–JAX, NE–LAC, LV–CLE, KC–CIN, DEN–MIA). Most of the rest come from how the saved Odds API data records kickoffs:
+- After a game starts, it replaces the kickoff with the actual start time, such as `18:02:45` recorded at 20:21.
+- Just before kickoff, it often moves 18:00 to 18:05.
+
+Ignoring kickoff times recorded after the game started would win back most of this. I didn't do that because it's new scope; that's your call.
+
+**Left alone:** the starter and backup status checks in `_quarterback` still match by name only. They can only make a projection unavailable, never add a number, and the review didn't ask for them.

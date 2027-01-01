@@ -1,0 +1,240 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /workspace/coach-devloop/repo
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a269ed-ecd9-78f0-8794-216ed772bffc
+--------
+user
+You are the loop supervisor for Coach dev work. Read /workspace/coach-devloop/PLAN.md, LOG.md and step-1-NOTES.md. Step 1 is done (tests pass; reviewer still has 4 open items after 2 fix rounds). Answer in under 80 words: CONTINUE (to step 2), REPLAN, or STOP, and why. Also say whether steps should be reordered.
+codex
+I’ll check the handoff and loop files for the review rules and any dependencies that affect step 2.
+exec
+/bin/bash -lc 'head -45 docs/HANDOFF_CURSOR.md; cat ../PLAN.md ../LOG.md ../step-1-NOTES.md' in /workspace/coach-devloop/repo
+ succeeded in 0ms:
+# Handoff to Cursor (November 28, 2026)
+
+Vincent Mamone (GitHub `AddversitY`) is handing Coach to Cursor. This page is
+the starting point: what Coach is, how it is built, how to run and test it,
+what has been measured against the sportsbooks, and what to do next. It is
+[HANDOFF_CODEX.md](HANDOFF_CODEX.md) (Nov 23) brought up to date with `main`
+on Nov 28. It links to the detailed docs instead of repeating them.
+
+Where something could not be checked it says **unknown**.
+
+## Who you are working for
+
+- Vincent is not a programmer and mostly reads on his phone. Use plain words,
+  short sentences, and one question at a time. He is in US Eastern time.
+- He has said to push and merge on your own once tests pass (open a PR,
+  let CI go green, merge it, then tell him in one or two plain sentences).
+- Goal in his words: a simple chat interface with depth equal to or better
+  than Outlier, OddsJam and PropsBot.AI. What matters most is the best
+  parlays and straight bets, and suggestions that are more reliable than
+  asking a standard AI.
+
+## Rules (Vincent's, do not break)
+
+1. **Free data only.** No paid data plans, trials or signups without his yes.
+   The Odds API stays on the free 500-credit plan; don't add calls outside the
+   caps in `tools/line_timing.py` and the backend quota.
+2. **NFL only.**
+3. **Never commit keys or passwords.** Only variable names go in the repo.
+   Secrets live as Windows user env vars, Cloudflare Worker secrets and GitHub
+   Actions secrets.
+4. **Never invent numbers.** Missing data shows as "unavailable".
+5. **Model changes ship only if they win a week-based walk-forward test in
+   both the 2025 and 2026 seasons** (Brier and log loss), or for betting
+   signals, only if they beat the **closing line** (positive CLV) out of
+   sample. Otherwise write it up and leave it off. Elo ratings are shown as an
+   extra metric only.
+6. Scraping logged-out sportsbook and public-betting pages is allowed by
+   Vincent. Signed-in scraping is not the plan.
+
+## What Coach is
+
+An NFL betting research assistant you chat with. Ask about a game, spread,
+total, moneyline, player prop or parlay, and Coach answers with forecasts,
+evidence, ratings and saved sportsbook prices, framed as "a comparison, not
+a pick".
+# Coach — Next six development patches
+
+The December 9 scorecard found Coach slightly behind closing prices across all three game markets, within statistical noise. PR 75 is active, and the committed model already contains walk-forward fits through Week 14.
+
+One important finding changes the priorities. The v2 trainer and Flutter app already use quarterback, injury and weather inputs. The historical accuracy scorecard sets all three to zero while applying calibration learned with them.
+
+## 1. Compare v1 and v2 game by game
+
+**Implementer — Opus**  
+**Type — Plain evaluation tooling**
+
+**Files**
+- `model/nfl_model.py`
+- `model/nfl_model_v2.py`
+- `model/train.py`
+- New `model/paired_scores.py`
+- New `model/test_paired_scores.py`
+
+Retain v1's individual walk-forward predictions and match them against v2 by season, week, game ID and market. Require identical closing lines and outcomes. Report unmatched games, pushes, seasonal Brier and log-loss differences, and bootstrap standard errors using whole weeks.
+
+The current adoption comparison uses aggregate spread scores. Equal game counts do not guarantee identical games.
+
+**Automated test** — Use fixtures with equal counts but different game IDs, pushes and same-week training data. Verify correct pairing, exclusion of invalid rows and reproducible bootstrap results. Identical predictions must produce zero differences.
+
+## 2. Establish reliable wind, cold, rain and snow forecasts
+
+**Implementer — Astra**  
+**Type — Plain data change**
+
+**Files**
+- `tools/wind_forecast.py`
+- `tools/feature_gate.py`
+- `tools/test_wind_forecast.py`
+
+Extend the existing free Open-Meteo previous-day forecast loader. Reuse stadium coordinates and roof rules from `model/weather.py`.
+
+Record wind speed, temperature, rain, snowfall, forecast timing and source for each eligible game. Distinguish rain from total precipitation. Report coverage separately for each season and weather variable.
+
+Closed roofs remain neutral. Missing forecasts stay unavailable. Exclude observed game-day weather and the opening-line study in `model/wind_backtest.py`.
+
+**Automated test** — Feed local forecast fixtures containing snow without rain, freezing temperatures, missing values, closed roofs and conflicting observed weather. Verify the previous-day forecast wins, midnight rollover works and missing snow remains unavailable.
+
+## 3. Establish trustworthy pregame quarterback and injury inputs
+
+**Implementer — Sol**  
+**Type — Plain data change**
+
+**Files**
+- New `model/pregame_availability.py`
+- New `model/test_pregame_availability.py`
+
+Reuse `model/build_features.py` and the existing v2 player helpers. Match `assets/qb-news.json`, `assets/nfl-outs.json` and eligible free nflverse reports to the correct game and team.
+
+Require evidence that reports were available before kickoff. Calculate player strength and snap shares from earlier weeks only. Record coverage and reasons for missing data separately for each season.
+
+Never substitute the eventual starting quarterback or that game's participation.
+
+**Automated test** — Accept timely reports and reject late reports, ambiguous starters and wrong-game records. Changing the eventual starter or current-week snaps must leave pregame inputs unchanged. Prevent double-counting quarterback absences.
+
+## 4. Test forecast-based totals under a dedicated gate
+
+**Implementer — Opus**  
+**Type — Model change requiring the per-season gate**
+
+**Files**
+- `model/nfl_model_v2.py`
+- `model/train.py`
+- `model/test_model_v2.py`
+- New `model/totals_replay.py`
+- New `model/test_totals_replay.py`
+
+After patches 1–3, test one controlled change. Replace historical observed weather in totals training with eligible previous-day forecasts. Keep quarterback, injury and other model assumptions fixed between candidates.
+
+Refit coefficients and calibration using earlier weeks only. Export individual over probabilities, input provenance, closing prices and `trainedThrough`.
+
+Compare the candidate with incumbent v2, the existing reduced scorecard calculation and the actual two-sided no-vig close. Report rain and snow diagnostics separately without inventing weights.
+
+Require a separate totals gate. Any version switch affecting spreads and totals must pass both markets.
+
+**Automated test** — Confirm outdoor weather reaches the calculated probability, closed roofs remove the weather adjustment and later results cannot change earlier forecasts. Reject a spread-only improvement, a pooled improvement with one losing season, ties and missing seasons.
+
+## 5. Separate Coach prop forecasts from sportsbook consensus
+
+**Implementer — Sol**  
+**Type — Plain scoring and workflow change**
+
+**Files**
+- `.github/workflows/price-history.yml`
+- `tools/accuracy_scorecard.py`
+- `tools/test_accuracy_scorecard.py`
+- `tools/test_prop_pricing.py`
+
+The workflow currently grades the scorecard before updating prop results. An offline rebuild confirmed **32 additional settled Week 14 prop rows** missing from the committed scorecard.
+
+Move grading after the existing prop update without adding calls. Track probability source independently from closing-price source. Report Brier, log loss and sample counts by season, market and source.
+
+Separate Coach's saved forecasts from one-hour sportsbook consensus. The bundled served-chance and prop-close datasets contain only 2026 rows, so 2025 remains unavailable. Leave the existing prop blend unchanged.
+
+**Automated test** — Process the same settlement twice and count it once. Preserve Coach's served probability when sources overlap. Exclude missing results and pushes from decided comparisons.
+
+This patch can proceed independently of the first four.
+
+## 6. Correct international travel in isolation
+
+**Implementer — Astra**  
+**Type — Model change requiring the per-season gate**
+
+**Files**
+- `model/build_features.py`
+- `model/nfl_model_v2.py`
+- `model/test_model_v2.py`
+- `tools/accuracy_scorecard.py`
+- `tools/test_accuracy_scorecard.py`
+
+Keep each team's usual home longitude separate from the actual game venue. An international game designated as a home game must never overwrite the team's normal base.
+
+Use free nflverse venue information and existing stadium coordinates. Preserve current travel coefficients and caps. Compare the isolated correction against main for spreads and moneylines.
+
+**Automated test** — Simulate a domestic home game, a designated home game at Wembley and a subsequent road game. Verify the home base persists, trainer and scorecard agree, and future venue changes cannot alter previous predictions.
+
+## Release requirements
+
+Every model change must pass `model/gate_math.py::beats_main_each_season` using identical decided games and unrounded scores.
+
+| Requirement | 2025 | 2026 |
+|---|---|---|
+| Minimum paired games | 80 | 80 |
+| Brier score | Strictly lower | Strictly lower |
+| Log loss | Strictly lower | Strictly lower |
+| Training cutoff | Earlier weeks only | Earlier weeks only |
+
+A tie, missing evidence or pooled-only improvement fails. Retain the incumbent on failure.
+
+A betting signal separately requires at least 200 scored bets with the lower bound of its 90% closing-line-value range above zero.
+
+All outputs remain **“a comparison, not a pick.”** Use saved or free public NFL data only. No live odds calls, quota consumption, signups, secrets, deployments, pushes or collector changes. Leave the December 14 retest separate.
+
+## Verification
+
+```bash
+python3 -m unittest discover -s tools -t tools
+python3 -m unittest discover -s model -t model
+(cd hosting && node --test *.test.mjs)
+python3 tools/feature_gate.py --check
+```
+
+During this review, 102 focused Python tests passed and the production feature registry check passed. Full Python suites encountered the sandbox's temporary-directory restrictions. Worker testing was blocked by the missing `fast-xml-parser` dependency. No live odds calls were made.
+
+## Summary
+
+Prioritize trustworthy game-by-game comparisons and pregame weather evidence, followed by quarterback and injury verification. Then test whether forecast-based totals improve both seasons under a dedicated gate. Correct prop grading independently so Coach's forecasts can be evaluated separately from market consensus. Address international travel last as an isolated experiment. Keep current probabilities unchanged until a candidate passes every applicable requirement.
+2026-12-12 06:05:17 Step 1 (v1 vs v2 paired scores): Opus impl, Sol 3 reviews, tests tools 357/model 159/worker 241 pass, reviewer still FIX (4 items) after 2 rounds. step-1.patch saved.
+2026-12-12 06:05:17 PLAN.md by Astra high; baseline tests tools 357/model 133/worker 241
+# Step 1 notes
+Branch step-1 in /workspace/coach-devloop/wt1 (base: e22fe9d, latest main e22fe9d)
+Patch: /workspace/coach-devloop/step-1.patch ( 6 files changed, 1249 insertions(+), 17 deletions(-))
+Who: Opus 5.5 high implemented + 2 fixes; Sol high reviewed x3
+Tests: TOOLS: Ran 357 tests in 1.953s OK  MODEL: Ran 159 tests in 3.685s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  
+Reviewer verdict (Sol): FIX after 2 fix rounds. Round-3 open items: (1) train.py should block publication if incumbent version file unreadable (defaults to v1); (2) generated v2 summary text is pre-existing wording that overstates evidence / shows staking returns, should be rewritten as a comparison; (3) gate verdict should say unavailable when a season has <80 paired games; (4) excluded-pair count double-counts a bad-probability pair. Evaluation tooling only; paired report marked retrospective, release evidence unavailable. Not safe to ship until items resolved.
+Review log: /workspace/coach-devloop/logs/step1-review.log
+Implementer summary: /workspace/coach-devloop/logs/step1-impl.log (tail)
+Plan section: see /workspace/coach-devloop/PLAN.md
+
+codex
+**CONTINUE to step 2.** All tests pass, and weather collection is independent of step 1’s four unresolved review findings. Keep step 1 unapproved and require all four fixes before step 4 relies on its evaluation tooling.
+
+**Reorder slightly.** Run steps 2 and 3, then move independent step 5 ahead of step 4 if fixes remain outstanding. Keep step 6 last. No model changes should ship until every applicable gate passes.
+tokens used
+11,825
+**CONTINUE to step 2.** All tests pass, and weather collection is independent of step 1’s four unresolved review findings. Keep step 1 unapproved and require all four fixes before step 4 relies on its evaluation tooling.
+
+**Reorder slightly.** Run steps 2 and 3, then move independent step 5 ahead of step 4 if fixes remain outstanding. Keep step 6 last. No model changes should ship until every applicable gate passes.

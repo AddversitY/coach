@@ -1,0 +1,25 @@
+I fixed all four review items. Tests pass: tools 357, model 164 (up from 159; the floor is 133), worker 241. Nothing is committed. The shipped model is unchanged: the published `assets/nfl-model.json` still reads as version 2 being the incumbent, and a retrospective comparison can't switch it.
+
+**1. Unknown incumbent now blocks publication** (`model/train.py`)
+- `published_v2_adopted` now returns `None` instead of `False` when the file is missing, unreadable, cut off, not an object, or `v2.adopted` isn't a real true/false value.
+- A new `incumbent_version()` stops the run in that case. `main()` calls it first, before any download, and the published report is left untouched. `choose_version` also refuses anything that isn't a real true/false incumbent, so the old "assume version 1" fallback can't come back.
+- **Regression test:** it starts from a published version 2, then breaks the file nine ways. Each time `main()` stops, never reaches the loading or writing steps, and the file is byte-for-byte unchanged.
+- **One judgement call:** a report with no `v2` section at all now also blocks, instead of being read as version 1. Every current report has that section.
+
+**2. The version 2 summary is now a forecast comparison** (`model/nfl_model_v2.py`, `v2_plain`)
+- It opens with "This is a comparison of two forecasts, not a pick." It gives version 2's Brier score and log loss, then each season's paired version 1 and version 2 scores for spreads and totals, with each market's verdict.
+- It says plainly that the history uses the quarterbacks who ended up starting, weather that includes hours after kickoff, and injury reports whose timing isn't checked.
+- It now says the cards show a version only because it was already published, not that version 2 won both seasons.
+- Hit rate, -110, profit, returns, edge and the "moving off the market helped" sentence are gone.
+- Tests compare the full generated summary word for word, including a case where version 1 does better on the paired games while version 2 stays published, and check that no staking words appear.
+
+**3. Too few paired games gives "unavailable", not "worse"** (`model/paired_scores.py`)
+- If a season has fewer than 80 paired decided games (the 80-game minimum in `gate_math`), the verdict is `unavailable`, with the reason (for example "2026 has 40 paired decided games, fewer than the 80 a season needs").
+- The measured scores for each season stay visible in the report, the printed log and the summary.
+- The test covers a case where the challenger improved both scores in both seasons and both markets, and only the sample size failed.
+
+**4. Excluded game-market pairs count once** (`model/paired_scores.py`)
+- The excluded list still keeps one reason per side. The season counts, `excludedBySeason`, the new `excludedPairs` total and the printed line now count distinct pairs.
+- One existing test expected the double count (2 for a single bad side); it now expects 1. A new test covers a bad side, both sides bad, a duplicate, a line mismatch and another market for the same game.
+
+**Not changed:** `lib/coach/report_card_screen.dart` (lines 312–313) still shows Flutter text about beating a -110 price. It wasn't in this review's scope, so I didn't touch it.

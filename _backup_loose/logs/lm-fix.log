@@ -1,0 +1,15 @@
+I made all four reviewer fixes and reran the experiment. I agreed with every item, so there was nothing to push back on. The gate still fails, so nothing ships, and `LINE_MOVEMENT_CANDIDATE` stays False. *A comparison, not a pick.*
+
+The rerun reproduced every earlier number exactly: all Brier and log-loss scores, bootstrap standard errors, placebo results and checkpoint counts. `beats_main_each_season` is False for spreads, totals and moneyline in both ESPN variants. Nothing is committed, and no Odds API or other network call was made.
+
+1. **ESPN comparison is now marked exploratory (agreed).** ESPN gives no time stamp for its open or close, so we can't confirm either was available by kickoff, and a loss or a placebo can't show that. Each ESPN result now carries `timing: unverified` and `role: exploratory`. The timing-verified result is reported as **unavailable** for both 2025 and 2026. I rewrote the "close is never the target" check: the nflverse close sets the grading threshold and is main's input, the ESPN close is part of the candidate's input, and nothing predicts the close or closing-line value.
+2. **Prop coverage is corrected (agreed).** My old count looked for `closeChance` and missed the `clv` field the consensus and crossline logs use. The corrected counts:
+   - Alerts with a scored closing-line comparison: 3 of 3 pricing, 11 of 11 consensus, 8 of 13 crossline.
+   - `prop-pricing.json` has 43 scorecard rows. 32 have a one-hour chance, a closing chance and a final result, counted separately and not scored.
+   - The two-season prop gate stays **unavailable** because there are no 2025 prop prices.
+3. **Checkpoint description is corrected (agreed).** The 73 games span weeks 11–15 (12, 16, 14, 15 and 16 per week). I had wrongly written "through week 14". A move now requires the same book and market to quote both sides at the checkpoint and at an earlier time. All six counts are unchanged under that rule (14, 9, 8, 1, 1, 7). The zero time-stamp violations are now described as applying only to the selected snapshots.
+4. **Gate-math check now covers the whole claim (agreed).** `matchesGateMathScoreColumn` used to compare Brier only. It now compares game counts, the full fold list, and Brier and log loss for both candidate and main, and it is true for every market and variant. The coefficient mean is renamed `meanBetaGameWeighted`, because `score_column` averages over folds instead.
+
+Four new unit tests cover these changes. Full suite: tools 378/378, model 220/220 (216 plus the 4 new), worker 241/241.
+
+Uncommitted changes in `wlm`: `model/line_movement_retest.py`, `model/test_line_movement_retest.py`, `research/line-movement-retest/results.json` and `docs/MATCHUPS.md`. I also updated `/workspace/coach-devloop/ideas/line-movement-RESULT.md`.

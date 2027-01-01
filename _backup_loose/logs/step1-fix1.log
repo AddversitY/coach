@@ -1,0 +1,27 @@
+All three suites pass: tools 357/357, model 157 (the floor is 133), worker 241/241. Nothing is committed. I agree with all four review points and fixed each one.
+
+**1. Publication now follows the paired release gate.** A new `choose_version()` in `model/train.py` decides which version goes on the game cards, and `version_two()` uses it. The version only switches when both of these hold:
+- the existing season-score rule in `adopt_v2` asks for a switch, and
+- `release_evidence()` in `model/paired_scores.py` passes.
+
+`release_evidence()` runs `beats_main_each_season` on the unrounded paired scores for 2025 and 2026, separately for spread and total. Because the `adopted` flag also switches totals, a spread win alone can't change it. The rule works in both directions, so switching back to v1 needs the same paired evidence. Missing, failing or unchecked evidence keeps the current version. The integration tests in `model/test_train.py` cover:
+- your reproduction: equal game counts, no shared games, season scores favouring v2;
+- the same games where the season scores favour v2 but the paired scores don't;
+- a v1-to-v2 switch that passes only once the pregame checks are on;
+- switching back without paired evidence, which keeps v2.
+
+**2. The paired scores are labelled retrospective and can't release anything.** I added a flag, `PREGAME_INPUTS_CHECKED`, set to `False`. It names the two missing checks: starting quarterbacks with a pregame timestamp, and weather limited to hours before kickoff. While it's `False`, the release evidence is always `unavailable`. The report, the published `pairedScores` block, the new `releaseEvidence` block and the log all say "Retrospective comparison, not release evidence."
+
+The published report already has v2 on the cards (`adopted: true`), so v2 stays until those checks exist. I didn't fix the leaks themselves. I renamed the same-week test and added a comment saying it only checks that a week's own results aren't fit on, and can't catch either input leak.
+
+**3. Seasons no longer drop out of the report.** Both markets now always list 2025 and 2026, plus any other season that has data. A season with no usable pairs shows `status: "unavailable"` with a reason and counts of pushes, unmatched and excluded games. The log prints one line per market and season, then the release status with the reason. A new test covers a 2026 season with equal counts and no overlap.
+
+**4. Broken season and week keys are rejected before pairing.** Seasons and weeks must be whole, finite numbers, not booleans or text, with season 1920 or later and week 1 or later. Rejected rows are excluded with `bad_season` or `bad_week`. Regression tests cover:
+- week 1.9 no longer pairing with week 1;
+- infinite and NaN weeks;
+- negative, infinite and fractional seasons;
+- the full report (bootstrap included) still running when those rows are mixed in.
+
+A whole-number float like week `3.0` still pairs with week 3.
+
+I didn't change the Dart code: it still reads the single `adopted` flag, and that flag now only changes when both markets pass.

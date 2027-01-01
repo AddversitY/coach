@@ -1,0 +1,1226 @@
+diff --git a/tools/feature_gate.py b/tools/feature_gate.py
+index a8a7623..0d13628 100644
+--- a/tools/feature_gate.py
++++ b/tools/feature_gate.py
+@@ -13,7 +13,7 @@ from __future__ import annotations
+ import csv
+ import json
+ import sys
+-from datetime import date, timedelta
++from datetime import date
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT / "model"))
+ 
+ from gate_math import decide_model, decide_signal, score_column, season_beats, served_fit  # noqa: E402
+ from production_features import REGISTRY, assert_served, load_registry  # noqa: E402
++import wind_forecast  # noqa: E402
+ 
+ FIRST_SEASON = 2022
+ LAST_SEASON = 2026
+@@ -503,47 +504,17 @@ def load_plays(cache: Path) -> tuple[dict, dict]:
+     return bundled, flags
+ 
+ 
+-def load_forecasts(games: list[dict], cache: Path) -> dict:
+-    """Previous-day forecast at kickoff. A miss stays missing. Domes are not fetched."""
+-    from weather import STADIUMS, open_roof
+-    from wind_forecast import _fetch, _hour, _index, kickoff_forecast
+-
+-    groups = {}
+-    for game in games:
+-        if not open_roof(game["roof"]):
+-            continue
+-        point = STADIUMS.get(game["stadium"])
+-        if not point or game["date"] is None:
+-            continue
+-        groups.setdefault(point, []).append(game)
+-    forecasts = {}
+-    failed = 0
+-    folder = cache / "forecast-previous-day"
+-    # History stops at yesterday so one bad request cannot drop a past season.
+-    # A game played today gets its own previous-day request. A later date stays missing.
+-    yesterday = (date.today() - timedelta(days=1)).isoformat()
+-    today = date.today().isoformat()
+-
+-    def pull(lat, lon, start, end):
+-        if start > end:
+-            return {}
+-        try:
+-            return _index(_fetch(lat, lon, start, end, folder))
+-        except (OSError, ValueError, json.JSONDecodeError):
+-            return {}
+-
+-    for (lat, lon), rows in groups.items():
+-        days = [game["date"].isoformat() for game in rows]
+-        indexed = pull(lat, lon, min(days), min(max(days), yesterday))
+-        if not indexed and any(day <= yesterday for day in days):
+-            failed += 1
+-        if any(day == today for day in days):
+-            indexed.update(pull(lat, lon, today, today))
+-        for game in rows:
+-            reading = kickoff_forecast(indexed, game["date"].isoformat(), _hour(game["gametime"]))
+-            if reading:
+-                forecasts[game["game_id"]] = reading
++def load_forecasts(games: list[dict], cache: Path, *, cutoff_hours=0) -> dict:
++    """The close uses kickoff. Earlier replays can require a longer lead."""
++    store = wind_forecast.receipt_store(cache)
++    forecasts, failed = wind_forecast.load_forecasts(games, store, cutoff_hours=cutoff_hours)
+     print(f"Previous-day forecasts: {len(forecasts)} games, {failed} stadiums skipped", flush=True)
++    # A confirmed closure has no forecast, but the projection still needs
++    # to tell it apart from a missing or late roof decision.
++    decisions = wind_forecast.load_roof_decisions(store)
++    for game in games:
++        if wind_forecast.replay_roof(game, cutoff_hours, decisions) == "closed":
++            forecasts[game["game_id"]] = {"cutoffHours": cutoff_hours, "roof": "closed"}
+     return forecasts
+ 
+ 
+@@ -644,22 +615,20 @@ def build_rows(games, plays, snaps, reports, forecasts):
+         stadium = STADIUMS.get(game["stadium"])
+         game_lon = None if stadium is None else stadium[1]
+         zones = travel_zones(game_lon, home_lon.get(game["away"]))
+-        forecast = forecasts.get(game["game_id"]) if open_roof(game["roof"]) else None
+-        if open_roof(game["roof"]) and forecast:
+-            wind, temp, precip = forecast.get("wind"), forecast.get("temp"), forecast.get("rain")
+-            source = "open-meteo-previous-day"
+-        else:
+-            wind = temp = precip = None
+-            source = None
++        forecast = forecasts.get(game["game_id"], {})
++        roof = wind_forecast.forecast_roof(game, forecast)
++        if not open_roof(roof):
++            forecast = {}
++        wind, temp, precip = forecast.get("wind"), forecast.get("temp"), forecast.get("precip")
+         recorded = record_game(
+             game_id=game["game_id"],
+             home=game["home"],
+             away=game["away"],
+-            roof=game["roof"],
++            roof=roof,
+             wind=wind,
+             temp=temp,
+             precip=precip,
+-            weather_source=source,
++            weather_source=forecast.get("source"),
+             home_days=home_days,
+             away_days=away_days,
+             zones=zones,
+@@ -669,6 +638,13 @@ def build_rows(games, plays, snaps, reports, forecasts):
+             home_qb_out=home["qb_out"],
+             away_qb_out=away["qb_out"],
+         )
++        recorded["weather"].update(
++            rainMm=forecast.get("rain"),
++            snowCm=forecast.get("snow"),
++            forecastHour=forecast.get("forecastHour"),
++            leadHours=forecast.get("leadHours"),
++            cutoffHours=forecast.get("cutoffHours"),
++        )
+         played = game["home_score"] is not None and game["away_score"] is not None
+         if played and game["season"] in coverage:
+             bucket = coverage[game["season"]]
+@@ -676,6 +652,7 @@ def build_rows(games, plays, snaps, reports, forecasts):
+             bucket["injuryAvailable" if recorded["injury"]["status"] == "available" else "injuryUnavailable"] += 1
+             bucket["restAvailable" if recorded["rest"]["status"] == "available" else "restUnavailable"] += 1
+             weather_status = recorded["weather"]["status"]
++            wind_forecast.count_weather(bucket, forecast, weather_status == "neutral")
+             if weather_status == "neutral":
+                 bucket["weatherNeutral"] += 1
+             elif weather_status == "available":
+@@ -711,6 +688,12 @@ def build_rows(games, plays, snaps, reports, forecasts):
+             "weather_wind": wind,
+             "weather_temp": temp,
+             "weather_precip": precip,
++            "weather_rain": forecast.get("rain"),
++            "weather_snow": forecast.get("snow"),
++            "weather_source": recorded["weather"]["source"],
++            "weather_forecast_hour": forecast.get("forecastHour"),
++            "weather_lead_hours": forecast.get("leadHours"),
++            "weather_cutoff_hours": forecast.get("cutoffHours"),
+         }
+         feature_row.update(_prices(game) if played else {})
+         return feature_row, recorded, played
+@@ -920,6 +903,11 @@ def plain_language(features: dict, coverage: dict) -> str:
+             f"uncertainty flagged {bucket['uncertaintyFlagged']}."
+             + _missing_games(bucket)
+         )
++        for name, counts in bucket.get("weatherByVariable", {}).items():
++            lines.append(
++                f"{season} {name} forecast available for {counts['available']} games, "
++                f"unavailable for {counts['unavailable']}, neutral for {counts['neutral']}."
++            )
+     return "\n".join(lines)
+ 
+ 
+diff --git a/tools/test_wind_forecast.py b/tools/test_wind_forecast.py
+index 26d3026..960302b 100644
+--- a/tools/test_wind_forecast.py
++++ b/tools/test_wind_forecast.py
+@@ -1,13 +1,461 @@
+ """Previous-day wind is context unless it beats the close on both seasons."""
+ 
++import csv
+ import json
+ import unittest
++from datetime import date, datetime
+ from pathlib import Path
++from tempfile import TemporaryDirectory
++from unittest.mock import patch
++from urllib.parse import parse_qs, urlsplit
+ 
++import feature_gate
+ import wind_forecast as wind
+ 
++LAMBEAU = wind.STADIUMS['Lambeau Field']
++LUCAS_OIL = wind.STADIUMS['Lucas Oil Stadium']
++# The nflverse games.csv header as published. It has no roof timestamp.
++NFLVERSE_COLUMNS = (
++    'game_id,season,game_type,week,gameday,weekday,gametime,away_team,away_score,home_team,home_score,'
++    'location,result,total,overtime,old_game_id,gsis,nfl_detail_id,pfr,pff,espn,ftn,away_rest,home_rest,'
++    'away_moneyline,home_moneyline,spread_line,away_spread_odds,home_spread_odds,total_line,under_odds,'
++    'over_odds,div_game,roof,surface,temp,wind,away_qb_id,home_qb_id,away_qb_name,home_qb_name,'
++    'away_coach,home_coach,referee,stadium_id,stadium'
++).split(',')
++# When each valid hour of snowy_night first arrived in a saved receipt.
++ARRIVED = {
++    '2025-12-31T22:00': '2025-12-30T22:00Z',
++    '2025-12-31T23:00': '2025-12-30T23:30Z',
++    '2026-01-01T00:00': '2025-12-31T00:00Z',
++    '2026-01-01T01:00': '2025-12-31T01:00Z',
++    '2026-01-01T02:00': '2025-12-31T02:00Z',
++}
++
++
++def provider(hourly):
++    """Shaped like a Previous Runs response for timezone=UTC. No publication time."""
++    return {
++        'latitude': 44.5, 'longitude': -88.06, 'generationtime_ms': 0.4, 'utc_offset_seconds': 0,
++        'timezone': 'GMT', 'timezone_abbreviation': 'GMT', 'elevation': 195.0,
++        'hourly_units': {'time': 'iso8601', **{key: '' for key in hourly if key != 'time'}},
++        'hourly': hourly,
++    }
++
++
++def snowy_night():
++    return provider({
++        'time': ['2025-12-31T22:00', '2025-12-31T23:00',
++                 '2026-01-01T00:00', '2026-01-01T01:00', '2026-01-01T02:00'],
++        'temperature_2m_previous_day1': [32, 31, 30, 29, 28],
++        'wind_speed_10m_previous_day1': [12, 15, 20, 8, 3],
++        'rain_previous_day1': [9, 0, 0, 0, 0],
++        'showers_previous_day1': [0] * 5,
++        'snowfall_previous_day1': [0, 0.1, 0.2, 0.3, 0.4],
++        'precipitation_previous_day1': [9, 0.4, 0.6, 0.5, 0.5],
++        'temperature_2m': [70] * 5, 'wind_speed_10m': [30] * 5,
++        'rain': [3] * 5, 'snowfall': [0] * 5,
++    })
++
++
++def received(payload, at='2025-12-30T12:00Z'):
++    return {**payload, 'fetchedAt': at}
++
++
++def staged(payload, arrived=ARRIVED):
++    """One receipt per arrival time. Hours not yet out come back null."""
++    snapshots = []
++    for fetched in sorted(set(arrived.values())):
++        copy = json.loads(json.dumps(payload))
++        hourly = copy['hourly']
++        for i, stamp in enumerate(hourly['time']):
++            if arrived.get(stamp, '9999') > fetched:
++                for key, values in hourly.items():
++                    if key != 'time' and isinstance(values, list) and i < len(values):
++                        values[i] = None
++        snapshots.append(received(copy, fetched))
++    return snapshots
++
++
++def save(cache, snapshots, point=LAMBEAU, name='saved.json'):
++    path = wind._receipts(wind.receipt_store(cache), *point) / name
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(json.dumps(snapshots))
++
++
++def schedule(path, *rows):
++    with open(path, 'w', newline='') as handle:
++        writer = csv.DictWriter(handle, NFLVERSE_COLUMNS)
++        writer.writeheader()
++        for row in rows:
++            writer.writerow({'game_type': 'REG', 'location': 'Home', **row})
++
+ 
+ class WindForecastTests(unittest.TestCase):
++    def test_one_saved_receipt_matches_eastern_kickoffs_across_dst(self):
++        games = [
++            {'game_id': name, 'date': day, 'gametime': '13:00', 'roof': 'outdoors', 'stadium': 'Lambeau Field'}
++            for name, day in [('fall', date(2025, 9, 7)), ('winter', date(2025, 12, 7))]
++        ]
++        payload = received(provider({
++            'time': ['2025-09-07T17:00', '2025-09-07T18:00', '2025-12-07T17:00', '2025-12-07T18:00'],
++            'wind_speed_10m_previous_day1': [12, 30, 40, 15],
++        }), '2025-09-06T12:00Z')
++        with TemporaryDirectory() as directory, patch.object(wind.urllib.request, 'urlopen') as fetch:
++            save(directory, [payload])
++            forecasts, _ = wind.load_forecasts(games, wind.receipt_store(directory))
++        fetch.assert_not_called()
++        self.assertEqual(forecasts['fall']['wind'], 12)
++        self.assertEqual(forecasts['winter']['wind'], 15)
++        self.assertEqual(forecasts['fall']['forecastHour'], '2025-09-07T17:00+00:00')
++        self.assertEqual(forecasts['winter']['forecastHour'], '2025-12-07T18:00+00:00')
++
++    def test_only_games_not_yet_kicked_off_are_fetched_through_utc_midnight(self):
++        games = [
++            {'game_id': name, 'date': day, 'gametime': '15:00', 'roof': 'outdoors', 'stadium': 'Lambeau Field'}
++            for name, day in [('old', date(2025, 12, 7)), ('today', date(2025, 12, 31))]
++        ]
++        history = received(provider({'time': ['2025-12-07T20:00'], 'wind_speed_10m_previous_day1': [7]}),
++                           '2025-12-07T19:00Z')
++        current = provider({
++            'time': ['2025-12-31T20:00', '2025-12-31T21:00', '2025-12-31T22:00',
++                     '2025-12-31T23:00', '2026-01-01T00:00'],
++            'rain_previous_day1': [9, 0, 1, 2, 4],
++            'showers_previous_day1': [0] * 5,
++        })
++        with (
++            TemporaryDirectory() as directory,
++            patch.object(wind.time, 'sleep'),
++            patch.object(wind, 'datetime', wraps=datetime) as clock,
++            patch.object(wind.urllib.request, 'urlopen') as fetch,
++        ):
++            save(directory, [history], name='old.json')
++            fetch.return_value.__enter__.return_value.read.return_value = json.dumps(current).encode()
++            clock.now.side_effect = datetime(2025, 12, 31, 12, tzinfo=wind.EASTERN).astimezone
++            forecasts, _ = wind.load_forecasts(games, wind.receipt_store(directory))
++        fetch.assert_called_once()
++        query = parse_qs(urlsplit(fetch.call_args.args[0].full_url).query)
++        self.assertEqual((query['start_date'], query['end_date']), (['2025-12-31'], ['2026-01-01']))
++        self.assertEqual(forecasts['old']['wind'], 7)
++        self.assertEqual(forecasts['today']['rain'], 7)
++
++    def test_late_eastern_kickoff_refetches_incomplete_next_utc_day(self):
++        game = {'game_id': 'night', 'date': date(2025, 12, 31), 'gametime': '22:15',
++                'roof': 'outdoors', 'stadium': 'Lambeau Field'}
++        payload = snowy_night()
++        payload['hourly']['time'] = [f'2026-01-01T0{hour}:00' for hour in range(3, 8)]
++        complete = json.dumps(payload).encode()
++        payload['hourly']['time'].pop()
++        with (
++            TemporaryDirectory() as directory,
++            patch.object(wind.time, 'sleep'),
++            patch.object(wind, 'datetime', wraps=datetime) as clock,
++            patch.object(wind.urllib.request, 'urlopen') as fetch,
++        ):
++            fetch.return_value.__enter__.return_value.read.side_effect = [json.dumps(payload).encode(), complete]
++            for hour, expected in [(1, None), (12, 2)]:
++                now = datetime(2025, 12, 31, hour, tzinfo=wind.EASTERN)
++                clock.now.side_effect = now.astimezone
++                forecasts, _ = wind.load_forecasts([game], wind.receipt_store(directory))
++                self.assertEqual(forecasts['night']['precip'], expected)
++            query = parse_qs(urlsplit(fetch.call_args.args[0].full_url).query)
++            self.assertEqual(query['start_date'], ['2026-01-01'])
++            self.assertEqual(query['end_date'], ['2026-01-01'])
++
++    def test_current_utc_date_refreshes_missing_snow_and_records_receipt(self):
++        game = {'game_id': 'day', 'date': date(2025, 12, 31), 'gametime': '13:00',
++                'roof': 'outdoors', 'stadium': 'Lambeau Field'}
++        hourly = snowy_night()['hourly']
++        hourly['time'] = [f'2025-12-31T{hour}:00' for hour in range(18, 23)]
++        complete = json.dumps(provider(hourly)).encode()
++        hourly['snowfall_previous_day1'][-1] = None
++        with (
++            TemporaryDirectory() as directory,
++            patch.object(wind.time, 'sleep'),
++            patch.object(wind, 'datetime', wraps=datetime) as clock,
++            patch.object(wind.urllib.request, 'urlopen') as fetch,
++        ):
++            store = wind.receipt_store(directory)
++            fetch.return_value.__enter__.return_value.read.side_effect = [
++                json.dumps(provider(hourly)).encode(), complete,
++            ]
++            for hour, expected in [(9, None), (11, 1)]:
++                clock.now.side_effect = datetime(2025, 12, 31, hour, tzinfo=wind.EASTERN).astimezone
++                forecasts, _ = wind.load_forecasts([game], store)
++                self.assertEqual(forecasts['day']['snow'], expected)
++                self.assertEqual(forecasts['day']['leadHours']['2025-12-31T18:00+00:00'], 13 - hour)
++            self.assertEqual(fetch.call_count, 2)
++            # Replaying after the game must use the receipt available then.
++            clock.now.side_effect = datetime(2026, 1, 1, 9, tzinfo=wind.EASTERN).astimezone
++            for cutoff, expected in [(5, None), (3, None), (2, 1)]:
++                forecasts, _ = wind.load_forecasts([game], store, cutoff_hours=cutoff)
++                if cutoff == 5:
++                    self.assertNotIn('day', forecasts)
++                else:
++                    self.assertEqual(forecasts['day']['snow'], expected)
++                    self.assertEqual(forecasts['day']['wind'], 12)
++            self.assertEqual(fetch.call_count, 2)
++
++    def test_non_utc_response_is_not_matched_to_utc_kickoff(self):
++        payload = received(snowy_night())
++        payload['utc_offset_seconds'] = -18000
++        self.assertEqual(wind._index(payload), {})
++
++    def test_replay_excludes_late_forecasts_even_if_only_last_hour_is_late(self):
++        saved = wind.stack(staged(snowy_night()))
++        for cutoff, hours in [(24, 0), (21, 3)]:
++            with self.subTest(cutoff=cutoff):
++                reading = wind.kickoff_forecast(saved, '2025-12-31', 17, cutoff_hours=cutoff)
++                self.assertEqual((reading['wind'], reading['temp']), (12, 32))
++                self.assertEqual(reading['windowHours'], hours)
++                for key in ('rain', 'snow', 'precip'):
++                    self.assertIsNone(reading[key])
++        self.assertIsNone(wind.kickoff_forecast(saved, '2025-12-31', 17, cutoff_hours=25))
++        at_cutoff = wind.kickoff_forecast(saved, '2025-12-31', 17, minute=15, cutoff_hours=20.25)
++        self.assertEqual(at_cutoff['precip'], 2)
++
++    def test_provider_response_counts_only_from_a_pregame_receipt(self):
++        payload = snowy_night()
++        self.assertNotIn('availableAt', payload)
++        # Kickoff is 22:15Z. Open-Meteo says nothing about when the run was out.
++        for receipt in (None, 'bad', '2025-12-30T21:00', '2025-12-31T22:45Z', '2026-01-01T00:00Z'):
++            with self.subTest(receipt=receipt):
++                saved = wind.stack([{**payload, 'fetchedAt': receipt}])
++                self.assertIsNone(wind.kickoff_forecast(saved, '2025-12-31', 17, minute=15))
++        saved = wind.stack([received(payload, '2025-12-31T00:45Z')])
++        self.assertIsNone(wind.kickoff_forecast(saved, '2025-12-31', 17, minute=15, cutoff_hours=24))
++        reading = wind.kickoff_forecast(saved, '2025-12-31', 17, minute=15, cutoff_hours=21.5)
++        self.assertEqual(reading['wind'], 12)
++        self.assertEqual(reading['leadHours']['2025-12-31T22:00+00:00'], 21.5)
++
++    def test_negative_or_non_finite_cutoff_is_rejected(self):
++        # Received 30 minutes after a 22:15Z kickoff.
++        saved = wind.stack([received(snowy_night(), '2025-12-31T22:45Z')])
++        self.assertIsNone(wind.kickoff_forecast(saved, '2025-12-31', 17, minute=15, cutoff_hours=0))
++        game = {'game_id': 'g', 'date': date(2025, 12, 31), 'gametime': '17:15',
++                'roof': 'closed', 'stadium': 'Lucas Oil Stadium'}
++        decisions = {'g': [{'roof': 'closed', 'recordedAt': '2025-12-31T22:45Z', 'source': 'x'}]}
++        self.assertEqual(wind.replay_roof(game, 0, decisions), 'unavailable')
++        with TemporaryDirectory() as directory:
++            path = Path(directory) / 'games.csv'
++            schedule(path, {'game_id': 'g', 'season': '2025', 'week': '18', 'gameday': '2025-12-31',
++                            'gametime': '17:15', 'roof': 'outdoors', 'stadium': 'Lambeau Field'})
++            for cutoff in (-1, -0.5, float('nan'), float('inf'), float('-inf'), None, '24', True):
++                with self.subTest(cutoff=cutoff):
++                    with self.assertRaises(ValueError):
++                        wind.kickoff_forecast(saved, '2025-12-31', 17, minute=15, cutoff_hours=cutoff)
++                    if cutoff is not None:
++                        with self.assertRaises(ValueError):
++                            wind.replay_roof(game, cutoff, decisions)
++                    with self.assertRaises(ValueError):
++                        wind.load_forecasts([game], wind.receipt_store(directory), fetch=False, cutoff_hours=cutoff)
++                    with self.assertRaises(ValueError):
++                        wind.measure(path, Path(directory), fetch=False, cutoff_hours=cutoff)
++
++    def test_retractable_roof_needs_a_saved_decision_by_the_cutoff(self):
++        with (
++            TemporaryDirectory() as directory,
++            patch.object(wind, 'datetime', wraps=datetime) as clock,
++            patch.object(wind.urllib.request, 'urlopen') as fetch,
++        ):
++            clock.now.side_effect = datetime(2026, 1, 2, tzinfo=wind.EASTERN).astimezone
++            save(directory, staged(snowy_night()), point=LUCAS_OIL)
++            path = Path(directory) / 'games.csv'
++            store = wind.receipt_store(directory)
++
++            def replay(roof, *decided):
++                (store / wind.ROOF_DECISIONS).unlink(missing_ok=True)
++                for when, call in decided:
++                    clock.now.side_effect = datetime.fromisoformat(when).astimezone
++                    wind.record_roof_decision(store, 'game', call, 'https://www.colts.com/news/roof')
++                clock.now.side_effect = datetime(2026, 1, 2, tzinfo=wind.EASTERN).astimezone
++                schedule(path, {
++                    'game_id': 'game', 'season': '2025', 'week': '18', 'gameday': '2025-12-31',
++                    'weekday': 'Wednesday', 'gametime': '17:15', 'away_team': 'HOU', 'away_score': '10',
++                    'home_team': 'IND', 'home_score': '20', 'total_line': '40', 'roof': roof,
++                    'surface': 'fieldturf', 'stadium_id': 'IND00', 'stadium': 'Lucas Oil Stadium',
++                })
++                report = wind.measure(path, Path(directory), cutoff_hours=24)
++                games = feature_gate.load_schedule(path)
++                forecasts = feature_gate.load_forecasts(games, Path(directory), cutoff_hours=24)
++                rows, _, coverage, _ = feature_gate.walk_games(games, {}, {}, {}, forecasts, [])
++                self.assertEqual(report['coverage']['bySeason']['2025']['weatherByVariable'],
++                                 coverage[2025]['weatherByVariable'])
++                return report, rows, coverage[2025]
++
++            late = '2025-12-31T15:00:00-05:00'
++            on_time = '2025-12-30T17:15:00-05:00'
++            # nflverse open/closed is written after the game; alone it proves nothing.
++            unverified = replay('closed')
++            self.assertEqual(unverified, replay('open'))
++            self.assertEqual(unverified, replay('closed', (late, 'closed')))
++            self.assertEqual(unverified[0]['forecasts']['game']['source'], 'unavailable')
++            self.assertEqual(unverified[2]['weatherUnavailable'], 1)
++            self.assertEqual(replay('closed', (on_time, 'closed'))[2]['weatherNeutral'], 1)
++            # A later reversal cannot change what was known at the cutoff.
++            self.assertEqual(replay('open', (on_time, 'closed'), (late, 'open'))[2]['weatherNeutral'], 1)
++            self.assertEqual(replay('open', (on_time, 'open'))[1][0]['weather_wind'], 12)
++            self.assertEqual(replay('', (on_time, 'open'))[1][0]['weather_wind'], 12)
++            fetch.assert_not_called()
++        self.assertNotIn('roof_confirmed_at', NFLVERSE_COLUMNS)
++
++    def test_day_ahead_receipt_is_shared_by_both_entry_points(self):
++        with (
++            TemporaryDirectory() as directory,
++            patch.object(wind.time, 'sleep'),
++            patch.object(wind, 'datetime', wraps=datetime) as clock,
++            patch.object(wind.urllib.request, 'urlopen') as fetch,
++        ):
++            path = Path(directory) / 'games.csv'
++            schedule(
++                path,
++                {'game_id': 'night', 'season': '2025', 'week': '18', 'gameday': '2025-12-31', 'gametime': '17:15',
++                 'home_team': 'GB', 'away_team': 'CHI', 'roof': ' Outdoors ', 'stadium': 'Lambeau Field',
++                 'wind': '35', 'temp': '60'},
++                {'game_id': 'indoor', 'season': '2025', 'week': '18', 'gameday': '2025-12-31', 'gametime': '17:15',
++                 'home_team': 'DET', 'away_team': 'MIN', 'roof': 'dome', 'stadium': 'Ford Field',
++                 'wind': '40', 'temp': '50'},
++            )
++            fetch.return_value.__enter__.return_value.read.return_value = json.dumps(snowy_night()).encode()
++            # The day before: tomorrow's game is collected, not yet reported.
++            clock.now.side_effect = datetime(2025, 12, 30, 17, tzinfo=wind.EASTERN).astimezone
++            report = wind.measure(path, Path(directory))
++            self.assertEqual(report['forecasts'], {})
++            fetch.assert_called_once()
++            query = parse_qs(urlsplit(fetch.call_args.args[0].full_url).query)
++            self.assertEqual((query['start_date'], query['end_date']), (['2025-12-31'], ['2026-01-01']))
++            self.assertEqual(query['timezone'], ['UTC'])
++            self.assertEqual(set(query['hourly'][0].split(',')), {
++                'temperature_2m_previous_day1', 'wind_speed_10m_previous_day1',
++                'rain_previous_day1', 'showers_previous_day1', 'snowfall_previous_day1', 'precipitation_previous_day1',
++            })
++            # After the game, a clean replay reads that receipt; nothing is downloaded.
++            clock.now.side_effect = datetime(2026, 1, 2, 9, tzinfo=wind.EASTERN).astimezone
++            report = wind.measure(path, Path(directory), cutoff_hours=24)
++            games = feature_gate.load_schedule(path)
++            gate = feature_gate.load_forecasts(games, Path(directory), cutoff_hours=24)
++            fetch.assert_called_once()
++        reading = report['forecasts']['night']
++        self.assertEqual(gate['night'], reading)
++        self.assertEqual((reading['wind'], reading['temp']), (12, 32))
++        self.assertEqual((reading['rain'], reading['snow'], reading['precip']), (0, 1, 2))
++        self.assertEqual(reading['forecastHour'], '2025-12-31T22:00+00:00')
++        self.assertEqual(set(reading['leadHours'].values()), {24.25})
++        self.assertEqual(len(reading['leadHours']), 5)
++        self.assertEqual(reading['source'], 'open-meteo-previous-day')
++        self.assertNotIn('indoor', report['forecasts'])
++        counts = report['coverage']['bySeason']['2025']['weatherByVariable']
++        self.assertEqual(counts['snow'], {'available': 1, 'neutral': 1, 'unavailable': 0})
++
++    def test_missing_kickoff_row_keeps_all_four_precipitation_intervals(self):
++        payload = snowy_night()
++        for series in payload['hourly'].values():
++            series.pop(0)
++        with TemporaryDirectory() as directory, patch.object(wind.urllib.request, 'urlopen') as fetch:
++            save(directory, [received(payload)])
++            path = Path(directory) / 'games.csv'
++            schedule(path, {'game_id': 'night', 'season': '2025', 'week': '18', 'roof': 'outdoors',
++                            'stadium': 'Lambeau Field', 'gameday': '2025-12-31', 'gametime': '17:15'})
++            report = wind.measure(path, Path(directory))
++        fetch.assert_not_called()
++        reading = report['forecasts']['night']
++        self.assertEqual(reading['windowHours'], 4)
++        self.assertEqual((reading['rain'], reading['snow'], reading['precip']), (0, 1, 2))
++        counts = report['coverage']['bySeason']['2025']['weatherByVariable']
++        self.assertEqual({key for key, count in counts.items() if count['unavailable']}, {'wind', 'temp'})
++
++    def test_showers_are_rain_but_missing_showers_do_not_mean_zero(self):
++        payload = received(snowy_night())
++        hourly = payload['hourly']
++        hourly['showers_previous_day1'] = [9, 0.2, 0.5, 0.1, 0.7]
++        hourly['snowfall_previous_day1'] = [0] * 5
++        hourly['precipitation_previous_day1'] = hourly['showers_previous_day1'].copy()
++        reading = wind.kickoff_forecast(wind.stack([payload]), '2025-12-31', 17)
++        self.assertEqual((reading['rain'], reading['snow'], reading['precip']), (1.5, 0, 1.5))
++        hourly['showers_previous_day1'][2] = None
++        reading = wind.kickoff_forecast(wind.stack([payload]), '2025-12-31', 17)
++        self.assertIsNone(reading['rain'])
++        self.assertEqual(reading['precip'], 1.5)
++
++    def test_missing_hours_do_not_become_dry_weather(self):
++        payload = snowy_night()
++        payload['hourly']['time'].pop()
++        with TemporaryDirectory() as directory, patch.object(wind.urllib.request, 'urlopen'):
++            save(directory, [received(payload)])
++            path = Path(directory) / 'games.csv'
++            schedule(
++                path,
++                {'game_id': 'short', 'season': '2025', 'roof': 'outdoors', 'stadium': 'Lambeau Field',
++                 'gameday': '2025-12-31', 'gametime': '17:15', 'wind': '35', 'temp': '60'},
++                {'game_id': 'missing', 'season': '2025', 'roof': 'outdoors', 'stadium': 'Unknown',
++                 'gameday': '2025-12-31', 'gametime': '17:15', 'wind': '35', 'temp': '60'},
++            )
++            report = wind.measure(path, Path(directory))
++        short = report['forecasts']['short']
++        self.assertEqual(short['wind'], 12)
++        self.assertIsNone(short['rain'])
++        self.assertIsNone(short['snow'])
++        missing = report['forecasts']['missing']
++        self.assertEqual(missing['source'], 'unavailable')
++        self.assertIsNone(missing['wind'])
++        self.assertIsNone(missing['temp'])
++
++    def test_missing_forecast_cells_never_use_observations_or_total_precipitation(self):
++        for missing in (None, [], [0, 0, None, 0, 0], [0, 0, float('nan'), 0, 0]):
++            with self.subTest(missing=missing):
++                payload = received(snowy_night())
++                hourly = payload['hourly']
++                hourly['snowfall_previous_day1'] = missing
++                del hourly['rain_previous_day1']
++                reading = wind.kickoff_forecast(wind.stack([payload]), '2025-12-31', 17)
++                self.assertIsNone(reading['snow'])
++                self.assertIsNone(reading['rain'])
++                self.assertEqual(reading['precip'], 2)
++
++    def test_feature_gate_counts_variables_independently_by_season(self):
++        payload = snowy_night()
++        payload['hourly']['wind_speed_10m_previous_day1'][0] = None
++        del payload['hourly']['snowfall_previous_day1']
++        with TemporaryDirectory() as directory, patch.object(wind.urllib.request, 'urlopen') as fetch:
++            save(directory, staged(payload))
++            path = Path(directory) / 'games.csv'
++            schedule(
++                path,
++                {'game_id': 'partial', 'season': '2025', 'week': '18', 'roof': 'outdoors', 'stadium': 'Lambeau Field',
++                 'gameday': '2025-12-31', 'gametime': '17:15', 'home_score': '20', 'away_score': '10',
++                 'home_team': 'GB', 'away_team': 'CHI', 'wind': '35', 'temp': '60'},
++                {'game_id': 'dome', 'season': '2025', 'week': '18', 'roof': 'dome', 'stadium': 'Ford Field',
++                 'gameday': '2025-12-31', 'gametime': '17:15', 'home_score': '17', 'away_score': '14',
++                 'home_team': 'DET', 'away_team': 'MIN', 'wind': '40', 'temp': '50'},
++                {'game_id': 'absent', 'season': '2026', 'week': '1', 'roof': 'outdoors', 'stadium': 'Lambeau Field',
++                 'gameday': '2026-09-13', 'gametime': '13:00', 'home_score': '17', 'away_score': '10',
++                 'home_team': 'GB', 'away_team': 'MIN', 'wind': '10', 'temp': '70'},
++            )
++            games = feature_gate.load_schedule(path)
++            forecasts = feature_gate.load_forecasts(games, Path(directory))
++            early = feature_gate.load_forecasts(games, Path(directory), cutoff_hours=24)
++        fetch.assert_not_called()
++        self.assertEqual(set(forecasts), {'partial'})
++        rows, _, coverage, _ = feature_gate.walk_games(games, {}, {}, {}, forecasts, [])
++        self.assertIsNone(rows[0]['weather_wind'])
++        self.assertEqual(rows[0]['weather_temp'], 32)
++        self.assertEqual(rows[0]['weather_precip'], 2)
++        self.assertEqual(rows[0]['weather_rain'], 0)
++        self.assertEqual(rows[0]['weather_lead_hours']['2026-01-01T02:00+00:00'], 20.25)
++        self.assertIsNone(rows[0]['weather_snow'])
++        self.assertEqual(rows[2]['weather_source'], 'unavailable')
++        self.assertIsNone(rows[2]['weather_temp'])
++        first = coverage[2025]['weatherByVariable']
++        self.assertEqual(first['rain'], {'available': 1, 'neutral': 1, 'unavailable': 0})
++        self.assertEqual(first['snow'], {'available': 0, 'neutral': 1, 'unavailable': 1})
++        self.assertEqual(first['wind'], first['snow'])
++        self.assertEqual(coverage[2026]['weatherByVariable']['temp'],
++                         {'available': 0, 'neutral': 0, 'unavailable': 1})
++        early_rows, _, early_coverage, _ = feature_gate.walk_games(games, {}, {}, {}, early, [])
++        self.assertEqual(early_rows[0]['weather_cutoff_hours'], 24)
++        self.assertEqual(early_rows[0]['weather_temp'], 32)
++        self.assertIsNone(early_rows[0]['weather_precip'])
++        self.assertEqual(early_coverage[2025]['weatherByVariable']['rain']['unavailable'], 1)
++
+     def test_a_dome_and_a_missing_forecast_stay_out(self):
+         self.assertIsNone(wind.forecast_context(18, 40, 1, 'dome'))
+         self.assertIsNone(wind.forecast_context(None, None, None, 'outdoors'))
+@@ -20,14 +468,17 @@ class WindForecastTests(unittest.TestCase):
+ 
+     def test_kickoff_uses_the_previous_day_run_only(self):
+         indexed = {
+-            '2025-09-07T13:00': {'wind': None, 'temp': 70, 'rain': 0},
+-            '2025-09-07T16:00': {'wind': 18, 'temp': 55, 'rain': 0.4},
+-            '2025-09-07T17:00': {'wind': 20, 'temp': 54, 'rain': 0.1},
++            '2025-09-07T17:00': {'wind': None, 'temp': 70, 'rain': 0},
++            '2025-09-07T20:00': {'wind': 18, 'temp': 55, 'rain': 0.4},
++            '2025-09-07T21:00': {'wind': 20, 'temp': 54, 'rain': 0.1},
+         }
+-        self.assertIsNone(wind.kickoff_forecast(indexed, '2025-09-07', 13))
++        for reading in indexed.values():
++            reading['availableAt'] = '2025-09-07T13:00Z'
++        indexed = {stamp: [reading] for stamp, reading in indexed.items()}
++        self.assertIsNone(wind.kickoff_forecast(indexed, '2025-09-07', 13, require_wind=True))
+         reading = wind.kickoff_forecast(indexed, '2025-09-07', 16)
+         self.assertEqual(reading['wind'], 18)
+-        self.assertEqual(reading['rain'], 0.5)
++        self.assertIsNone(reading['rain'])  # One interval cannot represent the whole game.
+         self.assertIsNone(wind.kickoff_forecast(indexed, '2025-09-07', None))
+ 
+     def test_wind_that_calls_every_under_beats_a_coin_flip(self):
+diff --git a/tools/wind_forecast.py b/tools/wind_forecast.py
+index 0f8fdf1..9cafafd 100644
+--- a/tools/wind_forecast.py
++++ b/tools/wind_forecast.py
+@@ -1,8 +1,11 @@
+ """Does a pre-kickoff forecast explain closing-line misses?
+ 
+-The weather is the Open-Meteo previous-day forecast for the kickoff hour:
+-the model run from about a day earlier, not the archive and not the wind
+-recorded after the game. A dome stays out. The served chance changes only
++Open-Meteo previous_day1 supplies wind and temperature at the kickoff hour
++and precipitation over the next four hours. Open-Meteo states no
++publication time, so replay trusts only responses saved before kickoff:
++each valid hour counts once a receipt is in hand by the cutoff. A
++retractable roof counts as open or closed only from a saved decision
++received by the cutoff. The served chance changes only
+ when that forecast beats the closing line on Brier score and log loss in
+ both 2025 and 2026. Otherwise it is context.
+ 
+@@ -14,17 +17,36 @@ closes are unavailable until a book posts them.
+ import csv
+ import json
+ import math
++import sys
+ import time
+ import urllib.parse
+ import urllib.request
+-from datetime import date, timedelta
++from datetime import date, datetime, time as clock_time, timedelta, timezone
+ from pathlib import Path
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'model'))
++from weather import EASTERN, STADIUMS, open_roof  # noqa: E402
++
+ SCHEMA = 'coach-wind-forecast-v1'
+-FORECAST = 'https://historical-forecast-api.open-meteo.com/v1/forecast'
++FORECAST = 'https://previous-runs-api.open-meteo.com/v1/forecast'
++FIELDS = {
++    'wind': 'wind_speed_10m_previous_day1',
++    'temp': 'temperature_2m_previous_day1',
++    'rain': 'rain_previous_day1',
++    'snow': 'snowfall_previous_day1',
++    'precip': 'precipitation_previous_day1',
++}
++SHOWERS = 'showers_previous_day1'
++WINDOW_HOURS = 4
+ MIN_TRAIN = 30
+ MIN_TEST = 30
+ USER_AGENT = 'Coach/1.0 (https://github.com/AddversitY/coach)'
++# Shared by this report and tools/feature_gate.py, under model/.cache.
++RECEIPT_DIR = 'forecast-receipts'
++ROOF_DECISIONS = 'roof-decisions.json'
++# previous_day1 reaches about two days ahead; collect while a day-ahead
++# cutoff is still in the future.
++FETCH_DAYS_AHEAD = 2
+ 
+ 
+ def _clip(chance):
+@@ -123,7 +145,7 @@ def passes(results):
+ 
+ def forecast_context(wind, temp, rain, roof=None):
+     """One sentence. A missing number stays unavailable. A dome stays out."""
+-    if str(roof or '').lower() in {'dome', 'closed'}:
++    if str(roof or '').strip().lower() in {'dome', 'closed'}:
+         return None
+     if wind is None and temp is None and rain is None:
+         return None
+@@ -144,47 +166,142 @@ def forecast_context(wind, temp, rain, roof=None):
+     )
+ 
+ 
+-def _stadiums():
+-    import importlib.util
+-    import sys
+-    path = Path(__file__).resolve().parents[1] / 'model' / 'weather.py'
+-    spec = importlib.util.spec_from_file_location('coach_model_weather', path)
+-    module = importlib.util.module_from_spec(spec)
+-    sys.modules[spec.name] = module
+-    spec.loader.exec_module(module)
+-    return module.STADIUMS
++def _utc_hour(day, hour):
++    """nflverse gives Eastern wall time. Resolve the offset on the game date."""
++    local = datetime.fromisoformat(f'{day}T{hour:02d}:00').replace(tzinfo=EASTERN)
++    return local.astimezone(timezone.utc)
+ 
+ 
+-def _hour(gametime):
+-    text = str(gametime or '')
+-    if len(text) < 2 or not text[:2].isdigit():
+-        return None
+-    hour = int(text[:2])
+-    if hour > 23:
++def _timestamp(value):
++    """Evidence must identify an instant, including its UTC offset."""
++    try:
++        stamp = datetime.fromisoformat(value)
++    except (TypeError, ValueError):
+         return None
+-    return hour
++    return stamp if stamp.tzinfo else None
++
++
++def replay_cutoff(value):
++    """Hours before kickoff. A negative or non-finite cutoff would admit
++    evidence received after kickoff, so it is rejected, not clamped."""
++    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0:
++        raise ValueError(f'replay cutoff must be a finite number of hours >= 0, got {value!r}')
++    return value
++
++
++def receipt_store(cache):
++    """The one directory both entry points read and write."""
++    return Path(cache) / RECEIPT_DIR
+ 
+ 
+-def _fetch(lat, lon, start, end, cache):
+-    key = f'{lat:.4f}_{lon:.4f}_{start}_{end}.json'
+-    path = cache / key
+-    if path.exists():
+-        return json.loads(path.read_text())
++def _kickoff(game):
++    try:
++        kickoff = clock_time.fromisoformat(game.get('gametime') or '')
++        start = _utc_hour(game.get('date') or game.get('gameday'), kickoff.hour)
++    except (ValueError, TypeError):
++        return None
++    return start + timedelta(minutes=kickoff.minute)
++
++
++def load_roof_decisions(store):
++    """Roof receipts by game: roof, recordedAt (our clock at receipt), source."""
++    try:
++        records = json.loads((Path(store) / ROOF_DECISIONS).read_text())
++    except (OSError, ValueError):
++        return {}
++    decisions = {}
++    for record in records if isinstance(records, list) else []:
++        if isinstance(record, dict) and record.get('roof') in {'open', 'closed'} and record.get('source'):
++            decisions.setdefault(record.get('game_id'), []).append(record)
++    return decisions
++
++
++def record_roof_decision(store, game_id, roof, source):
++    """Save a team or league roof announcement as it is read. The receipt
++    time is the only timestamp trusted; an announcement cannot be backdated."""
++    if roof not in {'open', 'closed'} or not game_id or not source:
++        raise ValueError('need a game id, open or closed, and the announcement source')
++    path = Path(store) / ROOF_DECISIONS
++    path.parent.mkdir(parents=True, exist_ok=True)
++    records = _snapshots(path)
++    record = {'game_id': game_id, 'roof': roof, 'source': source,
++              'recordedAt': datetime.now(timezone.utc).isoformat()}
++    records.append(record)
++    path.write_text(json.dumps(records, indent=1))
++    return record
++
++
++def replay_roof(game, cutoff_hours, decisions=None):
++    """nflverse dome/outdoors are fixed. Its open/closed (or blank, before
++    the decision) is recorded after the fact, so a retractable roof needs
++    a saved decision received by the cutoff."""
++    roof = str(game.get('roof') or '').strip().lower()
++    if roof in {'dome', 'outdoors'}:
++        return roof
++    if cutoff_hours is None:
++        return 'unavailable'
++    cutoff_hours = replay_cutoff(cutoff_hours)
++    kickoff = _kickoff(game)
++    if kickoff is None:
++        return 'unavailable'
++    cutoff = kickoff - timedelta(hours=cutoff_hours)
++    latest = decided = None
++    for record in (decisions or {}).get(game.get('game_id'), []):
++        received = _timestamp(record.get('recordedAt'))
++        if received and received <= cutoff and (latest is None or received > latest):
++            latest, decided = received, record['roof']
++    return decided or 'unavailable'
++
++
++def forecast_roof(game, forecast):
++    """The roof the forecast was replayed under, else the fixed schedule roof."""
++    return (forecast or {}).get('roof') or replay_roof(game, None)
++
++
++def _receipts(store, lat, lon):
++    return Path(store) / f'{lat:.4f}_{lon:.4f}'
++
++
++def _snapshots(path):
++    try:
++        records = json.loads(path.read_text())
++    except (OSError, ValueError):
++        return []
++    if not isinstance(records, list):
++        return []
++    return [record for record in records if isinstance(record, dict)]
++
++
++def _fetch(lat, lon, start, end, store):
++    """One pregame request, saved as a receipt. Open-Meteo states no
++    publication time, so fetchedAt is the only availability evidence."""
+     query = urllib.parse.urlencode({
+         'latitude': lat, 'longitude': lon, 'start_date': start, 'end_date': end,
+-        'hourly': 'temperature_2m_previous_day1,precipitation_previous_day1,wind_speed_10m_previous_day1',
+-        'temperature_unit': 'fahrenheit', 'wind_speed_unit': 'mph', 'timezone': 'America/New_York',
++        'hourly': ','.join([*FIELDS.values(), SHOWERS]), 'precipitation_unit': 'mm',
++        'temperature_unit': 'fahrenheit', 'wind_speed_unit': 'mph', 'timezone': 'UTC',
+     })
+     request = urllib.request.Request(f'{FORECAST}?{query}', headers={'User-Agent': USER_AGENT})
+     with urllib.request.urlopen(request, timeout=40) as response:
+         payload = json.loads(response.read().decode())
++    payload['fetchedAt'] = datetime.now(timezone.utc).isoformat()
++    # Keep the earlier receipt when nothing changed; append when a refresh
++    # fills a gap so each replay sees what had arrived by its cutoff.
++    path = _receipts(store, lat, lon) / f'{start}_{end}.json'
+     path.parent.mkdir(parents=True, exist_ok=True)
+-    path.write_text(json.dumps(payload))
++    snapshots = _snapshots(path)
++    if snapshots and all(snapshots[-1].get(key) == payload.get(key) for key in ('hourly', 'utc_offset_seconds')):
++        payload = snapshots[-1]
++    else:
++        snapshots.append(payload)
++        path.write_text(json.dumps(snapshots))
+     time.sleep(0.25)
+     return payload
+ 
+ 
+ def _index(payload):
++    """Index UTC hours. Every row is available as of the receipt time."""
++    if (payload or {}).get('utc_offset_seconds', 0) != 0:
++        return {}
+     hourly = (payload or {}).get('hourly') or {}
+     times = hourly.get('time') or []
+     indexed = {}
+@@ -193,40 +310,153 @@ def _index(payload):
+             values = hourly.get(key) or []
+             if i >= len(values) or values[i] is None:
+                 return None
+-            return float(values[i])
+-        indexed[stamp] = {
+-            'temp': cell('temperature_2m_previous_day1'),
+-            'rain': cell('precipitation_previous_day1'),
+-            'wind': cell('wind_speed_10m_previous_day1'),
+-        }
++            try:
++                value = float(values[i])
++            except (ValueError, TypeError):
++                return None
++            return value if math.isfinite(value) else None
++        row = {name: cell(key) for name, key in FIELDS.items()}
++        showers = cell(SHOWERS)
++        if row['rain'] is None or showers is None:
++            row['rain'] = None
++        else:
++            row['rain'] += showers
++        row['availableAt'] = payload.get('fetchedAt')
++        indexed[stamp] = row
+     return indexed
+ 
+ 
+-def kickoff_forecast(indexed, day, hour):
+-    """Previous-day forecast at kickoff. None when that run was not saved."""
+-    if hour is None:
++def stack(snapshots):
++    """Every saved receipt of every valid hour."""
++    saved = {}
++    for snapshot in snapshots:
++        for stamp, row in _index(snapshot).items():
++            saved.setdefault(stamp, []).append(row)
++    return saved
++
++
++def _saved_hours(store, point):
++    return stack([snapshot for path in sorted(_receipts(store, *point).glob('*.json'))
++                  for snapshot in _snapshots(path)])
++
++
++def kickoff_forecast(saved, day, hour, *, minute=0, require_wind=False, cutoff_hours=0):
++    """Use only receipts in hand at least cutoff_hours before scheduled kickoff.
++
++    `saved` maps a UTC valid hour to its receipts. leadHours measures time
++    from receipt to kickoff.
++    """
++    cutoff_hours = replay_cutoff(cutoff_hours)
++    if hour is None or not day:
+         return None
+-    stamp = f'{day}T{hour:02d}:00'
+-    reading = indexed.get(stamp)
+-    if not reading or reading.get('wind') is None:
++    start = _utc_hour(day, hour)
++    kickoff = start + timedelta(minutes=minute)
++    cutoff = kickoff - timedelta(hours=cutoff_hours)
++    leads = {}
++
++    def at(valid):
++        stamp = valid.strftime('%Y-%m-%dT%H:%M')
++        latest = selected = None
++        for row in saved.get(stamp, []):
++            # The provider returns null rows for runs it does not have yet.
++            if all(row.get(name) is None for name in FIELDS):
++                continue
++            available = _timestamp(row.get('availableAt'))
++            if available and available <= cutoff and (latest is None or available > latest):
++                latest, selected = available, row
++        if latest is None:
++            return None
++        leads[valid.isoformat(timespec='minutes')] = (kickoff - latest).total_seconds() / 3600
++        return selected
++
++    reading = at(start) or {}
++    # Accumulation timestamps mark interval ends. The anchor covers pregame.
++    window = [at(start + timedelta(hours=i)) for i in range(1, WINDOW_HOURS + 1)]
++
++    def total(name):
++        values = [row.get(name) if row else None for row in window]
++        return None if None in values else round(sum(values), 2)
++
++    values = {
++        'wind': reading.get('wind'), 'temp': reading.get('temp'),
++        'rain': total('rain'), 'snow': total('snow'), 'precip': total('precip'),
++    }
++    if (require_wind and values['wind'] is None) or all(value is None for value in values.values()):
+         return None
+-    rains = []
+-    for offset in range(4):
+-        hour_reading = indexed.get(f'{day}T{(hour + offset) % 24:02d}:00')
+-        if hour_reading and hour_reading.get('rain') is not None:
+-            rains.append(hour_reading['rain'])
+     return {
+-        'wind': reading['wind'],
+-        'temp': reading.get('temp'),
+-        'rain': round(sum(rains), 2) if rains else None,
++        **values,
++        'source': 'open-meteo-previous-day',
++        'forecastHour': start.isoformat(timespec='minutes'),
++        'leadHours': leads,
++        'cutoffHours': cutoff_hours,
++        'windowHours': sum(row is not None for row in window),
+     }
+ 
+ 
++def load_forecasts(games, store, *, fetch=True, cutoff_hours=0):
++    """Save receipts for games that have not kicked off, then replay every
++    game from saved receipts. A download after kickoff is never evidence,
++    and observed weather is never a fallback."""
++    cutoff_hours = replay_cutoff(cutoff_hours)
++    store = Path(store)
++    decisions = load_roof_decisions(store)
++    now = datetime.now(timezone.utc)
++    horizon = now + timedelta(days=FETCH_DAYS_AHEAD)
++    groups = {}
++    for game in games:
++        point = STADIUMS.get(game.get('stadium'))
++        day = game.get('date')
++        kickoff = _kickoff(game) if day else None
++        if not point or kickoff is None:
++            continue
++        groups.setdefault(point, []).append((game, kickoff))
++
++    forecasts = {}
++    failed = 0
++    for point, rows in groups.items():
++        # A retractable roof may be decided after the day-ahead receipt.
++        upcoming = [kickoff for game, kickoff in rows
++                    if now < kickoff <= horizon and str(game.get('roof') or '').strip().lower() != 'dome']
++        if fetch and upcoming:
++            first = min(upcoming) - timedelta(minutes=min(upcoming).minute)
++            last = max(upcoming) + timedelta(hours=WINDOW_HOURS)
++            try:
++                _fetch(*point, first.date().isoformat(), last.date().isoformat(), store)
++            except (OSError, ValueError):
++                failed += 1
++        saved = _saved_hours(store, point)
++        for game, kickoff in rows:
++            roof = replay_roof(game, cutoff_hours, decisions)
++            if not open_roof(roof):
++                continue
++            local = kickoff.astimezone(EASTERN)
++            reading = kickoff_forecast(saved, local.date(), local.hour, minute=local.minute,
++                                       cutoff_hours=cutoff_hours)
++            if reading:
++                forecasts[game['game_id']] = {**reading, 'roof': roof}
++    return forecasts, failed
++
++
++def count_weather(bucket, forecast, neutral):
++    variables = bucket.setdefault('weatherByVariable', {})
++    for name in FIELDS:
++        counts = variables.setdefault(name, {'available': 0, 'unavailable': 0, 'neutral': 0})
++        status = 'available' if forecast.get(name) is not None else 'unavailable'
++        counts['neutral' if neutral else status] += 1
++
++
++def _outdoor_wind(game, forecasts):
++    forecast = forecasts.get(game.get('game_id'), {})
++    if open_roof(forecast_roof(game, forecast)):
++        return forecast.get('wind')
++    return None
++
++
+ def total_rows(schedule_rows, forecasts):
+     """Outdoor games with a closing total and a previous-day forecast."""
+     out = []
+     for row in schedule_rows:
+-        if row.get('game_type') != 'REG' or str(row.get('roof') or '') not in {'outdoors', 'open'}:
++        if row.get('game_type') != 'REG':
+             continue
+         try:
+             season, week = int(row['season']), int(row['week'])
+@@ -236,11 +466,11 @@ def total_rows(schedule_rows, forecasts):
+             continue
+         if home + away == line:
+             continue
+-        forecast = forecasts.get(row.get('game_id'))
+-        if not forecast:
++        wind = _outdoor_wind(row, forecasts)
++        if wind is None:
+             continue
+         out.append({
+-            'season': season, 'week': week, 'wind': forecast['wind'],
++            'season': season, 'week': week, 'wind': wind,
+             'over': 1 if home + away > line else 0,
+         })
+     return out
+@@ -274,7 +504,7 @@ def build_report(totals, passing, coverage):
+         'passesBothSeasons': won,
+         'reason': _reason(totals, passing),
+         'source': (
+-            'Open-Meteo Historical Forecast API, previous-day model run, at outdoor stadiums. '
++            'Open-Meteo Previous Runs API, previous_day1 at outdoor stadiums. '
+             'Not the archive and not the wind recorded on game day. Open-Meteo.com.'
+         ),
+         'baseline': 'The closing number is scored as a 50% chance. A push is left out.',
+@@ -307,8 +537,8 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
+             for game in data.get('games') or []:
+                 game_id = game.get('game_id')
+                 info = roofs.get(game_id)
+-                forecast = forecasts.get(game_id)
+-                if not info or str(info.get('roof') or '') not in {'outdoors', 'open'} or not forecast:
++                wind = _outdoor_wind(info, forecasts) if info else None
++                if wind is None:
+                     continue
+                 try:
+                     actual, line = float(game['actual']), float(game['line'])
+@@ -317,7 +547,7 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
+                     continue
+                 if actual == line:
+                     continue
+-                rows.append({'season': season, 'week': week, 'wind': forecast['wind'], 'over': 1 if actual > line else 0})
++                rows.append({'season': season, 'week': week, 'wind': wind, 'over': 1 if actual > line else 0})
+     if closes_path and Path(closes_path).exists():
+         document = json.loads(Path(closes_path).read_text())
+         by_teams = {}
+@@ -331,10 +561,8 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
+                 match = by_teams.get((str(row.get('season')), str(row.get('week')), home_away[0], home_away[1]))
+                 if match:
+                     break
+-            if not match or str(match.get('roof') or '') not in {'outdoors', 'open'}:
+-                continue
+-            forecast = forecasts.get(match.get('game_id'))
+-            if not forecast:
++            wind = _outdoor_wind(match, forecasts) if match else None
++            if wind is None:
+                 continue
+             try:
+                 actual, line = float(row['actual']), float(row['line'])
+@@ -344,61 +572,66 @@ def _passing_rows(schedule, forecasts, raw_dir, closes_path):
+                 continue
+             rows.append({
+                 'season': int(row['season']), 'week': int(row['week']),
+-                'wind': forecast['wind'], 'over': 1 if actual > line else 0,
++                'wind': wind, 'over': 1 if actual > line else 0,
+             })
+     return rows
+ 
+ 
+-def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True):
++def measure(schedule_path, cache, raw_dir=None, closes_path=None, fetch=True, *, cutoff_hours=0):
++    cutoff_hours = replay_cutoff(cutoff_hours)
++    store = receipt_store(cache)
+     schedule = _load_schedule(schedule_path)
+-    stadiums = _stadiums()
+-    points = {}
++    games, upcoming = [], []
++    today = datetime.now(EASTERN).date()
+     for row in schedule:
+-        if row.get('game_type') != 'REG' or str(row.get('season')) not in {'2024', '2025', '2026'}:
++        if row.get('game_type') != 'REG' or row.get('season') not in {'2024', '2025', '2026'}:
+             continue
+-        if str(row.get('roof') or '') not in {'outdoors', 'open'}:
+-            continue
+-        point = stadiums.get(row.get('stadium') or '')
+-        if point:
+-            points.setdefault(point, []).append(row)
+-    forecasts = {}
+-    failed = 0
+-    for (lat, lon), games in points.items():
+-        days = [row['gameday'] for row in games if row.get('gameday')]
+-        if not days:
+-            continue
+-        payload = None
+-        if fetch:
+-            start, end = min(days), max(days)
+-            latest = (date.today() - timedelta(days=1)).isoformat()
+-            if start > latest:
+-                continue
+-            if end > latest:
+-                end = latest
+-            try:
+-                payload = _fetch(lat, lon, start, end, Path(cache))
+-            except (OSError, ValueError, json.JSONDecodeError):
+-                failed += 1
+-                payload = None
+-        indexed = _index(payload)
+-        for row in games:
+-            hour = _hour(row.get('gametime'))
+-            reading = kickoff_forecast(indexed, row.get('gameday'), hour)
+-            if reading:
+-                forecasts[row['game_id']] = reading
++        try:
++            day = date.fromisoformat(row.get('gameday') or '')
++        except ValueError:
++            day = None
++        (upcoming if day and day > today else games).append({**row, 'date': day})
++    # Upcoming games are loaded only so their day-ahead receipts get saved.
++    forecasts, failed = load_forecasts(games + upcoming, store, fetch=fetch, cutoff_hours=cutoff_hours)
++    decisions = load_roof_decisions(store)
++    roofs = {game['game_id']: replay_roof(game, cutoff_hours, decisions) for game in games}
++    seasons = {}
++    for game in games:
++        bucket = seasons.setdefault(game['season'], {'games': 0})
++        bucket['games'] += 1
++        neutral = roofs[game['game_id']] in {'closed', 'dome'}
++        count_weather(bucket, forecasts.get(game['game_id'], {}), neutral)
+     totals = walk_forward(total_rows(schedule, forecasts))
+     passing = walk_forward(_passing_rows(schedule, forecasts, raw_dir, closes_path))
+-    outdoor = [row for row in schedule if row.get('game_type') == 'REG' and str(row.get('season')) in {'2025', '2026'} and str(row.get('roof') or '') in {'outdoors', 'open'} and row.get('total_line') and row.get('home_score')]
++    outdoor = [row for row in games if row['season'] in {'2025', '2026'} and open_roof(roofs[row['game_id']])
++               and row.get('total_line') and row.get('home_score')]
+     coverage = {
+         'outdoorGamesWithAClosingTotal': len(outdoor),
+-        'gamesWithAPreviousDayForecast': len(forecasts),
++        'gamesWithAPreviousDayForecast': sum(game['game_id'] in forecasts for game in games),
+         'stadiumsSkipped': failed,
++        'bySeason': seasons,
++    }
++    report = build_report(totals, passing, coverage)
++    report['forecastUnits'] = {'wind': 'mph', 'temp': 'F', 'rain': 'mm', 'snow': 'cm', 'precip': 'mm'}
++    unavailable = dict.fromkeys(FIELDS)
++    unavailable.update(source='unavailable', forecastHour=None, leadHours=None,
++                       cutoffHours=cutoff_hours, windowHours=None)
++    report['forecasts'] = {
++        game['game_id']: forecasts.get(game['game_id'], unavailable)
++        for game in games if roofs[game['game_id']] not in {'closed', 'dome'}
+     }
+-    return build_report(totals, passing, coverage)
++    return report
+ 
+ 
+-def main():
++def main(argv=None):
+     root = Path(__file__).resolve().parents[1]
++    argv = sys.argv[1:] if argv is None else argv
++    if argv[:1] == ['record-roof']:
++        if len(argv) != 4:
++            print('usage: wind_forecast.py record-roof GAME_ID open|closed SOURCE_URL', file=sys.stderr)
++            return 2
++        print(json.dumps(record_roof_decision(receipt_store(root / 'model' / '.cache'), *argv[1:])))
++        return 0
+     schedule = root / 'model' / '.cache' / 'games.csv'
+     if not schedule.exists():
+         schedule.parent.mkdir(parents=True, exist_ok=True)
+@@ -407,7 +640,7 @@ def main():
+             schedule,
+         )
+     raw = Path('/cursor/stores/store-007196c2-0690-4d6f-bc64-c5a888d555a2/endzone-raw')
+-    report = measure(schedule, root / 'model' / '.cache' / 'forecast-weather', raw_dir=raw, closes_path=root / 'assets' / 'prop-closes.json')
++    report = measure(schedule, root / 'model' / '.cache', raw_dir=raw, closes_path=root / 'assets' / 'prop-closes.json')
+     out = root / 'assets' / 'wind-forecast.json'
+     out.write_text(json.dumps(report, indent=2) + '\n')
+     print(json.dumps({'passes': report['passesBothSeasons'], 'totals': report['totals'], 'passing': report['passingYards'], 'fieldGoals': report['fieldGoals']}, indent=2))

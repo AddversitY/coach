@@ -1,0 +1,43 @@
+TOOLS: Ran 357 tests in 2.033s OK 
+MODEL: Ran 149 tests in 2.998s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+{'homeLon': -122.3316, 'usualQb': {'id': '00-0034869', 'name': 'Sam Darnold', 'epa': -0.02688, 'dropbacks': 3477.0}, 'plannedQb': {'id': '00-0034869', 'name': 'Sam Darnold', 'epa': -0.02688, 'dropbacks': 3477.0}, 'replacements': [{'id': '00-0035704', 'name': 'Drew Lock', 'epa': -0.030675, 'dropbacks': 1121.0}, {'id': '00-0032462', 'name': 'T.Boykin', 'epa': 0.041429, 'dropbacks': 19.0}]}
+{('NE', 'K.Bourne', '00-0033307'), ('SEA', 'D.Lock', '00-0035704'), ('NE', 'E.Chism', '00-0040563'), ('ATL', 'D.Ridder', '00-0038122'), ('ATL', 'A.Dalton', '00-0027973'), ('SEA', 'G.Smith', '00-0030565'), ('SEA', 'S.Darnold', '00-0034869'), ('ATL', 'T.Tagovailoa', '00-0036212'), ('NE', 'B.Hoyer', '00-0026625'), ('ATL', 'C.Rush', '00-0033662'), ('NE', 'M.Cunningham', '00-0038911'), ('NE', 'M.Jones', '00-0036972'), ('ATL', 'J.Smith', '00-0033858'), ('ATL', 'K.Cousins', '00-0029604'), ('ATL', 'M.Penix', '00-0039917'), ('SEA', 'C.Kupp', '00-0033908'), ('ATL', 'B.Pinion', '00-0032065'), ('SEA', 'D.Dallas', '00-0036425'), ('SEA', 'S.Howell', '00-0037077'), ('ATL', 'M.Mariota', '00-0032268'), ('ATL', 'L.Woodside', '00-0034438'), ('ATL', 'T.Heinicke', '00-0031800'), ('BAL', 'C.Rush', '00-0033662'), ('ATL', 'D.London', '00-0037238'), ('SEA', 'J.Smith-Njigba', '00-0038543'), ('NE', 'J.Dobbs', '00-0033949'), ('DAL', 'C.Rush', '00-0033662'), ('NE', 'M.Mapu', '00-0039054'), ('ATL', 'J.Strand', '00-0041194'), ('NE', 'D.Maye', '00-0039851'), ('NE', 'T.DeVito', '00-0038476'), ('NE', 'J.Milton', '00-0039398'), ('ATL', 'D.Mooney', '00-0036309'), ('NYG', 'D.Lock', '00-0035704'), ('NE', 'J.Brissett', '00-0033119'), ('NE', 'B.Zappe', '00-0038108')}
+rg: tools/*efficien*: IO error for operation on tools/*efficien*: No such file or directory (os error 2)
+
+exec
+/bin/bash -lc "rg -n 'passer_player_name|passers' tools | head -45; cd model && python3 -B -c 'import csv,json
+from pregame_availability import *
+s=[r for r in csv.DictReader(open(\"../tools/nfl-games-source.csv\")) if r[\"game_id\"]==\"2026_14_ATL_CLE\"]
+qb=json.load(open(\"../assets/qb-news.json\"))
+qbs=[QbAppearance(r[\"season\"],r[\"week\"],r[\"team\"],p[\"id\"],p[\"name\"],p[\"dropbacks\"],0.0) for r in json.load(open(\"../assets/team-efficiency.json\"))[\"rows\"] if r[\"team\"]==\"ATL\" for p in r[\"passers\"]]
+print([(r.season,r.week,r.name) for r in qbs if r.player_id in (\"00-0039917\", \"00-0033662\")][-12:])
+print(build_pregame_availability(s,seasons={2026},qb_news=qb,nfl_outs={},injury_rows=[],quarterbacks=qbs,snaps=[])[\"games\"][0][\"teams\"][\"ATL\"])'" in /workspace/coach-devloop/wt3
+ succeeded in 1133ms:
+tools/feature_gate.py:388:        "qb_dropback", "qb_kneel", "qb_spike", "passer_player_id", "passer_player_name",
+tools/feature_gate.py:440:                name=("passer_player_name", "first"),
+tools/feature_gate.py:467:                    name=("passer_player_name", "first"),
+tools/test_game_context.py:23:        self.assertEqual(home['passers'][0]['name'],'Old QB')
+tools/build_game_context.py:35:                                        rushYards=0, receivingYards=0, receptions=0, passers=[]))
+tools/build_game_context.py:43:            row['passers'].append(dict(id=raw['playerId'], name=raw['name'], attempts=stats['attempts']))
+tools/build_game_context.py:53:        g['passers'].sort(key=lambda p: (-p['attempts'], p['id']))
+[(2026, 1, 'C.Rush'), (2026, 2, 'C.Rush'), (2026, 3, 'M.Penix'), (2026, 4, 'M.Penix'), (2026, 5, 'M.Penix'), (2026, 6, 'M.Penix'), (2026, 7, 'M.Penix'), (2026, 8, 'M.Penix'), (2026, 9, 'M.Penix'), (2026, 10, 'M.Penix'), (2026, 12, 'M.Penix'), (2026, 13, 'M.Penix')]
+{'quarterback': {'reportedStarter': 'Michael Penix Jr.', 'projectedBackup': 'Cooper Rush', 'status': 'out', 'reportedAt': '2026-12-07T17:50:00+00:00', 'observedAt': '2026-12-07T22:10:08.332910+00:00', 'source': 'qb-news'}, 'qbReason': 'missing_prior_qb_history', 'injuries': None, 'injuryReason': 'no_timely_injury_report'}
+
+codex
+VERDICT: FIX
+
+1. **Use a verified kickoff time** (`model/pregame_availability.py:340–350`). The default schedule lists `2026_12_NE_LAC` at 01:20 UTC, while both saved QB alerts and price history record 21:05 UTC the previous day. This rejects two timely alerts and accepts an injury report timestamped 22:00 UTC, after kickoff. Prefer the refreshed cached schedule and reject unresolved kickoff conflicts. Add a regression test covering both cases.
+
+2. **Resolve player suffixes safely** (`model/pregame_availability.py:229–234`). The saved Atlanta alert names Michael Penix Jr., while prior play-by-play records identify him as `M.Penix`. The current matcher reports missing history despite earlier appearances. It can also incorrectly match him to `M.Jones Jr.` because both names end in `Jr.`. Normalize suffixes before matching surnames and initials, require a unique identity, and test both cases.
+
+3. **Reject ambiguous quarterback identities before returning partial projections** (`model/pregame_availability.py:209–234`). With no prior history, an alert naming `Sam Starter` and `S.Starter` as his backup is counted as a projected quarterback change. A missing backup also bypasses the ambiguous-starter history check. Validate identities before either early return and add tests confirming ambiguous cases remain unavailable and do not increase `qbProjected`.
+tokens used
+63,222
+VERDICT: FIX
+
+1. **Use a verified kickoff time** (`model/pregame_availability.py:340–350`). The default schedule lists `2026_12_NE_LAC` at 01:20 UTC, while both saved QB alerts and price history record 21:05 UTC the previous day. This rejects two timely alerts and accepts an injury report timestamped 22:00 UTC, after kickoff. Prefer the refreshed cached schedule and reject unresolved kickoff conflicts. Add a regression test covering both cases.
+
+2. **Resolve player suffixes safely** (`model/pregame_availability.py:229–234`). The saved Atlanta alert names Michael Penix Jr., while prior play-by-play records identify him as `M.Penix`. The current matcher reports missing history despite earlier appearances. It can also incorrectly match him to `M.Jones Jr.` because both names end in `Jr.`. Normalize suffixes before matching surnames and initials, require a unique identity, and test both cases.
+
+3. **Reject ambiguous quarterback identities before returning partial projections** (`model/pregame_availability.py:209–234`). With no prior history, an alert naming `Sam Starter` and `S.Starter` as his backup is counted as a projected quarterback change. A missing backup also bypasses the ambiguous-starter history check. Validate identities before either early return and add tests confirming ambiguous cases remain unavailable and do not increase `qbProjected`.

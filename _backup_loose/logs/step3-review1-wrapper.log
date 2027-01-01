@@ -1,0 +1,43 @@
+TOOLS: Ran 357 tests in 2.182s OK 
+MODEL: Ran 144 tests in 3.050s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+    57	    away: str
+    58	    kickoff: datetime | None
+    59	
+    60	    @classmethod
+    61	    def from_schedule(cls, row: dict) -> Fixture:
+    62	        try:
+    63	            kickoff = datetime.strptime(f"{row['gameday']} {row['gametime']}", "%Y-%m-%d %H:%M")
+    64	            kickoff = kickoff.replace(tzinfo=EASTERN).astimezone(timezone.utc)
+    65	        except (KeyError, ValueError):
+    66	            kickoff = None
+    67	        return cls(row["game_id"], int(row["season"]), int(row["week"]),
+    68	                   "REG" if row["game_type"] == "REG" else "POST",
+    69	                   canon_team(row["home_team"]), canon_team(row["away_team"]), kickoff)
+    70	
+    71	
+    72	def _time_rejection(kickoff: datetime | None, *stamps: datetime | None) -> str | None:
+    73	    if kickoff is None:
+?? hosting/node_modules
+
+codex
+VERDICT: FIX
+
+1. **Reject stale QB reports carried into later games** (`model/pregame_availability.py:82–117`). The collector attaches the same injury status to multiple upcoming games. The saved Brock Purdy report from November 27 is accepted for both Weeks 12 and 13. Require game-specific evidence or timely corroboration before carrying an absence across an intervening game. Add a regression test.
+
+2. **Reject ambiguous quarterback availability** (`model/pregame_availability.py:153–158, 189–197`). Conflicting simultaneous Out and Active reports are discarded, allowing the original QB alert to produce a rated swap. A backup listed Doubtful also receives a projection. Preserve conflicts as blocking evidence, apply the QB absence rules consistently, and test both cases.
+
+3. **Keep non-quarterback injuries after trick plays** (`model/pregame_availability.py:256–264`). The existing dropback loader includes non-QBs who have thrown passes. Treating every historical passer as a quarterback silently removes legitimate receiver and running-back absences. Use verified position or QB identity for exclusion. Add a test where a receiver with one previous pass attempt retains his injury weight.
+
+4. **Normalize postseason game types consistently** (`model/pregame_availability.py:67–69, 130–131`). Schedule rounds are converted to `POST`, while injury reports retain `WC`, `DIV`, `CON`, or `SB`. This rejects matching postseason reports even with the correct game ID. Normalize both sources and test a matching playoff fixture alongside a mismatched one.
+tokens used
+60,927
+VERDICT: FIX
+
+1. **Reject stale QB reports carried into later games** (`model/pregame_availability.py:82–117`). The collector attaches the same injury status to multiple upcoming games. The saved Brock Purdy report from November 27 is accepted for both Weeks 12 and 13. Require game-specific evidence or timely corroboration before carrying an absence across an intervening game. Add a regression test.
+
+2. **Reject ambiguous quarterback availability** (`model/pregame_availability.py:153–158, 189–197`). Conflicting simultaneous Out and Active reports are discarded, allowing the original QB alert to produce a rated swap. A backup listed Doubtful also receives a projection. Preserve conflicts as blocking evidence, apply the QB absence rules consistently, and test both cases.
+
+3. **Keep non-quarterback injuries after trick plays** (`model/pregame_availability.py:256–264`). The existing dropback loader includes non-QBs who have thrown passes. Treating every historical passer as a quarterback silently removes legitimate receiver and running-back absences. Use verified position or QB identity for exclusion. Add a test where a receiver with one previous pass attempt retains his injury weight.
+
+4. **Normalize postseason game types consistently** (`model/pregame_availability.py:67–69, 130–131`). Schedule rounds are converted to `POST`, while injury reports retain `WC`, `DIV`, `CON`, or `SB`. This rejects matching postseason reports even with the correct game ID. Normalize both sources and test a matching playoff fixture alongside a mismatched one.

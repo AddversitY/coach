@@ -1,0 +1,43 @@
+TOOLS: Ran 357 tests in 1.921s OK 
+MODEL: Ran 154 tests in 3.326s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+Tommy DeVito {('NE', 'T.DeVito', '00-0038476'), ('NYG', 'T.DeVito', '00-0038476')}
+Michael Penix Jr. {('ATL', 'M.Penix', '00-0039917')}
+Cooper Rush {('ATL', 'C.Rush', '00-0033662'), ('BAL', 'C.Rush', '00-0033662'), ('DAL', 'C.Rush', '00-0033662')}
+
+exec
+/bin/bash -lc "cd model && python3 -B - <<'PY'
+from test_pregame_availability import *
+history = [QbAppearance(2025,1,'KC','a','C.Stroud',40,5),QBS[1]]
+for backup in ['Ben Backup','C.Stroud']:
+ print(build(alerts=[dict(ALERT, starter='C.J. Stroud',backup=backup)], qbs=history)['games'][0]['teams']['KC']['qbReason'])
+ print(build(alerts=[dict(ALERT, starter='C.J. Stroud',backup=backup)], qbs=history)['coverage'][2025]['qbProjected'])
+wrong=dict(INJURY,week=3,full_name=\"S.Starter\",gsis_id=\"receiver\",date_modified=\"2025-09-20T18:00Z\")
+print(build(schedule=[GAME,NEXT_GAME], alerts=[CARRIED_ALERT], injuries=[wrong])['games'][1]['teams']['KC'])
+PY" in /workspace/coach-devloop/wt3
+ succeeded in 1224ms:
+missing_prior_qb_history
+1
+missing_prior_qb_history
+1
+{'quarterback': {'reportedStarter': 'Sam Starter', 'projectedBackup': 'Ben Backup', 'status': 'out', 'reportedAt': '2025-09-14T15:00:00+00:00', 'observedAt': '2025-09-14T16:00:00+00:00', 'source': 'qb-news', 'corroboratedAt': '2025-09-20T18:00:00+00:00', 'corroboratedStatus': 'out', 'starterEpa': 0.1482758620689655, 'backupEpa': 0.09565217391304348, 'swapPoints': -0.9472263868065964}, 'qbReason': None, 'injuries': [], 'injuryReason': None}
+
+codex
+VERDICT: FIX
+
+1. **Reject late reports when saved kickoff times disagree** (`model/pregame_availability.py:97–101, 289–294`). The lookup ignores non-nflverse event IDs. For `2026_11_PIT_PHI`, saved prices show 18:00 UTC, but the bundled schedule says 21:25 UTC. I confirmed that a synthetic 20:00 UTC injury report is accepted. Match uniquely identifiable archived fixtures and reject unresolved conflicts. Add a regression test using this game.
+2. **Prevent stale alerts when an intervening kickoff is missing** (`model/pregame_availability.py:127–133`). Fixtures without kickoff times disappear from the previous-game check. I reproduced a Week 2 alert incorrectly producing a Week 3 quarterback adjustment. Require fresh evidence when the intervening kickoff cannot be verified.
+3. **Require credible quarterback identity for corroboration** (`model/pregame_availability.py:170–174, 339–341`). A receiver with the same initial and surname can corroborate a stale quarterback absence and then disappear from the injury list. I reproduced both errors. Check position and available player IDs before accepting corroboration.
+4. **Handle multi-initial quarterback names** (`model/pregame_availability.py:57–73`). The matcher fails on actual saved names `C.J. Stroud` / `C.Stroud` and `J.J. McCarthy` / `J.McCarthy`. This incorrectly reports missing history and can count the same player as his own projected backup. Add regression tests for both matching and ambiguity rejection.
+
+Twenty focused tests passed. The remaining CLI test was blocked by the read-only sandbox, and the temporary-file approval request failed.
+tokens used
+64,272
+VERDICT: FIX
+
+1. **Reject late reports when saved kickoff times disagree** (`model/pregame_availability.py:97–101, 289–294`). The lookup ignores non-nflverse event IDs. For `2026_11_PIT_PHI`, saved prices show 18:00 UTC, but the bundled schedule says 21:25 UTC. I confirmed that a synthetic 20:00 UTC injury report is accepted. Match uniquely identifiable archived fixtures and reject unresolved conflicts. Add a regression test using this game.
+2. **Prevent stale alerts when an intervening kickoff is missing** (`model/pregame_availability.py:127–133`). Fixtures without kickoff times disappear from the previous-game check. I reproduced a Week 2 alert incorrectly producing a Week 3 quarterback adjustment. Require fresh evidence when the intervening kickoff cannot be verified.
+3. **Require credible quarterback identity for corroboration** (`model/pregame_availability.py:170–174, 339–341`). A receiver with the same initial and surname can corroborate a stale quarterback absence and then disappear from the injury list. I reproduced both errors. Check position and available player IDs before accepting corroboration.
+4. **Handle multi-initial quarterback names** (`model/pregame_availability.py:57–73`). The matcher fails on actual saved names `C.J. Stroud` / `C.Stroud` and `J.J. McCarthy` / `J.McCarthy`. This incorrectly reports missing history and can count the same player as his own projected backup. Add regression tests for both matching and ambiguity rejection.
+
+Twenty focused tests passed. The remaining CLI test was blocked by the read-only sandbox, and the temporary-file approval request failed.

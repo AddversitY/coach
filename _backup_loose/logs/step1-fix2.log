@@ -1,0 +1,24 @@
+I fixed items 2, 4 and 5 fully and items 1 and 3 within the coordinator's scope. Nothing is committed, and the shipped model and published probabilities are unchanged. Tests pass: tools 357, model 159, worker 241.
+
+**1. Retrospective forecasts can't count as release evidence** (`model/paired_scores.py`)
+- I removed the `pregame_checked` argument and the `PREGAME_INPUTS_CHECKED` constant. `release_evidence` now always returns "unavailable", and no argument or setting can turn a paired report into a pass. That stays true until a replay exists that checks each game's inputs were known before kickoff. I added injury-report timing to the list of inputs that replay must check.
+- Every paired report, including the published copy, is marked as a retrospective comparison with release evidence "unavailable".
+- What the paired games show is reported separately, per market, as a retrospective result. It is worded "better" / "not better", never "passed", so it can't be read as a release pass.
+- New tests: a report where the challenger wins every market and season still comes back "unavailable" for either incumbent, and passing the old `pregame_checked` argument now raises an error.
+
+**2. Season totals from different games no longer affect the decision** (`model/train.py`)
+- `choose_version` now reads only the game-by-game forecasts, using the unrounded scores of games both versions decided. It no longer calls `adopt_v2`, and the season-totals field it used to add is gone. `adopt_v2` itself is unchanged and still tested.
+- New test: version 1 has 300 extra perfectly forecast games per season and market that version 2 never forecast. Its own season totals then beat version 2's, but on the shared games version 2 is better, and only the shared games count. A second test passes runs that have no season scores at all, so any read of them would crash.
+- **Effect on shipped output:** none on current data. The incumbent is v2, and the published season scores show v1 doesn't beat v2 in 2025 or 2026, so the old `adopt_v2` also kept v2. I couldn't rerun the full training here because there is no local data cache and it would need downloads, so this check used the published season scores. One edge case differs: if `assets/nfl-model.json` is missing or unreadable, the incumbent is taken as v1 and v1 now stays, where the old code could have switched to v2.
+
+**3. Summary label** (partly pushed back, per the coordinator)
+- I added a sentence after the existing version 2 summary saying the game-by-game comparison is retrospective, release evidence is unavailable, and the game cards keep the version already on them. The same wording is in the log and the adoption rule.
+- I did not rewrite the existing summary sentence or the edge/signal flag logic. On current data that sentence is accurate: v2's season scores beat v1's in both 2025 and 2026. Both flags (`hasEdge`, `differsHelped`) are false in the published file. The reviewer's concern about flags set from hypothetical −110 returns still stands and should be handled as its own step behind the 200-bet closing-line gate.
+
+**4. Missing outcome field**
+- A forecast with no `outcome` field is now excluded with the reason `missing_outcome`; only an explicit `None` counts as a push. The new test covers the missing field on either side, checks that no push is counted and nothing crashes, and that an explicit `None` is still a push.
+
+**5. Totals through both walk-forward implementations** (`model/test_paired_scores.py`)
+- The shared test slate now has one total push per week (a 44-point game on a 44-point line).
+- A new test checks that both versions record a total for every 2025 game, each on its closing line with the correct result, and that the 12 pushes are exactly the expected games. The paired total block must come out at n 84, pushes 12, unmatched 0, excluded 0.
+- The leakage test now changes, separately, the margin and the final total of one week-6 game, for both versions. It confirms all 8 spread and 8 over probabilities that week stay identical, while that game's recorded over result flips from under to over.

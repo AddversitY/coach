@@ -1,0 +1,43 @@
+TOOLS: Ran 363 tests in 2.205s OK 
+MODEL: Ran 133 tests in 2.928s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+PY' in /workspace/coach-devloop/wt5
+ succeeded in 180ms:
+same prop scores True
+same lines True
+['weeks', 'seasonToDate']
+
+exec
+/bin/bash -lc "python3 -B - <<'PY'
+from datetime import datetime, timezone
+import sys, json
+sys.path.insert(0,'tools')
+import accuracy_scorecard as a
+card=json.load(open('assets/accuracy-scorecard.json'))
+fresh=a.build_from_files(history_path='assets/price-history.json',results_path='assets/nfl-history.json',model_path='assets/nfl-model.json',props_path='assets/prop-closes.json', chances_path='assets/prop-served-chances.json',live_props_path='assets/prop-pricing.json',closing_path='assets/closing-lines.json', output_path=None, fetch=False, now=datetime.fromisoformat(card['updatedAt'].replace('Z','+00:00')))
+print('length',len(card['weeks']),len(fresh['weeks']))
+for x,y in zip(card['weeks'],fresh['weeks']):
+ if x"'!=y: print(x['"'week'],x['sentence'],y['sentence'])
+print(fresh['seasonToDate']['sentence'])
+PY" in /workspace/coach-devloop/wt5
+ succeeded in 142ms:
+length 15 14
+This season the books were slightly more accurate: 0.245 vs 0.246 (lower is better). Log loss was 0.684 for both. 1453 lines. Coach was closer on 684 and the books on 655. They matched on 114. Coach's prop scores are in-sample and use closing prices. This compares chances with the closing price. It is not a pick.
+
+codex
+VERDICT: FIX
+
+1. **Preserve Coach’s forecast when the original close lacks a result.** `tools/accuracy_scorecard.py:1226–1241` only tries the alternate closing source when no original close exists. If the original close has a missing result and the matching live close is settled, the consensus replaces Coach’s saved probability. Use the unique usable close and add a regression test.
+
+2. **Handle repeated settlement records without dropping valid scores.** `tools/accuracy_scorecard.py:1197–1217` rejects a forecast when both a waiting and a settled copy of its close match. I reproduced this returning zero scored rows. Resolve equivalent records before pairing, prefer the settled copy, and test that the settlement counts exactly once.
+
+3. **Correct the Week 14 availability message.** `assets/accuracy-scorecard.json:23454` says “Priced props are unavailable” despite 32 settled consensus comparisons. Update `tools/accuracy_scorecard.py` to distinguish unavailable Coach forecasts from available sportsbook consensus, regenerate the scorecard, and test the displayed sentence.
+tokens used
+80,732
+VERDICT: FIX
+
+1. **Preserve Coach’s forecast when the original close lacks a result.** `tools/accuracy_scorecard.py:1226–1241` only tries the alternate closing source when no original close exists. If the original close has a missing result and the matching live close is settled, the consensus replaces Coach’s saved probability. Use the unique usable close and add a regression test.
+
+2. **Handle repeated settlement records without dropping valid scores.** `tools/accuracy_scorecard.py:1197–1217` rejects a forecast when both a waiting and a settled copy of its close match. I reproduced this returning zero scored rows. Resolve equivalent records before pairing, prefer the settled copy, and test that the settlement counts exactly once.
+
+3. **Correct the Week 14 availability message.** `assets/accuracy-scorecard.json:23454` says “Priced props are unavailable” despite 32 settled consensus comparisons. Update `tools/accuracy_scorecard.py` to distinguish unavailable Coach forecasts from available sportsbook consensus, regenerate the scorecard, and test the displayed sentence.

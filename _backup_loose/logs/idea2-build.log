@@ -1,0 +1,26 @@
+I implemented IDEA 2 and ran the experiment. On the 2025–2026 spread replay the corrected-travel model passes `beats_main_each_season`, but it should not ship, and nothing was promoted. All tests pass (tools 389, model 234, worker 241). The full write-up, with per-season Brier and log loss, is at `/workspace/coach-devloop/ideas/idea-2-RESULT.md`, and the raw numbers are in `idea-2-results.json` beside it.
+
+**Main vs corrected travel (spread, same games, pushes excluded; negative difference = corrected is better):**
+
+| Season | n | Main Brier | Corrected Brier | Main log loss | Corrected log loss | Brier difference (standard error) |
+|---|---:|---:|---:|---:|---:|---:|
+| 2025 | 271 | 0.2499538 | 0.2499368 | 0.6930548 | 0.6930206 | −0.0000171 (0.0000246) |
+| 2026 | 187 | 0.2495470 | 0.2494859 | 0.6922409 | 0.6921186 | −0.0000611 (0.0000541) |
+
+**Why it shouldn't ship anyway:**
+- **No pregame proof:** the stricter check, `verified_result()`, came back unavailable. The free nflverse closing lines have no timestamps, so all 2,943 forecasts on each side were rejected.
+- **Within the noise:** both gains are about one standard error or less. Corrected travel also loses 2024 on both scores (it wins 2023).
+- **Removing travel entirely does as well or better.** That refit also passes the gate against main. Head to head, corrected travel is worse than no travel in 2023, 2024 and 2025, and better in 2026 by only 0.000003 Brier.
+- **The earlier travel promotion came from the bug.** I reran the feature-gate test offline: with the old, buggy geography `travel_zones` passes all four blocks (cover and win, 2025 and 2026). With corrected geography it fails three of them.
+- **Melbourne isn't what drives the v2 result:** dropping that game, the gate still passes.
+
+**What changed:** the travel math now takes the short way across the date line and counts both teams' trips. Each team has a dated home base that neutral-site and international games never overwrite, and the Rams, Chargers and Raiders moves apply from their dates. The same fix is in the v2 model, the feature gate, the scorecard and the Dart app, plus a new `model/accuracy_replay.py` and 56 new tests. Everything defaults off, and main reproduces the published model's numbers exactly.
+
+**Things you should know:**
+- **2025 international venues are unavailable.** The free schedule flags all 7 of 2025's international games as neutral but names the home team's own stadium. I treated their travel as unavailable rather than fill in venues from memory. The same rule also wrongly flags Super Bowl LV (Tampa Bay really did play at home), but that game isn't scored and its travel was zero anyway.
+- **Relocation dates are hard-coded.** The three move dates are public league dates I wrote into the code; they aren't in the repo's data.
+- **Venue alias:** I mapped "Estadio Banorte" to Azteca Stadium only after confirming both use the same stadium ID. I kept it out of the main stadium table so main's weather and travel don't change.
+- **Dart not run:** there's no Dart SDK on this machine, so the 5 Dart tests were written to the same numbers as the Python ones but never compiled or run.
+- **Uncommitted links:** the worktree's data cache is hard-linked from IDEA 1's worktree, so both ideas used identical inputs. I also symlinked `hosting/node_modules` from the main checkout so the worker tests could run. That symlink is an untracked file; nothing was committed or pushed.
+
+The "travel removed" result suggests the travel term itself may not earn its place; dropping it would need its own run through the same gate.

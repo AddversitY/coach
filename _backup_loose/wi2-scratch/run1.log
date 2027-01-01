@@ -1,0 +1,227 @@
+Reading play-by-play 2014
+Reading play-by-play 2015
+Reading play-by-play 2016
+Reading play-by-play 2017
+Reading play-by-play 2018
+Reading play-by-play 2019
+Reading play-by-play 2020
+Reading play-by-play 2021
+Reading play-by-play 2022
+Reading play-by-play 2023
+Reading play-by-play 2024
+Reading play-by-play 2025
+Reading play-by-play 2026
+Reading quarterback dropbacks 2014
+Reading quarterback dropbacks 2015
+Reading quarterback dropbacks 2016
+Reading quarterback dropbacks 2017
+Reading quarterback dropbacks 2018
+Reading quarterback dropbacks 2019
+Reading quarterback dropbacks 2020
+Reading quarterback dropbacks 2021
+Reading quarterback dropbacks 2022
+Reading quarterback dropbacks 2023
+Reading quarterback dropbacks 2024
+Reading quarterback dropbacks 2025
+Reading quarterback dropbacks 2026
+Walking 90 weeks
+Walking 90 weeks
+corrected_vs_main passes {
+ "2023": {
+  "status": "scored",
+  "n": 258,
+  "pushes": 14,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.250566062901951,
+  "candidateBrier": 0.2505425081235786,
+  "mainLogLoss": 0.694280331915598,
+  "candidateLogLoss": 0.6942332330396482,
+  "diffBrier": -2.3554778372408867e-05,
+  "diffLogLoss": -4.7098875949696006e-05,
+  "seBrier": 5.798168536909023e-05,
+  "seLogLoss": 0.00011606627514368318
+ },
+ "2024": {
+  "status": "scored",
+  "n": 268,
+  "pushes": 4,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.25054172857069834,
+  "candidateBrier": 0.25060010564614776,
+  "mainLogLoss": 0.6942314599324121,
+  "candidateLogLoss": 0.6943482476823044,
+  "diffBrier": 5.83770754494394e-05,
+  "diffLogLoss": 0.000116787749892264,
+  "seBrier": 4.2593835665072965e-05,
+  "seLogLoss": 8.52505560583872e-05
+ },
+ "2025": {
+  "status": "scored",
+  "n": 271,
+  "pushes": 1,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.2499538452416882,
+  "candidateBrier": 0.2499367723158624,
+  "mainLogLoss": 0.6930547617181455,
+  "candidateLogLoss": 0.6930205709023355,
+  "diffBrier": -1.7072925825811156e-05,
+  "diffLogLoss": -3.4190815809998436e-05,
+  "seBrier": 2.4556259986515477e-05,
+  "seLogLoss": 4.913951871589837e-05
+ },
+ "2026": {
+  "status": "scored",
+  "n": 187,
+  "pushes": 7,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 14,
+  "mainBrier": 0.2495469729198491,
+  "candidateBrier": 0.24948586143902177,
+  "mainLogLoss": 0.6922408850562571,
+  "candidateLogLoss": 0.692118582079344,
+  "diffBrier": -6.111148082734635e-05,
+  "diffLogLoss": -0.00012230297691313076,
+  "seBrier": 5.409544980466259e-05,
+  "seLogLoss": 0.00010824832320047983
+ }
+}
+no_travel_vs_main passes {
+ "2023": {
+  "status": "scored",
+  "n": 258,
+  "pushes": 14,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.250566062901951,
+  "candidateBrier": 0.2504258755095099,
+  "mainLogLoss": 0.694280331915598,
+  "candidateLogLoss": 0.6939996774412179,
+  "diffBrier": -0.0001401873924411352,
+  "diffLogLoss": -0.00028065447438008553,
+  "seBrier": 0.00015375578032684738,
+  "seLogLoss": 0.00030772997402078766
+ },
+ "2024": {
+  "status": "scored",
+  "n": 268,
+  "pushes": 4,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.25054172857069834,
+  "candidateBrier": 0.25059233916756357,
+  "mainLogLoss": 0.6942314599324121,
+  "candidateLogLoss": 0.6943326789852916,
+  "diffBrier": 5.061059686523785e-05,
+  "diffLogLoss": 0.00010121905287942371,
+  "seBrier": 0.00010715830034449447,
+  "seLogLoss": 0.00021449126449710648
+ },
+ "2025": {
+  "status": "scored",
+  "n": 271,
+  "pushes": 1,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.2499538452416882,
+  "candidateBrier": 0.24985321271646657,
+  "mainLogLoss": 0.6930547617181455,
+  "candidateLogLoss": 0.692853462757145,
+  "diffBrier": -0.00010063252522162802,
+  "diffLogLoss": -0.00020129896100051125,
+  "seBrier": 9.77553275549864e-05,
+  "seLogLoss": 0.00019565877673243277
+ },
+ "2026": {
+  "status": "scored",
+  "n": 187,
+  "pushes": 7,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 14,
+  "mainBrier": 0.2495469729198491,
+  "candidateBrier": 0.2494888160430059,
+  "mainLogLoss": 0.6922408850562571,
+  "candidateLogLoss": 0.6921238676072519,
+  "diffBrier": -5.8156876843204046e-05,
+  "diffLogLoss": -0.00011701744900518895,
+  "seBrier": 0.00028125765437575777,
+  "seLogLoss": 0.0005631020672781201
+ }
+}
+corrected_vs_main_without_melbourne passes {
+ "2023": {
+  "status": "scored",
+  "n": 258,
+  "pushes": 14,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.250566062901951,
+  "candidateBrier": 0.2505425081235786,
+  "mainLogLoss": 0.694280331915598,
+  "candidateLogLoss": 0.6942332330396482,
+  "diffBrier": -2.3554778372408867e-05,
+  "diffLogLoss": -4.7098875949696006e-05,
+  "seBrier": 5.798168536909023e-05,
+  "seLogLoss": 0.00011606627514368318
+ },
+ "2024": {
+  "status": "scored",
+  "n": 268,
+  "pushes": 4,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.25054172857069834,
+  "candidateBrier": 0.25060010564614776,
+  "mainLogLoss": 0.6942314599324121,
+  "candidateLogLoss": 0.6943482476823044,
+  "diffBrier": 5.83770754494394e-05,
+  "diffLogLoss": 0.000116787749892264,
+  "seBrier": 4.2593835665072965e-05,
+  "seLogLoss": 8.52505560583872e-05
+ },
+ "2025": {
+  "status": "scored",
+  "n": 271,
+  "pushes": 1,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 18,
+  "mainBrier": 0.2499538452416882,
+  "candidateBrier": 0.2499367723158624,
+  "mainLogLoss": 0.6930547617181455,
+  "candidateLogLoss": 0.6930205709023355,
+  "diffBrier": -1.7072925825811156e-05,
+  "diffLogLoss": -3.4190815809998436e-05,
+  "seBrier": 2.4556259986515477e-05,
+  "seLogLoss": 4.913951871589837e-05
+ },
+ "2026": {
+  "status": "scored",
+  "n": 186,
+  "pushes": 7,
+  "unmatched": 0,
+  "excluded": 0,
+  "weeks": 14,
+  "mainBrier": 0.24956686533226957,
+  "candidateBrier": 0.24953052233323417,
+  "mainLogLoss": 0.6922806696169903,
+  "candidateLogLoss": 0.6922079121150171,
+  "diffBrier": -3.634299903540502e-05,
+  "diffLogLoss": -7.275750197330795e-05,
+  "seBrier": 5.084087432428959e-05,
+  "seLogLoss": 0.00010174310242958634
+ }
+}
+Wrote /workspace/coach-devloop/wi2-scratch/idea-2-results.json

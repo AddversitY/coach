@@ -1,0 +1,28 @@
+I built IDEA 1 to spec and ran the walk-forward for 2025 and 2026. Nothing qualifies to ship: the fallback (Variant A) wins on paper by a hair, and the weather variant (Variant B) loses because there are no saved pregame forecasts to test it with. Both stay off. The full write-up is in `/workspace/coach-devloop/ideas/idea-1-RESULT.md`. Nothing was committed.
+
+**Gate results** (totals, same decided games for both sides, 272 in 2025 and 194 in 2026):
+
+| | 2025 Brier / log loss | 2026 Brier / log loss | `beats_main_each_season` |
+|---|---|---|---|
+| Main | 0.2483439 / 0.6899584 | 0.2489899 / 0.6910031 | — |
+| A: fallback | 0.2483433 / 0.6899572 | 0.2489447 / 0.6909125 | **True** |
+| B: forecast weather | 0.2504056 / 0.6939591 | 0.2501704 / 0.6934879 | **False** |
+| B vs A | B worse | B worse | **False** |
+
+- **Variant A** clears the numeric gate, but it changes only 2 games in 2025 and 1 in 2026. Each improvement is about one standard error, and it loses on both scores in 2023 and 2024. The check that inputs were known before kickoff (`verified_result()`) returns **unavailable**: the free closing lines have no timestamp, and main's history uses the quarterbacks who ended up starting and archived weather. So A is only "worth considering", as the spec says when A passes and B fails.
+- **Variant B**: there are no saved forecasts from before kickoff anywhere on this machine. Every game fell back to the bookmaker's price with the margin removed, and that loses to main. **The weather effect is unmeasured, not shown to be zero.** Forecasts fetched now can't be used for past games, so testing it means collecting forecasts going forward.
+
+**What I added**
+- `model/nfl_model_v2.py`: `over_probability_asof()` and the weather fit. Both are off by default.
+- `model/build_features.py`: `forecast_total_asof()`, which reads saved forecasts only and never downloads.
+- `model/accuracy_replay.py` (new): the replay and pairing functions the spec asks for, plus the experiment runner.
+- Off-by-default branches in `tools/accuracy_scorecard.py` and `lib/domain/coach_line_v2.dart`.
+- Tests: 28 new model tests, including the leakage checks, 3 scorecard tests and 3 Dart tests.
+
+**Test run:** tools 381 passed, model 222 passed, worker 241 of 241 passed.
+
+**Things to know**
+- **Dart not compiled:** there is no Dart or Flutter SDK on this box, so the Dart branch and its tests were written to match the Python but never compiled or run.
+- **Worker tests:** this worktree had no `hosting/node_modules`, so 11 worker tests failed on a missing package. I linked the main checkout's installed modules, the same way the other worktrees are set up, with no install. Git shows the link as an untracked file.
+- **Main is a rerun:** "Main" is main's code rerun today on freshly downloaded free nflverse and Open-Meteo archive data, not the predictions in `assets/nfl-model.json`. The spread and side weights match the published fit exactly. The totals weights differ: the weather weight is 1.133 here vs 0.916 published. I couldn't confirm why; it's probably different archived weather. Both sides used the same data, and main's 2025 totals score matches the Dec 5 study.
+- **Raw files:** the raw results are in `ideas/idea-1-results.json`. The data cache is in `wi1-scratch/` and `model/.cache` (gitignored).

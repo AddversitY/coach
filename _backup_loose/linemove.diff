@@ -1,0 +1,2158 @@
+diff --git a/docs/MATCHUPS.md b/docs/MATCHUPS.md
+index 7eb9419..37f62b7 100644
+--- a/docs/MATCHUPS.md
++++ b/docs/MATCHUPS.md
+@@ -146,3 +146,21 @@ Practice participation without a game status is not called an inactive designati
+ - nflverse schedules, team stats, player stats, injuries and snap counts, CC BY 4.0, via the generator and `assets/nfl-matchup.json`.
+ - nflverse trades, CC BY 4.0, in `assets/nfl-trades.json`. A pick with no player name is left out.
+ - NFL game books and Colts.com trade recaps are not in the free files. They are not quoted. The public ESPN transactions list returned no rows.
++
++## Line movement retest (December 14, 2026)
++
++This asked whether the way a line moved makes Coach's game chance more accurate. It does not. The served chance is unchanged, and `LINE_MOVEMENT_CANDIDATE` in `model/line_movement_retest.py` stays off. This is a comparison, not a pick.
++
++Main is the game chance the weekly scorecard grades: version 2 from the nflverse close, with a fit trained only on earlier weeks. The replay matched all 574 graded 2026 game rows in `assets/accuracy-scorecard.json`. The candidate adds one fitted term per market for the open-to-close move, using the `model/gate_math.py` fit, week by week. Opens and closes come from ESPN's public odds API (logged out, no key). They are cached locally and not committed. The gate is `beats_main_each_season`: Brier and log loss both strictly lower in 2025 and in 2026.
++
++The table below is exploratory. ESPN gives no time stamp for its open or close, so it is not verified that either was available by kickoff, and losing to main or a shuffled placebo cannot show that. The timing-verified result is unavailable for 2025 and 2026.
++
++| Market | 2025 n | 2025 Brier, main / with move | 2025 log loss, main / with move | 2026 n | 2026 Brier, main / with move | 2026 log loss, main / with move | Passes |
++| --- | ---: | --- | --- | ---: | --- | --- | --- |
++| Spread | 268 | 0.2502 / 0.2518 | 0.6935 / 0.6968 | 187 | 0.2494 / 0.2497 | 0.6920 / 0.6926 | No |
++| Total | 270 | 0.2514 / 0.2510 | 0.6960 / 0.6951 | 194 | 0.2510 / 0.2540 | 0.6952 / 0.7013 | No |
++| Moneyline | 257 | 0.2113 / 0.2124 | 0.6076 / 0.6100 | 193 | 0.2118 / 0.2126 | 0.6122 / 0.6142 | No |
++
++The total was a little better in 2025 and worse in 2026. ESPN's 2026 "open" is DraftKings with no time stamp and looks like an early look-ahead line. Using only ESPN BET's weekly openers (2024 through 2025 week 12) leaves 2026 unavailable, so that version cannot pass either.
++
++Late moves could not be tested. Coach's time-stamped snapshots start on November 19, 2026, and cover 73 games in weeks 11 through 15. 2025 has none at any checkpoint. In 2026, the number of graded games where one book quoted both sides of a market at the checkpoint and the same book and market also quoted both sides earlier is 14 at T-24h, 9 at T-6h, 8 at T-3h, 1 at T-90m, 1 at T-30m and 7 at T-10m. None of those selected snapshots is after its checkpoint. Prop movement is unavailable for the gate because there are no 2025 prop prices. In 2026, no prop side in `price-history.json` has two saved times. `prop-pricing.json` has 32 rows with a one-hour chance, a closing chance and a final result; these are counted, not scored. Of the logged prop alerts, 3 of 3 pricing, 11 of 11 consensus and 8 of 13 crossline alerts have a scored closing-line comparison. A shuffled-moves placebo moved season scores by as much as the real moves did. The full tables and leakage checks are in `research/line-movement-retest/results.json`.
+diff --git a/model/line_movement_retest.py b/model/line_movement_retest.py
+new file mode 100644
+index 0000000..b12d599
+--- /dev/null
++++ b/model/line_movement_retest.py
+@@ -0,0 +1,918 @@
++"""Line-movement retest: does the way a line moved improve Coach's chance?
++
++A comparison, not a pick. Nothing here changes a served chance.
++``LINE_MOVEMENT_CANDIDATE`` stays False unless the gate below passes, and no
++live code reads it yet.
++
++Main
++    Coach's served game chance as the weekly scorecard grades it
++    (tools/accuracy_scorecard.game_lines): Coach's Line version 2 from the
++    nflverse close, each week using a walk-forward fit trained only on
++    earlier weeks. 2025 and 2026 only, because the walk-forward fits start
++    after the 2024 season.
++
++Candidate
++    Main plus one fitted line-movement term on the log-odds scale. The
++    week-by-week fit is ``model/gate_math.py``: ridge 1 on a standardized
++    input, at least 120 earlier rows, same-week games never used. 2023 and
++    2024 rows only train the fit. Their baseline is the nflverse no-vig close,
++    because main has no out-of-sample forecast for them.
++
++Features (one per market, chosen before any 2025 or 2026 score was read)
++    spreads  open home line minus close home line (points toward home)
++    totals   close total minus open total (points toward the over)
++    h2h      no-vig home log-odds at the close minus at the open
++
++The open and close come from ESPN's public odds API (logged out, no key),
++cached by research/market-anchor/fetch_espn_openers.py in model/.cache (not
++committed). ESPN gives no time stamp. ESPN BET posted weekly openers from
++2024 through 2025 week 12. After that the provider is DraftKings, whose
++"open" sits about 2.9 points from the 2026 close. That looks like a
++look-ahead line, not a weekly opener, so a second variant uses ESPN BET opens
++only.
++
++Exploratory only. The target is the game result. The nflverse close sets
++the grading threshold and main's input, and the ESPN open-to-close move is
++the candidate's input. Nothing predicts the close or closing-line value.
++ESPN gives no time stamp for its open or close, so it is not verified that
++either was available by kickoff. A loss or a shuffled placebo cannot settle
++that. The ESPN comparison is therefore reported as exploratory, and the
++timing-verified result for 2025 and 2026 is unavailable.
++
++Checkpoints (T-24h, T-6h, T-3h, T-90m, T-30m, T-10m)
++    Only Coach's saved price snapshots (assets/price-history.json) have time
++    stamps. They start on 2026-11-19. A snapshot time counts only where a
++    book quoted both sides of a game market (both teams, or over and under at
++    one line). A game has a checkpoint when such a snapshot was taken no
++    later than the checkpoint and no more than ``window_minutes`` before it.
++    It has a move only when the same book and market also quoted both sides
++    at an earlier time. A missing checkpoint stays missing.
++
++Gate
++    ``gate_math.beats_main_each_season``: strictly lower Brier and log loss
++    than main in 2025 and in 2026, at least 80 scored rows in each season.
++"""
++
++from __future__ import annotations
++
++import argparse
++import csv
++import json
++import math
++import sys
++from datetime import datetime, timezone
++from pathlib import Path
++
++import numpy as np
++
++from gate_math import (
++    MIN_SEASON,
++    MIN_TRAIN,
++    RIDGE,
++    TEST_SEASONS,
++    beats_main_each_season,
++    brier,
++    finite,
++    fit_offset,
++    log_loss,
++    logit,
++    score_column,
++    sigmoid,
++)
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(ROOT / 'tools'))
++
++import accuracy_scorecard as scorecard  # noqa: E402
++
++# Off in every live path. It flips only if every required market passes.
++LINE_MOVEMENT_CANDIDATE = False
++
++MARKETS = ('spreads', 'totals', 'h2h')
++FEATURES = {
++    'spreads': 'spreadMoveHome',
++    'totals': 'totalMove',
++    'h2h': 'mlMoveHome',
++}
++TRAIN_ONLY_SEASONS = (2023, 2024)
++VERIFIED_OPEN_PROVIDERS = ('ESPN BET',)
++CHECKPOINTS = (
++    ('T-24h', 24 * 60),
++    ('T-6h', 6 * 60),
++    ('T-3h', 3 * 60),
++    ('T-90m', 90),
++    ('T-30m', 30),
++    ('T-10m', 10),
++)
++BOOTSTRAP_DRAWS = 2000
++BOOTSTRAP_SEED = 20261214
++PLACEBO_SEED = 20261215
++GAME_MARKETS = ('h2h', 'spreads', 'totals')
++
++
++def window_minutes(checkpoint: int) -> float:
++    """How stale a snapshot may be and still stand for this checkpoint.
++
++    Half the checkpoint, at least 10 minutes. Set before any count was read.
++    """
++    return max(10.0, checkpoint / 2.0)
++
++
++def _parse_time(value):
++    if not value:
++        return None
++    try:
++        parsed = datetime.fromisoformat(str(value).replace('Z', '+00:00'))
++    except ValueError:
++        return None
++    if parsed.tzinfo is None:
++        parsed = parsed.replace(tzinfo=timezone.utc)
++    return parsed
++
++
++def american_chance(price):
++    if not finite(price):
++        return None
++    value = float(price)
++    if value == 0:
++        return None
++    if value < 0:
++        return -value / (-value + 100.0)
++    return 100.0 / (value + 100.0)
++
++
++def no_vig_american(home, away):
++    left, right = american_chance(home), american_chance(away)
++    if left is None or right is None or left + right <= 0:
++        return None
++    return left / (left + right)
++
++
++def espn_features(entry: dict | None) -> dict:
++    """Open-to-close moves from one ESPN game. A missing number stays None."""
++    out = {name: None for name in FEATURES.values()}
++    out['provider'] = None
++    out['espnCloseHomeSpread'] = None
++    out['espnCloseTotal'] = None
++    if not isinstance(entry, dict):
++        return out
++    opened = entry.get('open') or {}
++    closed = entry.get('close') or {}
++    out['provider'] = entry.get('provider')
++    open_spread, close_spread = opened.get('homeSpread'), closed.get('homeSpread')
++    if finite(open_spread) and finite(close_spread):
++        out['spreadMoveHome'] = float(open_spread) - float(close_spread)
++        out['espnCloseHomeSpread'] = float(close_spread)
++    open_total, close_total = opened.get('total'), closed.get('total')
++    if finite(open_total) and finite(close_total) and float(open_total) > 0 and float(close_total) > 0:
++        out['totalMove'] = float(close_total) - float(open_total)
++        out['espnCloseTotal'] = float(close_total)
++    open_ml = no_vig_american(opened.get('homeMoneyline'), opened.get('awayMoneyline'))
++    close_ml = no_vig_american(closed.get('homeMoneyline'), closed.get('awayMoneyline'))
++    if open_ml is not None and close_ml is not None:
++        out['mlMoveHome'] = float(logit(close_ml) - logit(open_ml))
++    return out
++
++
++def game_key_from_id(game_id: str):
++    """nflverse game_id ``2025_01_AWAY_HOME`` as (season, week, away, home)."""
++    parts = str(game_id).split('_')
++    if len(parts) != 4:
++        return None
++    try:
++        season, week = int(parts[0]), int(parts[1])
++    except ValueError:
++        return None
++    return season, week, scorecard.alias(parts[2]), scorecard.alias(parts[3])
++
++
++def espn_table(document) -> dict:
++    found = {}
++    for game_id, entry in ((document or {}).get('games') or {}).items():
++        key = game_key_from_id(game_id)
++        if key is not None:
++            found[key] = entry
++    return found
++
++
++def main_rows(official, schedule, model, closes, now, seasons=TEST_SEASONS):
++    """Main's graded chance per game and market, exactly as the scorecard grades it."""
++    rows = {}
++    for season in seasons:
++        lines, _ = scorecard.game_lines(closes, schedule, model, now, official=official, season=season)
++        for line in lines:
++            if line.get('result') not in (0, 1):
++                continue
++            parts = line['id'].split(':')
++            key = (int(line['season']), int(line['week']), parts[3], parts[4])
++            rows[(key, line['market'])] = {
++                'main': float(line['coach']),
++                'book': float(line['book']),
++                'y': int(line['result']),
++                'trainedThrough': tuple(line.get('trainedThrough') or ()),
++                'closeSource': line.get('closeSource'),
++            }
++    return rows
++
++
++def book_rows(official, seasons=TRAIN_ONLY_SEASONS):
++    """The nflverse no-vig close for seasons main never forecast. Training only."""
++    rows = {}
++    for season in seasons:
++        for key, game in scorecard.official_markets(official, season).items():
++            home, away = game.get('home_score'), game.get('away_score')
++            if home is None or away is None:
++                continue
++            margin = home - away
++            points = home + away
++            for market, agreed in (game.get('markets') or {}).items():
++                if market == 'spreads':
++                    edge = margin + agreed['line']
++                elif market == 'totals':
++                    edge = points - agreed['line']
++                else:
++                    edge = margin
++                if abs(edge) <= 1e-9:
++                    continue
++                rows[(key, market)] = {
++                    'main': None,
++                    'book': float(agreed['chance']),
++                    'y': 1 if edge > 0 else 0,
++                    'trainedThrough': (),
++                    'closeSource': 'nflverse',
++                }
++    return rows
++
++
++def build_game_rows(espn, graded, *, verified_only=False):
++    """One row per (game, market). ``base`` is main when main exists, else the book."""
++    rows = []
++    for (key, market), graded_row in sorted(graded.items()):
++        season, week, away, home = key
++        entry = espn.get(key)
++        features = espn_features(entry)
++        provider = features['provider']
++        value = features[FEATURES[market]]
++        if verified_only and provider not in VERIFIED_OPEN_PROVIDERS:
++            value = None
++        base = graded_row['main'] if graded_row['main'] is not None else graded_row['book']
++        rows.append({
++            'season': season,
++            'week': week,
++            'away': away,
++            'home': home,
++            'market': market,
++            'base': base,
++            'main': graded_row['main'],
++            'book': graded_row['book'],
++            'y': graded_row['y'],
++            'move': value,
++            'provider': provider,
++            'trainedThrough': graded_row['trainedThrough'],
++            'espnCloseHomeSpread': features['espnCloseHomeSpread'],
++            'espnCloseTotal': features['espnCloseTotal'],
++        })
++    return rows
++
++
++def walk_forward_rows(rows, value, baseline, outcome, seasons=TEST_SEASONS, min_train=MIN_TRAIN, ridge=RIDGE):
++    """``gate_math.score_column`` that also returns every scored row.
++
++    The fit, the folds and the sample floors are the same. A unit test checks
++    that the season scores match score_column exactly.
++    """
++    usable = [
++        row for row in rows
++        if finite(row.get(value)) and finite(row.get(baseline)) and finite(row.get(outcome))
++    ]
++    by_week: dict[int, list] = {}
++    for row in usable:
++        by_week.setdefault(int(row['season']) * 100 + int(row['week']), []).append(row)
++    scored = []
++    folds = []
++    for key in sorted(by_week):
++        season = key // 100
++        if season not in seasons:
++            continue
++        train = [row for week, group in by_week.items() if week < key for row in group]
++        test = by_week[key]
++        if len(train) < min_train or not test:
++            continue
++        raw = np.array([float(row[value]) for row in train], dtype=float)
++        center = float(np.mean(raw))
++        scale = float(np.std(raw))
++        if not math.isfinite(scale) or scale < 1e-8:
++            continue
++        beta = fit_offset(
++            [float(row[outcome]) for row in train],
++            [float(row[baseline]) for row in train],
++            ((raw - center) / scale).reshape(-1, 1),
++            ridge,
++        )
++        test_raw = np.array([float(row[value]) for row in test], dtype=float)
++        test_base = np.array([float(row[baseline]) for row in test], dtype=float)
++        prediction = sigmoid(logit(test_base) + ((test_raw - center) / scale) * float(beta[0]))
++        for row, chance in zip(test, prediction):
++            scored.append({
++                'season': season,
++                'week': int(row['week']),
++                'y': float(row[outcome]),
++                'main': float(row[baseline]),
++                'candidate': float(chance),
++                'beta': float(beta[0]),
++            })
++        folds.append({
++            'testKey': int(key),
++            'maxTrainKey': int(max(week for week in by_week if week < key)),
++            'nTrain': len(train),
++        })
++    return scored, folds
++
++
++def season_blocks(scored, seasons=TEST_SEASONS):
++    """Candidate and main blocks in the shape beats_main_each_season reads."""
++    candidate, main = {}, {}
++    for season in seasons:
++        mine = [row for row in scored if row['season'] == season]
++        if not mine:
++            continue
++        y = [row['y'] for row in mine]
++        candidate[str(season)] = {
++            'n': len(mine),
++            'brier': brier(y, [row['candidate'] for row in mine]),
++            'logLoss': log_loss(y, [row['candidate'] for row in mine]),
++            # Mean over scored games, so a fold with more games counts more.
++            # gate_math's meanBeta is a plain mean over folds instead.
++            'meanBetaGameWeighted': float(np.mean([row['beta'] for row in mine])),
++        }
++        main[str(season)] = {
++            'n': len(mine),
++            'brier': brier(y, [row['main'] for row in mine]),
++            'logLoss': log_loss(y, [row['main'] for row in mine]),
++        }
++    return candidate, main
++
++
++def week_bootstrap(scored, season, draws=BOOTSTRAP_DRAWS, seed=BOOTSTRAP_SEED):
++    """Standard error of candidate minus main, resampling whole weeks."""
++    mine = [row for row in scored if row['season'] == season]
++    weeks = sorted({row['week'] for row in mine})
++    if len(weeks) < 2:
++        return None
++    by_week = {}
++    for row in mine:
++        by_week.setdefault(row['week'], []).append(row)
++    sums = {}
++    for week, group in by_week.items():
++        y = np.array([row['y'] for row in group])
++        cand = np.clip(np.array([row['candidate'] for row in group]), 1e-6, 1 - 1e-6)
++        base = np.clip(np.array([row['main'] for row in group]), 1e-6, 1 - 1e-6)
++        d_brier = float(np.sum((cand - y) ** 2 - (base - y) ** 2))
++        d_log = float(np.sum(
++            -(y * np.log(cand) + (1 - y) * np.log(1 - cand))
++            + (y * np.log(base) + (1 - y) * np.log(1 - base))
++        ))
++        sums[week] = (d_brier, d_log, len(group))
++    rng = np.random.default_rng(seed)
++    out_b, out_l = [], []
++    for _ in range(draws):
++        picks = rng.choice(weeks, size=len(weeks), replace=True)
++        total_b = sum(sums[week][0] for week in picks)
++        total_l = sum(sums[week][1] for week in picks)
++        count = sum(sums[week][2] for week in picks)
++        out_b.append(total_b / count)
++        out_l.append(total_l / count)
++    return {'brierSE': float(np.std(out_b)), 'logLossSE': float(np.std(out_l)), 'weeks': len(weeks)}
++
++
++def shuffled_within_week(rows, value, seed=PLACEBO_SEED):
++    """Placebo: the same moves, shuffled among games of the same week."""
++    rng = np.random.default_rng(seed)
++    out = [dict(row) for row in rows]
++    groups = {}
++    for index, row in enumerate(out):
++        if finite(row.get(value)):
++            groups.setdefault((row['season'], row['week'], row['market']), []).append(index)
++    for indexes in groups.values():
++        values = [out[i][value] for i in indexes]
++        rng.shuffle(values)
++        for i, moved in zip(indexes, values):
++            out[i][value] = moved
++    return out
++
++
++GATE_MATH_FIELDS = ('n', 'folds', 'brier', 'brierBaseline', 'logLoss', 'logLossBaseline')
++
++
++def matches_score_column(official, candidate, main, folds, tolerance=1e-12):
++    """True when every gate-math number this report relies on equals score_column's.
++
++    Checks, per test season, the scored count, Brier and log loss for both
++    the candidate and main, and the full fold list (test week, newest
++    training week, training size).
++    """
++    if [dict(fold) for fold in official.get('folds') or []] != [dict(fold) for fold in folds]:
++        return False
++    for season in TEST_SEASONS:
++        block = official['seasons'].get(str(season)) or {}
++        mine, base = candidate.get(str(season)), main.get(str(season))
++        if block.get('status') == 'unavailable' or block.get('n', 0) == 0:
++            if mine is not None:
++                return False
++            continue
++        if mine is None or base is None:
++            return False
++        if block['n'] != mine['n'] or block['n'] != base['n']:
++            return False
++        pairs = (
++            (block['brier'], mine['brier']),
++            (block['brierBaseline'], base['brier']),
++            (block['logLoss'], mine['logLoss']),
++            (block['logLossBaseline'], base['logLoss']),
++        )
++        if any(abs(left - right) >= tolerance for left, right in pairs):
++            return False
++    return True
++
++
++def run_market(rows, market, *, label):
++    mine = [row for row in rows if row['market'] == market]
++    scored, folds = walk_forward_rows(mine, 'move', 'base', 'y')
++    official = score_column(mine, 'move', 'base', 'y')
++    candidate, main = season_blocks(scored)
++    verdict = beats_main_each_season(candidate, main)
++    seasons = {}
++    for season in TEST_SEASONS:
++        block = {'candidate': candidate.get(str(season)), 'main': main.get(str(season))}
++        if block['candidate'] is None:
++            block = {'status': 'unavailable', 'n': 0}
++        else:
++            block['status'] = 'scored'
++            block['deltaBrier'] = block['candidate']['brier'] - block['main']['brier']
++            block['deltaLogLoss'] = block['candidate']['logLoss'] - block['main']['logLoss']
++            block['bootstrap'] = week_bootstrap(scored, season)
++            block['meetsMinSeason'] = block['candidate']['n'] >= MIN_SEASON
++        seasons[str(season)] = block
++    matches = matches_score_column(official, candidate, main, folds)
++    leaks = [fold for fold in folds if fold['maxTrainKey'] >= fold['testKey']]
++    test_rows = [row for row in mine if row['season'] in TEST_SEASONS and finite(row.get('move'))]
++    late_fit = [
++        row for row in test_rows
++        if not row['trainedThrough'] or tuple(row['trainedThrough']) >= (row['season'], row['week'])
++    ]
++    return {
++        'label': label,
++        'market': market,
++        'feature': FEATURES[market],
++        'rowsWithFeature': {
++            str(season): sum(1 for row in mine if row['season'] == season and finite(row.get('move')))
++            for season in (*TRAIN_ONLY_SEASONS, *TEST_SEASONS)
++        },
++        'mainRows': {
++            str(season): sum(1 for row in mine if row['season'] == season and row['main'] is not None)
++            for season in TEST_SEASONS
++        },
++        'seasons': seasons,
++        'beatsMainEachSeason': bool(verdict),
++        'matchesGateMathScoreColumn': bool(matches),
++        'matchesGateMathScoreColumnFields': list(GATE_MATH_FIELDS),
++        'folds': len(folds),
++        'foldsTrainedOnSameOrLaterWeek': len(leaks),
++        'mainForecastsFitOnSameOrLaterWeek': len(late_fit),
++    }
++
++
++def nflverse_lines(official):
++    lines = {}
++    for row in (official or {}).get('games') or []:
++        try:
++            key = (int(row['season']), int(row['week']), scorecard.alias(row['away']), scorecard.alias(row['home']))
++        except (KeyError, TypeError, ValueError):
++            continue
++        lines[key] = (row.get('spreadLine'), row.get('totalLine'))
++    return lines
++
++
++def close_agreement_detail(espn, official, seasons=(*TRAIN_ONLY_SEASONS, *TEST_SEASONS)):
++    lines = nflverse_lines(official)
++    out = {}
++    for season in seasons:
++        same_spread = same_total = spread_n = total_n = 0
++        for key, entry in espn.items():
++            if key[0] != season or key not in lines:
++                continue
++            spread_line, total_line = lines[key]
++            feats = espn_features(entry)
++            if finite(spread_line) and finite(feats['espnCloseHomeSpread']):
++                spread_n += 1
++                same_spread += abs(feats['espnCloseHomeSpread'] + float(spread_line)) < 1e-9
++            if finite(total_line) and finite(feats['espnCloseTotal']):
++                total_n += 1
++                same_total += abs(feats['espnCloseTotal'] - float(total_line)) < 1e-9
++        out[str(season)] = {
++            'spreadGames': spread_n,
++            'spreadSameAsNflverse': same_spread,
++            'totalGames': total_n,
++            'totalSameAsNflverse': same_total,
++        }
++    return out
++
++
++# ---------------------------------------------------------------- snapshots
++
++def schedule_kickoffs(csv_path, schedule=None):
++    """(season, away, home) -> (week, kickoff UTC, final score known).
++
++    Kickoff times come from the nflverse CSV. A final score can also come
++    from ``schedule`` (the merged schedule the scorecard grades with),
++    because the CSV saved in the repo lags the results file.
++    """
++    finished = {
++        (game['season'], game['week'], game['away'], game['home'])
++        for game in (schedule or [])
++        if game.get('home_score') is not None and game.get('away_score') is not None
++    }
++    found = {}
++    text = Path(csv_path).read_text(encoding='utf-8')
++    for game in scorecard.schedule_from_csv(text):
++        final = game['home_score'] is not None and game['away_score'] is not None
++        final = final or (game['season'], game['week'], game['away'], game['home']) in finished
++        found[(game['season'], game['away'], game['home'])] = (game['week'], game['kickoff'], final)
++    return found
++
++
++def _season_of(kickoff):
++    return kickoff.year if kickoff.month >= 3 else kickoff.year - 1
++
++
++def two_sided(market, quotes):
++    """True when one book's quotes at one time cover both sides of a game market.
++
++    Two different outcomes with a usable price. Totals need the same line on
++    both sides, and spreads need mirror lines (home -3 and away +3).
++    """
++    priced = [
++        (outcome, line) for outcome, line, decimal in quotes
++        if outcome and finite(decimal) and float(decimal) > 1.0
++    ]
++    for index, (left, left_line) in enumerate(priced):
++        for right, right_line in priced[index + 1:]:
++            if left == right:
++                continue
++            if market == 'h2h':
++                return True
++            if not finite(left_line) or not finite(right_line):
++                continue
++            if market == 'totals' and abs(float(left_line) - float(right_line)) < 1e-9:
++                return True
++            if market == 'spreads' and abs(float(left_line) + float(right_line)) < 1e-9:
++                return True
++    return False
++
++
++def snapshot_times(observations, kickoffs, markets=GAME_MARKETS):
++    """Per game: times strictly before the scheduled kickoff with a two-sided quote.
++
++    ``times`` holds every such time. ``quotes`` maps (book, market) to the
++    times that book quoted both sides of that market, so a move can be read
++    from one book and market at two times. The kickoff is the schedule's,
++    not the feed's, because the feed's start time drifts once a game begins.
++    """
++    raw = {}
++    for row in observations or []:
++        market = row.get('market')
++        if market not in markets:
++            continue
++        at = _parse_time(row.get('at'))
++        seen_kickoff = _parse_time(row.get('kickoff'))
++        if at is None or seen_kickoff is None:
++            continue
++        away, home = scorecard.alias(row.get('away')), scorecard.alias(row.get('home'))
++        season = _season_of(seen_kickoff)
++        info = kickoffs.get((season, away, home))
++        if info is None or info[1] is None:
++            continue
++        week, kickoff, final = info
++        if abs((seen_kickoff - kickoff).total_seconds()) > 36 * 3600:
++            continue
++        if at >= kickoff:
++            continue
++        key = (season, week, away, home)
++        raw.setdefault(key, {'kickoff': kickoff, 'final': final, 'quotes': {}})
++        raw[key]['quotes'].setdefault((row.get('book'), market, at), []).append(
++            (row.get('outcome'), row.get('line'), row.get('decimal'))
++        )
++    games = {}
++    for key, bucket in raw.items():
++        paired = {}
++        for (book, market, at), quotes in bucket['quotes'].items():
++            if two_sided(market, quotes):
++                paired.setdefault((book, market), set()).add(at)
++        if not paired:
++            continue
++        games[key] = {
++            'kickoff': bucket['kickoff'],
++            'final': bucket['final'],
++            'times': sorted({at for times in paired.values() for at in times}),
++            'quotes': {pair: sorted(times) for pair, times in paired.items()},
++        }
++    return games
++
++
++def checkpoint_snapshot(times, kickoff, minutes):
++    """The latest snapshot at or before kickoff - minutes, if inside the window."""
++    cutoff = kickoff.timestamp() - minutes * 60
++    eligible = [at for at in times if at.timestamp() <= cutoff]
++    if not eligible:
++        return None
++    chosen = eligible[-1]
++    if cutoff - chosen.timestamp() > window_minutes(minutes) * 60:
++        return None
++    return chosen
++
++
++def paired_earlier(bucket, chosen):
++    """(book, market, earlier time) pairs quoted both sides at ``chosen`` and earlier."""
++    found = []
++    for (book, market), times in sorted((bucket.get('quotes') or {}).items(), key=lambda item: str(item[0])):
++        if chosen not in times:
++            continue
++        earlier = [at for at in times if at < chosen]
++        if earlier:
++            found.append((book, market, earlier[-1]))
++    return found
++
++
++def checkpoint_coverage(games, seasons=(2025, 2026)):
++    """Games with a two-sided snapshot at each checkpoint, and a same-book move.
++
++    A move needs one book and market with two-sided quotes both at the
++    chosen snapshot and at an earlier time. The violation count checks only
++    the selected snapshots: the chosen one must not be after the checkpoint,
++    and its paired earlier one must be before it.
++    """
++    table = {}
++    violations = 0
++    for name, minutes in CHECKPOINTS:
++        per = {}
++        for season in seasons:
++            have = move = graded = 0
++            for (game_season, _week, _away, _home), bucket in games.items():
++                if game_season != season:
++                    continue
++                chosen = checkpoint_snapshot(bucket['times'], bucket['kickoff'], minutes)
++                if chosen is None:
++                    continue
++                if chosen.timestamp() > bucket['kickoff'].timestamp() - minutes * 60:
++                    violations += 1
++                have += 1
++                pairs = paired_earlier(bucket, chosen)
++                violations += sum(1 for _book, _market, earlier in pairs if earlier >= chosen)
++                if pairs:
++                    move += 1
++                    if bucket['final']:
++                        graded += 1
++            per[str(season)] = {
++                'gamesWithCheckpoint': have,
++                'gamesWithSameBookMarketEarlierQuote': move,
++                'gamesWithMoveAndResult': graded,
++            }
++        table[name] = per
++    return table, violations
++
++
++def prop_snapshot_coverage(observations, seasons=(2025, 2026)):
++    """Prop sides with two or more saved prices before kickoff."""
++    keys = {}
++    for row in observations or []:
++        market = str(row.get('market') or '')
++        if not market.startswith('player_'):
++            continue
++        at, kickoff = _parse_time(row.get('at')), _parse_time(row.get('kickoff'))
++        if at is None or kickoff is None or at >= kickoff:
++            continue
++        key = (_season_of(kickoff), row.get('eventId'), row.get('player'), market, row.get('outcome'), row.get('book'))
++        keys.setdefault(key, set()).add(at)
++    out = {}
++    for season in seasons:
++        mine = [times for key, times in keys.items() if key[0] == season]
++        out[str(season)] = {
++            'propSidesPriced': len(mine),
++            'propSidesWithTwoOrMoreTimes': sum(1 for times in mine if len(times) >= 2),
++        }
++    return out
++
++
++def prop_log_counts(asset_dir):
++    """Logged prop alerts, and how many carry a scored closing-line comparison.
++
++    ``prop-pricing`` saves ``closeChance`` and ``clv``. ``prop-consensus`` and
++    ``prop-crossline`` save ``clv`` against the book consensus. A comparison
++    counts when one of those is a number. No alert log stores a game result.
++    """
++    out = {}
++    for name in ('prop-pricing', 'prop-consensus', 'prop-crossline'):
++        path = Path(asset_dir) / f'{name}.json'
++        try:
++            alerts = json.loads(path.read_text()).get('alerts') or []
++        except (OSError, ValueError):
++            out[name] = 'unavailable'
++            continue
++        by_season = {}
++        for alert in alerts:
++            kickoff = _parse_time(alert.get('kickoff'))
++            if kickoff is None:
++                continue
++            season = str(_season_of(kickoff))
++            block = by_season.setdefault(season, {
++                'alerts': 0, 'withScoredCloseComparison': 0, 'withGradedResult': 0,
++            })
++            block['alerts'] += 1
++            bet = alert.get('bet') if isinstance(alert.get('bet'), dict) else {}
++            if (
++                finite(alert.get('clv')) or finite(alert.get('closeChance'))
++                or finite(bet.get('closeChance')) or alert.get('clvStatus') == 'scored'
++            ):
++                block['withScoredCloseComparison'] += 1
++            if any(key in alert for key in ('result', 'won', 'outcomeResult')):
++                block['withGradedResult'] += 1
++        out[name] = by_season
++    return out
++
++
++def prop_pricing_scorecard_counts(asset_dir):
++    """``prop-pricing.json`` scorecard rows: one-hour chance, closing chance, result.
++
++    ``coach`` is the no-vig consensus one hour before kickoff, ``prior`` the
++    closing consensus at the same line, ``actual`` the final stat. Counted
++    only. These rows cover 2026, so they cannot meet a two-season gate.
++    """
++    path = Path(asset_dir) / 'prop-pricing.json'
++    try:
++        rows = json.loads(path.read_text()).get('scorecardRows') or []
++    except (OSError, ValueError):
++        return 'unavailable'
++    out = {}
++    for row in rows:
++        season = row.get('season')
++        if season is None:
++            continue
++        block = out.setdefault(str(season), {
++            'rows': 0, 'withOneHourChance': 0, 'withCloseChance': 0, 'withFinalResult': 0,
++            'withAllThree': 0, 'allThreeAndOneHourDiffersFromClose': 0,
++        })
++        block['rows'] += 1
++        hour, close = finite(row.get('coach')), finite(row.get('prior'))
++        final = row.get('resultStatus') == 'final' and finite(row.get('actual'))
++        block['withOneHourChance'] += hour
++        block['withCloseChance'] += close
++        block['withFinalResult'] += final
++        if hour and close and final:
++            block['withAllThree'] += 1
++            if abs(float(row['coach']) - float(row['prior'])) > 1e-12:
++                block['allThreeAndOneHourDiffersFromClose'] += 1
++    return out
++
++
++# ---------------------------------------------------------------- report
++
++def build_report(*, espn_doc, official, model, history, schedule, kickoffs, now, asset_dir):
++    espn = espn_table(espn_doc)
++    graded = main_rows(official, schedule, model, history.get('closes') or [], now)
++    graded.update(book_rows(official))
++    variants = {}
++    for label, verified_only in (('allEspnOpens', False), ('espnBetOpensOnly', True)):
++        rows = build_game_rows(espn, graded, verified_only=verified_only)
++        variants[label] = {market: run_market(rows, market, label=label) for market in MARKETS}
++        for block in variants[label].values():
++            block['timing'] = 'unverified'
++            block['role'] = 'exploratory'
++    rows = build_game_rows(espn, graded)
++    placebo = {}
++    for market in MARKETS:
++        shuffled = shuffled_within_week([row for row in rows if row['market'] == market], 'move')
++        placebo[market] = run_market(shuffled, market, label='placebo')
++    providers = {}
++    for key, entry in espn.items():
++        if key[0] in (*TRAIN_ONLY_SEASONS, *TEST_SEASONS):
++            name = (entry or {}).get('provider') or 'none'
++            providers.setdefault(str(key[0]), {}).setdefault(name, 0)
++            providers[str(key[0])][name] += 1
++    snapshots = snapshot_times(history.get('observations'), kickoffs)
++    coverage, violations = checkpoint_coverage(snapshots)
++    main_counts = {}
++    for season in TEST_SEASONS:
++        main_counts[str(season)] = {
++            market: sum(1 for (key, mk), row in graded.items() if key[0] == season and mk == market and row['main'] is not None)
++            for market in MARKETS
++        }
++    open_close = {}
++    for season in (*TRAIN_ONLY_SEASONS, *TEST_SEASONS):
++        open_close[str(season)] = {
++            market: sum(
++                1 for row in rows
++                if row['season'] == season and row['market'] == market and finite(row.get('move'))
++            )
++            for market in MARKETS
++        }
++    required_pass = all(variants['allEspnOpens'][market]['beatsMainEachSeason'] for market in MARKETS)
++    return {
++        'schema': 'coach-line-movement-retest-v1',
++        'framing': 'A comparison, not a pick.',
++        'candidateServed': LINE_MOVEMENT_CANDIDATE,
++        'anyMarketPasses': {
++            label: {market: block['beatsMainEachSeason'] for market, block in markets.items()}
++            for label, markets in variants.items()
++        },
++        'allMarketsPass': required_pass,
++        'espnComparison': 'exploratory: ESPN gives no time stamp for its open or close, so availability by kickoff is not verified',
++        'timingVerifiedResult': {
++            '2025': 'unavailable',
++            '2026': 'unavailable',
++            'reason': 'no time-stamped open and close for enough games; ESPN has no time stamps and Coach snapshots start 2026-11-19',
++        },
++        'gate': 'model/gate_math.py beats_main_each_season, seasons 2025 and 2026, min 80 per season',
++        'main': 'tools/accuracy_scorecard.game_lines: Coach Line v2 from the nflverse close, walk-forward fit per week',
++        'mainGradedRows': main_counts,
++        'espnProviders': providers,
++        'openToCloseRows': open_close,
++        'espnCloseAgreement': close_agreement_detail(espn, official),
++        'checkpointCoverage': coverage,
++        'checkpointWindow': 'latest snapshot at or before the checkpoint, at most max(10, checkpoint/2) minutes older',
++        'checkpointPairing': 'a move needs the same book and market quoting both sides at the chosen snapshot and at an earlier time',
++        'selectedSnapshotTimestampViolations': violations,
++        'snapshotGames': {
++            str(season): sum(1 for key in snapshots if key[0] == season) for season in TEST_SEASONS
++        },
++        'snapshotGamesByWeek': {
++            str(season): {
++                str(week): sum(1 for key in snapshots if key[:2] == (season, week))
++                for week in sorted({key[1] for key in snapshots if key[0] == season})
++            }
++            for season in TEST_SEASONS
++        },
++        'snapshotFirstAt': min((min(b['times']) for b in snapshots.values() if b['times']), default=None),
++        'propSnapshotCoverage': prop_snapshot_coverage(history.get('observations')),
++        'propAlertLogs': prop_log_counts(asset_dir),
++        'propPricingScorecardRows': prop_pricing_scorecard_counts(asset_dir),
++        'propGate': {
++            '2025': 'unavailable',
++            '2026': 'unavailable',
++            'reason': 'no 2025 prop prices; the 2026 rows are counted, not scored against a two-season gate',
++        },
++        'variants': variants,
++        'placeboShuffledWithinWeek': placebo,
++    }
++
++
++def _json_default(value):
++    if isinstance(value, datetime):
++        return value.isoformat().replace('+00:00', 'Z')
++    if isinstance(value, tuple):
++        return list(value)
++    raise TypeError(type(value))
++
++
++def main(argv=None):
++    parser = argparse.ArgumentParser(description='Line-movement retest against main. A comparison, not a pick.')
++    parser.add_argument('--espn', default=str(ROOT / 'model' / '.cache' / 'espn-lines.json'))
++    parser.add_argument('--closing-lines', default=str(ROOT / 'assets' / 'closing-lines.json'))
++    parser.add_argument('--model', default=str(ROOT / 'assets' / 'nfl-model.json'))
++    parser.add_argument('--history', default=str(ROOT / 'assets' / 'price-history.json'))
++    parser.add_argument('--results', default=str(ROOT / 'assets' / 'nfl-history.json'))
++    parser.add_argument('--schedule-csv', default=str(ROOT / 'tools' / 'nfl-games-source.csv'))
++    parser.add_argument('--now', default='2026-12-14T00:00:00Z')
++    parser.add_argument('--output', default=str(ROOT / 'research' / 'line-movement-retest' / 'results.json'))
++    args = parser.parse_args(argv)
++    espn_path = Path(args.espn)
++    espn_doc = json.loads(espn_path.read_text()) if espn_path.exists() else {'games': {}}
++    official = json.loads(Path(args.closing_lines).read_text())
++    model = json.loads(Path(args.model).read_text())
++    history = json.loads(Path(args.history).read_text())
++    csv_schedule = scorecard.schedule_from_csv(Path(args.schedule_csv).read_text(encoding='utf-8'))
++    results = scorecard.schedule_from_history(json.loads(Path(args.results).read_text()))
++    schedule = scorecard.merge_schedule(csv_schedule, results)
++    report = build_report(
++        espn_doc=espn_doc,
++        official=official,
++        model=model,
++        history=history,
++        schedule=schedule,
++        kickoffs=schedule_kickoffs(args.schedule_csv, schedule),
++        now=_parse_time(args.now),
++        asset_dir=ROOT / 'assets',
++    )
++    report['espnSource'] = 'unavailable' if not espn_doc.get('games') else espn_doc.get('source')
++    out = Path(args.output)
++    out.parent.mkdir(parents=True, exist_ok=True)
++    out.write_text(json.dumps(report, indent=2, default=_json_default) + '\n')
++    print(json.dumps({
++        'allMarketsPass': report['allMarketsPass'],
++        'anyMarketPasses': report['anyMarketPasses'],
++        'candidateServed': report['candidateServed'],
++    }, indent=2))
++    return 0
++
++
++if __name__ == '__main__':
++    raise SystemExit(main())
+diff --git a/model/test_line_movement_retest.py b/model/test_line_movement_retest.py
+new file mode 100644
+index 0000000..d026d77
+--- /dev/null
++++ b/model/test_line_movement_retest.py
+@@ -0,0 +1,320 @@
++"""Line-movement retest. No downloads, no Odds API calls."""
++
++import math
++import random
++import unittest
++from datetime import datetime, timedelta, timezone
++
++import line_movement_retest as lm
++from gate_math import beats_main_each_season, score_column
++
++
++def _espn(provider='ESPN BET', open_spread=-3.0, close_spread=-4.5, open_total=44.0, close_total=42.5,
++          open_ml=(-150, 130), close_ml=(-200, 170)):
++    return {
++        'provider': provider,
++        'open': {
++            'homeSpread': open_spread, 'total': open_total,
++            'homeMoneyline': open_ml[0], 'awayMoneyline': open_ml[1],
++        },
++        'close': {
++            'homeSpread': close_spread, 'total': close_total,
++            'homeMoneyline': close_ml[0], 'awayMoneyline': close_ml[1],
++        },
++    }
++
++
++def _rows(seed=7, seasons=((2024, 18), (2025, 18), (2026, 13)), per_week=14, signal=0.0):
++    rng = random.Random(seed)
++    rows = []
++    for season, weeks in seasons:
++        for week in range(1, weeks + 1):
++            for _ in range(per_week):
++                base = rng.uniform(0.3, 0.7)
++                move = rng.gauss(0, 1.5)
++                logit = math.log(base / (1 - base)) + signal * move
++                chance = 1 / (1 + math.exp(-logit))
++                rows.append({
++                    'season': season, 'week': week, 'market': 'spreads',
++                    'base': base, 'move': move, 'y': 1 if rng.random() < chance else 0,
++                })
++    return rows
++
++
++class FeatureTest(unittest.TestCase):
++    def test_spread_move_points_toward_home(self):
++        features = lm.espn_features(_espn(open_spread=-3.0, close_spread=-4.5))
++        self.assertAlmostEqual(features['spreadMoveHome'], 1.5)
++        features = lm.espn_features(_espn(open_spread=-3.0, close_spread=-1.0))
++        self.assertAlmostEqual(features['spreadMoveHome'], -2.0)
++
++    def test_total_move_points_toward_over(self):
++        features = lm.espn_features(_espn(open_total=44.0, close_total=42.5))
++        self.assertAlmostEqual(features['totalMove'], -1.5)
++
++    def test_moneyline_move_is_home_log_odds_change(self):
++        features = lm.espn_features(_espn(open_ml=(-150, 130), close_ml=(-200, 170)))
++        self.assertGreater(features['mlMoveHome'], 0)
++        same = lm.espn_features(_espn(open_ml=(-150, 130), close_ml=(-150, 130)))
++        self.assertAlmostEqual(same['mlMoveHome'], 0.0)
++
++    def test_missing_numbers_stay_missing(self):
++        features = lm.espn_features(_espn(open_spread=None, open_total=None, open_ml=(None, 130)))
++        self.assertIsNone(features['spreadMoveHome'])
++        self.assertIsNone(features['totalMove'])
++        self.assertIsNone(features['mlMoveHome'])
++        self.assertIsNone(lm.espn_features(None)['spreadMoveHome'])
++
++    def test_no_vig(self):
++        self.assertAlmostEqual(lm.no_vig_american(-110, -110), 0.5)
++        self.assertIsNone(lm.no_vig_american(None, -110))
++        self.assertIsNone(lm.no_vig_american(0, -110))
++
++    def test_game_key_uses_scorecard_codes(self):
++        self.assertEqual(lm.game_key_from_id('2025_03_LA_SF'), (2025, 3, 'LAR', 'SF'))
++        self.assertIsNone(lm.game_key_from_id('bad'))
++
++    def test_verified_only_drops_unverified_opens(self):
++        espn = {
++            (2025, 1, 'ARI', 'SF'): _espn(provider='ESPN BET'),
++            (2026, 1, 'ARI', 'SF'): _espn(provider='DraftKings'),
++        }
++        graded = {
++            ((2025, 1, 'ARI', 'SF'), 'spreads'): {'main': 0.5, 'book': 0.5, 'y': 1, 'trainedThrough': (2024, 22)},
++            ((2026, 1, 'ARI', 'SF'), 'spreads'): {'main': 0.5, 'book': 0.5, 'y': 0, 'trainedThrough': (2025, 22)},
++        }
++        rows = {row['season']: row for row in lm.build_game_rows(espn, graded, verified_only=True)}
++        self.assertIsNotNone(rows[2025]['move'])
++        self.assertIsNone(rows[2026]['move'])
++        rows = {row['season']: row for row in lm.build_game_rows(espn, graded)}
++        self.assertIsNotNone(rows[2026]['move'])
++
++    def test_base_falls_back_to_book_only_without_main(self):
++        graded = {
++            ((2024, 1, 'ARI', 'SF'), 'h2h'): {'main': None, 'book': 0.4, 'y': 1, 'trainedThrough': ()},
++            ((2025, 1, 'ARI', 'SF'), 'h2h'): {'main': 0.6, 'book': 0.4, 'y': 1, 'trainedThrough': (2024, 22)},
++        }
++        rows = {row['season']: row for row in lm.build_game_rows({}, graded)}
++        self.assertEqual(rows[2024]['base'], 0.4)
++        self.assertEqual(rows[2025]['base'], 0.6)
++
++
++class WalkForwardTest(unittest.TestCase):
++    def test_matches_gate_math_score_column(self):
++        rows = _rows(signal=0.2)
++        scored, _folds = lm.walk_forward_rows(rows, 'move', 'base', 'y')
++        candidate, main = lm.season_blocks(scored)
++        official = score_column(rows, 'move', 'base', 'y')
++        for season in ('2025', '2026'):
++            block = official['seasons'][season]
++            self.assertEqual(block['n'], candidate[season]['n'])
++            self.assertAlmostEqual(block['brier'], candidate[season]['brier'], places=12)
++            self.assertAlmostEqual(block['logLoss'], candidate[season]['logLoss'], places=12)
++            self.assertAlmostEqual(block['brierBaseline'], main[season]['brier'], places=12)
++            self.assertAlmostEqual(block['logLossBaseline'], main[season]['logLoss'], places=12)
++            self.assertIn('meanBetaGameWeighted', candidate[season])
++        self.assertTrue(lm.matches_score_column(official, candidate, main, _folds))
++
++    def test_gate_math_check_catches_each_field(self):
++        rows = _rows(signal=0.2)
++        scored, folds = lm.walk_forward_rows(rows, 'move', 'base', 'y')
++        candidate, main = lm.season_blocks(scored)
++        official = score_column(rows, 'move', 'base', 'y')
++        self.assertTrue(lm.matches_score_column(official, candidate, main, folds))
++        for target, field, bump in (
++            (candidate, 'n', 1), (main, 'n', 1), (candidate, 'brier', 1e-9),
++            (main, 'brier', 1e-9), (candidate, 'logLoss', 1e-9), (main, 'logLoss', 1e-9),
++        ):
++            target['2026'][field] += bump
++            self.assertFalse(lm.matches_score_column(official, candidate, main, folds), field)
++            target['2026'][field] -= bump
++        self.assertFalse(lm.matches_score_column(official, candidate, main, folds[:-1]))
++        moved = [dict(fold) for fold in folds]
++        moved[0]['nTrain'] += 1
++        self.assertFalse(lm.matches_score_column(official, candidate, main, moved))
++
++    def test_folds_never_see_the_test_week(self):
++        _scored, folds = lm.walk_forward_rows(_rows(), 'move', 'base', 'y')
++        self.assertTrue(folds)
++        for fold in folds:
++            self.assertLess(fold['maxTrainKey'], fold['testKey'])
++
++    def test_real_signal_passes_and_noise_does_not(self):
++        strong = _rows(signal=0.8)
++        scored, _ = lm.walk_forward_rows(strong, 'move', 'base', 'y')
++        candidate, main = lm.season_blocks(scored)
++        self.assertTrue(beats_main_each_season(candidate, main))
++        noise = [dict(row, move=0.0 if row['season'] == 2026 else row['move']) for row in _rows(signal=0.0)]
++        scored, _ = lm.walk_forward_rows(noise, 'move', 'base', 'y')
++        candidate, main = lm.season_blocks(scored)
++        self.assertFalse(beats_main_each_season(candidate, main))
++
++    def test_missing_season_fails_gate(self):
++        rows = [row for row in _rows(signal=0.8) if row['season'] != 2026]
++        scored, _ = lm.walk_forward_rows(rows, 'move', 'base', 'y')
++        candidate, main = lm.season_blocks(scored)
++        self.assertNotIn('2026', candidate)
++        self.assertFalse(beats_main_each_season(candidate, main))
++
++    def test_run_market_reports_unavailable_season(self):
++        rows = [row for row in _rows() if row['season'] != 2026]
++        for row in rows:
++            row['trainedThrough'] = (row['season'] - 1, 22)
++            row['main'] = row['base']
++        block = lm.run_market(rows, 'spreads', label='test')
++        self.assertEqual(block['seasons']['2026']['status'], 'unavailable')
++        self.assertFalse(block['beatsMainEachSeason'])
++        self.assertTrue(block['matchesGateMathScoreColumn'])
++        self.assertEqual(block['foldsTrainedOnSameOrLaterWeek'], 0)
++        self.assertEqual(block['mainForecastsFitOnSameOrLaterWeek'], 0)
++
++    def test_bootstrap_is_repeatable(self):
++        scored, _ = lm.walk_forward_rows(_rows(signal=0.2), 'move', 'base', 'y')
++        first = lm.week_bootstrap(scored, 2025, draws=200)
++        second = lm.week_bootstrap(scored, 2025, draws=200)
++        self.assertEqual(first, second)
++        self.assertGreater(first['brierSE'], 0)
++
++    def test_placebo_keeps_each_weeks_moves(self):
++        rows = _rows()
++        shuffled = lm.shuffled_within_week(rows, 'move')
++        for season, week in ((2025, 3), (2026, 7)):
++            before = sorted(row['move'] for row in rows if (row['season'], row['week']) == (season, week))
++            after = sorted(row['move'] for row in shuffled if (row['season'], row['week']) == (season, week))
++            self.assertEqual(before, after)
++        self.assertNotEqual([row['move'] for row in rows], [row['move'] for row in shuffled])
++
++
++class CheckpointTest(unittest.TestCase):
++    kickoff = datetime(2026, 11, 29, 18, 0, tzinfo=timezone.utc)
++
++    def _times(self, *minutes):
++        return sorted(self.kickoff - timedelta(minutes=value) for value in minutes)
++
++    def test_picks_latest_snapshot_not_after_checkpoint(self):
++        times = self._times(400, 190, 175, 5)
++        chosen = lm.checkpoint_snapshot(times, self.kickoff, 180)
++        self.assertEqual(chosen, self.kickoff - timedelta(minutes=190))
++
++    def test_stale_snapshot_is_not_a_checkpoint(self):
++        times = self._times(400, 5)
++        self.assertIsNone(lm.checkpoint_snapshot(times, self.kickoff, 180))
++        self.assertIsNone(lm.checkpoint_snapshot(self._times(5), self.kickoff, 10))
++
++    def test_window(self):
++        self.assertEqual(lm.window_minutes(10), 10.0)
++        self.assertEqual(lm.window_minutes(1440), 720.0)
++
++    @staticmethod
++    def _quote(at, market='spreads', book='fanduel', kickoff='2026-11-29T18:00:00Z', lines=(-3.5, 3.5),
++               outcomes=('Los Angeles Rams', 'Arizona Cardinals')):
++        return [
++            {'market': market, 'book': book, 'at': at, 'kickoff': kickoff, 'away': 'ARI', 'home': 'LA',
++             'outcome': outcome, 'line': line, 'decimal': 1.91}
++            for outcome, line in zip(outcomes, lines)
++        ]
++
++    def test_snapshot_times_drop_rows_at_or_after_kickoff(self):
++        kickoffs = {(2026, 'ARI', 'LAR'): (12, self.kickoff, True)}
++        rows = (
++            self._quote('2026-11-29T15:00:00Z')
++            + self._quote('2026-11-29T18:01:00Z', kickoff='2026-11-29T18:05:00Z')
++            + [{'market': 'player_pass_yds', 'at': '2026-11-29T15:00:00Z', 'kickoff': '2026-11-29T18:00:00Z',
++                'away': 'ARI', 'home': 'LA', 'outcome': 'Over', 'line': 200.5, 'decimal': 1.9}]
++        )
++        games = lm.snapshot_times(rows, kickoffs)
++        self.assertEqual(list(games), [(2026, 12, 'ARI', 'LAR')])
++        self.assertEqual(len(games[(2026, 12, 'ARI', 'LAR')]['times']), 1)
++
++    def test_one_sided_quote_is_not_a_snapshot(self):
++        kickoffs = {(2026, 'ARI', 'LAR'): (12, self.kickoff, True)}
++        one_side = self._quote('2026-11-29T15:00:00Z')[:1]
++        mismatched = self._quote('2026-11-29T16:00:00Z', market='totals', lines=(44.5, 45.5), outcomes=('Over', 'Under'))
++        self.assertEqual(lm.snapshot_times(one_side + mismatched, kickoffs), {})
++        self.assertTrue(lm.two_sided('totals', [('Over', 44.5, 1.9), ('Under', 44.5, 1.9)]))
++        self.assertFalse(lm.two_sided('spreads', [('A', -3.5, 1.9), ('B', -3.5, 1.9)]))
++        self.assertTrue(lm.two_sided('h2h', [('A', None, 1.5), ('B', None, 2.6)]))
++
++    def test_move_needs_same_book_and_market(self):
++        kickoffs = {(2026, 'ARI', 'LAR'): (12, self.kickoff, True)}
++        early = self._quote('2026-11-29T14:00:00Z', book='draftkings')
++        late = self._quote('2026-11-29T15:00:00Z', book='fanduel')
++        games = lm.snapshot_times(early + late, kickoffs)
++        table, violations = lm.checkpoint_coverage(games)
++        self.assertEqual(violations, 0)
++        self.assertEqual(table['T-3h']['2026']['gamesWithCheckpoint'], 1)
++        self.assertEqual(table['T-3h']['2026']['gamesWithSameBookMarketEarlierQuote'], 0)
++        games = lm.snapshot_times(early + late + self._quote('2026-11-29T13:00:00Z', book='fanduel'), kickoffs)
++        table, violations = lm.checkpoint_coverage(games)
++        self.assertEqual(violations, 0)
++        self.assertEqual(table['T-3h']['2026']['gamesWithSameBookMarketEarlierQuote'], 1)
++        self.assertEqual(table['T-3h']['2026']['gamesWithMoveAndResult'], 1)
++
++    def test_coverage_counts_and_no_violations(self):
++        pair = ('fanduel', 'spreads')
++        games = {
++            (2026, 12, 'ARI', 'LAR'): {'kickoff': self.kickoff, 'final': True, 'times': self._times(2000, 190),
++                                       'quotes': {pair: self._times(2000, 190)}},
++            (2026, 12, 'BUF', 'KC'): {'kickoff': self.kickoff, 'final': False, 'times': self._times(185),
++                                      'quotes': {pair: self._times(185)}},
++        }
++        table, violations = lm.checkpoint_coverage(games)
++        self.assertEqual(violations, 0)
++        self.assertEqual(table['T-3h']['2026'], {
++            'gamesWithCheckpoint': 2, 'gamesWithSameBookMarketEarlierQuote': 1, 'gamesWithMoveAndResult': 1,
++        })
++        self.assertEqual(table['T-3h']['2025']['gamesWithCheckpoint'], 0)
++        self.assertEqual(table['T-10m']['2026']['gamesWithCheckpoint'], 0)
++
++    def test_prop_coverage_needs_two_times(self):
++        rows = [
++            {'market': 'player_rush_yds', 'at': '2026-11-29T15:00:00Z', 'kickoff': '2026-11-29T18:00:00Z',
++             'eventId': 'e', 'player': 'A', 'outcome': 'Over', 'book': 'fanduel'},
++            {'market': 'player_rush_yds', 'at': '2026-11-29T16:00:00Z', 'kickoff': '2026-11-29T18:00:00Z',
++             'eventId': 'e', 'player': 'A', 'outcome': 'Over', 'book': 'fanduel'},
++            {'market': 'player_rush_yds', 'at': '2026-11-29T16:00:00Z', 'kickoff': '2026-11-29T18:00:00Z',
++             'eventId': 'e', 'player': 'B', 'outcome': 'Over', 'book': 'fanduel'},
++        ]
++        out = lm.prop_snapshot_coverage(rows)
++        self.assertEqual(out['2026'], {'propSidesPriced': 2, 'propSidesWithTwoOrMoreTimes': 1})
++        self.assertEqual(out['2025'], {'propSidesPriced': 0, 'propSidesWithTwoOrMoreTimes': 0})
++
++
++class PropLogTest(unittest.TestCase):
++    def test_counts_clv_and_scorecard_rows(self):
++        import json
++        import tempfile
++        from pathlib import Path
++        with tempfile.TemporaryDirectory() as folder:
++            base = Path(folder)
++            kickoff = '2026-11-29T18:00:00Z'
++            (base / 'prop-consensus.json').write_text(json.dumps({'alerts': [
++                {'kickoff': kickoff, 'clv': 0.1, 'bet': {'fairChance': 0.4}},
++                {'kickoff': kickoff, 'clv': None, 'bet': {}},
++            ]}))
++            (base / 'prop-pricing.json').write_text(json.dumps({
++                'alerts': [{'kickoff': kickoff, 'closeChance': 0.5, 'clv': -0.02, 'clvStatus': 'scored'}],
++                'scorecardRows': [
++                    {'season': 2026, 'coach': 0.51, 'prior': 0.50, 'actual': 30, 'resultStatus': 'final'},
++                    {'season': 2026, 'coach': 0.5, 'prior': 0.5, 'actual': 3, 'resultStatus': 'final'},
++                    {'season': 2026, 'coach': 0.5, 'prior': None, 'actual': None, 'resultStatus': 'unavailable'},
++                ],
++            }))
++            logs = lm.prop_log_counts(base)
++            self.assertEqual(logs['prop-consensus']['2026']['withScoredCloseComparison'], 1)
++            self.assertEqual(logs['prop-pricing']['2026']['withScoredCloseComparison'], 1)
++            self.assertEqual(logs['prop-crossline'], 'unavailable')
++            rows = lm.prop_pricing_scorecard_counts(base)['2026']
++            self.assertEqual(rows, {
++                'rows': 3, 'withOneHourChance': 3, 'withCloseChance': 2, 'withFinalResult': 2,
++                'withAllThree': 2, 'allThreeAndOneHourDiffersFromClose': 1,
++            })
++
++
++class DefaultOffTest(unittest.TestCase):
++    def test_candidate_is_off(self):
++        self.assertFalse(lm.LINE_MOVEMENT_CANDIDATE)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/research/line-movement-retest/results.json b/research/line-movement-retest/results.json
+new file mode 100644
+index 0000000..c995c5c
+--- /dev/null
++++ b/research/line-movement-retest/results.json
+@@ -0,0 +1,876 @@
++{
++  "schema": "coach-line-movement-retest-v1",
++  "framing": "A comparison, not a pick.",
++  "candidateServed": false,
++  "anyMarketPasses": {
++    "allEspnOpens": {
++      "spreads": false,
++      "totals": false,
++      "h2h": false
++    },
++    "espnBetOpensOnly": {
++      "spreads": false,
++      "totals": false,
++      "h2h": false
++    }
++  },
++  "allMarketsPass": false,
++  "espnComparison": "exploratory: ESPN gives no time stamp for its open or close, so availability by kickoff is not verified",
++  "timingVerifiedResult": {
++    "2025": "unavailable",
++    "2026": "unavailable",
++    "reason": "no time-stamped open and close for enough games; ESPN has no time stamps and Coach snapshots start 2026-11-19"
++  },
++  "gate": "model/gate_math.py beats_main_each_season, seasons 2025 and 2026, min 80 per season",
++  "main": "tools/accuracy_scorecard.game_lines: Coach Line v2 from the nflverse close, walk-forward fit per week",
++  "mainGradedRows": {
++    "2025": {
++      "spreads": 271,
++      "totals": 272,
++      "h2h": 271
++    },
++    "2026": {
++      "spreads": 187,
++      "totals": 194,
++      "h2h": 193
++    }
++  },
++  "espnProviders": {
++    "2023": {
++      "Caesars Sportsbook": 34,
++      "Bet 365": 238
++    },
++    "2024": {
++      "Bet 365": 26,
++      "ESPN BET": 245
++    },
++    "2025": {
++      "ESPN BET": 177,
++      "DraftKings": 95
++    },
++    "2026": {
++      "DraftKings": 194
++    }
++  },
++  "openToCloseRows": {
++    "2023": {
++      "spreads": 0,
++      "totals": 2,
++      "h2h": 2
++    },
++    "2024": {
++      "spreads": 241,
++      "totals": 242,
++      "h2h": 245
++    },
++    "2025": {
++      "spreads": 268,
++      "totals": 270,
++      "h2h": 257
++    },
++    "2026": {
++      "spreads": 187,
++      "totals": 194,
++      "h2h": 193
++    }
++  },
++  "espnCloseAgreement": {
++    "2023": {
++      "spreadGames": 0,
++      "spreadSameAsNflverse": 0,
++      "totalGames": 2,
++      "totalSameAsNflverse": 1
++    },
++    "2024": {
++      "spreadGames": 245,
++      "spreadSameAsNflverse": 105,
++      "totalGames": 245,
++      "totalSameAsNflverse": 108
++    },
++    "2025": {
++      "spreadGames": 269,
++      "spreadSameAsNflverse": 164,
++      "totalGames": 270,
++      "totalSameAsNflverse": 179
++    },
++    "2026": {
++      "spreadGames": 194,
++      "spreadSameAsNflverse": 155,
++      "totalGames": 194,
++      "totalSameAsNflverse": 160
++    }
++  },
++  "checkpointCoverage": {
++    "T-24h": {
++      "2025": {
++        "gamesWithCheckpoint": 0,
++        "gamesWithSameBookMarketEarlierQuote": 0,
++        "gamesWithMoveAndResult": 0
++      },
++      "2026": {
++        "gamesWithCheckpoint": 14,
++        "gamesWithSameBookMarketEarlierQuote": 14,
++        "gamesWithMoveAndResult": 14
++      }
++    },
++    "T-6h": {
++      "2025": {
++        "gamesWithCheckpoint": 0,
++        "gamesWithSameBookMarketEarlierQuote": 0,
++        "gamesWithMoveAndResult": 0
++      },
++      "2026": {
++        "gamesWithCheckpoint": 9,
++        "gamesWithSameBookMarketEarlierQuote": 9,
++        "gamesWithMoveAndResult": 9
++      }
++    },
++    "T-3h": {
++      "2025": {
++        "gamesWithCheckpoint": 0,
++        "gamesWithSameBookMarketEarlierQuote": 0,
++        "gamesWithMoveAndResult": 0
++      },
++      "2026": {
++        "gamesWithCheckpoint": 8,
++        "gamesWithSameBookMarketEarlierQuote": 8,
++        "gamesWithMoveAndResult": 8
++      }
++    },
++    "T-90m": {
++      "2025": {
++        "gamesWithCheckpoint": 0,
++        "gamesWithSameBookMarketEarlierQuote": 0,
++        "gamesWithMoveAndResult": 0
++      },
++      "2026": {
++        "gamesWithCheckpoint": 1,
++        "gamesWithSameBookMarketEarlierQuote": 1,
++        "gamesWithMoveAndResult": 1
++      }
++    },
++    "T-30m": {
++      "2025": {
++        "gamesWithCheckpoint": 0,
++        "gamesWithSameBookMarketEarlierQuote": 0,
++        "gamesWithMoveAndResult": 0
++      },
++      "2026": {
++        "gamesWithCheckpoint": 1,
++        "gamesWithSameBookMarketEarlierQuote": 1,
++        "gamesWithMoveAndResult": 1
++      }
++    },
++    "T-10m": {
++      "2025": {
++        "gamesWithCheckpoint": 0,
++        "gamesWithSameBookMarketEarlierQuote": 0,
++        "gamesWithMoveAndResult": 0
++      },
++      "2026": {
++        "gamesWithCheckpoint": 7,
++        "gamesWithSameBookMarketEarlierQuote": 7,
++        "gamesWithMoveAndResult": 7
++      }
++    }
++  },
++  "checkpointWindow": "latest snapshot at or before the checkpoint, at most max(10, checkpoint/2) minutes older",
++  "checkpointPairing": "a move needs the same book and market quoting both sides at the chosen snapshot and at an earlier time",
++  "selectedSnapshotTimestampViolations": 0,
++  "snapshotGames": {
++    "2025": 0,
++    "2026": 73
++  },
++  "snapshotGamesByWeek": {
++    "2025": {},
++    "2026": {
++      "11": 12,
++      "12": 16,
++      "13": 14,
++      "14": 15,
++      "15": 16
++    }
++  },
++  "snapshotFirstAt": "2026-11-19T19:00:40.254493Z",
++  "propSnapshotCoverage": {
++    "2025": {
++      "propSidesPriced": 0,
++      "propSidesWithTwoOrMoreTimes": 0
++    },
++    "2026": {
++      "propSidesPriced": 1797,
++      "propSidesWithTwoOrMoreTimes": 0
++    }
++  },
++  "propAlertLogs": {
++    "prop-pricing": {
++      "2026": {
++        "alerts": 3,
++        "withScoredCloseComparison": 3,
++        "withGradedResult": 0
++      }
++    },
++    "prop-consensus": {
++      "2026": {
++        "alerts": 11,
++        "withScoredCloseComparison": 11,
++        "withGradedResult": 0
++      }
++    },
++    "prop-crossline": {
++      "2026": {
++        "alerts": 13,
++        "withScoredCloseComparison": 8,
++        "withGradedResult": 0
++      }
++    }
++  },
++  "propPricingScorecardRows": {
++    "2026": {
++      "rows": 43,
++      "withOneHourChance": 43,
++      "withCloseChance": 36,
++      "withFinalResult": 32,
++      "withAllThree": 32,
++      "allThreeAndOneHourDiffersFromClose": 32
++    }
++  },
++  "propGate": {
++    "2025": "unavailable",
++    "2026": "unavailable",
++    "reason": "no 2025 prop prices; the 2026 rows are counted, not scored against a two-season gate"
++  },
++  "variants": {
++    "allEspnOpens": {
++      "spreads": {
++        "label": "allEspnOpens",
++        "market": "spreads",
++        "feature": "spreadMoveHome",
++        "rowsWithFeature": {
++          "2023": 0,
++          "2024": 241,
++          "2025": 268,
++          "2026": 187
++        },
++        "mainRows": {
++          "2025": 271,
++          "2026": 187
++        },
++        "seasons": {
++          "2025": {
++            "candidate": {
++              "n": 268,
++              "brier": 0.25181162722133893,
++              "logLoss": 0.6967779527586105,
++              "meanBetaGameWeighted": -0.014746599498951556
++            },
++            "main": {
++              "n": 268,
++              "brier": 0.2501861782306829,
++              "logLoss": 0.6935198015968471
++            },
++            "status": "scored",
++            "deltaBrier": 0.001625448990656031,
++            "deltaLogLoss": 0.003258151161763423,
++            "bootstrap": {
++              "brierSE": 0.0006284199997016065,
++              "logLossSE": 0.0012596670926953038,
++              "weeks": 18
++            },
++            "meetsMinSeason": true
++          },
++          "2026": {
++            "candidate": {
++              "n": 187,
++              "brier": 0.24974320269975794,
++              "logLoss": 0.692649509843408,
++              "meanBetaGameWeighted": 0.04038645880644988
++            },
++            "main": {
++              "n": 187,
++              "brier": 0.24943645019181282,
++              "logLoss": 0.6920198384621582
++            },
++            "status": "scored",
++            "deltaBrier": 0.0003067525079451239,
++            "deltaLogLoss": 0.0006296713812498078,
++            "bootstrap": {
++              "brierSE": 0.0012795448182836486,
++              "logLossSE": 0.002568730082790614,
++              "weeks": 14
++            },
++            "meetsMinSeason": true
++          }
++        },
++        "beatsMainEachSeason": false,
++        "matchesGateMathScoreColumn": true,
++        "matchesGateMathScoreColumnFields": [
++          "n",
++          "folds",
++          "brier",
++          "brierBaseline",
++          "logLoss",
++          "logLossBaseline"
++        ],
++        "folds": 32,
++        "foldsTrainedOnSameOrLaterWeek": 0,
++        "mainForecastsFitOnSameOrLaterWeek": 0,
++        "timing": "unverified",
++        "role": "exploratory"
++      },
++      "totals": {
++        "label": "allEspnOpens",
++        "market": "totals",
++        "feature": "totalMove",
++        "rowsWithFeature": {
++          "2023": 2,
++          "2024": 242,
++          "2025": 270,
++          "2026": 194
++        },
++        "mainRows": {
++          "2025": 272,
++          "2026": 194
++        },
++        "seasons": {
++          "2025": {
++            "candidate": {
++              "n": 270,
++              "brier": 0.25095748223711545,
++              "logLoss": 0.69506666240272,
++              "meanBetaGameWeighted": -0.1266389925795887
++            },
++            "main": {
++              "n": 270,
++              "brier": 0.25141477553975927,
++              "logLoss": 0.6959776283239227
++            },
++            "status": "scored",
++            "deltaBrier": -0.0004572933026438242,
++            "deltaLogLoss": -0.0009109659212027665,
++            "bootstrap": {
++              "brierSE": 0.0018226434005282897,
++              "logLossSE": 0.003666782949914138,
++              "weeks": 18
++            },
++            "meetsMinSeason": true
++          },
++          "2026": {
++            "candidate": {
++              "n": 194,
++              "brier": 0.2540256840718481,
++              "logLoss": 0.7012739609935446,
++              "meanBetaGameWeighted": -0.04543593875114901
++            },
++            "main": {
++              "n": 194,
++              "brier": 0.2510307719062165,
++              "logLoss": 0.6952122936687162
++            },
++            "status": "scored",
++            "deltaBrier": 0.0029949121656316358,
++            "deltaLogLoss": 0.006061667324828379,
++            "bootstrap": {
++              "brierSE": 0.0016874200789253374,
++              "logLossSE": 0.003412375918223233,
++              "weeks": 14
++            },
++            "meetsMinSeason": true
++          }
++        },
++        "beatsMainEachSeason": false,
++        "matchesGateMathScoreColumn": true,
++        "matchesGateMathScoreColumnFields": [
++          "n",
++          "folds",
++          "brier",
++          "brierBaseline",
++          "logLoss",
++          "logLossBaseline"
++        ],
++        "folds": 32,
++        "foldsTrainedOnSameOrLaterWeek": 0,
++        "mainForecastsFitOnSameOrLaterWeek": 0,
++        "timing": "unverified",
++        "role": "exploratory"
++      },
++      "h2h": {
++        "label": "allEspnOpens",
++        "market": "h2h",
++        "feature": "mlMoveHome",
++        "rowsWithFeature": {
++          "2023": 2,
++          "2024": 245,
++          "2025": 257,
++          "2026": 193
++        },
++        "mainRows": {
++          "2025": 271,
++          "2026": 193
++        },
++        "seasons": {
++          "2025": {
++            "candidate": {
++              "n": 257,
++              "brier": 0.2124389566595624,
++              "logLoss": 0.6100110260476069,
++              "meanBetaGameWeighted": 0.056708759148575906
++            },
++            "main": {
++              "n": 257,
++              "brier": 0.21127492997259922,
++              "logLoss": 0.6076195871551247
++            },
++            "status": "scored",
++            "deltaBrier": 0.0011640266869631655,
++            "deltaLogLoss": 0.0023914388924822783,
++            "bootstrap": {
++              "brierSE": 0.0007566247233644897,
++              "logLossSE": 0.001695903558845231,
++              "weeks": 18
++            },
++            "meetsMinSeason": true
++          },
++          "2026": {
++            "candidate": {
++              "n": 193,
++              "brier": 0.21260170597887423,
++              "logLoss": 0.6141877188334133,
++              "meanBetaGameWeighted": 0.03615080312266924
++            },
++            "main": {
++              "n": 193,
++              "brier": 0.2117545844963627,
++              "logLoss": 0.6122203432289278
++            },
++            "status": "scored",
++            "deltaBrier": 0.000847121482511537,
++            "deltaLogLoss": 0.001967375604485455,
++            "bootstrap": {
++              "brierSE": 0.0006141709912714295,
++              "logLossSE": 0.0014497385501566732,
++              "weeks": 14
++            },
++            "meetsMinSeason": true
++          }
++        },
++        "beatsMainEachSeason": false,
++        "matchesGateMathScoreColumn": true,
++        "matchesGateMathScoreColumnFields": [
++          "n",
++          "folds",
++          "brier",
++          "brierBaseline",
++          "logLoss",
++          "logLossBaseline"
++        ],
++        "folds": 32,
++        "foldsTrainedOnSameOrLaterWeek": 0,
++        "mainForecastsFitOnSameOrLaterWeek": 0,
++        "timing": "unverified",
++        "role": "exploratory"
++      }
++    },
++    "espnBetOpensOnly": {
++      "spreads": {
++        "label": "espnBetOpensOnly",
++        "market": "spreads",
++        "feature": "spreadMoveHome",
++        "rowsWithFeature": {
++          "2023": 0,
++          "2024": 241,
++          "2025": 176,
++          "2026": 0
++        },
++        "mainRows": {
++          "2025": 271,
++          "2026": 187
++        },
++        "seasons": {
++          "2025": {
++            "candidate": {
++              "n": 176,
++              "brier": 0.2521561836451812,
++              "logLoss": 0.6974685198871003,
++              "meanBetaGameWeighted": -0.01726423745161862
++            },
++            "main": {
++              "n": 176,
++              "brier": 0.2506791959113125,
++              "logLoss": 0.6945063240320398
++            },
++            "status": "scored",
++            "deltaBrier": 0.0014769877338687287,
++            "deltaLogLoss": 0.002962195855060523,
++            "bootstrap": {
++              "brierSE": 0.0008737731810352238,
++              "logLossSE": 0.0017516386606244055,
++              "weeks": 12
++            },
++            "meetsMinSeason": true
++          },
++          "2026": {
++            "status": "unavailable",
++            "n": 0
++          }
++        },
++        "beatsMainEachSeason": false,
++        "matchesGateMathScoreColumn": true,
++        "matchesGateMathScoreColumnFields": [
++          "n",
++          "folds",
++          "brier",
++          "brierBaseline",
++          "logLoss",
++          "logLossBaseline"
++        ],
++        "folds": 12,
++        "foldsTrainedOnSameOrLaterWeek": 0,
++        "mainForecastsFitOnSameOrLaterWeek": 0,
++        "timing": "unverified",
++        "role": "exploratory"
++      },
++      "totals": {
++        "label": "espnBetOpensOnly",
++        "market": "totals",
++        "feature": "totalMove",
++        "rowsWithFeature": {
++          "2023": 0,
++          "2024": 242,
++          "2025": 177,
++          "2026": 0
++        },
++        "mainRows": {
++          "2025": 272,
++          "2026": 194
++        },
++        "seasons": {
++          "2025": {
++            "candidate": {
++              "n": 177,
++              "brier": 0.2498234011347314,
++              "logLoss": 0.6927830319387542,
++              "meanBetaGameWeighted": -0.13982601190561425
++            },
++            "main": {
++              "n": 177,
++              "brier": 0.2513440993627401,
++              "logLoss": 0.6958367418959117
++            },
++            "status": "scored",
++            "deltaBrier": -0.00152069822800871,
++            "deltaLogLoss": -0.00305370995715748,
++            "bootstrap": {
++              "brierSE": 0.0019220535212323786,
++              "logLossSE": 0.003871400051810958,
++              "weeks": 12
++            },
++            "meetsMinSeason": true
++          },
++          "2026": {
++            "status": "unavailable",
++            "n": 0
++          }
++        },
++        "beatsMainEachSeason": false,
++        "matchesGateMathScoreColumn": true,
++        "matchesGateMathScoreColumnFields": [
++          "n",
++          "folds",
++          "brier",
++          "brierBaseline",
++          "logLoss",
++          "logLossBaseline"
++        ],
++        "folds": 12,
++        "foldsTrainedOnSameOrLaterWeek": 0,
++        "mainForecastsFitOnSameOrLaterWeek": 0,
++        "timing": "unverified",
++        "role": "exploratory"
++      },
++      "h2h": {
++        "label": "espnBetOpensOnly",
++        "market": "h2h",
++        "feature": "mlMoveHome",
++        "rowsWithFeature": {
++          "2023": 0,
++          "2024": 245,
++          "2025": 176,
++          "2026": 0
++        },
++        "mainRows": {
++          "2025": 271,
++          "2026": 193
++        },
++        "seasons": {
++          "2025": {
++            "candidate": {
++              "n": 176,
++              "brier": 0.20819602690054204,
++              "logLoss": 0.6036077579285446,
++              "meanBetaGameWeighted": 0.07211974153536317
++            },
++            "main": {
++              "n": 176,
++              "brier": 0.20626562025275572,
++              "logLoss": 0.5993163299308176
++            },
++            "status": "scored",
++            "deltaBrier": 0.0019304066477863202,
++            "deltaLogLoss": 0.004291427997726971,
++            "bootstrap": {
++              "brierSE": 0.0008949203734350946,
++              "logLossSE": 0.002092574723259119,
++              "weeks": 12
++            },
++            "meetsMinSeason": true
++          },
++          "2026": {
++            "status": "unavailable",
++            "n": 0
++          }
++        },
++        "beatsMainEachSeason": false,
++        "matchesGateMathScoreColumn": true,
++        "matchesGateMathScoreColumnFields": [
++          "n",
++          "folds",
++          "brier",
++          "brierBaseline",
++          "logLoss",
++          "logLossBaseline"
++        ],
++        "folds": 12,
++        "foldsTrainedOnSameOrLaterWeek": 0,
++        "mainForecastsFitOnSameOrLaterWeek": 0,
++        "timing": "unverified",
++        "role": "exploratory"
++      }
++    }
++  },
++  "placeboShuffledWithinWeek": {
++    "spreads": {
++      "label": "placebo",
++      "market": "spreads",
++      "feature": "spreadMoveHome",
++      "rowsWithFeature": {
++        "2023": 0,
++        "2024": 241,
++        "2025": 268,
++        "2026": 187
++      },
++      "mainRows": {
++        "2025": 271,
++        "2026": 187
++      },
++      "seasons": {
++        "2025": {
++          "candidate": {
++            "n": 268,
++            "brier": 0.25020434347578807,
++            "logLoss": 0.693561567541144,
++            "meanBetaGameWeighted": -0.07502205529307414
++          },
++          "main": {
++            "n": 268,
++            "brier": 0.2501861782306829,
++            "logLoss": 0.6935198015968471
++          },
++          "status": "scored",
++          "deltaBrier": 1.816524510517281e-05,
++          "deltaLogLoss": 4.1765944296834334e-05,
++          "bootstrap": {
++            "brierSE": 0.0012598522181744578,
++            "logLossSE": 0.002529773382107154,
++            "weeks": 18
++          },
++          "meetsMinSeason": true
++        },
++        "2026": {
++          "candidate": {
++            "n": 187,
++            "brier": 0.2529113675201607,
++            "logLoss": 0.6990253480802954,
++            "meanBetaGameWeighted": -0.06506034482039451
++          },
++          "main": {
++            "n": 187,
++            "brier": 0.24943645019181282,
++            "logLoss": 0.6920198384621582
++          },
++          "status": "scored",
++          "deltaBrier": 0.0034749173283478707,
++          "deltaLogLoss": 0.007005509618137173,
++          "bootstrap": {
++            "brierSE": 0.0020643910097502254,
++            "logLossSE": 0.004153350725166978,
++            "weeks": 14
++          },
++          "meetsMinSeason": true
++        }
++      },
++      "beatsMainEachSeason": false,
++      "matchesGateMathScoreColumn": true,
++      "matchesGateMathScoreColumnFields": [
++        "n",
++        "folds",
++        "brier",
++        "brierBaseline",
++        "logLoss",
++        "logLossBaseline"
++      ],
++      "folds": 32,
++      "foldsTrainedOnSameOrLaterWeek": 0,
++      "mainForecastsFitOnSameOrLaterWeek": 0
++    },
++    "totals": {
++      "label": "placebo",
++      "market": "totals",
++      "feature": "totalMove",
++      "rowsWithFeature": {
++        "2023": 2,
++        "2024": 242,
++        "2025": 270,
++        "2026": 194
++      },
++      "mainRows": {
++        "2025": 272,
++        "2026": 194
++      },
++      "seasons": {
++        "2025": {
++          "candidate": {
++            "n": 270,
++            "brier": 0.2522984022161556,
++            "logLoss": 0.6977572936257449,
++            "meanBetaGameWeighted": -0.047739126412736824
++          },
++          "main": {
++            "n": 270,
++            "brier": 0.25141477553975927,
++            "logLoss": 0.6959776283239227
++          },
++          "status": "scored",
++          "deltaBrier": 0.0008836266763963541,
++          "deltaLogLoss": 0.0017796653018221642,
++          "bootstrap": {
++            "brierSE": 0.0010068717958716905,
++            "logLossSE": 0.0020246286635109538,
++            "weeks": 18
++          },
++          "meetsMinSeason": true
++        },
++        "2026": {
++          "candidate": {
++            "n": 194,
++            "brier": 0.252019044337493,
++            "logLoss": 0.6971992863818243,
++            "meanBetaGameWeighted": 0.01030719454637919
++          },
++          "main": {
++            "n": 194,
++            "brier": 0.2510307719062165,
++            "logLoss": 0.6952122936687162
++          },
++          "status": "scored",
++          "deltaBrier": 0.0009882724312765268,
++          "deltaLogLoss": 0.0019869927131080933,
++          "bootstrap": {
++            "brierSE": 0.0007479486150375519,
++            "logLossSE": 0.001501812120414857,
++            "weeks": 14
++          },
++          "meetsMinSeason": true
++        }
++      },
++      "beatsMainEachSeason": false,
++      "matchesGateMathScoreColumn": true,
++      "matchesGateMathScoreColumnFields": [
++        "n",
++        "folds",
++        "brier",
++        "brierBaseline",
++        "logLoss",
++        "logLossBaseline"
++      ],
++      "folds": 32,
++      "foldsTrainedOnSameOrLaterWeek": 0,
++      "mainForecastsFitOnSameOrLaterWeek": 0
++    },
++    "h2h": {
++      "label": "placebo",
++      "market": "h2h",
++      "feature": "mlMoveHome",
++      "rowsWithFeature": {
++        "2023": 2,
++        "2024": 245,
++        "2025": 257,
++        "2026": 193
++      },
++      "mainRows": {
++        "2025": 271,
++        "2026": 193
++      },
++      "seasons": {
++        "2025": {
++          "candidate": {
++            "n": 257,
++            "brier": 0.21366767868566275,
++            "logLoss": 0.6123972319113805,
++            "meanBetaGameWeighted": 0.11132276071943424
++          },
++          "main": {
++            "n": 257,
++            "brier": 0.21127492997259922,
++            "logLoss": 0.6076195871551247
++          },
++          "status": "scored",
++          "deltaBrier": 0.002392748713063525,
++          "deltaLogLoss": 0.004777644756255861,
++          "bootstrap": {
++            "brierSE": 0.0016360695426548767,
++            "logLossSE": 0.003411347118837724,
++            "weeks": 18
++          },
++          "meetsMinSeason": true
++        },
++        "2026": {
++          "candidate": {
++            "n": 193,
++            "brier": 0.20934759130680233,
++            "logLoss": 0.6062525054389641,
++            "meanBetaGameWeighted": -0.0691762834911453
++          },
++          "main": {
++            "n": 193,
++            "brier": 0.2117545844963627,
++            "logLoss": 0.6122203432289278
++          },
++          "status": "scored",
++          "deltaBrier": -0.0024069931895603636,
++          "deltaLogLoss": -0.005967837789963681,
++          "bootstrap": {
++            "brierSE": 0.0022600484227215606,
++            "logLossSE": 0.004702673812729012,
++            "weeks": 14
++          },
++          "meetsMinSeason": true
++        }
++      },
++      "beatsMainEachSeason": false,
++      "matchesGateMathScoreColumn": true,
++      "matchesGateMathScoreColumnFields": [
++        "n",
++        "folds",
++        "brier",
++        "brierBaseline",
++        "logLoss",
++        "logLossBaseline"
++      ],
++      "folds": 32,
++      "foldsTrainedOnSameOrLaterWeek": 0,
++      "mainForecastsFitOnSameOrLaterWeek": 0
++    }
++  },
++  "espnSource": "ESPN public odds API (logged out, no key): https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/{id}/competitions/{id}/odds"
++}

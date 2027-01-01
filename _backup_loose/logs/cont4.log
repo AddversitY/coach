@@ -1,0 +1,383 @@
+Reading additional input from stdin...
+WARNING: This thread is configured to ask a human for approval. `codex exec` runs non-interactively and immediately rejects approval requests it receives.
+- To review requests yourself, run this turn from the TUI.
+- To change the thread's saved reviewer, pass `--config 'approvals_reviewer="auto_review"'` to `codex exec resume`.
+- To disable approval prompts for this and future turns, pass `--config 'approval_policy="never"'` to `codex exec resume`.
+OpenAI Codex v0.177.3
+--------
+workdir: /workspace/coach-devloop/repo
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a26a4c-f656-7232-afd6-fc4c594915fe
+--------
+user
+You are the loop supervisor for Coach dev work. Read /workspace/coach-devloop/PLAN.md, LOG.md and step-1/2/3/5-NOTES.md. Steps 1, 2, 3 and 5 all pass tests but each still has open reviewer FIX items after the allowed fix rounds. Remaining plan items: step 4 (totals model gate, blocked on 1-3) and step 6 (international travel). Choose CONTINUE (which), REPLAN, or STOP. Answer in under 100 words with a concrete next action.
+codex
+I’ll check the handoff, plan, log, and reviewer notes to see which work can proceed under the loop rules.
+exec
+/bin/bash -lc 'head -40 docs/HANDOFF_CURSOR.md; cd ..; cat PLAN.md; tail -45 LOG.md; for f in step-{1,2,3,5}-NOTES.md; do echo "$f"; tail -18 "$f"; done' in /workspace/coach-devloop/repo
+ succeeded in 0ms:
+# Handoff to Cursor (November 28, 2026)
+
+Vincent Mamone (GitHub `AddversitY`) is handing Coach to Cursor. This page is
+the starting point: what Coach is, how it is built, how to run and test it,
+what has been measured against the sportsbooks, and what to do next. It is
+[HANDOFF_CODEX.md](HANDOFF_CODEX.md) (Nov 23) brought up to date with `main`
+on Nov 28. It links to the detailed docs instead of repeating them.
+
+Where something could not be checked it says **unknown**.
+
+## Who you are working for
+
+- Vincent is not a programmer and mostly reads on his phone. Use plain words,
+  short sentences, and one question at a time. He is in US Eastern time.
+- He has said to push and merge on your own once tests pass (open a PR,
+  let CI go green, merge it, then tell him in one or two plain sentences).
+- Goal in his words: a simple chat interface with depth equal to or better
+  than Outlier, OddsJam and PropsBot.AI. What matters most is the best
+  parlays and straight bets, and suggestions that are more reliable than
+  asking a standard AI.
+
+## Rules (Vincent's, do not break)
+
+1. **Free data only.** No paid data plans, trials or signups without his yes.
+   The Odds API stays on the free 500-credit plan; don't add calls outside the
+   caps in `tools/line_timing.py` and the backend quota.
+2. **NFL only.**
+3. **Never commit keys or passwords.** Only variable names go in the repo.
+   Secrets live as Windows user env vars, Cloudflare Worker secrets and GitHub
+   Actions secrets.
+4. **Never invent numbers.** Missing data shows as "unavailable".
+5. **Model changes ship only if they win a week-based walk-forward test in
+   both the 2025 and 2026 seasons** (Brier and log loss), or for betting
+   signals, only if they beat the **closing line** (positive CLV) out of
+   sample. Otherwise write it up and leave it off. Elo ratings are shown as an
+   extra metric only.
+6. Scraping logged-out sportsbook and public-betting pages is allowed by
+   Vincent. Signed-in scraping is not the plan.
+
+## What Coach is
+# Coach — Next six development patches
+
+The December 9 scorecard found Coach slightly behind closing prices across all three game markets, within statistical noise. PR 75 is active, and the committed model already contains walk-forward fits through Week 14.
+
+One important finding changes the priorities. The v2 trainer and Flutter app already use quarterback, injury and weather inputs. The historical accuracy scorecard sets all three to zero while applying calibration learned with them.
+
+## 1. Compare v1 and v2 game by game
+
+**Implementer — Opus**  
+**Type — Plain evaluation tooling**
+
+**Files**
+- `model/nfl_model.py`
+- `model/nfl_model_v2.py`
+- `model/train.py`
+- New `model/paired_scores.py`
+- New `model/test_paired_scores.py`
+
+Retain v1's individual walk-forward predictions and match them against v2 by season, week, game ID and market. Require identical closing lines and outcomes. Report unmatched games, pushes, seasonal Brier and log-loss differences, and bootstrap standard errors using whole weeks.
+
+The current adoption comparison uses aggregate spread scores. Equal game counts do not guarantee identical games.
+
+**Automated test** — Use fixtures with equal counts but different game IDs, pushes and same-week training data. Verify correct pairing, exclusion of invalid rows and reproducible bootstrap results. Identical predictions must produce zero differences.
+
+## 2. Establish reliable wind, cold, rain and snow forecasts
+
+**Implementer — Astra**  
+**Type — Plain data change**
+
+**Files**
+- `tools/wind_forecast.py`
+- `tools/feature_gate.py`
+- `tools/test_wind_forecast.py`
+
+Extend the existing free Open-Meteo previous-day forecast loader. Reuse stadium coordinates and roof rules from `model/weather.py`.
+
+Record wind speed, temperature, rain, snowfall, forecast timing and source for each eligible game. Distinguish rain from total precipitation. Report coverage separately for each season and weather variable.
+
+Closed roofs remain neutral. Missing forecasts stay unavailable. Exclude observed game-day weather and the opening-line study in `model/wind_backtest.py`.
+
+**Automated test** — Feed local forecast fixtures containing snow without rain, freezing temperatures, missing values, closed roofs and conflicting observed weather. Verify the previous-day forecast wins, midnight rollover works and missing snow remains unavailable.
+
+## 3. Establish trustworthy pregame quarterback and injury inputs
+
+**Implementer — Sol**  
+**Type — Plain data change**
+
+**Files**
+- New `model/pregame_availability.py`
+- New `model/test_pregame_availability.py`
+
+Reuse `model/build_features.py` and the existing v2 player helpers. Match `assets/qb-news.json`, `assets/nfl-outs.json` and eligible free nflverse reports to the correct game and team.
+
+Require evidence that reports were available before kickoff. Calculate player strength and snap shares from earlier weeks only. Record coverage and reasons for missing data separately for each season.
+
+Never substitute the eventual starting quarterback or that game's participation.
+
+**Automated test** — Accept timely reports and reject late reports, ambiguous starters and wrong-game records. Changing the eventual starter or current-week snaps must leave pregame inputs unchanged. Prevent double-counting quarterback absences.
+
+## 4. Test forecast-based totals under a dedicated gate
+
+**Implementer — Opus**  
+**Type — Model change requiring the per-season gate**
+
+**Files**
+- `model/nfl_model_v2.py`
+- `model/train.py`
+- `model/test_model_v2.py`
+- New `model/totals_replay.py`
+- New `model/test_totals_replay.py`
+
+After patches 1–3, test one controlled change. Replace historical observed weather in totals training with eligible previous-day forecasts. Keep quarterback, injury and other model assumptions fixed between candidates.
+
+Refit coefficients and calibration using earlier weeks only. Export individual over probabilities, input provenance, closing prices and `trainedThrough`.
+
+Compare the candidate with incumbent v2, the existing reduced scorecard calculation and the actual two-sided no-vig close. Report rain and snow diagnostics separately without inventing weights.
+
+Require a separate totals gate. Any version switch affecting spreads and totals must pass both markets.
+
+**Automated test** — Confirm outdoor weather reaches the calculated probability, closed roofs remove the weather adjustment and later results cannot change earlier forecasts. Reject a spread-only improvement, a pooled improvement with one losing season, ties and missing seasons.
+
+## 5. Separate Coach prop forecasts from sportsbook consensus
+
+**Implementer — Sol**  
+**Type — Plain scoring and workflow change**
+
+**Files**
+- `.github/workflows/price-history.yml`
+- `tools/accuracy_scorecard.py`
+- `tools/test_accuracy_scorecard.py`
+- `tools/test_prop_pricing.py`
+
+The workflow currently grades the scorecard before updating prop results. An offline rebuild confirmed **32 additional settled Week 14 prop rows** missing from the committed scorecard.
+
+Move grading after the existing prop update without adding calls. Track probability source independently from closing-price source. Report Brier, log loss and sample counts by season, market and source.
+
+Separate Coach's saved forecasts from one-hour sportsbook consensus. The bundled served-chance and prop-close datasets contain only 2026 rows, so 2025 remains unavailable. Leave the existing prop blend unchanged.
+
+**Automated test** — Process the same settlement twice and count it once. Preserve Coach's served probability when sources overlap. Exclude missing results and pushes from decided comparisons.
+
+This patch can proceed independently of the first four.
+
+## 6. Correct international travel in isolation
+
+**Implementer — Astra**  
+**Type — Model change requiring the per-season gate**
+
+**Files**
+- `model/build_features.py`
+- `model/nfl_model_v2.py`
+- `model/test_model_v2.py`
+- `tools/accuracy_scorecard.py`
+- `tools/test_accuracy_scorecard.py`
+
+Keep each team's usual home longitude separate from the actual game venue. An international game designated as a home game must never overwrite the team's normal base.
+
+Use free nflverse venue information and existing stadium coordinates. Preserve current travel coefficients and caps. Compare the isolated correction against main for spreads and moneylines.
+
+**Automated test** — Simulate a domestic home game, a designated home game at Wembley and a subsequent road game. Verify the home base persists, trainer and scorecard agree, and future venue changes cannot alter previous predictions.
+
+## Release requirements
+
+Every model change must pass `model/gate_math.py::beats_main_each_season` using identical decided games and unrounded scores.
+
+| Requirement | 2025 | 2026 |
+|---|---|---|
+| Minimum paired games | 80 | 80 |
+| Brier score | Strictly lower | Strictly lower |
+| Log loss | Strictly lower | Strictly lower |
+| Training cutoff | Earlier weeks only | Earlier weeks only |
+
+A tie, missing evidence or pooled-only improvement fails. Retain the incumbent on failure.
+
+A betting signal separately requires at least 200 scored bets with the lower bound of its 90% closing-line-value range above zero.
+
+All outputs remain **“a comparison, not a pick.”** Use saved or free public NFL data only. No live odds calls, quota consumption, signups, secrets, deployments, pushes or collector changes. Leave the December 14 retest separate.
+
+## Verification
+
+```bash
+python3 -m unittest discover -s tools -t tools
+python3 -m unittest discover -s model -t model
+(cd hosting && node --test *.test.mjs)
+python3 tools/feature_gate.py --check
+```
+
+During this review, 102 focused Python tests passed and the production feature registry check passed. Full Python suites encountered the sandbox's temporary-directory restrictions. Worker testing was blocked by the missing `fast-xml-parser` dependency. No live odds calls were made.
+
+## Summary
+
+Prioritize trustworthy game-by-game comparisons and pregame weather evidence, followed by quarterback and injury verification. Then test whether forecast-based totals improve both seasons under a dedicated gate. Correct prop grading independently so Coach's forecasts can be evaluated separately from market consensus. Address international travel last as an isolated experiment. Keep current probabilities unchanged until a candidate passes every applicable requirement.
+2026-12-12 06:05:17 Step 1 (v1 vs v2 paired scores): Opus impl, Sol 3 reviews, tests tools 357/model 159/worker 241 pass, reviewer still FIX (4 items) after 2 rounds. step-1.patch saved.
+2026-12-12 06:05:17 PLAN.md by Astra high; baseline tests tools 357/model 133/worker 241
+2026-12-12 06:21:40 Resumed after interruption. Step 1 open reviewer items listed in step-1-NOTES.md. Waiting for Sol review of step 2 (running since 06:17).
+2026-12-12 06:39:45 Step 2 (weather forecasts): Astra impl + 1 fix round; Sol review 2 = FIX with 5 items (forecast availability cutoff, retractable roof timing, precipitation when kickoff row missing, same-day cache refresh, showers in rain). Starting fix round 2.
+2026-12-12 06:46:54 Step 2 fix round 2 done (Astra); running Sol final review.
+2026-12-12 06:50:26 Step 2: tests TOOLS: Ran 371 tests in 1.991s OK  MODEL: Ran 133 tests in 2.995s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  ; Sol review 3 = FIX (3 open items). step-2.patch saved as NOT READY.
+2026-12-12 06:50:41 Astra (medium) after step 2: REPLAN - fix step 1's 4 open items, redesign step 2 around verifiable pregame evidence, do independent step 5 meanwhile; step 4 blocked.
+2026-12-12 06:54:52 Step 1 extra fix pass (Opus) done; starting Sol review 4.
+2026-12-12 06:57:56 Step 1 after extra fix: tests tools 357/model 164/worker 241; Sol review 4 FIX (3 new items). step-1.patch re-saved.
+2026-12-12 07:03:52 Step 5 (props scoring, Sol high implemented). Reviewing with Astra high because Sol is the author.
+2026-12-12 07:05:30 Step 5 Astra review 1 = FIX (2 items: duplicate forecast/close pairing; legacy probability-source migration). Sol fix round 1.
+2026-12-12 07:10:34 Step 5 fix round 1 done; Astra review 2 starting.
+2026-12-12 07:12:42 Step 5 Astra review 2 = FIX (3 items: duplicate settlements dropped; Coach probability lost when sources overlap; provenance labels should say retrospective/in-sample). Sol fix round 2 (last).
+2026-12-12 07:18:37 Step 5 fix round 2 done; Astra review 3 (final) starting.
+2026-12-12 07:21:10 Step 5: tests tools 363/model 133/worker 241; Astra review 3 FIX (3 open items). step-5.patch saved as NOT READY.
+2026-12-12 07:21:28 Astra (medium) after step 5: REPLAN - keep 1, 2, 5 unshipped; freeze review acceptance criteria (verify known defects, defer unrelated findings); start step 3 independently.
+2026-12-12 07:31:25 Step 3 (pregame QB/injury inputs) Sol high implementation finished.
+2026-12-12 07:33:38 Step 3 tests tools 357/model 144/worker 241; Astra review 1 = FIX (4 items: stale QB reports carried forward, ambiguous QB availability, non-QB passers dropped, postseason game types). Sol fix round 1.
+2026-12-12 07:38:14 Step 3 fix round 1 done.
+2026-12-12 07:40:30 Step 3 Astra review 2 = FIX (3 items: kickoff time conflict, name suffixes, ambiguous QB identity). Sol fix round 2 (last).
+2026-12-12 07:46:28 Step 3 fix round 2 done.
+2026-12-12 07:49:18 Step 3: tests TOOLS: Ran 357 tests in 1.978s OK  MODEL: Ran 154 tests in 2.998s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  ; Astra review 3 FIX (4 open items). step-3.patch saved as NOT READY.
+step-1-NOTES.md
+# Step 1 notes
+Branch step-1 in /workspace/coach-devloop/wt1 (base: e22fe9d, latest main 4be8bd9)
+Patch: /workspace/coach-devloop/step-1.patch ( 6 files changed, 1685 insertions(+), 64 deletions(-))
+Who: Opus 5.5 high implemented + 3 fix passes; Sol high reviewed x4
+Tests: TOOLS: Ran 357 tests in 1.968s OK  MODEL: Ran 164 tests in 4.540s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  
+Reviewer verdict (Sol): Extra fix pass applied the 4 earlier items; Sol review 4 = FIX with 3 NEW items: (1) pre-existing signal flags hasEdge/differsHelped are set from hypothetical -110 returns instead of the 200-bet closing-line rule (mostly pre-existing behavior, app uses them); (2) walk-forward summary wording overstates pregame-only inputs, should disclose retrospective inputs for v1 and v2; (3) matcher accepts closing lines within 1e-6 and validator accepts boolean probabilities and week 99. Earlier 4 items reported fixed by Opus. NOT READY TO SHIP.
+Review log: /workspace/coach-devloop/logs/step1-review.log
+Implementer summary: /workspace/coach-devloop/logs/step1-impl.log (tail)
+Plan section: see /workspace/coach-devloop/PLAN.md
+
+## Update after extra fix pass (review 4)
+Opus reported fixing the 4 earlier open items. Sol's review 4 then raised 3 new items, still OPEN:
+1. Published signal flags hasEdge / differsHelped are set from hypothetical returns at -110, not from the 200-bet closing-line-value rule (largely pre-existing behavior; the app uses the flags). Needs a decision on scope.
+2. Walk-forward summary says only earlier weeks can move the forecast, but v2 uses the test game's eventual starter and post-kickoff weather; v1 injury-report timing was never checked. Disclose this.
+3. Line matcher accepts closing lines that differ by up to 1e-6; validator accepts boolean probabilities and week 99.
+Status: NOT READY TO SHIP.
+step-2-NOTES.md
+# Step 2 notes
+Branch step-2 in /workspace/coach-devloop/wt2 (base: e22fe9d, latest main 4be8bd9)
+Patch: /workspace/coach-devloop/step-2.patch ( 3 files changed, 626 insertions(+), 151 deletions(-))
+Who: Astra high implemented + 2 fixes; Sol high reviewed x3
+Tests: TOOLS: Ran 371 tests in 1.991s OK  MODEL: Ran 133 tests in 2.995s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  
+Reviewer verdict (Sol): FIX after 2 fix rounds. Round-3 open items: (1) availability evidence: Previous Runs response has no availableAt, so historical rebuilds stamp today's receipt time and drop all past forecasts; the two entry points use different receipt dirs and tomorrow's games are skipped. (2) retractable-roof confirmations: nflverse schedule has no roof_confirmed_at, so every retractable-roof game is unavailable. (3) negative/non-finite replay cutoffs not rejected. NOT READY TO SHIP. Tests pass and it does not change model outputs.
+Review log: /workspace/coach-devloop/logs/step2-review.log
+Implementer summary: /workspace/coach-devloop/logs/step2-impl.log (tail)
+Plan section: see /workspace/coach-devloop/PLAN.md
+
+## OPEN REVIEWER ITEMS (Sol, review 3)
+1. Verified pregame forecast evidence is not wired up: Open-Meteo's Previous Runs data has no publication time, so a clean historical rebuild drops every past forecast. Entry points use different receipt directories and the loader skips tomorrow's games.
+2. Retractable-roof confirmations: nflverse schedule has no confirmation timestamp, so every retractable-roof game ends up unavailable. Needs a real timestamped source.
+3. Negative or non-finite replay cutoffs are accepted (a cutoff of -1 lets in a forecast received after kickoff).
+Status: NOT READY TO SHIP. Saved for reference.
+step-3-NOTES.md
+# Step 3 notes
+Branch step-3 in /workspace/coach-devloop/wt3 (base: e22fe9d, latest main 4be8bd9)
+Patch: /workspace/coach-devloop/step-3.patch ( 2 files changed, 757 insertions(+))
+Who: Sol high implemented + 2 fixes; Astra high reviewed x3
+Tests: TOOLS: Ran 357 tests in 1.978s OK  MODEL: Ran 154 tests in 2.998s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  
+Reviewer verdict (Sol): FIX after 2 fix rounds. Astra review 3 open items: (1) late reports accepted when saved kickoff times disagree (non-nflverse event IDs ignored, e.g. 2026_11_PIT_PHI); (2) stale alerts when an intervening kickoff is missing; (3) receiver with same initial/surname can corroborate a stale QB absence; (4) multi-initial names (C.J. Stroud, J.J. McCarthy) not matched. NOT READY TO SHIP. Data-only; local replay earlier found QB strength and injury coverage unavailable for both seasons (no play-by-play/timestamped injury cache).
+Review log: /workspace/coach-devloop/logs/step3-review.log
+Implementer summary: /workspace/coach-devloop/logs/step3-impl.log (tail)
+Plan section: see /workspace/coach-devloop/PLAN.md
+
+## OPEN REVIEWER ITEMS (Astra, review 3)
+1. Late reports are accepted when saved kickoff times disagree (lookup ignores non-nflverse event IDs; e.g. 2026_11_PIT_PHI).
+2. Stale alerts can carry forward when an intervening kickoff is missing.
+3. A receiver with the same initial and surname can corroborate a stale QB absence.
+4. Multi-initial names (C.J. Stroud / C.Stroud, J.J. McCarthy / J.McCarthy) are not matched.
+Status: NOT READY TO SHIP. Data-only change, no model output changed.
+step-5-NOTES.md
+# Step 5 notes
+Branch step-5 in /workspace/coach-devloop/wt5 (base: e22fe9d, latest main 4be8bd9)
+Patch: /workspace/coach-devloop/step-5.patch ( 8 files changed, 2810 insertions(+), 1060 deletions(-))
+Who: Sol high implemented + 2 fixes; Astra high reviewed x3
+Tests: TOOLS: Ran 363 tests in 2.205s OK  MODEL: Ran 133 tests in 2.928s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  
+Reviewer verdict (Sol): FIX after 2 fix rounds. Final Astra review 3 open items: (1) Coach forecast lost when original close lacks a result but matching live close is settled; (2) waiting + settled copies of the same close drop valid scores; (3) Week 14 message says priced props unavailable although 32 settled consensus comparisons exist. NOT READY TO SHIP. Dart test change not run (Flutter not available on box).
+Review log: /workspace/coach-devloop/logs/step5-review.log
+Implementer summary: /workspace/coach-devloop/logs/step5-impl.log (tail)
+Plan section: see /workspace/coach-devloop/PLAN.md
+
+## OPEN REVIEWER ITEMS (Astra, review 3)
+1. Coach's saved forecast is lost when the original close lacks a result and the matching live close is settled.
+2. A waiting copy and a settled copy of the same close cause valid scores to be dropped.
+3. Week 14 text says "Priced props are unavailable" although 32 settled consensus comparisons exist.
+Status: NOT READY TO SHIP. Large part of the diff is the regenerated assets/accuracy-scorecard.json.
+
+exec
+/bin/bash -lc 'tail -26 ../PLAN.md; head -16 ../LOG.md' in /workspace/coach-devloop/repo
+ succeeded in 0ms:
+|---|---|---|
+| Minimum paired games | 80 | 80 |
+| Brier score | Strictly lower | Strictly lower |
+| Log loss | Strictly lower | Strictly lower |
+| Training cutoff | Earlier weeks only | Earlier weeks only |
+
+A tie, missing evidence or pooled-only improvement fails. Retain the incumbent on failure.
+
+A betting signal separately requires at least 200 scored bets with the lower bound of its 90% closing-line-value range above zero.
+
+All outputs remain **“a comparison, not a pick.”** Use saved or free public NFL data only. No live odds calls, quota consumption, signups, secrets, deployments, pushes or collector changes. Leave the December 14 retest separate.
+
+## Verification
+
+```bash
+python3 -m unittest discover -s tools -t tools
+python3 -m unittest discover -s model -t model
+(cd hosting && node --test *.test.mjs)
+python3 tools/feature_gate.py --check
+```
+
+During this review, 102 focused Python tests passed and the production feature registry check passed. Full Python suites encountered the sandbox's temporary-directory restrictions. Worker testing was blocked by the missing `fast-xml-parser` dependency. No live odds calls were made.
+
+## Summary
+
+Prioritize trustworthy game-by-game comparisons and pregame weather evidence, followed by quarterback and injury verification. Then test whether forecast-based totals improve both seasons under a dedicated gate. Correct prop grading independently so Coach's forecasts can be evaluated separately from market consensus. Address international travel last as an isolated experiment. Keep current probabilities unchanged until a candidate passes every applicable requirement.
+2026-12-12 06:05:17 Step 1 (v1 vs v2 paired scores): Opus impl, Sol 3 reviews, tests tools 357/model 159/worker 241 pass, reviewer still FIX (4 items) after 2 rounds. step-1.patch saved.
+2026-12-12 06:05:17 PLAN.md by Astra high; baseline tests tools 357/model 133/worker 241
+2026-12-12 06:21:40 Resumed after interruption. Step 1 open reviewer items listed in step-1-NOTES.md. Waiting for Sol review of step 2 (running since 06:17).
+2026-12-12 06:39:45 Step 2 (weather forecasts): Astra impl + 1 fix round; Sol review 2 = FIX with 5 items (forecast availability cutoff, retractable roof timing, precipitation when kickoff row missing, same-day cache refresh, showers in rain). Starting fix round 2.
+2026-12-12 06:46:54 Step 2 fix round 2 done (Astra); running Sol final review.
+2026-12-12 06:50:26 Step 2: tests TOOLS: Ran 371 tests in 1.991s OK  MODEL: Ran 133 tests in 2.995s OK  WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0  ; Sol review 3 = FIX (3 open items). step-2.patch saved as NOT READY.
+2026-12-12 06:50:41 Astra (medium) after step 2: REPLAN - fix step 1's 4 open items, redesign step 2 around verifiable pregame evidence, do independent step 5 meanwhile; step 4 blocked.
+2026-12-12 06:54:52 Step 1 extra fix pass (Opus) done; starting Sol review 4.
+2026-12-12 06:57:56 Step 1 after extra fix: tests tools 357/model 164/worker 241; Sol review 4 FIX (3 new items). step-1.patch re-saved.
+2026-12-12 07:03:52 Step 5 (props scoring, Sol high implemented). Reviewing with Astra high because Sol is the author.
+2026-12-12 07:05:30 Step 5 Astra review 1 = FIX (2 items: duplicate forecast/close pairing; legacy probability-source migration). Sol fix round 1.
+2026-12-12 07:10:34 Step 5 fix round 1 done; Astra review 2 starting.
+2026-12-12 07:12:42 Step 5 Astra review 2 = FIX (3 items: duplicate settlements dropped; Coach probability lost when sources overlap; provenance labels should say retrospective/in-sample). Sol fix round 2 (last).
+2026-12-12 07:18:37 Step 5 fix round 2 done; Astra review 3 (final) starting.
+2026-12-12 07:21:10 Step 5: tests tools 363/model 133/worker 241; Astra review 3 FIX (3 open items). step-5.patch saved as NOT READY.
+2026-12-12 07:21:28 Astra (medium) after step 5: REPLAN - keep 1, 2, 5 unshipped; freeze review acceptance criteria (verify known defects, defer unrelated findings); start step 3 independently.
+
+exec
+/bin/bash -lc "grep -A20 '"'^## 6'"' ../PLAN.md" in /workspace/coach-devloop/repo
+ succeeded in 0ms:
+## 6. Correct international travel in isolation
+
+**Implementer — Astra**  
+**Type — Model change requiring the per-season gate**
+
+**Files**
+- `model/build_features.py`
+- `model/nfl_model_v2.py`
+- `model/test_model_v2.py`
+- `tools/accuracy_scorecard.py`
+- `tools/test_accuracy_scorecard.py`
+
+Keep each team's usual home longitude separate from the actual game venue. An international game designated as a home game must never overwrite the team's normal base.
+
+Use free nflverse venue information and existing stadium coordinates. Preserve current travel coefficients and caps. Compare the isolated correction against main for spreads and moneylines.
+
+**Automated test** — Simulate a domestic home game, a designated home game at Wembley and a subsequent road game. Verify the home base persists, trainer and scorecard agree, and future venue changes cannot alter previous predictions.
+
+## Release requirements
+
+Every model change must pass `model/gate_math.py::beats_main_each_season` using identical decided games and unrounded scores.
+
+codex
+**CONTINUE — Step 6 only.** Assign Astra to implement international travel in an isolated worktree against current main. Start with the Wembley regression test, then evaluate spreads and moneylines against the per-season gate.
+
+Keep steps 1, 2, 3 and 5 marked **NOT READY**. Step 4 remains blocked. Freeze review criteria before starting step 6 to prevent further scope drift. Ship nothing without passing review and the applicable model gates.
+tokens used
+14,899
+**CONTINUE — Step 6 only.** Assign Astra to implement international travel in an isolated worktree against current main. Start with the Wembley regression test, then evaluate spreads and moneylines against the per-season gate.
+
+Keep steps 1, 2, 3 and 5 marked **NOT READY**. Step 4 remains blocked. Freeze review criteria before starting step 6 to prevent further scope drift. Ship nothing without passing review and the applicable model gates.

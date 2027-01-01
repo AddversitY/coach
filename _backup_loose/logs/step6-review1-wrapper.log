@@ -1,0 +1,43 @@
+TOOLS: Ran 359 tests in 1.402s OK 
+MODEL: Ran 135 tests in 3.770s OK 
+WORKER: ℹ tests 241 ℹ pass 241 ℹ fail 0 
+2025_05_MIN_CLE CLE00 FirstEnergy Stadium Neutral (-0.0664, False)
+2025_06_DEN_NYJ NYC01 MetLife Stadium Neutral (-0.0664, False)
+2025_07_LA_JAX JAX00 TIAA Bank Stadium Neutral (-0.2796, False)
+2025_10_ATL_IND IND00 Lucas Oil Stadium Neutral (None, False)
+2025_11_WAS_MIA MIA00 Hard Rock Stadium Neutral (-3.6883, False)
+2026_01_SF_LA MEL00 Melbourne Cricket Ground Neutral (144.9834, False)
+2026_03_BAL_DAL RIO00 Maracana Stadium Neutral (-43.2302, False)
+2026_04_IND_WAS LON02 Tottenham Hotspur Stadium Neutral (-0.0664, False)
+2026_05_PHI_JAX JAX00 Tottenham Hotspur Stadium Neutral (-0.0664, False)
+2026_06_HOU_JAX LON00 Wembley Stadium Neutral (-0.2796, False)
+2026_07_PIT_NO PAR00 Stade de France Neutral (2.3601, False)
+2026_09_CIN_ATL MAD01 Bernabeu Neutral (-3.6883, False)
+2026_10_NE_DET MUN01 FC Bayern Munich Stadium Neutral (11.6247, False)
+2026_11_MIN_SF MEX00 Estadio Banorte Neutral (-99.1505, False)
+
+codex
+VERDICT: FIX
+
+1. **Remove future venue data from the baseline.** The weekly fits inherit `homeLon` from the final model snapshot. Changing Jacksonville’s longitude in that snapshot changed earlier spread and moneyline scores in the `main` arm. Replay the incumbent venue logic with information available before each test week. Extend the future-venue regression test to check both arms. [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:665)
+
+2. **Gate the change against the incumbent model.** The experiment uses a reduced scorecard calculation that zeros quarterback and injury inputs. Unrounding its output probabilities still leaves it using serialized, rounded fit parameters. That comparison cannot establish that the travel correction improves the incumbent. Run the paired spread and moneyline tests with identical non-travel inputs and full-precision weekly fits, and keep the correction disabled until the required gate passes. [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:829) · [train.py](/workspace/coach-devloop/wt6/model/train.py:907)
+
+3. **Use the same home-base history in the trainer and scorecard.** The scorecard updates bases from schedule rows with no final score and drops playoff rows, while the trainer uses completed game contexts and can include playoff games. The parity test hides this difference by supplying final scores only to the trainer fixture. Share the eligibility rules for home-base updates and test both paths with a postponed or canceled home game. [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:1635) · [test_accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/test_accuracy_scorecard.py:532)
+
+4. **Handle unresolved international venues explicitly.** The 2025 Dublin and Berlin overrides point to names absent from `STADIUMS`, so both games receive a zero travel adjustment and still count toward the gate. Add verified coordinates or mark travel unavailable and exclude those games from both arms. [build_features.py](/workspace/coach-devloop/wt6/model/build_features.py:258) · [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:1649)
+
+5. **Wrap longitude differences across the date line.** The saved San Francisco–Melbourne game gets the maximum eastward adjustment even though the shorter route is westward. Normalize the signed longitude difference in both candidate paths, preserve the existing coefficient and cap, and add a cross-date-line regression test. [nfl_model_v2.py](/workspace/coach-devloop/wt6/model/nfl_model_v2.py:186) · [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:181)
+tokens used
+68,354
+VERDICT: FIX
+
+1. **Remove future venue data from the baseline.** The weekly fits inherit `homeLon` from the final model snapshot. Changing Jacksonville’s longitude in that snapshot changed earlier spread and moneyline scores in the `main` arm. Replay the incumbent venue logic with information available before each test week. Extend the future-venue regression test to check both arms. [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:665)
+
+2. **Gate the change against the incumbent model.** The experiment uses a reduced scorecard calculation that zeros quarterback and injury inputs. Unrounding its output probabilities still leaves it using serialized, rounded fit parameters. That comparison cannot establish that the travel correction improves the incumbent. Run the paired spread and moneyline tests with identical non-travel inputs and full-precision weekly fits, and keep the correction disabled until the required gate passes. [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:829) · [train.py](/workspace/coach-devloop/wt6/model/train.py:907)
+
+3. **Use the same home-base history in the trainer and scorecard.** The scorecard updates bases from schedule rows with no final score and drops playoff rows, while the trainer uses completed game contexts and can include playoff games. The parity test hides this difference by supplying final scores only to the trainer fixture. Share the eligibility rules for home-base updates and test both paths with a postponed or canceled home game. [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:1635) · [test_accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/test_accuracy_scorecard.py:532)
+
+4. **Handle unresolved international venues explicitly.** The 2025 Dublin and Berlin overrides point to names absent from `STADIUMS`, so both games receive a zero travel adjustment and still count toward the gate. Add verified coordinates or mark travel unavailable and exclude those games from both arms. [build_features.py](/workspace/coach-devloop/wt6/model/build_features.py:258) · [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:1649)
+
+5. **Wrap longitude differences across the date line.** The saved San Francisco–Melbourne game gets the maximum eastward adjustment even though the shorter route is westward. Normalize the signed longitude difference in both candidate paths, preserve the existing coefficient and cap, and add a cross-date-line regression test. [nfl_model_v2.py](/workspace/coach-devloop/wt6/model/nfl_model_v2.py:186) · [accuracy_scorecard.py](/workspace/coach-devloop/wt6/tools/accuracy_scorecard.py:181)

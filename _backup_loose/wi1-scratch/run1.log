@@ -1,0 +1,213 @@
+Reading play-by-play 2014
+Reading play-by-play 2015
+Reading play-by-play 2016
+Reading play-by-play 2017
+Reading play-by-play 2018
+Reading play-by-play 2019
+Reading play-by-play 2020
+Reading play-by-play 2021
+Reading play-by-play 2022
+Reading play-by-play 2023
+Reading play-by-play 2024
+Reading play-by-play 2025
+Reading play-by-play 2026
+Reading quarterback dropbacks 2014
+Reading quarterback dropbacks 2015
+Reading quarterback dropbacks 2016
+Reading quarterback dropbacks 2017
+Reading quarterback dropbacks 2018
+Reading quarterback dropbacks 2019
+Reading quarterback dropbacks 2020
+Reading quarterback dropbacks 2021
+Reading quarterback dropbacks 2022
+Reading quarterback dropbacks 2023
+Reading quarterback dropbacks 2024
+Reading quarterback dropbacks 2025
+Reading quarterback dropbacks 2026
+A_vs_main passes {
+ "2023": {
+  "status": "scored",
+  "n": 270,
+  "pushes": 2,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.24332534050842092,
+  "candidateBrier": 0.24361183213781523,
+  "mainLogLoss": 0.6795823468215041,
+  "candidateLogLoss": 0.680155605054613,
+  "diffBrier": 0.0002864916293942896,
+  "diffLogLoss": 0.0005732582331088704,
+  "seBrier": 0.0001648236738210635,
+  "seLogLoss": 0.0003297824348873376
+ },
+ "2024": {
+  "status": "scored",
+  "n": 269,
+  "pushes": 3,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.2517752488926217,
+  "candidateBrier": 0.251821538722201,
+  "mainLogLoss": 0.6969539483691609,
+  "candidateLogLoss": 0.6970464749199251,
+  "diffBrier": 4.628982957921909e-05,
+  "diffLogLoss": 9.252655076415283e-05,
+  "seBrier": 0.00012699612499301,
+  "seLogLoss": 0.0002541285647830707
+ },
+ "2025": {
+  "status": "scored",
+  "n": 272,
+  "pushes": 0,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.2483438534977206,
+  "candidateBrier": 0.24834325111398659,
+  "mainLogLoss": 0.6899583592357351,
+  "candidateLogLoss": 0.6899572249563163,
+  "diffBrier": -6.023837340052296e-07,
+  "diffLogLoss": -1.134279418835149e-06,
+  "seBrier": 5.917944480887009e-07,
+  "seLogLoss": 1.1143399542478867e-06
+ },
+ "2026": {
+  "status": "scored",
+  "n": 194,
+  "pushes": 0,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.24898990886711808,
+  "candidateBrier": 0.2489446549612014,
+  "mainLogLoss": 0.6910030523471989,
+  "candidateLogLoss": 0.6909125353528426,
+  "diffBrier": -4.525390591666239e-05,
+  "diffLogLoss": -9.051699435641948e-05,
+  "seBrier": 4.4301740651009654e-05,
+  "seLogLoss": 8.861247062002957e-05
+ }
+}
+B_vs_main fails {
+ "2023": {
+  "status": "scored",
+  "n": 270,
+  "pushes": 2,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.24332534050842092,
+  "candidateBrier": 0.25006922521405484,
+  "mainLogLoss": 0.6795823468215041,
+  "candidateLogLoss": 0.6932856626453788,
+  "diffBrier": 0.006743884705633928,
+  "diffLogLoss": 0.013703315823874651,
+  "seBrier": 0.002616756074168459,
+  "seLogLoss": 0.005315182953048876
+ },
+ "2024": {
+  "status": "scored",
+  "n": 269,
+  "pushes": 3,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.2517752488926217,
+  "candidateBrier": 0.2497794477784836,
+  "mainLogLoss": 0.6969539483691609,
+  "candidateLogLoss": 0.6927062239462437,
+  "diffBrier": -0.0019958011141381253,
+  "diffLogLoss": -0.004247724422917146,
+  "seBrier": 0.0025963403940754267,
+  "seLogLoss": 0.0053187749917544755
+ },
+ "2025": {
+  "status": "scored",
+  "n": 272,
+  "pushes": 0,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.2483438534977206,
+  "candidateBrier": 0.25040563983710107,
+  "mainLogLoss": 0.6899583592357351,
+  "candidateLogLoss": 0.6939590876085675,
+  "diffBrier": 0.0020617863393804846,
+  "diffLogLoss": 0.004000728372832352,
+  "seBrier": 0.002452713060877022,
+  "seLogLoss": 0.005032641215046987
+ },
+ "2026": {
+  "status": "scored",
+  "n": 194,
+  "pushes": 0,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.24898990886711808,
+  "candidateBrier": 0.2501703662851181,
+  "mainLogLoss": 0.6910030523471989,
+  "candidateLogLoss": 0.6934878917970824,
+  "diffBrier": 0.0011804574179999745,
+  "diffLogLoss": 0.002484839449883401,
+  "seBrier": 0.003542832184238126,
+  "seLogLoss": 0.007201732958677444
+ }
+}
+B_vs_A fails {
+ "2023": {
+  "status": "scored",
+  "n": 270,
+  "pushes": 2,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.24361183213781523,
+  "candidateBrier": 0.25006922521405484,
+  "mainLogLoss": 0.680155605054613,
+  "candidateLogLoss": 0.6932856626453788,
+  "diffBrier": 0.006457393076239639,
+  "diffLogLoss": 0.013130057590765782,
+  "seBrier": 0.0026041216988854977,
+  "seLogLoss": 0.005290101949508254
+ },
+ "2024": {
+  "status": "scored",
+  "n": 269,
+  "pushes": 3,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.251821538722201,
+  "candidateBrier": 0.2497794477784836,
+  "mainLogLoss": 0.6970464749199251,
+  "candidateLogLoss": 0.6927062239462437,
+  "diffBrier": -0.002042090943717344,
+  "diffLogLoss": -0.004340250973681299,
+  "seBrier": 0.002531681172184494,
+  "seLogLoss": 0.005187894491555073
+ },
+ "2025": {
+  "status": "scored",
+  "n": 272,
+  "pushes": 0,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.24834325111398659,
+  "candidateBrier": 0.25040563983710107,
+  "mainLogLoss": 0.6899572249563163,
+  "candidateLogLoss": 0.6939590876085675,
+  "diffBrier": 0.00206238872311449,
+  "diffLogLoss": 0.004001862652251187,
+  "seBrier": 0.002452734803683756,
+  "seLogLoss": 0.005032682936704879
+ },
+ "2026": {
+  "status": "scored",
+  "n": 194,
+  "pushes": 0,
+  "unmatched": 0,
+  "excluded": 0,
+  "mainBrier": 0.2489446549612014,
+  "candidateBrier": 0.2501703662851181,
+  "mainLogLoss": 0.6909125353528426,
+  "candidateLogLoss": 0.6934878917970824,
+  "diffBrier": 0.0012257113239166368,
+  "diffLogLoss": 0.0025753564442398203,
+  "seBrier": 0.0035390806125334324,
+  "seLogLoss": 0.00719417187492283
+ }
+}
+Wrote /workspace/coach-devloop/wi1-scratch/idea-1-results.json

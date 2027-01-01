@@ -1,0 +1,1556 @@
+From 3f36418789adb5bd4b8146e1ab55c85b381d9814 Mon Sep 17 00:00:00 2001
+From: coach-devloop <devloop@example.invalid>
+Date: Sat, 12 Dec 2026 17:13:29 -0500
+Subject: [PATCH] idea 1
+
+---
+ lib/domain/coach_line_v2.dart    |  32 +-
+ model/accuracy_replay.py         | 563 +++++++++++++++++++++++++++++++
+ model/build_features.py          |  69 ++++
+ model/nfl_model_v2.py            | 137 ++++++++
+ model/test_accuracy_replay.py    | 412 ++++++++++++++++++++++
+ test/coach_line_v2_test.dart     |  80 +++++
+ tools/accuracy_scorecard.py      |  54 ++-
+ tools/test_accuracy_scorecard.py |  34 ++
+ 8 files changed, 1367 insertions(+), 14 deletions(-)
+ create mode 100644 model/accuracy_replay.py
+ create mode 100644 model/test_accuracy_replay.py
+
+diff --git a/lib/domain/coach_line_v2.dart b/lib/domain/coach_line_v2.dart
+index 563e4d2..fce250d 100644
+--- a/lib/domain/coach_line_v2.dart
++++ b/lib/domain/coach_line_v2.dart
+@@ -464,8 +464,19 @@ double _injurySide(List<V2PlayerWeight> players, String team, List<String> outs)
+   return math.min(injuryTeamCap, total);
+ }
+ 
++/// Research only (ideas/CONSENSUS.md IDEA 1, Variant A). When every total
++/// nudge sums to zero, the over chance is the two-sided no-vig price itself,
++/// with no shift and no recalibration. Off until it passes the walk-forward
++/// gate on verified pregame evidence. Points never change. Mirrors
++/// model/nfl_model_v2.py over_probability_asof(variant="fallback").
++const totalFallbackCandidate = false;
++
+ /// The line for one game. [marketMargin] is the home side's expected margin
+ /// (the home spread with the sign flipped). Positive nudges favor the home team.
++///
++/// [totalFallback] and [marketOverNoVig] are the research branch above. A
++/// null [marketOverNoVig] means the two-sided price is missing, so the
++/// branch leaves the over chance unavailable instead of reading 0.5.
+ LineBreakdown projectVersion2({
+   required V2Scales scales,
+   required PlattFit cover,
+@@ -487,6 +498,8 @@ LineBreakdown projectVersion2({
+   required int? homeRest,
+   required int? awayRest,
+   InjuryReport? injuries,
++  bool totalFallback = totalFallbackCandidate,
++  double? marketOverNoVig,
+ }) {
+   final homeTeam = teams[home];
+   final awayTeam = teams[away];
+@@ -552,6 +565,7 @@ LineBreakdown projectVersion2({
+   ];
+   final finalMargin = marketMargin + spreadParts.fold<double>(0, (sum, part) => sum + part);
+   double? finalTotal;
++  var totalNudgeSum = 0.0;
+   var totalNudges = <LineNudge>[];
+   if (marketTotal != null) {
+     final open = forecast?.openRoof ?? false;
+@@ -580,16 +594,22 @@ LineBreakdown projectVersion2({
+       LineNudge(label: 'Injuries', points: totalParts[1]),
+       LineNudge(label: 'Quarterback', points: totalParts[2]),
+     ];
+-    finalTotal = marketTotal + totalParts.fold<double>(0, (sum, part) => sum + part);
++    totalNudgeSum = totalParts.fold<double>(0, (sum, part) => sum + part);
++    finalTotal = marketTotal + totalNudgeSum;
+   }
+   final homeCover = cover.apply(
+     shiftedProbability(marketCover, finalMargin - marketMargin, sigma),
+   );
+-  final over = finalTotal == null || marketTotal == null
+-      ? null
+-      : totalFit.apply(
+-          shiftedProbability(marketOver, finalTotal - marketTotal, totalSigma),
+-        );
++  final double? over;
++  if (finalTotal == null || marketTotal == null) {
++    over = null;
++  } else if (totalFallback && totalNudgeSum == 0) {
++    over = marketOverNoVig;
++  } else {
++    over = totalFit.apply(
++      shiftedProbability(marketOver, finalTotal - marketTotal, totalSigma),
++    );
++  }
+   return LineBreakdown(
+     marketSource: marketSource,
+     marketMargin: finalMargin - spread.fold<double>(0, (sum, nudge) => sum + nudge.points),
+diff --git a/model/accuracy_replay.py b/model/accuracy_replay.py
+new file mode 100644
+index 0000000..fe6bead
+--- /dev/null
++++ b/model/accuracy_replay.py
+@@ -0,0 +1,563 @@
++"""Week-by-week replay that pairs main with a research candidate on identical games.
++
++Research only (ideas/CONSENSUS.md, mandatory experiment protocol). Nothing
++here changes a served chance, the published model, the scorecard or the app.
++
++* ``build_asof_rows`` holds, per game, the two-sided price, the result, the
++  inputs main had to read as zero, and the pregame forecast (when a receipt
++  in hand by the prediction cutoff exists).
++* ``walk_weeks`` reproduces main with ``walk_forward_v2`` and scores a
++  candidate on the same games. Every fit uses earlier weeks only.
++* ``compare_market`` pairs the two with ``paired_scores.paired_report`` and
++  runs ``gate_math.beats_main_each_season`` on the unrounded scores.
++* ``verified_result`` keeps only pairs whose pregame timing is proven for
++  both sides. The nflverse consensus close carries no receipt time, so a
++  replay on it is retrospective and its release evidence is unavailable.
++
++Run the IDEA 1 experiment (free nflverse files and the Open-Meteo archive
++already cached under model/.cache; no Odds API call):
++
++    python model/accuracy_replay.py --out model/.cache/idea-1-results.json
++
++A comparison, not a pick.
++"""
++
++from __future__ import annotations
++
++import argparse
++import hashlib
++import json
++import math
++from collections import Counter
++from datetime import datetime, timezone
++from pathlib import Path
++from typing import Iterable, Sequence
++
++from gate_math import MIN_SEASON, TEST_SEASONS, beats_main_each_season
++from nfl_model import GamePrediction
++from nfl_model_v2 import (
++    TOTAL_INPUTS,
++    V2Game,
++    V2Scales,
++    fit_forecast_weather,
++    no_vig_probability,
++    over_probability_asof,
++    total_adjustments,
++    walk_forward_v2,
++)
++from paired_scores import RETROSPECTIVE, gate_blocks, paired_report, report_json
++
++QUOTE_SOURCE = "nflverse-consensus-close"
++SENSITIVITY_SEASONS = (2023, 2024)
++UNVERIFIED = (
++    "The nflverse consensus close has no receipt time, so no prediction cutoff can be "
++    "proven. Main's history also reads eventual starting quarterbacks, archived weather "
++    "and injury reports whose timing is not checked."
++)
++
++
++def _number(value) -> float | None:
++    if value is None or isinstance(value, bool):
++        return None
++    try:
++        number = float(value)
++    except (TypeError, ValueError):
++        return None
++    return number if math.isfinite(number) else None
++
++
++def _iso(value) -> str | None:
++    return value.isoformat() if isinstance(value, datetime) else None
++
++
++def kickoff_utc(info: dict) -> datetime | None:
++    """Scheduled kickoff from nflverse ``gameday`` and Eastern ``gametime``."""
++    from weather import EASTERN
++
++    day = str(info.get("gameday") or info.get("date") or "").strip()
++    clock = str(info.get("gametime") or "").strip()
++    try:
++        local = datetime.fromisoformat(f"{day[:10]}T{clock[:5]}").replace(tzinfo=EASTERN)
++    except ValueError:
++        return None
++    return local.astimezone(timezone.utc)
++
++
++def unavailable_inputs(context, out_weeks: set | None) -> list[str]:
++    """Total inputs main had to read as zero for one game, not measured zeros.
++
++    weather: an open roof with wind, temperature or precipitation missing.
++    injury: no Out report for that week at all. qb: a starter ID missing.
++    No context means nothing about the game can be checked.
++    """
++    if context is None:
++        return list(TOTAL_INPUTS)
++    missing = []
++    if context.open_roof and (context.wind is None or context.temp_f is None or context.precip is None):
++        missing.append("weather")
++    if out_weeks is None or (context.season, context.week) not in out_weeks:
++        missing.append("injury")
++    if not context.home_qb_id or not context.away_qb_id:
++        missing.append("qb")
++    return missing
++
++
++def build_asof_rows(
++    v2_rows: Sequence[V2Game],
++    schedule: dict[str, dict],
++    *,
++    contexts: dict | None = None,
++    out_weeks: set | None = None,
++    forecasts: dict[str, dict] | None = None,
++    cutoffs: dict[str, datetime] | None = None,
++) -> dict[str, dict]:
++    """One as-of row per game ID for the total market.
++
++    ``schedule`` maps a game ID to its nflverse row (``over_odds``,
++    ``under_odds``, ``total_line``). ``p`` is the two-sided no-vig over chance
++    or None when a price is missing. ``outcome`` is 1, 0, None for a push, and
++    ``decided`` is False for a push or an unplayed game. ``forecast`` is the
++    ``forecast_total_asof`` reading for the game or None.
++    """
++    rows: dict[str, dict] = {}
++    for game in v2_rows:
++        info = schedule.get(game.game_id) or {}
++        over_odds = _number(info.get("over_odds"))
++        under_odds = _number(info.get("under_odds"))
++        p = None
++        if over_odds is not None and under_odds is not None:
++            p = no_vig_probability(over_odds, under_odds)
++        outcome = None
++        decided = False
++        if game.total_points is not None and game.market_total is not None:
++            diff = float(game.total_points) - float(game.market_total)
++            if abs(diff) >= 1e-6:
++                outcome = 1.0 if diff > 0 else 0.0
++                decided = True
++        cutoff = (cutoffs or {}).get(game.game_id)
++        rows[game.game_id] = {
++            "season": int(game.season),
++            "week": int(game.week),
++            "gameId": game.game_id,
++            "regular": bool(game.regular),
++            "line": None if game.market_total is None else float(game.market_total),
++            "overOdds": over_odds,
++            "underOdds": under_odds,
++            "p": p,
++            "outcome": outcome,
++            "decided": decided,
++            "quoteSource": QUOTE_SOURCE,
++            "quoteReceivedAt": _iso(cutoff),
++            "kickoff": _iso(kickoff_utc(info)),
++            "unavailable": unavailable_inputs((contexts or {}).get(game.game_id), out_weeks),
++            "forecast": (forecasts or {}).get(game.game_id),
++        }
++    return rows
++
++
++def _fold_scales(result) -> dict[tuple[int, int], V2Scales]:
++    """The scales main scored each week with, from ``fold_params``."""
++    found = {}
++    for entry in result.fold_params:
++        if entry.get("season") is None:
++            continue
++        scales = entry["scales"]
++        found[(int(entry["season"]), int(entry["week"]))] = V2Scales(
++            qb=scales["qb"],
++            injury=scales["injury"],
++            rest=scales["rest"],
++            travel=scales["travel"],
++            weather=scales["weather"],
++            injury_total=scales["injuryTotal"],
++            qb_total=scales["qbTotal"],
++        )
++    return found
++
++
++def _record(prediction: GamePrediction, probability: float, asof: dict | None, reason: str) -> dict:
++    asof = asof or {}
++    return {
++        "season": int(prediction.season),
++        "week": int(prediction.week),
++        "gameId": prediction.game_id,
++        "market": prediction.market,
++        "line": float(prediction.line),
++        "outcome": prediction.outcome,
++        "probability": float(probability),
++        "reason": reason,
++        "quoteSource": asof.get("quoteSource"),
++        "quoteReceivedAt": asof.get("quoteReceivedAt"),
++        "kickoff": asof.get("kickoff"),
++        "inputsVerified": False,
++    }
++
++
++def walk_weeks(
++    v2_rows: Sequence[V2Game],
++    asof: dict[str, dict],
++    variant: str,
++    *,
++    main_result=None,
++    min_train: int | None = None,
++) -> dict:
++    """Main's total forecasts and one candidate's, game by game, week by week.
++
++    Main is ``walk_forward_v2`` unchanged. The fallback reads main's scales
++    for that week from ``fold_params``. The weather candidate refits its one
++    coefficient before each week on decided earlier games that had a
++    qualifying forecast, then freezes it for the week.
++    """
++    result = main_result if main_result is not None else walk_forward_v2(v2_rows)
++    by_id = {row.game_id: row for row in v2_rows}
++    scales_by_week = _fold_scales(result)
++    totals = [g for g in result.game_predictions if g.market == "total"]
++    main_records = [_record(g, g.probability, asof.get(g.game_id), "main") for g in totals]
++    candidate: list[dict] = []
++    reasons: dict[str, Counter] = {}
++    folds: list[dict] = []
++    by_week: dict[tuple[int, int], list[GamePrediction]] = {}
++    for g in totals:
++        by_week.setdefault((g.season, g.week), []).append(g)
++    for key in sorted(by_week):
++        fit = None
++        if variant == "forecast_weather":
++            train = [
++                row
++                for row in asof.values()
++                if (row["season"], row["week"]) < key
++                and row["decided"]
++                and row["p"] is not None
++                and row["forecast"] is not None
++            ]
++            if train:
++                newest = max((row["season"], row["week"]) for row in train)
++                if newest >= key:
++                    raise RuntimeError("Weather fit used a game from the test week")
++            fit = fit_forecast_weather(
++                [row["outcome"] for row in train],
++                [row["p"] for row in train],
++                [row["forecast"]["x"] for row in train],
++                min_train=min_train,
++            )
++            folds.append(
++                {
++                    "testKey": [key[0], key[1]],
++                    "maxTrainKey": None if not train else list(max((r["season"], r["week"]) for r in train)),
++                    "nTrain": len(train),
++                    "beta": None if fit is None else fit["beta"],
++                    "sd": None if fit is None else fit["sd"],
++                }
++            )
++        for g in by_week[key]:
++            row = asof.get(g.game_id) or {}
++            if variant == "fallback":
++                scales = scales_by_week.get(key)
++                adjustments = None if scales is None else total_adjustments(by_id[g.game_id], scales)
++                probability, reason = over_probability_asof(
++                    row.get("overOdds"),
++                    row.get("underOdds"),
++                    variant="fallback",
++                    main_probability=g.probability,
++                    adjustments=adjustments,
++                    unavailable=row.get("unavailable") or (),
++                )
++            elif variant == "forecast_weather":
++                forecast = row.get("forecast")
++                probability, reason = over_probability_asof(
++                    row.get("overOdds"),
++                    row.get("underOdds"),
++                    variant="forecast_weather",
++                    weather_x=None if forecast is None else forecast.get("x"),
++                    weather_fit=fit,
++                )
++            else:
++                raise ValueError(f"unknown totals variant {variant!r}")
++            reasons.setdefault(str(g.season), Counter())[reason] += 1
++            if probability is None:
++                continue
++            candidate.append(_record(g, probability, row, reason))
++    return {
++        "variant": variant,
++        "main": main_records,
++        "candidate": candidate,
++        "reasons": {season: dict(sorted(counts.items())) for season, counts in sorted(reasons.items())},
++        "folds": folds,
++    }
++
++
++def _predictions(records: Iterable[dict]) -> list[GamePrediction]:
++    return [
++        GamePrediction(
++            season=record["season"],
++            week=record["week"],
++            game_id=record["gameId"],
++            market=record["market"],
++            line=record["line"],
++            outcome=record["outcome"],
++            probability=record["probability"],
++        )
++        for record in records
++    ]
++
++
++def compare_market(
++    main_records: Iterable[dict],
++    candidate_records: Iterable[dict],
++    market: str = "total",
++    seasons=TEST_SEASONS,
++) -> dict:
++    """Paired scores on identical decided games and the gate verdict.
++
++    Main stays on the left. The gate reads the unrounded per-season scores
++    from ``paired_scores.gate_blocks``. Retrospective: never release evidence.
++    """
++    report = paired_report(_predictions(main_records), _predictions(candidate_records))
++    candidate, main = gate_blocks(report, market)
++    passes = beats_main_each_season(candidate, main, seasons=seasons)
++    blocks = report["markets"][market]["seasons"]
++    return {
++        "market": market,
++        "seasons": [int(season) for season in seasons],
++        "passes": bool(passes),
++        "verdict": "candidate beats main in every season" if passes else "does not beat main in every season",
++        "blocks": blocks,
++        "gateCandidate": candidate,
++        "gateMain": main,
++        "kind": "retrospective",
++        "releaseEvidence": "unavailable",
++        "report": report_json(report, seasons),
++    }
++
++
++def _verified(record: dict) -> str | None:
++    """Why one record's pregame timing is not proven, or None when it is."""
++    received = record.get("quoteReceivedAt")
++    kickoff = record.get("kickoff")
++    try:
++        received_at = datetime.fromisoformat(received) if received else None
++        kickoff_at = datetime.fromisoformat(kickoff) if kickoff else None
++    except (TypeError, ValueError):
++        return "bad_timestamp"
++    if received_at is None or received_at.tzinfo is None:
++        return "no_quote_receipt"
++    if kickoff_at is None or kickoff_at.tzinfo is None:
++        return "no_kickoff"
++    if not received_at < kickoff_at:
++        return "quote_not_before_kickoff"
++    if record.get("inputsVerified") is not True:
++        return "inputs_not_verified"
++    for stamp in record.get("inputsAvailableAt") or []:
++        try:
++            available = datetime.fromisoformat(stamp)
++        except (TypeError, ValueError):
++            return "bad_timestamp"
++        if available.tzinfo is None or available > received_at:
++            return "input_after_cutoff"
++    return None
++
++
++def verified_result(
++    main_records: Iterable[dict],
++    candidate_records: Iterable[dict],
++    market: str = "total",
++    seasons=TEST_SEASONS,
++    min_n: int = MIN_SEASON,
++) -> dict:
++    """The gate on verified pairs only. ``passes`` is True only on a verified win.
++
++    A record counts when its quote receipt time is strictly before kickoff,
++    its inputs are marked verified, and every input arrived by that receipt
++    time. Both sides of a pair have to count. A season with fewer than
++    ``min_n`` verified decided pairs leaves the result unavailable.
++    """
++    rejected: Counter = Counter()
++    kept: dict[str, list[dict]] = {"main": [], "candidate": []}
++    for side, records in (("main", main_records), ("candidate", candidate_records)):
++        for record in records:
++            reason = _verified(record)
++            if reason is None:
++                kept[side].append(record)
++            else:
++                rejected[f"{side}:{reason}"] += 1
++    comparison = compare_market(kept["main"], kept["candidate"], market, seasons)
++    blocks = comparison["blocks"]
++    short = [
++        int(season)
++        for season in seasons
++        if (blocks.get(str(season)) or {}).get("status") != "scored"
++        or int((blocks.get(str(season)) or {}).get("n") or 0) < min_n
++    ]
++    if short:
++        return {
++            "status": "unavailable",
++            "passes": False,
++            "reason": (
++                "Too few verified pregame pairs in "
++                + ", ".join(str(season) for season in short)
++                + f" (a season needs {min_n})."
++            ),
++            "rejected": dict(sorted(rejected.items())),
++        }
++    return {
++        "status": "verified",
++        "passes": comparison["passes"],
++        "rejected": dict(sorted(rejected.items())),
++        "blocks": blocks,
++    }
++
++
++# --------------------------------------------------------------------------
++# IDEA 1 experiment
++# --------------------------------------------------------------------------
++
++
++def _frozen_download(original):
++    """train.download without the forced refresh, so every arm reads the same files."""
++
++    def fetch(url, dest, *, force=False):  # noqa: ARG001 - frozen inputs on purpose
++        return original(url, dest, force=False)
++
++    return fetch
++
++
++def _sha256(path: Path) -> str | None:
++    try:
++        return hashlib.sha256(path.read_bytes()).hexdigest()
++    except OSError:
++        return None
++
++
++def _season_summary(comparison: dict, seasons: Sequence[int]) -> dict:
++    out = {}
++    for season in seasons:
++        block = comparison["blocks"].get(str(season)) or {}
++        if block.get("status") != "scored":
++            out[str(season)] = {"status": "unavailable", **{k: block.get(k) for k in ("n", "unmatched", "excluded")}}
++            continue
++        out[str(season)] = {
++            "status": "scored",
++            "n": block["n"],
++            "pushes": block["pushes"],
++            "unmatched": block["unmatched"],
++            "excluded": block["excluded"],
++            "mainBrier": block["main"]["brier"],
++            "candidateBrier": block["candidate"]["brier"],
++            "mainLogLoss": block["main"]["logLoss"],
++            "candidateLogLoss": block["candidate"]["logLoss"],
++            "diffBrier": block["difference"]["brier"],
++            "diffLogLoss": block["difference"]["logLoss"],
++            "seBrier": block["standardError"]["brier"],
++            "seLogLoss": block["standardError"]["logLoss"],
++        }
++    return out
++
++
++def run_idea1(cache: Path) -> dict:
++    """Variant A and Variant B against main, and B against A, for the total.
++
++    Reads the same cached files train.py reads (``cache`` is train.CACHE).
++    """
++    import pandas as pd
++
++    import train
++    from build_features import forecast_total_asof
++
++    train.download = _frozen_download(train.download)
++    schedule = train.load_schedule()
++    latest = int(schedule["season"].max())
++    seasons = list(range(train.FIRST_SEASON, latest + 1))
++    offense = train.load_offense(seasons)
++    outs = train.load_outs(seasons)
++    _team_games, games = train.assemble(schedule, offense, outs)
++    snaps = train.acquire_snaps(seasons, cache, fetch=train.download)
++    extra = train._lookup(schedule)
++    kept = {game.game_id for game in games}
++    weather = train.historical_weather(train.weather_rows(extra, kept), cache / "weather")
++    contexts = train.attach_longitudes(train.contexts_for(games, extra, weather), extra, cache / "weather")
++    quarterbacks = train.load_quarterbacks(cache, seasons)
++    detailed = train.load_out_players(cache, seasons)
++    built, _live = train.assemble_v2(contexts, quarterbacks, snaps, detailed)
++
++    frame = pd.read_csv(cache / "games.csv", low_memory=False)
++    rows = {}
++    for record in frame.to_dict("records"):
++        clean = {key: (None if isinstance(value, float) and math.isnan(value) else value) for key, value in record.items()}
++        rows[str(clean["game_id"])] = clean
++    # nflverse closes carry no receipt time, so no game has a provable cutoff.
++    cutoffs: dict[str, datetime] = {}
++    forecasts = forecast_total_asof(list(rows.values()), cache, cutoffs)
++    receipts = cache / "forecast-receipts"
++    receipt_files = sorted(receipts.glob("*/*.json")) if receipts.exists() else []
++    asof = build_asof_rows(
++        built,
++        rows,
++        contexts={context.game_id: context for context in contexts},
++        out_weeks={(out.season, out.week) for out in detailed},
++        forecasts=forecasts,
++        cutoffs=cutoffs,
++    )
++    main_result = walk_forward_v2(built)
++    variant_a = walk_weeks(built, asof, "fallback", main_result=main_result)
++    variant_b = walk_weeks(built, asof, "forecast_weather", main_result=main_result)
++    shown = sorted(set(SENSITIVITY_SEASONS) | set(TEST_SEASONS))
++    comparisons = {}
++    for name, main_side, cand_side in (
++        ("A_vs_main", variant_a["main"], variant_a["candidate"]),
++        ("B_vs_main", variant_b["main"], variant_b["candidate"]),
++        ("B_vs_A", variant_a["candidate"], variant_b["candidate"]),
++    ):
++        comparison = compare_market(main_side, cand_side, "total", TEST_SEASONS)
++        comparisons[name] = {
++            "passes": comparison["passes"],
++            "seasons": _season_summary(comparison, shown),
++            "verified": verified_result(main_side, cand_side, "total"),
++        }
++    weather_used = Counter(
++        str(record["season"]) for record in variant_b["candidate"] if record["reason"] == "weather"
++    )
++    # Inputs main read as zero because they were missing, on the games main scored.
++    missing: dict[str, Counter] = {}
++    for record in variant_a["main"]:
++        counts = missing.setdefault(str(record["season"]), Counter())
++        counts["games"] += 1
++        for name in (asof.get(record["gameId"]) or {}).get("unavailable") or []:
++            counts[name] += 1
++    return {
++        "label": RETROSPECTIVE,
++        "unverified": UNVERIFIED,
++        "frozen": {
++            "gamesCsvSha256": _sha256(cache / "games.csv"),
++            "seasons": [seasons[0], seasons[-1]],
++            "v2Rows": len(built),
++            "trainedThrough": main_result.fold_params[-1]["trainedThrough"] if main_result.fold_params else None,
++        },
++        "forecastReceiptFiles": len(receipt_files),
++        "gamesWithVerifiedForecast": len(forecasts),
++        "weatherAdjustedGames": dict(sorted(weather_used.items())),
++        "unavailableInputs": {season: dict(sorted(counts.items())) for season, counts in sorted(missing.items())},
++        "reasons": {"A": variant_a["reasons"], "B": variant_b["reasons"]},
++        "comparisons": comparisons,
++        "bFolds": {
++            "count": len(variant_b["folds"]),
++            "withFit": sum(1 for fold in variant_b["folds"] if fold["beta"] is not None),
++        },
++    }
++
++
++def main(argv=None) -> None:
++    import train
++
++    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
++    parser.add_argument("--cache", type=Path, default=train.CACHE)
++    parser.add_argument("--out", type=Path, default=train.CACHE / "idea-1-results.json")
++    args = parser.parse_args(argv)
++    result = run_idea1(args.cache)
++    args.out.parent.mkdir(parents=True, exist_ok=True)
++    args.out.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n")
++    for name, block in result["comparisons"].items():
++        print(name, "passes" if block["passes"] else "fails", json.dumps(block["seasons"], indent=1))
++    print("Wrote", args.out)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/model/build_features.py b/model/build_features.py
+index 5e1a232..5f0b22a 100644
+--- a/model/build_features.py
++++ b/model/build_features.py
+@@ -365,3 +365,72 @@ def weather_counts(weather: dict) -> dict[str, int]:
+     for reading in weather.values():
+         counts[reading.source] = counts.get(reading.source, 0) + 1
+     return counts
++
++
++def forecast_total_asof(games: list[dict], cache: Path, cutoffs: dict) -> dict[str, dict]:
++    """Previous-day forecast weather points for the total, as known at each cutoff.
++
++    Research only (ideas/CONSENSUS.md IDEA 1, Variant B). ``games`` are
++    nflverse schedule rows (``game_id``, ``gameday`` or ``date``,
++    ``gametime``, ``stadium``, ``roof``). ``cutoffs`` maps a game ID to the
++    prediction cutoff, a timezone-aware datetime strictly before kickoff. A
++    game without one has no forecast here: its timing cannot be checked.
++
++    Receipts are read from the saved store with ``fetch=False``; nothing is
++    downloaded and observed weather is never a fallback. A game is kept only
++    with previous-day wind, temperature and a complete four-hour
++    precipitation total, under an open roof that was known by the cutoff, and
++    only when every receipt used arrived by the cutoff. The value ``x`` is
++    ``weather_total_points(wind, temp, precip, True)``.
++    """
++    from datetime import datetime, timezone
++
++    tools = Path(__file__).resolve().parents[1] / "tools"
++    if str(tools) not in sys.path:
++        sys.path.insert(0, str(tools))
++    from nfl_model_v2 import weather_total_points
++    from wind_forecast import WINDOW_HOURS, _kickoff, load_forecasts, receipt_store
++
++    groups: dict[float, list[dict]] = {}
++    for game in games:
++        game_id = str(game.get("game_id") or "")
++        cutoff = cutoffs.get(game_id)
++        if not game_id or not isinstance(cutoff, datetime) or cutoff.tzinfo is None:
++            continue
++        row = dict(game)
++        row.setdefault("date", row.get("gameday"))
++        if isinstance(row.get("date"), date):
++            row["date"] = row["date"].isoformat()
++        kickoff = _kickoff(row)
++        if kickoff is None or not cutoff < kickoff:
++            continue
++        hours = (kickoff - cutoff.astimezone(timezone.utc)).total_seconds() / 3600.0
++        groups.setdefault(hours, []).append(row)
++
++    found: dict[str, dict] = {}
++    store = receipt_store(cache)
++    for hours, rows in sorted(groups.items()):
++        forecasts, _failed = load_forecasts(rows, store, fetch=False, cutoff_hours=hours)
++        for row in rows:
++            reading = forecasts.get(row["game_id"])
++            if not reading:
++                continue
++            wind, temp, precip = reading.get("wind"), reading.get("temp"), reading.get("precip")
++            if wind is None or temp is None or precip is None:
++                continue
++            if int(reading.get("windowHours") or 0) != WINDOW_HOURS:
++                continue
++            leads = list((reading.get("leadHours") or {}).values())
++            if len(leads) != WINDOW_HOURS + 1 or any(lead < hours for lead in leads):
++                continue
++            found[row["game_id"]] = {
++                "x": weather_total_points(wind, temp, precip, True),
++                "wind": wind,
++                "temp": temp,
++                "precip": precip,
++                "roof": reading.get("roof"),
++                "cutoffHours": hours,
++                "leadHours": reading.get("leadHours"),
++                "source": reading.get("source"),
++            }
++    return found
+diff --git a/model/nfl_model_v2.py b/model/nfl_model_v2.py
+index 1722331..267fe50 100644
+--- a/model/nfl_model_v2.py
++++ b/model/nfl_model_v2.py
+@@ -793,6 +793,143 @@ def adopt_v2(
+     return beats_main_each_season(v2_seasons, v1_seasons, seasons)
+ 
+ 
++# ---------------------------------------------------------------------------
++# Research only: totals candidates from ideas/CONSENSUS.md IDEA 1.
++#
++# Neither variant is read by walk_forward_v2, train.py, the scorecard or the
++# app. They stay off until one beats main with model/gate_math.py
++# beats_main_each_season on verified pregame evidence.
++#
++# * "fallback" (Variant A): when every usable total adjustment sums to zero,
++#   serve the two-sided no-vig over chance exactly, with no shift, clip or
++#   recalibration. Otherwise keep main's over chance.
++# * "forecast_weather" (Variant B): the no-vig over chance plus one fitted
++#   log-odds term on the previous-day forecast weather points, market
++#   coefficient fixed at one, no intercept, no recalibration, no QB or
++#   injury term.
++# ---------------------------------------------------------------------------
++
++TOTAL_VARIANTS = ("fallback", "forecast_weather")
++# The variant live predictions use. None: main, unchanged.
++TOTAL_CANDIDATE: str | None = None
++TOTAL_INPUTS = ("weather", "injury", "qb")
++
++
++def total_adjustments(game: V2Game, scales: V2Scales) -> list[float]:
++    """Main's scaled and capped total nudges for one game: weather, injury, QB."""
++    return scale_and_cap(total_parts(game), scales.total_vector(), TOTAL_CAP)
++
++
++def fit_forecast_weather(train_y, train_p, train_x, min_train: int | None = None) -> dict | None:
++    """One log-odds coefficient on forecast weather points, fit on earlier rows only.
++
++    ``train_x`` is divided by its training standard deviation, with no mean
++    subtraction, and the market log-odds stay fixed at one. None when there
++    are fewer than ``min_train`` (gate_math.MIN_TRAIN) usable rows or the
++    scale or the fit is not a finite number.
++    """
++    from gate_math import MIN_TRAIN, RIDGE, fit_offset
++
++    floor = MIN_TRAIN if min_train is None else int(min_train)
++    rows = []
++    for y, p, x in zip(train_y, train_p, train_x):
++        try:
++            y, p, x = float(y), float(p), float(x)
++        except (TypeError, ValueError):
++            continue
++        if y not in (0.0, 1.0) or not (0.0 < p < 1.0) or not math.isfinite(x):
++            continue
++        rows.append((y, p, x))
++    if len(rows) < floor:
++        return None
++    ys = np.asarray([row[0] for row in rows], dtype=float)
++    ps = np.asarray([row[1] for row in rows], dtype=float)
++    xs = np.asarray([row[2] for row in rows], dtype=float)
++    sd = float(np.std(xs))
++    if not math.isfinite(sd) or sd < 1e-8:
++        return None
++    beta = fit_offset(ys, ps, (xs / sd).reshape(-1, 1), ridge=RIDGE)
++    coefficient = float(beta[0])
++    if not math.isfinite(coefficient):
++        return None
++    return {"beta": coefficient, "sd": sd, "n": len(rows)}
++
++
++def over_probability_asof(
++    over_odds,
++    under_odds,
++    *,
++    variant: str,
++    main_probability: float | None = None,
++    adjustments: Sequence[float] | None = None,
++    unavailable: Sequence[str] = (),
++    weather_x: float | None = None,
++    weather_fit: dict | None = None,
++) -> tuple[float | None, str]:
++    """A research over chance and why it took that value. Not served.
++
++    ``p`` is ``no_vig_probability(over_odds, under_odds)``. A missing or broken
++    price gives ``(None, "price_unavailable")``: the 0.5 stand-in main uses is
++    never read here.
++
++    ``fallback``: ``adjustments`` are main's scaled and capped total nudges
++    and ``unavailable`` names the inputs main had to read as zero. When the
++    usable nudges sum to exactly zero, ``p`` comes back untouched, labeled
++    ``zero_adjustment`` when every input was there and
++    ``zero_with_unavailable_inputs`` when one was missing. Otherwise main's
++    chance is kept (``main``).
++
++    ``forecast_weather``: ``weather_x`` is ``weather_total_points`` of the
++    pregame forecast and ``weather_fit`` comes from ``fit_forecast_weather``
++    on earlier weeks. A missing forecast, a zero input, or no valid fit gives
++    ``p`` exactly.
++    """
++    if variant not in TOTAL_VARIANTS:
++        raise ValueError(f"unknown totals variant {variant!r}")
++    try:
++        over = float(over_odds)
++        under = float(under_odds)
++    except (TypeError, ValueError):
++        return None, "price_unavailable"
++    p = no_vig_probability(over, under)
++    if p is None or not math.isfinite(p) or not 0.0 < p < 1.0:
++        return None, "price_unavailable"
++    if variant == "fallback":
++        if adjustments is None:
++            return None, "adjustments_unavailable"
++        values = [float(value) for value in adjustments]
++        if not all(math.isfinite(value) for value in values):
++            return None, "adjustments_unavailable"
++        if sum(values) == 0.0:
++            return p, "zero_with_unavailable_inputs" if unavailable else "zero_adjustment"
++        if main_probability is None or not math.isfinite(float(main_probability)):
++            return None, "main_unavailable"
++        return float(main_probability), "main"
++    if weather_x is None:
++        return p, "weather_unavailable"
++    try:
++        x = float(weather_x)
++    except (TypeError, ValueError):
++        return p, "weather_unavailable"
++    if not math.isfinite(x):
++        return p, "weather_unavailable"
++    if x == 0.0:
++        return p, "zero_weather"
++    if not weather_fit:
++        return p, "no_fit"
++    try:
++        beta = float(weather_fit["beta"])
++        sd = float(weather_fit["sd"])
++    except (KeyError, TypeError, ValueError):
++        return p, "no_fit"
++    if not math.isfinite(beta) or not math.isfinite(sd) or sd < 1e-8:
++        return p, "no_fit"
++    from gate_math import logit as array_logit, sigmoid
++
++    moved = float(sigmoid(array_logit(p) + beta * x / sd))
++    return moved, "weather"
++
++
+ def norm_name(name: str) -> str:
+     text = (name or "").lower().replace("'", "").replace("’", "").replace(".", " ")
+     text = text.replace("-", " ")
+diff --git a/model/test_accuracy_replay.py b/model/test_accuracy_replay.py
+new file mode 100644
+index 0000000..e99d480
+--- /dev/null
++++ b/model/test_accuracy_replay.py
+@@ -0,0 +1,412 @@
++"""IDEA 1 totals candidates: market-preserving fallback and forecast weather.
++
++Research only. These tests pin the variant math, the week-by-week fits, the
++pairing with main, and the timing checks on forecast receipts.
++"""
++
++import json
++import math
++import unittest
++from datetime import datetime, timedelta, timezone
++from pathlib import Path
++from tempfile import TemporaryDirectory
++
++import numpy as np
++
++import accuracy_replay as replay
++import nfl_model_v2 as v2
++from build_features import forecast_total_asof
++from gate_math import logit, sigmoid
++from nfl_model_v2 import (
++    TOTAL_CANDIDATE,
++    V2Game,
++    fit_forecast_weather,
++    no_vig_probability,
++    over_probability_asof,
++    walk_forward_v2,
++    weather_total_points,
++)
++from weather import STADIUMS
++
++LAMBEAU = STADIUMS["Lambeau Field"]
++
++
++def synthetic_rows(seed=7, seasons=(2022, 2023, 2024, 2025, 2026), weeks=17, per_week=8):
++    """Games on half-point totals (no pushes). Every fourth game has no total nudge."""
++    rng = np.random.default_rng(seed)
++    rows, schedule = [], {}
++    for season in seasons:
++        for week in range(1, weeks + 1):
++            for index in range(per_week):
++                game_id = f"{season}_{week:02d}_G{index}"
++                line = 44.5 + float(rng.integers(-6, 7))
++                quiet = index % 4 == 0
++                weather = 0.0 if quiet else -float(rng.uniform(0, 3))
++                injury = 0.0 if quiet else -float(rng.uniform(0, 1))
++                total = line + weather + float(rng.normal(0, 10))
++                total = math.floor(total) if total != line else total + 1
++                over_odds = float(rng.choice([-120, -110, -105, 100, 105]))
++                under_odds = -110.0 if over_odds != 100 else -120.0
++                rows.append(
++                    V2Game(
++                        season=season,
++                        week=week,
++                        game_id=game_id,
++                        regular=True,
++                        margin=float(rng.normal(0, 13)),
++                        total_points=float(total),
++                        market_margin=float(rng.normal(0, 5)),
++                        market_total=line,
++                        market_cover=0.5,
++                        market_over=float(no_vig_probability(over_odds, under_odds)),
++                        qb_margin=0.0,
++                        injury_margin=0.0,
++                        rest_margin=0.0,
++                        travel_margin=0.0,
++                        weather_total=weather,
++                        injury_total=injury,
++                        qb_total=0.0,
++                    )
++                )
++                schedule[game_id] = {
++                    "over_odds": over_odds,
++                    "under_odds": under_odds,
++                    "gameday": f"{season}-10-01",
++                    "gametime": "13:00",
++                }
++    return rows, schedule
++
++
++def with_forecasts(rows, asof, seed=3):
++    rng = np.random.default_rng(seed)
++    for row in rows:
++        x = 0.0 if rng.random() < 0.3 else -float(rng.uniform(0, 4))
++        asof[row.game_id]["forecast"] = {"x": x}
++    return asof
++
++
++class OverProbabilityAsofTests(unittest.TestCase):
++    def test_both_variants_are_off_in_live_predictions(self):
++        self.assertIsNone(TOTAL_CANDIDATE)
++        self.assertIsNone(v2.TOTAL_CANDIDATE)
++
++    def test_a_missing_or_broken_price_is_unavailable_not_half(self):
++        for over, under in ((None, -110), (-110, None), (-110, 50), ("x", -110), (float("nan"), -110)):
++            for variant in v2.TOTAL_VARIANTS:
++                with self.subTest(over=over, under=under, variant=variant):
++                    self.assertEqual(
++                        over_probability_asof(over, under, variant=variant, main_probability=0.5, adjustments=[0, 0, 0]),
++                        (None, "price_unavailable"),
++                    )
++
++    def test_zero_adjustment_returns_the_no_vig_chance_exactly(self):
++        p = no_vig_probability(-125, 105)
++        chance, reason = over_probability_asof(
++            -125, 105, variant="fallback", main_probability=0.61, adjustments=[0.0, -0.0, 0.0]
++        )
++        self.assertEqual(chance, p)
++        self.assertEqual(reason, "zero_adjustment")
++
++    def test_an_unavailable_input_is_counted_apart_from_a_measured_zero(self):
++        p = no_vig_probability(-110, -110)
++        self.assertEqual(
++            over_probability_asof(-110, -110, variant="fallback", main_probability=0.6,
++                                  adjustments=[0.0, 0.0, 0.0], unavailable=["weather"]),
++            (p, "zero_with_unavailable_inputs"),
++        )
++
++    def test_a_nonzero_adjustment_keeps_mains_chance(self):
++        self.assertEqual(
++            over_probability_asof(-110, -110, variant="fallback", main_probability=0.4321,
++                                  adjustments=[-0.3, 0.0, 0.0]),
++            (0.4321, "main"),
++        )
++        # Nudges that cancel still sum to zero: nothing moves the total.
++        self.assertEqual(
++            over_probability_asof(-110, -110, variant="fallback", main_probability=0.4321,
++                                  adjustments=[-0.5, 0.25, 0.25])[1],
++            "zero_adjustment",
++        )
++
++    def test_weather_returns_p_without_a_forecast_a_zero_input_or_a_fit(self):
++        p = no_vig_probability(-115, -105)
++        fit = {"beta": 0.2, "sd": 1.5}
++        self.assertEqual(over_probability_asof(-115, -105, variant="forecast_weather", weather_x=None, weather_fit=fit),
++                         (p, "weather_unavailable"))
++        self.assertEqual(over_probability_asof(-115, -105, variant="forecast_weather", weather_x=0.0, weather_fit=fit),
++                         (p, "zero_weather"))
++        self.assertEqual(over_probability_asof(-115, -105, variant="forecast_weather", weather_x=-2.0, weather_fit=None),
++                         (p, "no_fit"))
++        self.assertEqual(
++            over_probability_asof(-115, -105, variant="forecast_weather", weather_x=-2.0,
++                                  weather_fit={"beta": float("nan"), "sd": 1.0}),
++            (p, "no_fit"),
++        )
++
++    def test_weather_moves_the_log_odds_by_beta_times_scaled_x(self):
++        p = no_vig_probability(-115, -105)
++        chance, reason = over_probability_asof(
++            -115, -105, variant="forecast_weather", weather_x=-2.0, weather_fit={"beta": 0.3, "sd": 1.5}
++        )
++        self.assertEqual(reason, "weather")
++        self.assertAlmostEqual(chance, float(sigmoid(logit(p) + 0.3 * -2.0 / 1.5)), places=12)
++        self.assertLess(chance, p)
++
++    def test_unknown_variant_raises(self):
++        with self.assertRaises(ValueError):
++            over_probability_asof(-110, -110, variant="all_add_ons")
++
++
++class ForecastWeatherFitTests(unittest.TestCase):
++    def test_fewer_than_min_train_rows_gives_no_fit(self):
++        self.assertIsNone(fit_forecast_weather([1, 0] * 59, [0.5] * 118, [-1.0, 0.0] * 59))
++        self.assertIsNotNone(fit_forecast_weather([1, 0] * 60, [0.5] * 120, [-1.0, 0.0] * 60))
++
++    def test_a_constant_input_has_no_scale_and_no_fit(self):
++        self.assertIsNone(fit_forecast_weather([1, 0] * 100, [0.5] * 200, [0.0] * 200))
++
++    def test_unders_in_bad_weather_give_a_positive_coefficient(self):
++        rng = np.random.default_rng(1)
++        x = -rng.uniform(0, 4, size=600)
++        truth = sigmoid(0.4 * x)
++        y = (rng.random(600) < truth).astype(float)
++        fit = fit_forecast_weather(y, [0.5] * 600, x)
++        self.assertGreater(fit["beta"], 0)
++        self.assertAlmostEqual(fit["sd"], float(np.std(x)))
++        self.assertEqual(fit["n"], 600)
++
++
++class WalkWeeksTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.rows, cls.schedule = synthetic_rows()
++        cls.main = walk_forward_v2(cls.rows)
++
++    def asof(self):
++        return replay.build_asof_rows(self.rows, self.schedule, out_weeks=set(), contexts={})
++
++    def test_main_side_is_walk_forward_v2_unchanged(self):
++        out = replay.walk_weeks(self.rows, self.asof(), "fallback", main_result=self.main)
++        expected = [g for g in self.main.game_predictions if g.market == "total"]
++        self.assertEqual(len(out["main"]), len(expected))
++        for record, g in zip(out["main"], expected):
++            self.assertEqual((record["gameId"], record["probability"], record["line"]),
++                             (g.game_id, g.probability, g.line))
++
++    def test_fallback_serves_p_only_where_mains_nudges_sum_to_zero(self):
++        asof = self.asof()
++        out = replay.walk_weeks(self.rows, asof, "fallback", main_result=self.main)
++        main = {record["gameId"]: record["probability"] for record in out["main"]}
++        zero = 0
++        for record in out["candidate"]:
++            row = asof[record["gameId"]]
++            if record["reason"].startswith("zero"):
++                zero += 1
++                self.assertEqual(record["probability"], row["p"])
++            else:
++                self.assertEqual(record["reason"], "main")
++                self.assertEqual(record["probability"], main[record["gameId"]])
++        self.assertGreater(zero, 0)
++        # contexts={} means nothing could be checked, so every zero is counted as one with missing inputs.
++        counted = sum(counts.get("zero_with_unavailable_inputs", 0) for counts in out["reasons"].values())
++        self.assertEqual(counted, zero)
++
++    def test_weather_fits_only_on_earlier_weeks(self):
++        asof = with_forecasts(self.rows, self.asof())
++        out = replay.walk_weeks(self.rows, asof, "forecast_weather", main_result=self.main, min_train=40)
++        self.assertTrue(out["folds"])
++        for fold in out["folds"]:
++            if fold["maxTrainKey"] is not None:
++                self.assertLess(tuple(fold["maxTrainKey"]), tuple(fold["testKey"]))
++        self.assertTrue(any(record["reason"] == "weather" for record in out["candidate"]))
++
++    def test_changing_later_forecasts_and_results_leaves_earlier_weeks_unchanged(self):
++        asof = with_forecasts(self.rows, self.asof())
++        before = replay.walk_weeks(self.rows, asof, "forecast_weather", main_result=self.main, min_train=40)
++        changed = json.loads(json.dumps(asof))
++        for row in changed.values():
++            if (row["season"], row["week"]) >= (2026, 5):
++                row["forecast"] = {"x": -9.0}
++                if row["decided"]:
++                    row["outcome"] = 1.0 - row["outcome"]
++        after = replay.walk_weeks(self.rows, changed, "forecast_weather", main_result=self.main, min_train=40)
++        early = lambda out: [(r["gameId"], r["probability"]) for r in out["candidate"]
++                             if (r["season"], r["week"]) < (2026, 5)]
++        self.assertEqual(early(before), early(after))
++        self.assertNotEqual(before["candidate"], after["candidate"])
++
++    def test_a_missing_price_leaves_the_candidate_unmatched(self):
++        schedule = dict(self.schedule)
++        target = next(g.game_id for g in self.main.game_predictions if g.market == "total" and g.season == 2025)
++        schedule[target] = {**schedule[target], "over_odds": None}
++        asof = replay.build_asof_rows(self.rows, schedule)
++        self.assertIsNone(asof[target]["p"])
++        out = replay.walk_weeks(self.rows, asof, "fallback", main_result=self.main)
++        self.assertNotIn(target, {record["gameId"] for record in out["candidate"]})
++        self.assertEqual(out["reasons"]["2025"]["price_unavailable"], 1)
++        comparison = replay.compare_market(out["main"], out["candidate"])
++        self.assertEqual(comparison["blocks"]["2025"]["unmatched"], 1)
++
++
++class CompareMarketTests(unittest.TestCase):
++    @classmethod
++    def setUpClass(cls):
++        cls.rows, cls.schedule = synthetic_rows()
++        cls.out = replay.walk_weeks(cls.rows, replay.build_asof_rows(cls.rows, cls.schedule), "fallback")
++
++    def test_a_tie_with_main_fails_the_gate(self):
++        comparison = replay.compare_market(self.out["main"], self.out["main"])
++        self.assertFalse(comparison["passes"])
++        self.assertEqual(comparison["releaseEvidence"], "unavailable")
++
++    def test_a_candidate_closer_to_every_result_passes_and_the_reverse_fails(self):
++        better = [
++            {**record, "probability": record["probability"] + 0.01 * (1 if record["outcome"] == 1.0 else -1)}
++            for record in self.out["main"]
++            if record["outcome"] is not None
++        ]
++        self.assertTrue(replay.compare_market(self.out["main"], better)["passes"])
++        self.assertFalse(replay.compare_market(better, self.out["main"])["passes"])
++
++    def test_one_short_season_fails(self):
++        better = [
++            {**record, "probability": record["probability"] + 0.01 * (1 if record["outcome"] == 1.0 else -1)}
++            for record in self.out["main"]
++            if record["outcome"] is not None and (record["season"] != 2026 or record["week"] <= 5)
++        ]
++        comparison = replay.compare_market(self.out["main"], better)
++        self.assertLess(comparison["blocks"]["2026"]["n"], 80)
++        self.assertFalse(comparison["passes"])
++
++
++class VerifiedResultTests(unittest.TestCase):
++    def records(self, shift=0.0, received="2025-10-05T16:00:00+00:00", inputs=("2025-10-05T15:00:00+00:00",)):
++        out = []
++        for season in (2025, 2026):
++            for index in range(90):
++                outcome = float(index % 2)
++                out.append({
++                    "season": season, "week": 1 + index // 10, "gameId": f"{season}_{index}",
++                    "market": "total", "line": 44.5, "outcome": outcome,
++                    "probability": 0.5 + (shift if outcome else -shift),
++                    "quoteReceivedAt": received, "kickoff": "2025-10-05T17:00:00+00:00",
++                    "inputsVerified": True, "inputsAvailableAt": list(inputs),
++                })
++        return out
++
++    def test_retrospective_records_are_unavailable_even_when_the_numbers_win(self):
++        main = [{**record, "quoteReceivedAt": None, "inputsVerified": False} for record in self.records()]
++        candidate = [{**record, "quoteReceivedAt": None, "inputsVerified": False} for record in self.records(0.05)]
++        self.assertTrue(replay.compare_market(main, candidate)["passes"])
++        result = replay.verified_result(main, candidate)
++        self.assertEqual(result["status"], "unavailable")
++        self.assertFalse(result["passes"])
++        self.assertEqual(result["rejected"]["main:no_quote_receipt"], 180)
++
++    def test_verified_pregame_pairs_run_the_gate(self):
++        result = replay.verified_result(self.records(), self.records(0.05))
++        self.assertEqual(result["status"], "verified")
++        self.assertTrue(result["passes"])
++
++    def test_an_input_after_the_cutoff_or_a_quote_at_kickoff_is_rejected(self):
++        late = self.records(0.05, inputs=("2025-10-05T16:30:00+00:00",))
++        result = replay.verified_result(self.records(), late)
++        self.assertEqual(result["status"], "unavailable")
++        self.assertEqual(result["rejected"]["candidate:input_after_cutoff"], 180)
++        at_kickoff = self.records(0.05, received="2025-10-05T17:00:00+00:00")
++        result = replay.verified_result(self.records(), at_kickoff)
++        self.assertEqual(result["rejected"]["candidate:quote_not_before_kickoff"], 180)
++
++
++def provider(times, wind, temp, precip, fetched):
++    return {
++        "latitude": LAMBEAU[0], "longitude": LAMBEAU[1], "utc_offset_seconds": 0,
++        "hourly": {
++            "time": times,
++            "wind_speed_10m_previous_day1": wind,
++            "temperature_2m_previous_day1": temp,
++            "rain_previous_day1": precip,
++            "showers_previous_day1": [0.0] * len(times),
++            "snowfall_previous_day1": [0.0] * len(times),
++            "precipitation_previous_day1": precip,
++        },
++        "fetchedAt": fetched,
++    }
++
++
++# Lambeau, 1:00 PM Eastern on Dec 7 2025 is 18:00 UTC.
++TIMES = ["2025-12-07T18:00", "2025-12-07T19:00", "2025-12-07T20:00", "2025-12-07T21:00", "2025-12-07T22:00"]
++KICKOFF = datetime(2025, 12, 7, 18, tzinfo=timezone.utc)
++
++
++def game(game_id="2025_14_CHI_GB", roof="outdoors", stadium="Lambeau Field"):
++    return {"game_id": game_id, "gameday": "2025-12-07", "gametime": "13:00", "stadium": stadium, "roof": roof}
++
++
++class ForecastTotalAsofTests(unittest.TestCase):
++    def store(self, root, *payloads):
++        folder = Path(root) / "forecast-receipts" / f"{LAMBEAU[0]:.4f}_{LAMBEAU[1]:.4f}"
++        folder.mkdir(parents=True, exist_ok=True)
++        (folder / "2025-12-07_2025-12-07.json").write_text(json.dumps(list(payloads)))
++
++    def test_a_receipt_in_hand_by_the_cutoff_gives_weather_points(self):
++        with TemporaryDirectory() as root:
++            self.store(root, provider(TIMES, [20] * 5, [30] * 5, [0.5, 0.5, 0.5, 0.5, 0.5], "2025-12-06T12:00:00+00:00"))
++            found = forecast_total_asof([game()], Path(root), {"2025_14_CHI_GB": KICKOFF - timedelta(hours=2)})
++        reading = found["2025_14_CHI_GB"]
++        self.assertEqual((reading["wind"], reading["temp"], reading["precip"]), (20, 30, 2.0))
++        self.assertAlmostEqual(reading["x"], weather_total_points(20, 30, 2.0, True))
++        self.assertEqual(reading["cutoffHours"], 2.0)
++        self.assertTrue(all(lead >= 2.0 for lead in reading["leadHours"].values()))
++
++    def test_a_receipt_after_the_cutoff_is_never_read(self):
++        with TemporaryDirectory() as root:
++            self.store(root, provider(TIMES, [20] * 5, [30] * 5, [0.5] * 5, "2025-12-07T17:00:00+00:00"))
++            found = forecast_total_asof([game()], Path(root), {"2025_14_CHI_GB": KICKOFF - timedelta(hours=2)})
++        self.assertEqual(found, {})
++
++    def test_a_later_receipt_does_not_change_an_earlier_prediction(self):
++        early = provider(TIMES, [20] * 5, [30] * 5, [0.5] * 5, "2025-12-06T12:00:00+00:00")
++        late = provider(TIMES, [40] * 5, [10] * 5, [9.0] * 5, "2025-12-07T17:30:00+00:00")
++        cutoff = {"2025_14_CHI_GB": KICKOFF - timedelta(hours=2)}
++        with TemporaryDirectory() as root:
++            self.store(root, early)
++            first = forecast_total_asof([game()], Path(root), cutoff)
++            self.store(root, early, late)
++            second = forecast_total_asof([game()], Path(root), cutoff)
++        self.assertEqual(first, second)
++
++    def test_incomplete_precipitation_is_rejected(self):
++        with TemporaryDirectory() as root:
++            self.store(root, provider(TIMES, [20] * 5, [30] * 5, [0.5, 0.5, None, 0.5, 0.5], "2025-12-06T12:00:00+00:00"))
++            found = forecast_total_asof([game()], Path(root), {"2025_14_CHI_GB": KICKOFF - timedelta(hours=2)})
++        self.assertEqual(found, {})
++
++    def test_a_dome_an_undecided_roof_or_no_cutoff_gives_nothing(self):
++        cutoff = KICKOFF - timedelta(hours=2)
++        with TemporaryDirectory() as root:
++            self.store(root, provider(TIMES, [20] * 5, [30] * 5, [0.5] * 5, "2025-12-06T12:00:00+00:00"))
++            self.assertEqual(forecast_total_asof([game(roof="dome")], Path(root), {"2025_14_CHI_GB": cutoff}), {})
++            # nflverse "open" is recorded after the fact; no saved decision means unknown.
++            self.assertEqual(forecast_total_asof([game(roof="open")], Path(root), {"2025_14_CHI_GB": cutoff}), {})
++            self.assertEqual(forecast_total_asof([game()], Path(root), {}), {})
++            self.assertEqual(forecast_total_asof([game()], Path(root), {"2025_14_CHI_GB": KICKOFF}), {})
++            naive = datetime(2025, 12, 7, 16)
++            self.assertEqual(forecast_total_asof([game()], Path(root), {"2025_14_CHI_GB": naive}), {})
++
++    def test_nothing_is_downloaded(self):
++        import wind_forecast
++
++        original = wind_forecast._fetch
++        wind_forecast._fetch = lambda *args, **kwargs: self.fail("forecast_total_asof downloaded")
++        try:
++            with TemporaryDirectory() as root:
++                future = {"game_id": "x", "gameday": (datetime.now(timezone.utc) + timedelta(days=1)).date().isoformat(),
++                          "gametime": "13:00", "stadium": "Lambeau Field", "roof": "outdoors"}
++                forecast_total_asof([future], Path(root), {"x": datetime.now(timezone.utc)})
++        finally:
++            wind_forecast._fetch = original
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/test/coach_line_v2_test.dart b/test/coach_line_v2_test.dart
+index 75b62cd..dd01a69 100644
+--- a/test/coach_line_v2_test.dart
++++ b/test/coach_line_v2_test.dart
+@@ -258,4 +258,84 @@ void main() {
+     expect(line.total.first.points, lessThan(0));
+     expect(line.finalTotal, lessThan(41.5));
+   });
++
++  group('IDEA 1 total fallback (research only, off by default)', () {
++    LineBreakdown quietTotal({bool? fallback, double? noVig}) {
++      const scales = V2Scales(
++        qb: 1,
++        injury: 1,
++        rest: 1,
++        travel: 1,
++        weather: 1,
++        injuryTotal: 1,
++        qbTotal: 1,
++      );
++      const fit = PlattFit(intercept: 0.3, slope: 0.9);
++      if (fallback == null) {
++        return projectVersion2(
++          scales: scales,
++          cover: fit,
++          totalFit: fit,
++          sigma: 13,
++          totalSigma: 13,
++          marginCap: 4,
++          totalCap: 6,
++          teams: const {},
++          players: const [],
++          forecasts: const [],
++          home: 'GB',
++          away: 'MIN',
++          marketMargin: 2.5,
++          marketTotal: 43.5,
++          marketCover: 0.5,
++          marketOver: 0.53,
++          marketSource: 'Books',
++          homeRest: 7,
++          awayRest: 7,
++          marketOverNoVig: noVig,
++        );
++      }
++      return projectVersion2(
++        scales: scales,
++        cover: fit,
++        totalFit: fit,
++        sigma: 13,
++        totalSigma: 13,
++        marginCap: 4,
++        totalCap: 6,
++        teams: const {},
++        players: const [],
++        forecasts: const [],
++        home: 'GB',
++        away: 'MIN',
++        marketMargin: 2.5,
++        marketTotal: 43.5,
++        marketCover: 0.5,
++        marketOver: 0.53,
++        marketSource: 'Books',
++        homeRest: 7,
++        awayRest: 7,
++        totalFallback: fallback,
++        marketOverNoVig: noVig,
++      );
++    }
++
++    test('off by default: the over chance is recalibrated as before', () {
++      expect(totalFallbackCandidate, isFalse);
++      final line = quietTotal(noVig: 0.53);
++      expect(line.overChance, closeTo(applyPlatt(0.53, 0.3, 0.9), 1e-12));
++      expect(line.finalTotal, closeTo(43.5, 1e-9));
++    });
++
++    test('on with zero nudges: the no-vig over chance exactly', () {
++      final line = quietTotal(fallback: true, noVig: 0.53);
++      expect(line.overChance, 0.53);
++      expect(line.finalTotal, closeTo(43.5, 1e-9));
++    });
++
++    test('on with a missing price: unavailable, not 0.5', () {
++      final line = quietTotal(fallback: true);
++      expect(line.overChance, isNull);
++    });
++  });
+ }
+diff --git a/tools/accuracy_scorecard.py b/tools/accuracy_scorecard.py
+index 6ff46c0..ea0560a 100644
+--- a/tools/accuracy_scorecard.py
++++ b/tools/accuracy_scorecard.py
+@@ -830,7 +830,22 @@ def _consensus(pairs):
+     return {'line': best, 'chance': chance, 'source': 'books'}
+ 
+ 
+-def _margin_residual(bits, schedule, away, home, kickoff_day):
++# Research only (ideas/CONSENSUS.md IDEA 1, Variant A). When every usable
++# total adjustment sums to zero, grade the no-vig total exactly instead of
++# shifting and recalibrating it. Off until it passes
++# model/gate_math.py beats_main_each_season on verified pregame evidence.
++TOTAL_FALLBACK_CANDIDATE = False
++# The total inputs this scorecard cannot read: no snapshot was saved.
++SCORECARD_UNAVAILABLE_TOTAL_INPUTS = ('weather', 'injury', 'qb')
++
++
++def _margin_residual(bits, schedule, away, home, kickoff_day, unavailable=None):
++    """Margin and total residuals in points.
++
++    ``unavailable``, when a list is given, receives the total inputs that
++    were read as zero because they were not saved, so a missing input is
++    never mistaken for a measured zero.
++    """
+     home_rest = rest_points(_rest_days(schedule, home, kickoff_day))
+     away_rest = rest_points(_rest_days(schedule, away, kickoff_day))
+     travel = travel_points(bits['lon'].get(away), bits['lon'].get(home))
+@@ -842,6 +857,8 @@ def _margin_residual(bits, schedule, away, home, kickoff_day):
+         bits['marginCap'],
+     )
+     total_parts = scale_and_cap([0.0, 0.0, 0.0], bits['totalScales'], bits['totalCap'])
++    if unavailable is not None:
++        unavailable.extend(SCORECARD_UNAVAILABLE_TOTAL_INPUTS)
+     return sum(parts), sum(total_parts)
+ 
+ 
+@@ -1011,14 +1028,23 @@ def _close_for(verified, stored, saved, kickoff, market):
+     return None, None
+ 
+ 
+-def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=None):
++def game_lines(
++    closes, schedule, model, now, official=None, season=None, no_fit=None,
++    total_fallback=None,
++):
+     """Graded game lines and the weeks still waiting on a result.
+ 
+     ``no_fit``, when given, collects (season, week, market) for finished
+     games that have a usable close but no walk-forward fit from before their
+     week. Those are
+     left ungraded rather than graded by a fit that already saw them.
++
++    ``total_fallback`` (default ``TOTAL_FALLBACK_CANDIDATE``, off) is the
++    research branch for the total: with a zero total residual the Coach
++    chance is the no-vig close itself. Points are never changed.
+     """
++    if total_fallback is None:
++        total_fallback = TOTAL_FALLBACK_CANDIDATE
+     legacy = not has_walk_forward(model)
+     folds = _fold_bits(model)
+     published = _model_bits(model) if legacy else None
+@@ -1062,7 +1088,10 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
+             ('h2h', NAMES[home], NAMES[away], False),
+         )
+         day = final.get('date') or (eastern_day(kickoff) if kickoff else None)
+-        residual, total_residual = _margin_residual(bits, schedule, away, home, day)
++        total_unavailable = []
++        residual, total_residual = _margin_residual(
++            bits, schedule, away, home, day, unavailable=total_unavailable
++        )
+         for market, _left, _right, _lined in specs:
+             if not finished:
+                 if saved and _saved_agreed(saved, kickoff, market, fresh_only=False):
+@@ -1089,11 +1118,14 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
+                     result = 'push'
+                 else:
+                     result = 1 if total > 0 else 0
+-                coach = apply_platt(
+-                    shifted_probability(agreed['chance'], total_residual, bits['totalSigma']),
+-                    bits['total'][0],
+-                    bits['total'][1],
+-                )
++                if total_fallback and total_residual == 0.0:
++                    coach = agreed['chance']
++                else:
++                    coach = apply_platt(
++                        shifted_probability(agreed['chance'], total_residual, bits['totalSigma']),
++                        bits['total'][0],
++                        bits['total'][1],
++                    )
+             else:
+                 if home_score == away_score:
+                     result = 'push'
+@@ -1118,6 +1150,12 @@ def game_lines(closes, schedule, model, now, official=None, season=None, no_fit=
+                 'trainedThrough': None if legacy else list(bits['trainedThrough']),
+                 'closeSource': close_source,
+             }
++            if total_fallback and market == 'totals':
++                row['totalFallback'] = (
++                    ('zeroWithUnavailableInputs' if total_unavailable else 'zeroAdjustment')
++                    if total_residual == 0.0
++                    else 'main'
++                )
+             if close_source == CLOSE_SAVED:
+                 row['closeBook'] = agreed.get('source')
+                 row['closeMinutesBeforeKickoff'] = agreed.get('minutes')
+diff --git a/tools/test_accuracy_scorecard.py b/tools/test_accuracy_scorecard.py
+index d4d669a..22d6617 100644
+--- a/tools/test_accuracy_scorecard.py
++++ b/tools/test_accuracy_scorecard.py
+@@ -4,12 +4,15 @@ import unittest
+ from datetime import datetime, timezone
+ from unittest.mock import patch
+ 
++import accuracy_scorecard
+ from accuracy_scorecard import (
++    _margin_residual,
+     _saved_agreed,
+     apply_platt,
+     build_from_files,
+     build_scorecard,
+     fallback_closes,
++    game_lines,
+     no_vig,
+     schedule_from_csv,
+     sentence,
+@@ -878,5 +881,36 @@ class OutOfSampleTests(unittest.TestCase):
+         self.assertTrue(all(row['source'] == 'served-v2' for row in fresh['lines']))
+ 
+ 
++
++class TotalFallbackCandidateTests(unittest.TestCase):
++    """IDEA 1 Variant A: research branch, off by default. Points never change."""
++
++    def lines(self, **kwargs):
++        built = model()
++        built['v2']['walkForward'] = {'folds': [fold((2026, 9), intercept=0.3, slope=0.9)]}
++        closes = [close('totals', 'Over', 1.80, 44.5), close('totals', 'Under', 2.05, 44.5)]
++        rows, _ = game_lines(closes, [game(24, 17)], built, NOW, season=2026, **kwargs)
++        return next(row for row in rows if row['family'] == 'totals')
++
++    def test_the_branch_is_off_by_default(self):
++        self.assertFalse(accuracy_scorecard.TOTAL_FALLBACK_CANDIDATE)
++        row = self.lines()
++        self.assertNotAlmostEqual(row['coach'], row['book'], places=4)
++        self.assertNotIn('totalFallback', row)
++
++    def test_on_it_grades_the_no_vig_total_and_names_the_missing_inputs(self):
++        row = self.lines(total_fallback=True)
++        self.assertEqual(row['coach'], row['book'])
++        self.assertEqual(row['totalFallback'], 'zeroWithUnavailableInputs')
++
++    def test_the_residual_reports_unsaved_total_inputs_as_unavailable(self):
++        bits = accuracy_scorecard._model_bits(model())
++        missing = []
++        residual, total = _margin_residual(bits, [game(24, 17)], 'BUF', 'KC', None, unavailable=missing)
++        self.assertEqual(total, 0.0)
++        self.assertEqual(missing, ['weather', 'injury', 'qb'])
++        self.assertEqual(_margin_residual(bits, [game(24, 17)], 'BUF', 'KC', None), (residual, total))
++
++
+ if __name__ == '__main__':
+     unittest.main()
+-- 
+2.47.3
+

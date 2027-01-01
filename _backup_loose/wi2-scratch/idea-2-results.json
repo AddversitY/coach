@@ -1,0 +1,859 @@
+{
+  "label": "Retrospective comparison, not release evidence. Version 2's history uses the eventual starting quarterbacks without a pregame timestamp, archived rain that includes hours after kickoff, and injury reports whose timing is not checked. Version 1's history uses injury-report Out counts whose publication time was never checked against kickoff.",
+  "unverified": "The nflverse consensus close has no receipt time, so no prediction cutoff can be proven. Main's history also reads eventual starting quarterbacks, archived weather and injury reports whose timing is not checked.",
+  "frozen": {
+    "gamesCsvSha256": "b06ee353a1440a3c120ac0e79a6cd61203be9c6165d9476ab2964b048ed3bd6c",
+    "seasons": [
+      2014,
+      2026
+    ],
+    "v2Rows": 3489,
+    "trainedThrough": [
+      2026,
+      14
+    ]
+  },
+  "comparisons": {
+    "corrected_vs_main": {
+      "passes": true,
+      "seasons": {
+        "2023": {
+          "status": "scored",
+          "n": 258,
+          "pushes": 14,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.250566062901951,
+          "candidateBrier": 0.2505425081235786,
+          "mainLogLoss": 0.694280331915598,
+          "candidateLogLoss": 0.6942332330396482,
+          "diffBrier": -2.3554778372408867e-05,
+          "diffLogLoss": -4.7098875949696006e-05,
+          "seBrier": 5.798168536909023e-05,
+          "seLogLoss": 0.00011606627514368318
+        },
+        "2024": {
+          "status": "scored",
+          "n": 268,
+          "pushes": 4,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.25054172857069834,
+          "candidateBrier": 0.25060010564614776,
+          "mainLogLoss": 0.6942314599324121,
+          "candidateLogLoss": 0.6943482476823044,
+          "diffBrier": 5.83770754494394e-05,
+          "diffLogLoss": 0.000116787749892264,
+          "seBrier": 4.2593835665072965e-05,
+          "seLogLoss": 8.52505560583872e-05
+        },
+        "2025": {
+          "status": "scored",
+          "n": 271,
+          "pushes": 1,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.2499538452416882,
+          "candidateBrier": 0.2499367723158624,
+          "mainLogLoss": 0.6930547617181455,
+          "candidateLogLoss": 0.6930205709023355,
+          "diffBrier": -1.7072925825811156e-05,
+          "diffLogLoss": -3.4190815809998436e-05,
+          "seBrier": 2.4556259986515477e-05,
+          "seLogLoss": 4.913951871589837e-05
+        },
+        "2026": {
+          "status": "scored",
+          "n": 187,
+          "pushes": 7,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 14,
+          "mainBrier": 0.2495469729198491,
+          "candidateBrier": 0.24948586143902177,
+          "mainLogLoss": 0.6922408850562571,
+          "candidateLogLoss": 0.692118582079344,
+          "diffBrier": -6.111148082734635e-05,
+          "diffLogLoss": -0.00012230297691313076,
+          "seBrier": 5.409544980466259e-05,
+          "seLogLoss": 0.00010824832320047983
+        }
+      },
+      "verified": {
+        "status": "unavailable",
+        "passes": false,
+        "reason": "Too few verified pregame pairs in 2025, 2026 (a season needs 80).",
+        "rejected": {
+          "candidate:no_quote_receipt": 2943,
+          "main:no_quote_receipt": 2943
+        }
+      },
+      "unmatchedTest": [],
+      "excludedTest": []
+    },
+    "no_travel_vs_main": {
+      "passes": true,
+      "seasons": {
+        "2023": {
+          "status": "scored",
+          "n": 258,
+          "pushes": 14,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.250566062901951,
+          "candidateBrier": 0.2504258755095099,
+          "mainLogLoss": 0.694280331915598,
+          "candidateLogLoss": 0.6939996774412179,
+          "diffBrier": -0.0001401873924411352,
+          "diffLogLoss": -0.00028065447438008553,
+          "seBrier": 0.00015375578032684738,
+          "seLogLoss": 0.00030772997402078766
+        },
+        "2024": {
+          "status": "scored",
+          "n": 268,
+          "pushes": 4,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.25054172857069834,
+          "candidateBrier": 0.25059233916756357,
+          "mainLogLoss": 0.6942314599324121,
+          "candidateLogLoss": 0.6943326789852916,
+          "diffBrier": 5.061059686523785e-05,
+          "diffLogLoss": 0.00010121905287942371,
+          "seBrier": 0.00010715830034449447,
+          "seLogLoss": 0.00021449126449710648
+        },
+        "2025": {
+          "status": "scored",
+          "n": 271,
+          "pushes": 1,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.2499538452416882,
+          "candidateBrier": 0.24985321271646657,
+          "mainLogLoss": 0.6930547617181455,
+          "candidateLogLoss": 0.692853462757145,
+          "diffBrier": -0.00010063252522162802,
+          "diffLogLoss": -0.00020129896100051125,
+          "seBrier": 9.77553275549864e-05,
+          "seLogLoss": 0.00019565877673243277
+        },
+        "2026": {
+          "status": "scored",
+          "n": 187,
+          "pushes": 7,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 14,
+          "mainBrier": 0.2495469729198491,
+          "candidateBrier": 0.2494888160430059,
+          "mainLogLoss": 0.6922408850562571,
+          "candidateLogLoss": 0.6921238676072519,
+          "diffBrier": -5.8156876843204046e-05,
+          "diffLogLoss": -0.00011701744900518895,
+          "seBrier": 0.00028125765437575777,
+          "seLogLoss": 0.0005631020672781201
+        }
+      },
+      "verified": {
+        "status": "unavailable",
+        "passes": false,
+        "reason": "Too few verified pregame pairs in 2025, 2026 (a season needs 80).",
+        "rejected": {
+          "candidate:no_quote_receipt": 2943,
+          "main:no_quote_receipt": 2943
+        }
+      },
+      "unmatchedTest": [],
+      "excludedTest": []
+    },
+    "corrected_vs_main_without_melbourne": {
+      "passes": true,
+      "seasons": {
+        "2023": {
+          "status": "scored",
+          "n": 258,
+          "pushes": 14,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.250566062901951,
+          "candidateBrier": 0.2505425081235786,
+          "mainLogLoss": 0.694280331915598,
+          "candidateLogLoss": 0.6942332330396482,
+          "diffBrier": -2.3554778372408867e-05,
+          "diffLogLoss": -4.7098875949696006e-05,
+          "seBrier": 5.798168536909023e-05,
+          "seLogLoss": 0.00011606627514368318
+        },
+        "2024": {
+          "status": "scored",
+          "n": 268,
+          "pushes": 4,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.25054172857069834,
+          "candidateBrier": 0.25060010564614776,
+          "mainLogLoss": 0.6942314599324121,
+          "candidateLogLoss": 0.6943482476823044,
+          "diffBrier": 5.83770754494394e-05,
+          "diffLogLoss": 0.000116787749892264,
+          "seBrier": 4.2593835665072965e-05,
+          "seLogLoss": 8.52505560583872e-05
+        },
+        "2025": {
+          "status": "scored",
+          "n": 271,
+          "pushes": 1,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 18,
+          "mainBrier": 0.2499538452416882,
+          "candidateBrier": 0.2499367723158624,
+          "mainLogLoss": 0.6930547617181455,
+          "candidateLogLoss": 0.6930205709023355,
+          "diffBrier": -1.7072925825811156e-05,
+          "diffLogLoss": -3.4190815809998436e-05,
+          "seBrier": 2.4556259986515477e-05,
+          "seLogLoss": 4.913951871589837e-05
+        },
+        "2026": {
+          "status": "scored",
+          "n": 186,
+          "pushes": 7,
+          "unmatched": 0,
+          "excluded": 0,
+          "weeks": 14,
+          "mainBrier": 0.24956686533226957,
+          "candidateBrier": 0.24953052233323417,
+          "mainLogLoss": 0.6922806696169903,
+          "candidateLogLoss": 0.6922079121150171,
+          "diffBrier": -3.634299903540502e-05,
+          "diffLogLoss": -7.275750197330795e-05,
+          "seBrier": 5.084087432428959e-05,
+          "seLogLoss": 0.00010174310242958634
+        }
+      },
+      "verified": {
+        "status": "unavailable",
+        "passes": false,
+        "reason": "Too few verified pregame pairs in 2025, 2026 (a season needs 80).",
+        "rejected": {
+          "candidate:no_quote_receipt": 2942,
+          "main:no_quote_receipt": 2942
+        }
+      },
+      "unmatchedTest": [],
+      "excludedTest": []
+    }
+  },
+  "travelReasons": {
+    "2014": {
+      "base_unknown": 32,
+      "ok": 235
+    },
+    "2015": {
+      "ok": 267
+    },
+    "2016": {
+      "ok": 267
+    },
+    "2017": {
+      "ok": 267
+    },
+    "2018": {
+      "ok": 267
+    },
+    "2019": {
+      "ok": 267
+    },
+    "2020": {
+      "ok": 268,
+      "venue_conflict": 1
+    },
+    "2021": {
+      "ok": 285
+    },
+    "2022": {
+      "ok": 284
+    },
+    "2023": {
+      "ok": 285
+    },
+    "2024": {
+      "ok": 285
+    },
+    "2025": {
+      "ok": 278,
+      "venue_conflict": 7
+    },
+    "2026": {
+      "ok": 194
+    }
+  },
+  "travelChanged": {
+    "corrected": {
+      "2014": {
+        "games": 267,
+        "changed": 11,
+        "mainNonzero": 54,
+        "otherNonzero": 45
+      },
+      "2015": {
+        "games": 267,
+        "changed": 11,
+        "mainNonzero": 79,
+        "otherNonzero": 73
+      },
+      "2016": {
+        "games": 267,
+        "changed": 8,
+        "mainNonzero": 77,
+        "otherNonzero": 72
+      },
+      "2017": {
+        "games": 267,
+        "changed": 9,
+        "mainNonzero": 79,
+        "otherNonzero": 72
+      },
+      "2018": {
+        "games": 267,
+        "changed": 7,
+        "mainNonzero": 60,
+        "otherNonzero": 56
+      },
+      "2019": {
+        "games": 267,
+        "changed": 15,
+        "mainNonzero": 78,
+        "otherNonzero": 76
+      },
+      "2020": {
+        "games": 269,
+        "changed": 5,
+        "mainNonzero": 71,
+        "otherNonzero": 72
+      },
+      "2021": {
+        "games": 285,
+        "changed": 7,
+        "mainNonzero": 82,
+        "otherNonzero": 80
+      },
+      "2022": {
+        "games": 284,
+        "changed": 6,
+        "mainNonzero": 56,
+        "otherNonzero": 52
+      },
+      "2023": {
+        "games": 285,
+        "changed": 7,
+        "mainNonzero": 83,
+        "otherNonzero": 78
+      },
+      "2024": {
+        "games": 285,
+        "changed": 9,
+        "mainNonzero": 80,
+        "otherNonzero": 75
+      },
+      "2025": {
+        "games": 285,
+        "changed": 4,
+        "mainNonzero": 77,
+        "otherNonzero": 75
+      },
+      "2026": {
+        "games": 194,
+        "changed": 11,
+        "mainNonzero": 46,
+        "otherNonzero": 39
+      }
+    },
+    "none": {
+      "2014": {
+        "games": 267,
+        "changed": 54,
+        "mainNonzero": 54,
+        "otherNonzero": 0
+      },
+      "2015": {
+        "games": 267,
+        "changed": 79,
+        "mainNonzero": 79,
+        "otherNonzero": 0
+      },
+      "2016": {
+        "games": 267,
+        "changed": 77,
+        "mainNonzero": 77,
+        "otherNonzero": 0
+      },
+      "2017": {
+        "games": 267,
+        "changed": 79,
+        "mainNonzero": 79,
+        "otherNonzero": 0
+      },
+      "2018": {
+        "games": 267,
+        "changed": 60,
+        "mainNonzero": 60,
+        "otherNonzero": 0
+      },
+      "2019": {
+        "games": 267,
+        "changed": 78,
+        "mainNonzero": 78,
+        "otherNonzero": 0
+      },
+      "2020": {
+        "games": 269,
+        "changed": 71,
+        "mainNonzero": 71,
+        "otherNonzero": 0
+      },
+      "2021": {
+        "games": 285,
+        "changed": 82,
+        "mainNonzero": 82,
+        "otherNonzero": 0
+      },
+      "2022": {
+        "games": 284,
+        "changed": 56,
+        "mainNonzero": 56,
+        "otherNonzero": 0
+      },
+      "2023": {
+        "games": 285,
+        "changed": 83,
+        "mainNonzero": 83,
+        "otherNonzero": 0
+      },
+      "2024": {
+        "games": 285,
+        "changed": 80,
+        "mainNonzero": 80,
+        "otherNonzero": 0
+      },
+      "2025": {
+        "games": 285,
+        "changed": 77,
+        "mainNonzero": 77,
+        "otherNonzero": 0
+      },
+      "2026": {
+        "games": 194,
+        "changed": 46,
+        "mainNonzero": 46,
+        "otherNonzero": 0
+      }
+    }
+  },
+  "melbourne": {
+    "mainTravelPoints": 1.0,
+    "correctedZones": 0.242053333333331,
+    "correctedReason": "ok",
+    "correctedTravelPoints": 0.0
+  },
+  "neutralGames": [
+    {
+      "gameId": "2023_04_ATL_JAX",
+      "stadium": "Wembley Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": 0.18423333333333147,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2023_05_JAX_BUF",
+      "stadium": "Tottenham Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": 0.19001999999999963,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2023_06_BAL_TEN",
+      "stadium": "Tottenham Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.6765733333333364,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2023_09_MIA_KC",
+      "stadium": "Deutsche Bank Park",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.9496666666666673,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2023_10_IND_NE",
+      "stadium": "Deutsche Bank Park",
+      "mainTravelPoints": 1.0,
+      "correctedZones": 0.9933066666666681,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2023_22_SF_KC",
+      "stadium": "Allegiant Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": 1.8323933333333324,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.6413376666666664
+    },
+    {
+      "gameId": "2024_01_GB_PHI",
+      "stadium": "Arena Corinthians",
+      "mainTravelPoints": 0.9703866666666666,
+      "correctedZones": 0.8596466666666669,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2024_05_NYJ_MIN",
+      "stadium": "Tottenham Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -1.27888,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2024_06_JAX_CHI",
+      "stadium": "Tottenham Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.3986266666666669,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2024_07_NE_JAX",
+      "stadium": "Wembley Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.691533333333334,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2024_10_NYG_CAR",
+      "stadium": "Allianz Arena",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.45188666666666677,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2024_19_MIN_LA",
+      "stadium": "State Farm Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": -1.6720866666666665,
+      "correctedReason": "ok",
+      "correctedTravelPoints": -0.5852303333333332
+    },
+    {
+      "gameId": "2024_22_KC_PHI",
+      "stadium": "Mercedes-Benz Superdome",
+      "mainTravelPoints": 0.0,
+      "correctedZones": 1.2877600000000011,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_01_KC_LAC",
+      "stadium": "SoFi Stadium",
+      "mainTravelPoints": -0.5566189999999999,
+      "correctedZones": null,
+      "correctedReason": "venue_conflict",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_04_MIN_PIT",
+      "stadium": "Acrisure Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": null,
+      "correctedReason": "venue_conflict",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_05_MIN_CLE",
+      "stadium": "FirstEnergy Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": null,
+      "correctedReason": "venue_conflict",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_06_DEN_NYJ",
+      "stadium": "MetLife Stadium",
+      "mainTravelPoints": 0.7220639999999999,
+      "correctedZones": null,
+      "correctedReason": "venue_conflict",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_07_LA_JAX",
+      "stadium": "TIAA Bank Stadium",
+      "mainTravelPoints": 0.8563729999999999,
+      "correctedZones": null,
+      "correctedReason": "venue_conflict",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_10_ATL_IND",
+      "stadium": "Lucas Oil Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": null,
+      "correctedReason": "venue_conflict",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_11_WAS_MIA",
+      "stadium": "Hard Rock Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": null,
+      "correctedReason": "venue_conflict",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2025_22_SEA_NE",
+      "stadium": "Levi's Stadium",
+      "mainTravelPoints": 0.0,
+      "correctedZones": 3.4044866666666658,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 1.0
+    },
+    {
+      "gameId": "2026_01_SF_LA",
+      "stadium": "Melbourne Cricket Ground",
+      "mainTravelPoints": 1.0,
+      "correctedZones": 0.242053333333331,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_03_BAL_DAL",
+      "stadium": "Maracana Stadium",
+      "mainTravelPoints": 0.7791583333333331,
+      "correctedZones": -1.3647866666666668,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_04_IND_WAS",
+      "stadium": "Tottenham Hotspur Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": 0.6199599999999998,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_05_PHI_JAX",
+      "stadium": "Tottenham Hotspur Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.4313199999999995,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_06_HOU_JAX",
+      "stadium": "Wembley Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": 0.9182266666666656,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_07_PIT_NO",
+      "stadium": "Stade de France",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.6710266666666671,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_09_CIN_ATL",
+      "stadium": "Bernabeu",
+      "mainTravelPoints": 1.0,
+      "correctedZones": 0.00768666666666995,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_10_NE_DET",
+      "stadium": "FC Bayern Munich Stadium",
+      "mainTravelPoints": 1.0,
+      "correctedZones": -0.7854199999999993,
+      "correctedReason": "ok",
+      "correctedTravelPoints": 0.0
+    },
+    {
+      "gameId": "2026_11_MIN_SF",
+      "stadium": "Estadio Banorte",
+      "mainTravelPoints": 0.0,
+      "correctedZones": -1.9141399999999993,
+      "correctedReason": "ok",
+      "correctedTravelPoints": -0.6699489999999997
+    }
+  ],
+  "finalScales": {
+    "main": {
+      "qb": 0.2765720910630347,
+      "injury": 0.24182334133140287,
+      "rest": 0.05226669934249129,
+      "travel": 0.596682827771194,
+      "weather": 1.1329687063119838,
+      "injuryTotal": -1.2663257428862786,
+      "qbTotal": -0.18231095553906965
+    },
+    "corrected": {
+      "qb": 0.27676326020663583,
+      "injury": 0.2450677016452575,
+      "rest": 0.07289631038822207,
+      "travel": 0.6215977107621857,
+      "weather": 1.1329687063119838,
+      "injuryTotal": -1.2663257428862786,
+      "qbTotal": -0.18231095553906965
+    },
+    "none": {
+      "qb": 0.26898419068745966,
+      "injury": 0.24261735299348922,
+      "rest": 0.09385462166664948,
+      "travel": 0.0,
+      "weather": 1.1329687063119838,
+      "injuryTotal": -1.2663257428862786,
+      "qbTotal": -0.18231095553906965
+    }
+  },
+  "registry": {
+    "seasons": [
+      2022,
+      2026
+    ],
+    "main": {
+      "markets": {
+        "cover": {
+          "2025": {
+            "status": "scored",
+            "n": 271,
+            "brier": 0.24924653544559755,
+            "brierBaseline": 0.24958671312680836,
+            "logLoss": 0.6916387680885309,
+            "logLossBaseline": 0.6923205180550218,
+            "meanBeta": -0.04944128765523062
+          },
+          "2026": {
+            "status": "scored",
+            "n": 186,
+            "brier": 0.2480463032493834,
+            "brierBaseline": 0.24932741684350537,
+            "logLoss": 0.6891782190124808,
+            "logLossBaseline": 0.691801632146279,
+            "meanBeta": -0.07795862821809449
+          }
+        },
+        "win": {
+          "2025": {
+            "status": "scored",
+            "n": 271,
+            "brier": 0.2120818931783328,
+            "brierBaseline": 0.21213896835079202,
+            "logLoss": 0.6092306974026926,
+            "logLossBaseline": 0.6093832198972614,
+            "meanBeta": -0.025873784526694484
+          },
+          "2026": {
+            "status": "scored",
+            "n": 192,
+            "brier": 0.2112760466642992,
+            "brierBaseline": 0.21179685069574958,
+            "logLoss": 0.6112290604311322,
+            "logLossBaseline": 0.6121529595661457,
+            "meanBeta": -0.056563909354987514
+          }
+        }
+      },
+      "promotedByRegistryRule": true,
+      "reasons": {},
+      "melbourneZones": 17.796879999999998
+    },
+    "corrected": {
+      "markets": {
+        "cover": {
+          "2025": {
+            "status": "scored",
+            "n": 264,
+            "brier": 0.24918264810634677,
+            "brierBaseline": 0.24958267730342376,
+            "logLoss": 0.6915099528556031,
+            "logLossBaseline": 0.6923121877659268,
+            "meanBeta": -0.0637023274919121
+          },
+          "2026": {
+            "status": "scored",
+            "n": 187,
+            "brier": 0.24981679147307226,
+            "brierBaseline": 0.24940799125263835,
+            "logLoss": 0.6927816761055302,
+            "logLossBaseline": 0.6919628246702556,
+            "meanBeta": -0.06393696363841882
+          }
+        },
+        "win": {
+          "2025": {
+            "status": "scored",
+            "n": 264,
+            "brier": 0.21299743067226828,
+            "brierBaseline": 0.21282562596172686,
+            "logLoss": 0.6111336465658821,
+            "logLossBaseline": 0.6107807045479913,
+            "meanBeta": -0.006014081348517692
+          },
+          "2026": {
+            "status": "scored",
+            "n": 193,
+            "brier": 0.2115667796317544,
+            "brierBaseline": 0.211356157309962,
+            "logLoss": 0.6117717047033778,
+            "logLossBaseline": 0.6112613477467917,
+            "meanBeta": -0.009565891984884584
+          }
+        }
+      },
+      "promotedByRegistryRule": false,
+      "reasons": {
+        "2022": {
+          "base_unknown": 30,
+          "ok": 241
+        },
+        "2023": {
+          "ok": 272
+        },
+        "2024": {
+          "ok": 272
+        },
+        "2025": {
+          "ok": 265,
+          "venue_conflict": 7
+        },
+        "2026": {
+          "ok": 194
+        }
+      },
+      "melbourneZones": 0.242053333333331
+    }
+  }
+}

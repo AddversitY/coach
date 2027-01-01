@@ -1,0 +1,774 @@
+diff --git a/model/build_features.py b/model/build_features.py
+index 5e1a232..857cad4 100644
+--- a/model/build_features.py
++++ b/model/build_features.py
+@@ -6,6 +6,7 @@ No Odds API call. Weather comes from model/weather.py.
+ from __future__ import annotations
+ 
+ import sys
++from dataclasses import replace
+ from datetime import date
+ from pathlib import Path
+ 
+@@ -20,7 +21,7 @@ from nfl_model_v2 import (
+     SnapAppearance,
+     no_vig_probability,
+ )
+-from weather import forecast_games, historical_weather, open_roof
++from weather import STADIUMS, forecast_games, historical_weather, open_roof
+ 
+ FIRST_SEASON = 2014
+ 
+@@ -184,6 +185,7 @@ def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
+             "home_qb_name": "" if pd.isna(getattr(row, "home_qb_name", None)) else str(row.home_qb_name),
+             "away_qb_name": "" if pd.isna(getattr(row, "away_qb_name", None)) else str(row.away_qb_name),
+             "roof": "" if pd.isna(getattr(row, "roof", None)) else str(row.roof),
++            "location": str(getattr(row, "location", "")),
+             "stadium": "" if pd.isna(getattr(row, "stadium", None)) else str(row.stadium),
+             "temp": _finite(getattr(row, "temp", None)),
+             "wind": _finite(getattr(row, "wind", None)),
+@@ -191,6 +193,11 @@ def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
+             "hour": hour,
+             "minute": minute,
+             "cover": 0.5 if cover is None else cover,
++            "cover_available": cover is not None,
++            "win": no_vig_probability(
++                _finite(getattr(row, "home_moneyline", None)),
++                _finite(getattr(row, "away_moneyline", None)),
++            ),
+             "over": 0.5 if over is None else over,
+             "home": canon_team(str(row.home_team)),
+             "away": canon_team(str(row.away_team)),
+@@ -250,48 +257,69 @@ def contexts_for(schedule_games, extra: dict[str, dict], weather: dict) -> list[
+     return rows
+ 
+ 
+-def attach_longitudes(contexts: list[GameContext], extra: dict[str, dict], cache: Path) -> list[GameContext]:
++# The saved nflverse schedule labels these games Neutral but lists domestic
++# stadiums. Use the venues announced before the season, without geocoding.
++# https://media.nfl.com/news-and-releases/international/nfl-announces-schedule-for-2025-international-games
++_INTERNATIONAL_2025 = {
++    "2025_01_KC_LAC": "Arena Corinthians",
++    "2025_04_MIN_PIT": "Croke Park",
++    "2025_05_MIN_CLE": "Tottenham Hotspur Stadium",
++    "2025_06_DEN_NYJ": "Tottenham Hotspur Stadium",
++    "2025_07_LA_JAX": "Wembley Stadium",
++    "2025_10_ATL_IND": "Olympic Stadium Berlin",
++    "2025_11_WAS_MIA": "Bernabeu",
++}
++_INTERNATIONAL_STADIUMS = {
++    *_INTERNATIONAL_2025.values(), "Allianz Arena", "Azteca Stadium", "Deutsche Bank Park",
++    "FC Bayern Munich Stadium", "Maracana Stadium", "Melbourne Cricket Ground",
++    "Stade de France", "Tottenham Stadium", "Twickenham Stadium",
++}
++
++
++def travel_venue(game_id: str, stadium: str, location: str) -> tuple[float | None, bool]:
++    """Return the game longitude and whether it can establish a home base."""
++    name = _INTERNATIONAL_2025.get(game_id, stadium)
++    if name == "Estadio Banorte":  # nflverse MEX00 under both names
++        name = "Azteca Stadium"
++    point = STADIUMS.get(name)
++    if point is None:
++        return None, False
++    # Even an international site marked Home cannot change a team's base.
++    return point[1], (location or "").strip().lower() == "home" and name not in _INTERNATIONAL_STADIUMS
++
++
++def attach_longitudes(
++    contexts: list[GameContext],
++    extra: dict[str, dict],
++    cache: Path,
++    *,
++    venue_travel: bool = False,
++    offline: bool = False,
++) -> list[GameContext]:
+     from weather import stadium_point
+ 
++    if venue_travel:
++        updated = []
++        for game in contexts:
++            info = extra.get(game.game_id) or {}
++            lon, home_site = travel_venue(game.game_id, info.get("stadium", ""), info.get("location", ""))
++            updated.append(replace(game, game_lon=lon, home_site=home_site, venue_travel=True))
++        return updated
++
+     points: dict[str, float] = {}
+     for info in extra.values():
+         if info["stadium"] in points or not info["stadium"]:
+             continue
+-        found = stadium_point(info["stadium"], cache)
++        found = stadium_point(info["stadium"], cache, fetch=not offline)
+         if found is not None:
+             points[info["stadium"]] = found[1]
+-    updated = []
+-    for game in contexts:
+-        info = extra.get(game.game_id) or {}
+-        lon = points.get(info.get("stadium") or "")
+-        updated.append(
+-            GameContext(
+-                season=game.season,
+-                week=game.week,
+-                game_id=game.game_id,
+-                home=game.home,
+-                away=game.away,
+-                regular=game.regular,
+-                margin=game.margin,
+-                total_points=game.total_points,
+-                market_margin=game.market_margin,
+-                market_total=game.market_total,
+-                market_cover=game.market_cover,
+-                market_over=game.market_over,
+-                home_qb_id=game.home_qb_id,
+-                away_qb_id=game.away_qb_id,
+-                home_qb_name=game.home_qb_name,
+-                away_qb_name=game.away_qb_name,
+-                home_rest=game.home_rest,
+-                away_rest=game.away_rest,
+-                open_roof=game.open_roof,
+-                wind=game.wind,
+-                temp_f=game.temp_f,
+-                precip=game.precip,
+-                game_lon=lon,
+-            )
++    return [
++        replace(
++            game, game_lon=points.get(extra.get(game.game_id, {}).get("stadium")),
++            home_site=True, venue_travel=False,
+         )
+-    return updated
++        for game in contexts
++    ]
+ 
+ 
+ def weather_rows(extra: dict[str, dict], kept: set[str]) -> list[dict]:
+diff --git a/model/nfl_model_v2.py b/model/nfl_model_v2.py
+index 0a57ce4..714e7ba 100644
+--- a/model/nfl_model_v2.py
++++ b/model/nfl_model_v2.py
+@@ -16,6 +16,7 @@ from __future__ import annotations
+ 
+ import math
+ from dataclasses import dataclass, field
++from itertools import groupby
+ from typing import Sequence
+ 
+ import numpy as np
+@@ -183,14 +184,19 @@ def rest_side_points(days: float) -> float:
+     return 0.0
+ 
+ 
+-def travel_margin_points(away_home_lon: float | None, game_lon: float | None) -> float:
++def travel_margin_points(
++    away_home_lon: float | None, game_lon: float | None, *, venue_travel: bool = False
++) -> float:
+     """Points added to the home margin when the away team crossed time zones.
+ 
+     Positive means the away team traveled east. A trip under 1.5 zones is zero.
+     """
+     if away_home_lon is None or game_lon is None:
+         return 0.0
+-    zones = (float(game_lon) - float(away_home_lon)) / 15.0
++    delta = float(game_lon) - float(away_home_lon)
++    if venue_travel and abs(delta) > 180.0:
++        delta -= math.copysign(360.0, delta)
++    zones = delta / 15.0
+     if abs(zones) < 1.5:
+         return 0.0
+     return float(max(-1.0, min(1.0, 0.35 * zones)))
+@@ -372,6 +378,7 @@ class V2Game:
+     weather_total: float
+     injury_total: float
+     qb_total: float
++    travel_available: bool = True
+ 
+ 
+ @dataclass(frozen=True)
+@@ -835,6 +842,31 @@ class GameContext:
+     temp_f: float | None
+     precip: float | None
+     game_lon: float | None
++    home_site: bool = True  # Incumbent treats every designated home game as a base.
++    venue_travel: bool = False
++
++
++def weekly_travel(games: Sequence[GameContext]) -> tuple[dict[str, float | None], dict[str, float]]:
++    """Travel before each week and the final bases. Missing travel is distinct from a short trip."""
++    bases: dict[str, float] = {}
++    travel: dict[str, float | None] = {}
++
++    def week_key(game):
++        return game.season, game.week
++
++    for _, slate in groupby(sorted(games, key=week_key), key=week_key):
++        updates = {}
++        for game in slate:
++            origin = bases.get(game.away)
++            travel[game.game_id] = (
++                None if origin is None or game.game_lon is None
++                else travel_margin_points(origin, game.game_lon, venue_travel=game.venue_travel)
++            )
++            # Include completed playoff contexts, never a postponed game or a same-week result.
++            if game.margin is not None and game.home_site and game.game_lon is not None:
++                updates[game.home] = game.game_lon
++        bases.update(updates)
++    return travel, bases
+ 
+ 
+ @dataclass(frozen=True)
+@@ -935,7 +967,7 @@ def assemble_v2(
+     snap_pos: dict[tuple[str, str], str] = {}
+     snap_display: dict[tuple[str, str], str] = {}
+     snap_season: dict[tuple[str, str], int] = {}
+-    team_lon: dict[str, float] = {}
++    travel, team_lon = weekly_travel(games)
+     built: list[V2Game] = []
+ 
+     def epa_of(player_id: str) -> float:
+@@ -994,7 +1026,8 @@ def assemble_v2(
+                     qb_margin=home_qb - away_qb,
+                     injury_margin=away_inj - home_inj,
+                     rest_margin=rest_side_points(game.home_rest) - rest_side_points(game.away_rest),
+-                    travel_margin=travel_margin_points(team_lon.get(game.away), game.game_lon),
++                    travel_margin=travel[game.game_id] or 0.0,
++                    travel_available=travel[game.game_id] is not None,
+                     weather_total=weather_total_points(
+                         game.wind, game.temp_f, game.precip, game.open_roof
+                     ),
+@@ -1017,8 +1050,6 @@ def assemble_v2(
+                 last_starter[game.home] = game.home_qb_id
+             if game.away_qb_id:
+                 last_starter[game.away] = game.away_qb_id
+-            if game.game_lon is not None:
+-                team_lon[game.home] = game.game_lon
+         for row in snap_by_week.get((season, week), []):
+             key_name = norm_name(row.name)
+             if not key_name or row.snap_share <= 0:
+diff --git a/model/test_model_v2.py b/model/test_model_v2.py
+index bf1ea6e..044ce19 100644
+--- a/model/test_model_v2.py
++++ b/model/test_model_v2.py
+@@ -1,7 +1,9 @@
+ """Version 2 of Coach's Line. No downloads."""
+ 
+ import unittest
++from pathlib import Path
+ 
++from build_features import attach_longitudes, travel_venue
+ from nfl_model_v2 import (
+     ADOPTION_MIN_GAMES,
+     GameContext,
+@@ -30,6 +32,7 @@ from nfl_model_v2 import (
+     weather_total_points,
+ )
+ from nfl_model import ScoreLine
++from weather import STADIUMS
+ 
+ 
+ def _game(**overrides) -> V2Game:
+@@ -211,6 +214,15 @@ class WeatherTest(unittest.TestCase):
+         self.assertGreater(east, 0)
+         self.assertEqual(travel_margin_points(-84.0, -88.0), 0.0)
+ 
++    def test_candidate_wraps_the_date_line_in_both_directions(self):
++        sf = STADIUMS["Levi's Stadium"][1]
++        melbourne = STADIUMS["Melbourne Cricket Ground"][1]
++        self.assertEqual(travel_margin_points(sf, melbourne), 1.0)
++        self.assertEqual(travel_margin_points(sf, melbourne, venue_travel=True), -1.0)
++        self.assertEqual(travel_margin_points(melbourne, sf, venue_travel=True), 1.0)
++        self.assertAlmostEqual(travel_margin_points(165, -165, venue_travel=True), 0.7)
++        self.assertEqual(travel_margin_points(179, -179, venue_travel=True), 0.0)
++
+ 
+ class RecalibrationTest(unittest.TestCase):
+     def test_an_overconfident_chance_is_pulled_toward_what_happened(self):
+@@ -243,6 +255,46 @@ class RecalibrationTest(unittest.TestCase):
+ 
+ 
+ class NoLookaheadTest(unittest.TestCase):
++    def test_wembley_does_not_move_the_home_base_for_the_next_road_game(self):
++        games = [
++            _context(game_id="home", home="JAX", away="MIA"),
++            _context(game_id="buf", home="BUF", away="NE"),
++            _context(game_id="london", week=2, home="JAX", away="BUF"),
++            _context(game_id="road", week=3, home="DEN", away="JAX"),
++        ]
++        sites = {
++            "home": {"stadium": "EverBank Stadium", "location": "Home"},
++            "buf": {"stadium": "Highmark Stadium", "location": "Home"},
++            "london": {"stadium": "Wembley Stadium", "location": "Neutral"},
++            "road": {"stadium": "Empower Field at Mile High", "location": "Home"},
++        }
++
++        def replay():
++            contexts = attach_longitudes(games, sites, Path("."), venue_travel=True)
++            return assemble_v2(contexts, [], [], [])
++
++        rows, live = replay()
++        base = STADIUMS["EverBank Stadium"][1]
++        self.assertEqual(live.teams["JAX"].home_lon, base)
++        self.assertEqual(rows[2].travel_margin, 1.0)
++        denver = STADIUMS["Empower Field at Mile High"][1]
++        self.assertEqual(rows[3].travel_margin, travel_margin_points(base, denver))
++        self.assertGreater(rows[3].travel_margin, -1.0)
++        before = walk_forward_v2(rows, min_train=2).predictions
++        self.assertEqual(len(before), 2)
++        games.append(_context(game_id="future", week=4, home="JAX"))
++        sites["future"] = {"stadium": "Lumen Field", "location": "Home"}
++        later, moved = replay()
++        self.assertNotEqual(moved.teams["JAX"].home_lon, base)
++        self.assertEqual(walk_forward_v2(later, min_train=2).predictions[:2], before)
++
++    def test_designated_home_and_missing_venues_do_not_establish_a_base(self):
++        self.assertEqual(travel_venue("g", "Wembley Stadium", "Home"), (STADIUMS["Wembley Stadium"][1], False))
++        self.assertEqual(travel_venue("g", "Ford Field", "Neutral"), (STADIUMS["Ford Field"][1], False))
++        self.assertEqual(travel_venue("g", "unknown", "Home"), (None, False))
++        self.assertEqual(travel_venue("2025_07_LA_JAX", "TIAA Bank Stadium", "Neutral"),
++                         (STADIUMS["Wembley Stadium"][1], False))
++
+     def test_a_later_week_does_not_change_an_earlier_prediction(self):
+         rows = []
+         for week in range(1, 21):
+diff --git a/model/train.py b/model/train.py
+index 11f0a42..ccdb066 100644
+--- a/model/train.py
++++ b/model/train.py
+@@ -127,6 +127,10 @@ def load_schedule() -> pd.DataFrame:
+     )
+     if not available:
+         raise SystemExit("Schedule source missing; keeping the published report.")
++    return read_schedule(path)
++
++
++def read_schedule(path: Path) -> pd.DataFrame:
+     frame = pd.read_csv(path, low_memory=False)
+     frame["season"] = frame["season"].astype(int)
+     frame["week"] = frame["week"].astype(int)
+@@ -136,7 +140,7 @@ def load_schedule() -> pd.DataFrame:
+     return frame
+ 
+ 
+-def load_offense(seasons: list[int]) -> pd.DataFrame:
++def load_offense(seasons: list[int], *, offline_cache: Path | None = None) -> pd.DataFrame:
+     frames = []
+     columns = [
+         "game_id",
+@@ -154,12 +158,12 @@ def load_offense(seasons: list[int]) -> pd.DataFrame:
+         "qb_spike",
+     ]
+     for season in seasons:
+-        path = CACHE / f"play_by_play_{season}.parquet"
++        path = (offline_cache or CACHE) / f"play_by_play_{season}.parquet"
+         url = (
+             "https://github.com/nflverse/nflverse-data/releases/download/pbp/"
+             f"play_by_play_{season}.parquet"
+         )
+-        if not download(url, path, force=season == max(seasons)):
++        if offline_cache is None and not download(url, path, force=season == max(seasons)):
+             raise SystemExit(f"Play-by-play source missing for {season}; keeping the published report.")
+         print(f"Reading play-by-play {season}", flush=True)
+         schema = set(pq.read_schema(path).names)
+@@ -946,6 +950,10 @@ def acquire_snaps(seasons: list[int], cache: Path = CACHE, fetch=download):
+         )
+         if not fetch(url, path, force=season == max(seasons)):
+             raise SystemExit(f"Snap-count source missing for {season}; keeping the published report.")
++    return read_snaps(cache, seasons)
++
++
++def read_snaps(cache: Path, seasons: list[int]):
+     snaps = load_snaps(cache, seasons)
+     for season in seasons:
+         participants = {(row.team, row.name) for row in snaps if row.season == season}
+diff --git a/model/weather.py b/model/weather.py
+index b5980f2..5b5f99b 100644
+--- a/model/weather.py
++++ b/model/weather.py
+@@ -131,7 +131,7 @@ def _cache_file(directory: Path, lat: float, lon: float) -> Path:
+     return directory / f"archive_{lat:.3f}_{lon:.3f}_{date.today().isoformat()}.json"
+ 
+ 
+-def stadium_point(name: str, cache: Path) -> tuple[float, float] | None:
++def stadium_point(name: str, cache: Path, *, fetch: bool = True) -> tuple[float, float] | None:
+     if name in STADIUMS:
+         return STADIUMS[name]
+     key = "".join(ch.lower() if ch.isalnum() else "-" for ch in name).strip("-")
+@@ -144,6 +144,8 @@ def stadium_point(name: str, cache: Path) -> tuple[float, float] | None:
+         if not saved:
+             return None
+         return float(saved["lat"]), float(saved["lon"])
++    if not fetch:
++        return None
+     query = urllib.parse.urlencode({"name": name, "count": 1})
+     payload = _request(f"{GEOCODE}?{query}")
+     time.sleep(0.2)
+diff --git a/tools/accuracy_scorecard.py b/tools/accuracy_scorecard.py
+index e7df3a8..c3f3d4b 100644
+--- a/tools/accuracy_scorecard.py
++++ b/tools/accuracy_scorecard.py
+@@ -36,11 +36,19 @@ import csv
+ import io
+ import json
+ import math
++import sys
+ import urllib.request
++from contextlib import redirect_stdout
+ from datetime import date, datetime, time, timezone
+ from pathlib import Path
++from typing import NamedTuple
+ from zoneinfo import ZoneInfo
+ 
++# The optional offline experiment shares the trainer's venue lookup and gate.
++MODEL_DIR = str(Path(__file__).resolve().parents[1] / 'model')
++if MODEL_DIR not in sys.path:
++    sys.path.append(MODEL_DIR)
++
+ SCHEMA = 'coach-accuracy-scorecard-v1'
+ EASTERN = ZoneInfo('America/New_York')
+ SCHEDULE_URL = (
+@@ -1619,6 +1627,139 @@ def build_from_files(
+     return card
+ 
+ 
++def _travel_rows(contexts, extra, quarterbacks, snaps, outs, cache):
++    """Build the incumbent once. The candidate changes just the travel column."""
++    from build_features import attach_longitudes
++    from nfl_model_v2 import assemble_v2, weekly_travel
++
++    main = attach_longitudes(contexts, extra, cache / 'weather', offline=True)
++    candidate = attach_longitudes(contexts, extra, cache / 'weather', venue_travel=True)
++    rows, _ = assemble_v2(main, quarterbacks, snaps, outs)
++    travel, _ = weekly_travel(candidate)
++    return rows, travel
++
++
++class _TravelPair(NamedTuple):
++    season: int
++    market: str
++    game_id: str
++    outcome: int
++    main: float
++    candidate: float
++
++
++def _walk(rows, min_train):
++    """The trainer's in-memory weekly fits, before train.walk_forward_block rounds them."""
++    from nfl_model_v2 import walk_forward_v2
++
++    result = walk_forward_v2(rows) if min_train is None else walk_forward_v2(rows, min_train=min_train)
++    fits = {(f['season'], f['week']): f for f in result.fold_params if f['season'] is not None}
++    for pred in result.predictions:
++        if tuple(fits[(pred.season, pred.week)]['trainedThrough']) >= (pred.season, pred.week):
++            raise ValueError('Travel experiment used the test week in training')
++    return {pred.game_id: pred for pred in result.predictions}
++
++
++def _paired_chances(rows, travel, extra, *, min_train=None):
++    """Grade both markets with each arm's own full-precision fit for each week.
++
++    The candidate rows are the incumbent rows with only the travel column
++    replaced, so quarterback, injury and rest inputs are identical. Each arm
++    refits its weekly scales and calibration on its own travel history.
++    """
++    from dataclasses import replace
++    from gate_math import TEST_SEASONS
++    from nfl_model_v2 import MARGIN_SIGMA, shifted_probability
++
++    candidate_rows = [
++        replace(row, travel_margin=travel[row.game_id] or 0.0,
++                travel_available=travel[row.game_id] is not None)
++        for row in rows
++    ]
++    arms = {'main': _walk(rows, min_train), 'candidate': _walk(candidate_rows, min_train)}
++    for row, other in zip(rows, candidate_rows):
++        main, candidate = arms['main'].get(row.game_id), arms['candidate'].get(row.game_id)
++        # Unresolved venues leave both arms, so each season grades the same games.
++        if (row.season not in TEST_SEASONS or main is None or candidate is None
++                or not row.travel_available or not other.travel_available):
++            continue
++        info = extra[row.game_id]
++        cover = row.margin - row.market_margin
++        if info['cover_available'] and abs(cover) >= 1e-6:
++            yield _TravelPair(row.season, 'spreads', row.game_id, int(cover > 0),
++                              main.probability, candidate.probability)
++        if info['win'] is not None and row.margin != 0:
++            yield _TravelPair(
++                row.season, 'h2h', row.game_id, int(row.margin > 0),
++                shifted_probability(info['win'], main.margin - row.market_margin, MARGIN_SIGMA),
++                shifted_probability(info['win'], candidate.margin - row.market_margin, MARGIN_SIGMA),
++            )
++
++
++def _travel_scores(pairs):
++    """Each comparison records one outcome and both chances for the same game."""
++    from gate_math import TEST_SEASONS, beats_main_each_season, brier, log_loss
++
++    report = {}
++    for market in ('spreads', 'h2h'):
++        scores = {'main': {}, 'candidate': {}}
++        for season in TEST_SEASONS:
++            decided = [p for p in pairs if p.season == season and p.market == market]
++            y = [p.outcome for p in decided]
++            for name in ('main', 'candidate'):
++                chances = [getattr(p, name) for p in decided]
++                scores[name][season] = (
++                    dict(n=len(y), brier=brier(y, chances), logLoss=log_loss(y, chances))
++                    if y else {'n': 0, 'status': 'unavailable'}
++                )
++        scores['passed'] = beats_main_each_season(scores['candidate'], scores['main'])
++        report[market] = scores
++    return report
++
++
++def travel_experiment(rows, travel, extra, *, min_train=None):
++    from gate_math import TEST_SEASONS
++
++    report = _travel_scores(list(_paired_chances(rows, travel, extra, min_train=min_train)))
++    report['travelUnavailable'] = sorted(
++        r.game_id for r in rows if r.regular and r.season in TEST_SEASONS and r.margin is not None
++        and (not r.travel_available or travel[r.game_id] is None)
++    )
++    return report
++
++
++def _cached_travel_experiment(cache):
++    """Read the same nflverse inputs as train.version_two, without any downloads."""
++    import pandas as pd
++    import train
++    from gate_math import TEST_SEASONS
++
++    seasons = list(range(train.FIRST_SEASON, max(TEST_SEASONS) + 1))
++    required = ['games.csv']
++    for season in seasons:
++        required.extend([f'play_by_play_{season}.parquet', f'snap_counts_{season}.csv',
++                         f'injuries_{season}.csv'])
++    missing = [name for name in required if not (cache / name).is_file()]
++    if missing:
++        raise FileNotFoundError(f'Missing {len(missing)} trainer files in {cache}, starting with {missing[0]}')
++    schedule = train.read_schedule(cache / 'games.csv')
++    offense = train.load_offense(seasons, offline_cache=cache)
++    # The aggregate outs in assemble are v1-only. V2 uses the individual reports and snap history.
++    _, games = train.assemble(schedule, offense, pd.DataFrame())
++    extra = train._lookup(schedule)
++    # Weather enters only the separate total fit. Neither market uses that fit.
++    contexts = train.contexts_for(games, extra, {})
++    quarterbacks = train.load_quarterbacks(cache, seasons)
++    snaps = train.read_snaps(cache, seasons)
++    outs = train.load_out_players(cache, seasons)
++    for name, data in [('games', contexts), ('quarterbacks', quarterbacks), ('injuries', outs)]:
++        absent = set(seasons) - {row.season for row in data}
++        if absent:
++            raise ValueError(f'Missing {name} for {sorted(absent)}')
++    rows, travel = _travel_rows(contexts, extra, quarterbacks, snaps, outs, cache)
++    return travel_experiment(rows, travel, extra)
++
++
+ def main():
+     parser = argparse.ArgumentParser(description='Build the weekly accuracy scorecard')
+     parser.add_argument('--history', default='assets/price-history.json')
+@@ -1630,7 +1771,21 @@ def main():
+     parser.add_argument('--live-props', default='assets/prop-pricing.json')
+     parser.add_argument('--output', default='assets/accuracy-scorecard.json')
+     parser.add_argument('--no-fetch', action='store_true')
++    parser.add_argument('--travel-experiment', action='store_true',
++                        help='Compare international travel offline without writing a scorecard')
++    parser.add_argument('--travel-cache', type=Path, default=Path(MODEL_DIR) / '.cache',
++                        help='Local nflverse training files for --travel-experiment')
+     args = parser.parse_args()
++    if args.travel_experiment:
++        print('A comparison, not a pick.')
++        try:
++            with redirect_stdout(sys.stderr):  # Keep trainer progress out of the report.
++                report = _cached_travel_experiment(args.travel_cache)
++        except (FileNotFoundError, ValueError, SystemExit) as exc:
++            report = _travel_scores([])
++            report.update(status='unavailable', reason=str(exc))
++        print(json.dumps(report, indent=2))
++        return
+     card = build_from_files(
+         history_path=args.history,
+         results_path=args.history_results,
+diff --git a/tools/test_accuracy_scorecard.py b/tools/test_accuracy_scorecard.py
+index 6b8b04f..6ef4eaa 100644
+--- a/tools/test_accuracy_scorecard.py
++++ b/tools/test_accuracy_scorecard.py
+@@ -1,10 +1,18 @@
++import io
+ import json
+ import unittest
++from dataclasses import replace
+ from datetime import datetime, timezone
++from pathlib import Path
++from tempfile import TemporaryDirectory
+ from unittest.mock import patch
+ 
++import pandas as pd
++
+ from accuracy_scorecard import (
++    _paired_chances,
+     _saved_agreed,
++    _travel_rows,
+     apply_platt,
+     build_from_files,
+     build_scorecard,
+@@ -13,7 +21,12 @@ from accuracy_scorecard import (
+     schedule_from_csv,
+     sentence,
+     shifted_probability,
++    travel_experiment,
+ )
++from build_features import _lookup, attach_longitudes, contexts_for
++from nfl_model import ScheduleGame
++from nfl_model_v2 import assemble_v2, travel_margin_points
++from weather import STADIUMS
+ 
+ 
+ NOW = datetime(2026, 11, 21, 22, tzinfo=timezone.utc)
+@@ -509,6 +522,148 @@ def model_with(folds):
+     return built
+ 
+ 
++class TravelExperimentTests(unittest.TestCase):
++    schedule = """game_id,season,week,gameday,away_team,home_team,stadium,location,game_type,home_score,away_score,home_qb_id
++road,2026,3,2026-09-27,JAX,DEN,Empower Field at Mile High,Home,REG,24,17,den
++buf,2025,18,2026-01-04,NE,BUF,Highmark Stadium,Home,REG,21,14,buf
++sea,2025,18,2026-01-04,JAX,SEA,Lumen Field,Home,REG,17,20,sea
++playoff,2025,19,2026-01-11,SEA,JAX,EverBank Stadium,Home,WC,24,17,old
++london,2026,1,2026-09-13,BUF,JAX,Wembley Stadium,Neutral,REG,24,17,new
++postponed,2026,2,2026-09-20,MIA,JAX,Lumen Field,Home,REG,,,
++future,2026,4,2026-10-04,MIA,JAX,EverBank Stadium,Home,REG,14,21,new
++"""
++
++    def setUp(self):
++        frame = pd.read_csv(io.StringIO(self.schedule))
++        frame['played_on'] = pd.to_datetime(frame.gameday).dt.date
++        frame['home_spread_odds'] = frame['away_spread_odds'] = -110
++        frame['home_moneyline'], frame['away_moneyline'] = -200, 170
++        self.extra = _lookup(frame)
++        games = [
++            ScheduleGame(r.season, r.week, r.played_on, r.game_id, r.home_team, r.away_team,
++                         None if pd.isna(r.home_score) else r.home_score,
++                         None if pd.isna(r.away_score) else r.away_score,
++                         -3.5, 44.5, 7, 7, r.game_type == 'REG', 0, 0)
++            for r in frame.itertuples()
++        ]
++        self.contexts = contexts_for(games, self.extra, {})
++
++    def replay(self):
++        return _travel_rows(self.contexts, self.extra, [], [], [], Path('.'))
++
++    def test_both_paths_use_completed_playoffs_but_ignore_postponed_games(self):
++        main, travel = self.replay()
++        contexts = attach_longitudes(self.contexts, self.extra, Path('.'), venue_travel=True)
++        trained, _ = assemble_v2(contexts, [], [], [])
++        for row in trained:
++            self.assertEqual(travel[row.game_id], row.travel_margin if row.travel_available else None)
++        self.assertEqual(travel['london'], 1)
++        expected = travel_margin_points(STADIUMS['EverBank Stadium'][1],
++                                        STADIUMS['Empower Field at Mile High'][1])
++        self.assertEqual(travel['road'], expected)
++        self.assertNotEqual(expected, -1)
++        # Main still treats Wembley as Jacksonville's most recent home.
++        self.assertEqual(next(r.travel_margin for r in main if r.game_id == 'road'), -1)
++
++    def test_future_venue_cannot_change_either_arm_or_market(self):
++        def earlier():
++            rows, travel = self.replay()
++            return [pair for pair in _paired_chances(rows, travel, self.extra, min_train=3)
++                    if pair.game_id == 'road']
++
++        before = earlier()
++        self.assertEqual({pair.market for pair in before}, {'spreads', 'h2h'})
++        self.assertTrue(all(pair.main != pair.candidate for pair in before))
++        self.extra['future']['stadium'] = 'Lumen Field'
++        # Neither arm reads the published model, including its final team longitudes.
++        with patch('accuracy_scorecard.load_json', side_effect=AssertionError):
++            self.assertEqual(earlier(), before)
++
++    def test_full_weekly_fit_preserves_qb_and_injury_in_both_markets(self):
++        from nfl_model_v2 import (
++            MARGIN_SIGMA, OutAppearance, QbAppearance, SnapAppearance, _fit_scales,
++            project_margin, walk_forward_v2,
++        )
++
++        # Jacksonville changes quarterbacks twice and has a starting tackle out.
++        contexts = [replace(c, away_qb_id='old') if c.game_id == 'road' else c for c in self.contexts]
++        quarterbacks = [QbAppearance(2025, 19, 'JAX', 'old', 'Old Arm', 41, 8)]
++        snaps = [SnapAppearance(2025, 19, 'JAX', 'Big Tackle', 'LT', .75)]
++        outs = [OutAppearance(2026, week, 'JAX', 'Big Tackle', 'LT') for week in (1, 3)]
++        rows, travel = _travel_rows(contexts, self.extra, quarterbacks, snaps, outs, Path('.'))
++        # The candidate differs from the incumbent only in its travel column.
++        candidate = [replace(r, travel_margin=travel[r.game_id] or 0.0,
++                             travel_available=travel[r.game_id] is not None) for r in rows]
++        road = next(r for r in rows if r.game_id == 'road')
++        self.assertNotEqual(road.qb_margin, 0)
++        self.assertNotEqual(road.injury_margin, 0)
++        pred = next(p for p in walk_forward_v2(rows, min_train=3).predictions if p.game_id == 'road')
++        pairs = {p.market: (p.main, p.candidate) for p in
++                 _paired_chances(rows, travel, self.extra, min_train=3) if p.game_id == 'road'}
++        self.assertEqual(pairs['spreads'][0], pred.probability)
++        for i, arm in enumerate([rows, candidate]):
++            # Each arm refits on its own earlier weeks, at full precision.
++            fit = _fit_scales([r for r in arm if (r.season, r.week) < (2026, 3) and r.margin is not None])
++            self.assertNotEqual(fit.qb, round(fit.qb, 6))
++            self.assertNotEqual(fit.injury, 0)
++            game_row = next(r for r in arm if r.game_id == 'road')
++            self.assertEqual((game_row.qb_margin, game_row.injury_margin, game_row.rest_margin),
++                             (road.qb_margin, road.injury_margin, road.rest_margin))
++            delta = project_margin(game_row, fit) - road.market_margin
++            self.assertAlmostEqual(pairs['h2h'][i], shifted_probability(no_vig(1.5, 2.7), delta, MARGIN_SIGMA), 14)
++            self.assertAlmostEqual(pairs['spreads'][i], apply_platt(shifted_probability(.5, delta, MARGIN_SIGMA), 0, 1), 14)
++
++    def test_candidate_matching_the_incumbent_travel_scores_identically(self):
++        rows, _ = self.replay()
++        same = {r.game_id: r.travel_margin for r in rows}
++        pairs = list(_paired_chances(rows, same, self.extra, min_train=3))
++        self.assertTrue(pairs)
++        self.assertTrue(all(p.main == p.candidate for p in pairs))
++
++    def test_excludes_unresolved_venues_and_pushes_from_both_arms(self):
++        self.contexts = [replace(c, market_margin=c.margin) if c.game_id == 'london' else c
++                         for c in self.contexts]
++        for game_id in ('2025_04_MIN_PIT', '2025_10_ATL_IND'):
++            self.extra[game_id] = dict(self.extra['road'], location='Neutral')
++            self.contexts.append(replace(self.contexts[0], game_id=game_id))
++        rows, travel = self.replay()
++        report = travel_experiment(rows, travel, self.extra, min_train=3)
++        for game_id in ('2025_04_MIN_PIT', '2025_10_ATL_IND'):
++            self.assertIn(game_id, report['travelUnavailable'])
++            self.assertIsNone(travel[game_id])
++        for arm in ('main', 'candidate'):
++            self.assertEqual(report['spreads'][arm][2026]['n'], 1)
++            self.assertEqual(report['h2h'][arm][2026]['n'], 2)
++        self.assertFalse(report['h2h']['passed'])
++
++    def test_missing_training_history_cannot_fall_back_to_snapshots_or_downloads(self):
++        import accuracy_scorecard
++
++        output = io.StringIO()
++        with TemporaryDirectory() as cache, patch('sys.stdout', output), patch(
++            'sys.argv', ['scorecard', '--travel-experiment', '--travel-cache', cache]
++        ), patch('urllib.request.urlopen', side_effect=AssertionError), patch(
++            'accuracy_scorecard.load_json', side_effect=AssertionError
++        ):
++            accuracy_scorecard.main()
++        report = json.loads(output.getvalue().split('\n', 1)[1])
++        self.assertEqual(report['status'], 'unavailable')
++        for market in ('spreads', 'h2h'):
++            self.assertFalse(report[market]['passed'])
++            for season in ('2025', '2026'):
++                self.assertEqual(report[market]['main'][season]['status'], 'unavailable')
++                self.assertEqual(report[market]['candidate'][season]['status'], 'unavailable')
++
++    def test_melbourne_is_west_from_san_francisco_only_in_candidate(self):
++        self.extra['playoff']['stadium'] = "Levi's Stadium"
++        self.extra['road'].update(stadium='Melbourne Cricket Ground', location='Neutral')
++        self.contexts = [replace(c, home='SF') if c.game_id == 'playoff' else
++                         replace(c, away='SF') if c.game_id == 'road' else c for c in self.contexts]
++        rows, travel = self.replay()
++        self.assertEqual(next(r.travel_margin for r in rows if r.game_id == 'road'), 1)
++        self.assertEqual(travel['road'], -1)
++
++
+ class OutOfSampleTests(unittest.TestCase):
+     def card(self, folds, previous=None):
+         return build_scorecard(
