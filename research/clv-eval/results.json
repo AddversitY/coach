@@ -1,0 +1,2045 @@
+{
+ "schema": "coach-clv-eval-v1",
+ "generatedAt": "2026-11-29T10:54:35.120571+00:00",
+ "notice": "A comparison of Coach's out-of-sample team ratings with sportsbook closing lines. Not a pick. No bets were placed.",
+ "model": {
+  "source": "model/elo_backtest.py walk_forward, ratings-only pred_margin and p_win_ratings",
+  "params": "Params() defaults: mov_curve=mismatch, continuity_spread=0 (shipped setting, docs/ELO_REVIEW.md)",
+  "noLookahead": "To score week W, ratings and the margin/win fits use only earlier weeks. The starting quarterback is the one listed on the nflverse schedule (the actual starter). That is usually known by close, but a late scratch after the last snapshot would not be known.",
+  "closingLineNotUsedForBets": "Bets use pred_margin and p_win_ratings only. The market-plus-ratings blend is reported in walkForward for comparison and is not used to take a side."
+ },
+ "data": {
+  "schedule": "nflverse schedules games.csv (CC BY 4.0)",
+  "scheduleUrl": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+  "plays": "nflverse play-by-play, seasons 2006 through the latest scored season (CC BY 4.0)",
+  "closingLines": "nflverse spread_line, total_line, home_moneyline, away_moneyline (no opening line in that file)",
+  "openingLines2025and2026": "unavailable from the Sportsbook Reviews Online archive (ends 2021)",
+  "priceHistoryWindow": "The Sportsbook Reviews Online NFL odds archive covers 2007-2021 only. No official 2025 or 2026 opening lines are in this repo or in the nflverse schedule (assets/closing-lines.json says there is no opening line in that file). Price history in the repo starts at 2026-11-19T19:00:40.254493Z and was last updated at 2026-11-29T02:56:57.677977Z. Those snapshots are the earliest prices Coach saved, not the books' official openers.",
+  "seasonsTested": [
+   2025,
+   2026
+  ],
+  "gamesScored": {
+   "2025": 285,
+   "2026": 168
+  }
+ },
+ "walkForward": {
+  "2025": {
+   "games": 285,
+   "marginRmse": {
+    "ratings": 12.830251189122043,
+    "closingLine": 12.24479839439173
+   },
+   "totalRmse": {
+    "ratings": 13.701178906987446,
+    "closingLine": 13.237274590960604
+   },
+   "cover": {
+    "n": 284,
+    "brier": 0.2509959961080997,
+    "coinBrier": 0.25,
+    "logLoss": 0.695141215427656,
+    "coinLogLoss": 0.6931471805599453,
+    "hitRateWhenPicking": 0.4859154929577465
+   },
+   "over": {
+    "n": 285,
+    "brier": 0.2516551134631881,
+    "coinBrier": 0.25,
+    "logLoss": 0.6964695327924606,
+    "hitRateWhenPicking": 0.48771929824561405
+   },
+   "win": {
+    "n": 284,
+    "marketBrier": 0.21109228171680658,
+    "marketLogLoss": 0.6072001062423785,
+    "ratingsBrier": 0.22355794410167956,
+    "ratingsLogLoss": 0.6365643949105347,
+    "blendBrier": 0.21149600211895728,
+    "blendLogLoss": 0.6081690441591032
+   }
+  },
+  "2026": {
+   "games": 168,
+   "marginRmse": {
+    "ratings": 12.216684614692355,
+    "closingLine": 11.961122538497479
+   },
+   "totalRmse": {
+    "ratings": 14.459310469945722,
+    "closingLine": 13.30100246848585
+   },
+   "cover": {
+    "n": 161,
+    "brier": 0.24872107797315438,
+    "coinBrier": 0.25,
+    "logLoss": 0.690588616107881,
+    "coinLogLoss": 0.6931471805599453,
+    "hitRateWhenPicking": 0.546583850931677
+   },
+   "over": {
+    "n": 168,
+    "brier": 0.25452532294056535,
+    "coinBrier": 0.25,
+    "logLoss": 0.7022317915786451,
+    "hitRateWhenPicking": 0.44642857142857145
+   },
+   "win": {
+    "n": 167,
+    "marketBrier": 0.21308252028650185,
+    "marketLogLoss": 0.6153222288426016,
+    "ratingsBrier": 0.2081571673054846,
+    "ratingsLogLoss": 0.6024707891742959,
+    "blendBrier": 0.21259892115485624,
+    "blendLogLoss": 0.6140964602803687
+   }
+  }
+ },
+ "closeTest": {
+  "spreads": {
+   "all": {
+    "games": 453,
+    "gap0.5": {
+     "bets": 376,
+     "decided": 369,
+     "pushes": 7,
+     "covers": 182,
+     "coverRate": {
+      "n": 369,
+      "rate": 0.4932,
+      "low": 0.4425,
+      "high": 0.544
+     },
+     "coverRate90Wilson": {
+      "n": 369,
+      "rate": 0.4932,
+      "low": 0.4506,
+      "high": 0.5359
+     },
+     "coverRate95Bootstrap": {
+      "n": 369,
+      "mean": 0.4932,
+      "low": 0.4444,
+      "high": 0.5447
+     },
+     "coverRate90Bootstrap": {
+      "n": 369,
+      "mean": 0.4932,
+      "low": 0.4499,
+      "high": 0.5366
+     },
+     "atsPoints": {
+      "n": 369,
+      "mean": -0.6626,
+      "low": -1.9014,
+      "high": 0.5543
+     },
+     "atsPoints90": {
+      "n": 369,
+      "mean": -0.6626,
+      "low": -1.7142,
+      "high": 0.4026
+     },
+     "profitAtClose110": {
+      "n": 369,
+      "mean": -0.0584,
+      "low": -0.1515,
+      "high": 0.0399
+     },
+     "profitAtClose110_90": {
+      "n": 369,
+      "mean": -0.0584,
+      "low": -0.1412,
+      "high": 0.0244
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap1": {
+     "bets": 307,
+     "decided": 303,
+     "pushes": 4,
+     "covers": 149,
+     "coverRate": {
+      "n": 303,
+      "rate": 0.4917,
+      "low": 0.4359,
+      "high": 0.5478
+     },
+     "coverRate90Wilson": {
+      "n": 303,
+      "rate": 0.4917,
+      "low": 0.4448,
+      "high": 0.5389
+     },
+     "coverRate95Bootstrap": {
+      "n": 303,
+      "mean": 0.4917,
+      "low": 0.4356,
+      "high": 0.5479
+     },
+     "coverRate90Bootstrap": {
+      "n": 303,
+      "mean": 0.4917,
+      "low": 0.4422,
+      "high": 0.5381
+     },
+     "atsPoints": {
+      "n": 303,
+      "mean": -0.5528,
+      "low": -1.9555,
+      "high": 0.8119
+     },
+     "atsPoints90": {
+      "n": 303,
+      "mean": -0.5528,
+      "low": -1.7395,
+      "high": 0.599
+     },
+     "profitAtClose110": {
+      "n": 303,
+      "mean": -0.0612,
+      "low": -0.1685,
+      "high": 0.0459
+     },
+     "profitAtClose110_90": {
+      "n": 303,
+      "mean": -0.0612,
+      "low": -0.1557,
+      "high": 0.0273
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap2": {
+     "bets": 189,
+     "decided": 188,
+     "pushes": 1,
+     "covers": 90,
+     "coverRate": {
+      "n": 188,
+      "rate": 0.4787,
+      "low": 0.4085,
+      "high": 0.5498
+     },
+     "coverRate90Wilson": {
+      "n": 188,
+      "rate": 0.4787,
+      "low": 0.4195,
+      "high": 0.5385
+     },
+     "coverRate95Bootstrap": {
+      "n": 188,
+      "mean": 0.4787,
+      "low": 0.4096,
+      "high": 0.5532
+     },
+     "coverRate90Bootstrap": {
+      "n": 188,
+      "mean": 0.4787,
+      "low": 0.4202,
+      "high": 0.5426
+     },
+     "atsPoints": {
+      "n": 188,
+      "mean": -1.5027,
+      "low": -3.423,
+      "high": 0.3592
+     },
+     "atsPoints90": {
+      "n": 188,
+      "mean": -1.5027,
+      "low": -3.0613,
+      "high": -0.0044
+     },
+     "profitAtClose110": {
+      "n": 188,
+      "mean": -0.0861,
+      "low": -0.2181,
+      "high": 0.0561
+     },
+     "profitAtClose110_90": {
+      "n": 188,
+      "mean": -0.0861,
+      "low": -0.1978,
+      "high": 0.0358
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap3": {
+     "bets": 111,
+     "decided": 111,
+     "pushes": 0,
+     "covers": 50,
+     "coverRate": {
+      "n": 111,
+      "rate": 0.4505,
+      "low": 0.3611,
+      "high": 0.5431
+     },
+     "coverRate90Wilson": {
+      "n": 111,
+      "rate": 0.4505,
+      "low": 0.3749,
+      "high": 0.5284
+     },
+     "coverRate95Bootstrap": {
+      "n": 111,
+      "mean": 0.4505,
+      "low": 0.3604,
+      "high": 0.5405
+     },
+     "coverRate90Bootstrap": {
+      "n": 111,
+      "mean": 0.4505,
+      "low": 0.3784,
+      "high": 0.5315
+     },
+     "atsPoints": {
+      "n": 111,
+      "mean": -2.3198,
+      "low": -4.5677,
+      "high": 0.1038
+     },
+     "atsPoints90": {
+      "n": 111,
+      "mean": -2.3198,
+      "low": -4.1399,
+      "high": -0.2921
+     },
+     "profitAtClose110": {
+      "n": 111,
+      "mean": -0.14,
+      "low": -0.312,
+      "high": 0.0319
+     },
+     "profitAtClose110_90": {
+      "n": 111,
+      "mean": -0.14,
+      "low": -0.2776,
+      "high": 0.0147
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap4": {
+     "bets": 56,
+     "decided": 56,
+     "pushes": 0,
+     "covers": 23,
+     "coverRate": {
+      "n": 56,
+      "rate": 0.4107,
+      "low": 0.2917,
+      "high": 0.5412
+     },
+     "coverRate90Wilson": {
+      "n": 56,
+      "rate": 0.4107,
+      "low": 0.3091,
+      "high": 0.5205
+     },
+     "coverRate95Bootstrap": {
+      "n": 56,
+      "mean": 0.4107,
+      "low": 0.2857,
+      "high": 0.5362
+     },
+     "coverRate90Bootstrap": {
+      "n": 56,
+      "mean": 0.4107,
+      "low": 0.3036,
+      "high": 0.5179
+     },
+     "atsPoints": {
+      "n": 56,
+      "mean": -2.5536,
+      "low": -5.6875,
+      "high": 0.5536
+     },
+     "atsPoints90": {
+      "n": 56,
+      "mean": -2.5536,
+      "low": -5.1254,
+      "high": 0.0723
+     },
+     "profitAtClose110": {
+      "n": 56,
+      "mean": -0.2159,
+      "low": -0.4545,
+      "high": 0.0236
+     },
+     "profitAtClose110_90": {
+      "n": 56,
+      "mean": -0.2159,
+      "low": -0.4205,
+      "high": -0.0114
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    }
+   },
+   "2025": {
+    "games": 285,
+    "gap0.5": {
+     "bets": 235,
+     "decided": 234,
+     "pushes": 1,
+     "covers": 109,
+     "coverRate": {
+      "n": 234,
+      "rate": 0.4658,
+      "low": 0.403,
+      "high": 0.5298
+     },
+     "coverRate90Wilson": {
+      "n": 234,
+      "rate": 0.4658,
+      "low": 0.4129,
+      "high": 0.5195
+     },
+     "coverRate95Bootstrap": {
+      "n": 234,
+      "mean": 0.4658,
+      "low": 0.406,
+      "high": 0.5256
+     },
+     "coverRate90Bootstrap": {
+      "n": 234,
+      "mean": 0.4658,
+      "low": 0.4143,
+      "high": 0.5171
+     },
+     "atsPoints": {
+      "n": 234,
+      "mean": -1.5577,
+      "low": -3.1113,
+      "high": -0.0106
+     },
+     "atsPoints90": {
+      "n": 234,
+      "mean": -1.5577,
+      "low": -2.8591,
+      "high": -0.2563
+     },
+     "profitAtClose110": {
+      "n": 234,
+      "mean": -0.1107,
+      "low": -0.2249,
+      "high": 0.0035
+     },
+     "profitAtClose110_90": {
+      "n": 234,
+      "mean": -0.1107,
+      "low": -0.209,
+      "high": -0.0128
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap1": {
+     "bets": 190,
+     "decided": 189,
+     "pushes": 1,
+     "covers": 89,
+     "coverRate": {
+      "n": 189,
+      "rate": 0.4709,
+      "low": 0.401,
+      "high": 0.5419
+     },
+     "coverRate90Wilson": {
+      "n": 189,
+      "rate": 0.4709,
+      "low": 0.412,
+      "high": 0.5306
+     },
+     "coverRate95Bootstrap": {
+      "n": 189,
+      "mean": 0.4709,
+      "low": 0.3968,
+      "high": 0.5398
+     },
+     "coverRate90Bootstrap": {
+      "n": 189,
+      "mean": 0.4709,
+      "low": 0.4074,
+      "high": 0.5294
+     },
+     "atsPoints": {
+      "n": 189,
+      "mean": -1.328,
+      "low": -3.1165,
+      "high": 0.4128
+     },
+     "atsPoints90": {
+      "n": 189,
+      "mean": -1.328,
+      "low": -2.8283,
+      "high": 0.1536
+     },
+     "profitAtClose110": {
+      "n": 189,
+      "mean": -0.101,
+      "low": -0.2424,
+      "high": 0.0306
+     },
+     "profitAtClose110_90": {
+      "n": 189,
+      "mean": -0.101,
+      "low": -0.2222,
+      "high": 0.0106
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap2": {
+     "bets": 111,
+     "decided": 111,
+     "pushes": 0,
+     "covers": 49,
+     "coverRate": {
+      "n": 111,
+      "rate": 0.4414,
+      "low": 0.3526,
+      "high": 0.5342
+     },
+     "coverRate90Wilson": {
+      "n": 111,
+      "rate": 0.4414,
+      "low": 0.3662,
+      "high": 0.5194
+     },
+     "coverRate95Bootstrap": {
+      "n": 111,
+      "mean": 0.4414,
+      "low": 0.3511,
+      "high": 0.5315
+     },
+     "coverRate90Bootstrap": {
+      "n": 111,
+      "mean": 0.4414,
+      "low": 0.3604,
+      "high": 0.5225
+     },
+     "atsPoints": {
+      "n": 111,
+      "mean": -2.6892,
+      "low": -5.1261,
+      "high": -0.4278
+     },
+     "atsPoints90": {
+      "n": 111,
+      "mean": -2.6892,
+      "low": -4.7297,
+      "high": -0.7338
+     },
+     "profitAtClose110": {
+      "n": 111,
+      "mean": -0.1572,
+      "low": -0.3297,
+      "high": 0.0147
+     },
+     "profitAtClose110_90": {
+      "n": 111,
+      "mean": -0.1572,
+      "low": -0.312,
+      "high": -0.0025
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap3": {
+     "bets": 61,
+     "decided": 61,
+     "pushes": 0,
+     "covers": 25,
+     "coverRate": {
+      "n": 61,
+      "rate": 0.4098,
+      "low": 0.2954,
+      "high": 0.535
+     },
+     "coverRate90Wilson": {
+      "n": 61,
+      "rate": 0.4098,
+      "low": 0.3122,
+      "high": 0.5151
+     },
+     "coverRate95Bootstrap": {
+      "n": 61,
+      "mean": 0.4098,
+      "low": 0.2951,
+      "high": 0.541
+     },
+     "coverRate90Bootstrap": {
+      "n": 61,
+      "mean": 0.4098,
+      "low": 0.3115,
+      "high": 0.5082
+     },
+     "atsPoints": {
+      "n": 61,
+      "mean": -3.6803,
+      "low": -6.541,
+      "high": -0.827
+     },
+     "atsPoints90": {
+      "n": 61,
+      "mean": -3.6803,
+      "low": -6.1561,
+      "high": -1.2049
+     },
+     "profitAtClose110": {
+      "n": 61,
+      "mean": -0.2176,
+      "low": -0.4367,
+      "high": 0.0328
+     },
+     "profitAtClose110_90": {
+      "n": 61,
+      "mean": -0.2176,
+      "low": -0.4054,
+      "high": -0.0298
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap4": {
+     "bets": 34,
+     "decided": 34,
+     "pushes": 0,
+     "covers": 13,
+     "coverRate": {
+      "n": 34,
+      "rate": 0.3824,
+      "low": 0.239,
+      "high": 0.5496
+     },
+     "coverRate90Wilson": {
+      "n": 34,
+      "rate": 0.3824,
+      "low": 0.2588,
+      "high": 0.5232
+     },
+     "coverRate95Bootstrap": {
+      "n": 34,
+      "mean": 0.3824,
+      "low": 0.2346,
+      "high": 0.5588
+     },
+     "coverRate90Bootstrap": {
+      "n": 34,
+      "mean": 0.3824,
+      "low": 0.2647,
+      "high": 0.5294
+     },
+     "atsPoints": {
+      "n": 34,
+      "mean": -3.7206,
+      "low": -7.5588,
+      "high": -0.1018
+     },
+     "atsPoints90": {
+      "n": 34,
+      "mean": -3.7206,
+      "low": -6.8235,
+      "high": -0.6176
+     },
+     "profitAtClose110": {
+      "n": 34,
+      "mean": -0.2701,
+      "low": -0.5522,
+      "high": 0.0668
+     },
+     "profitAtClose110_90": {
+      "n": 34,
+      "mean": -0.2701,
+      "low": -0.4947,
+      "high": 0.0107
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    }
+   },
+   "2026": {
+    "games": 168,
+    "gap0.5": {
+     "bets": 141,
+     "decided": 135,
+     "pushes": 6,
+     "covers": 73,
+     "coverRate": {
+      "n": 135,
+      "rate": 0.5407,
+      "low": 0.4567,
+      "high": 0.6225
+     },
+     "coverRate90Wilson": {
+      "n": 135,
+      "rate": 0.5407,
+      "low": 0.4701,
+      "high": 0.6098
+     },
+     "coverRate95Bootstrap": {
+      "n": 135,
+      "mean": 0.5407,
+      "low": 0.4591,
+      "high": 0.6296
+     },
+     "coverRate90Bootstrap": {
+      "n": 135,
+      "mean": 0.5407,
+      "low": 0.4741,
+      "high": 0.6148
+     },
+     "atsPoints": {
+      "n": 135,
+      "mean": 0.8889,
+      "low": -1.2001,
+      "high": 3.0481
+     },
+     "atsPoints90": {
+      "n": 135,
+      "mean": 0.8889,
+      "low": -0.9039,
+      "high": 2.7148
+     },
+     "profitAtClose110": {
+      "n": 135,
+      "mean": 0.0323,
+      "low": -0.1236,
+      "high": 0.202
+     },
+     "profitAtClose110_90": {
+      "n": 135,
+      "mean": 0.0323,
+      "low": -0.0949,
+      "high": 0.1737
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap1": {
+     "bets": 117,
+     "decided": 114,
+     "pushes": 3,
+     "covers": 60,
+     "coverRate": {
+      "n": 114,
+      "rate": 0.5263,
+      "low": 0.4353,
+      "high": 0.6156
+     },
+     "coverRate90Wilson": {
+      "n": 114,
+      "rate": 0.5263,
+      "low": 0.4497,
+      "high": 0.6017
+     },
+     "coverRate95Bootstrap": {
+      "n": 114,
+      "mean": 0.5263,
+      "low": 0.4386,
+      "high": 0.614
+     },
+     "coverRate90Bootstrap": {
+      "n": 114,
+      "mean": 0.5263,
+      "low": 0.4561,
+      "high": 0.6053
+     },
+     "atsPoints": {
+      "n": 114,
+      "mean": 0.7325,
+      "low": -1.6228,
+      "high": 3.1102
+     },
+     "atsPoints90": {
+      "n": 114,
+      "mean": 0.7325,
+      "low": -1.2456,
+      "high": 2.6754
+     },
+     "profitAtClose110": {
+      "n": 114,
+      "mean": 0.0048,
+      "low": -0.1627,
+      "high": 0.1722
+     },
+     "profitAtClose110_90": {
+      "n": 114,
+      "mean": 0.0048,
+      "low": -0.1292,
+      "high": 0.1555
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap2": {
+     "bets": 78,
+     "decided": 77,
+     "pushes": 1,
+     "covers": 41,
+     "coverRate": {
+      "n": 77,
+      "rate": 0.5325,
+      "low": 0.4221,
+      "high": 0.6397
+     },
+     "coverRate90Wilson": {
+      "n": 77,
+      "rate": 0.5325,
+      "low": 0.4394,
+      "high": 0.6233
+     },
+     "coverRate95Bootstrap": {
+      "n": 77,
+      "mean": 0.5325,
+      "low": 0.4156,
+      "high": 0.6364
+     },
+     "coverRate90Bootstrap": {
+      "n": 77,
+      "mean": 0.5325,
+      "low": 0.4286,
+      "high": 0.6234
+     },
+     "atsPoints": {
+      "n": 77,
+      "mean": 0.2078,
+      "low": -2.6302,
+      "high": 2.9675
+     },
+     "atsPoints90": {
+      "n": 77,
+      "mean": 0.2078,
+      "low": -2.2662,
+      "high": 2.5133
+     },
+     "profitAtClose110": {
+      "n": 77,
+      "mean": 0.0165,
+      "low": -0.2066,
+      "high": 0.2149
+     },
+     "profitAtClose110_90": {
+      "n": 77,
+      "mean": 0.0165,
+      "low": -0.1818,
+      "high": 0.1901
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap3": {
+     "bets": 50,
+     "decided": 50,
+     "pushes": 0,
+     "covers": 25,
+     "coverRate": {
+      "n": 50,
+      "rate": 0.5,
+      "low": 0.3664,
+      "high": 0.6336
+     },
+     "coverRate90Wilson": {
+      "n": 50,
+      "rate": 0.5,
+      "low": 0.3867,
+      "high": 0.6133
+     },
+     "coverRate95Bootstrap": {
+      "n": 50,
+      "mean": 0.5,
+      "low": 0.36,
+      "high": 0.64
+     },
+     "coverRate90Bootstrap": {
+      "n": 50,
+      "mean": 0.5,
+      "low": 0.38,
+      "high": 0.62
+     },
+     "atsPoints": {
+      "n": 50,
+      "mean": -0.66,
+      "low": -4.27,
+      "high": 2.8802
+     },
+     "atsPoints90": {
+      "n": 50,
+      "mean": -0.66,
+      "low": -3.59,
+      "high": 2.4105
+     },
+     "profitAtClose110": {
+      "n": 50,
+      "mean": -0.0455,
+      "low": -0.3127,
+      "high": 0.2218
+     },
+     "profitAtClose110_90": {
+      "n": 50,
+      "mean": -0.0455,
+      "low": -0.2745,
+      "high": 0.1836
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    },
+    "gap4": {
+     "bets": 22,
+     "decided": 22,
+     "pushes": 0,
+     "covers": 10,
+     "coverRate": {
+      "n": 22,
+      "rate": 0.4545,
+      "low": 0.2692,
+      "high": 0.6534
+     },
+     "coverRate90Wilson": {
+      "n": 22,
+      "rate": 0.4545,
+      "low": 0.2947,
+      "high": 0.6244
+     },
+     "coverRate95Bootstrap": {
+      "n": 22,
+      "mean": 0.4545,
+      "low": 0.2727,
+      "high": 0.6818
+     },
+     "coverRate90Bootstrap": {
+      "n": 22,
+      "mean": 0.4545,
+      "low": 0.2727,
+      "high": 0.6364
+     },
+     "atsPoints": {
+      "n": 22,
+      "mean": -0.75,
+      "low": -6.2045,
+      "high": 4.8653
+     },
+     "atsPoints90": {
+      "n": 22,
+      "mean": -0.75,
+      "low": -5.4318,
+      "high": 3.933
+     },
+     "profitAtClose110": {
+      "n": 22,
+      "mean": -0.1322,
+      "low": -0.4793,
+      "high": 0.3017
+     },
+     "profitAtClose110_90": {
+      "n": 22,
+      "mean": -0.1322,
+      "low": -0.4793,
+      "high": 0.2149
+     },
+     "passesCoverRule95": false,
+     "passesCoverRule90": false
+    }
+   }
+  },
+  "totals": {
+   "all": {
+    "games": 453,
+    "gap0.5": {
+     "bets": 404,
+     "decided": 404,
+     "pushes": 0,
+     "covers": 199,
+     "coverRate": {
+      "n": 404,
+      "rate": 0.4926,
+      "low": 0.4441,
+      "high": 0.5412
+     },
+     "atsPoints": {
+      "n": 404,
+      "mean": -0.1757,
+      "low": -1.5075,
+      "high": 1.1463
+     },
+     "passesCoverRule95": false
+    },
+    "gap1": {
+     "bets": 353,
+     "decided": 353,
+     "pushes": 0,
+     "covers": 169,
+     "coverRate": {
+      "n": 353,
+      "rate": 0.4788,
+      "low": 0.4272,
+      "high": 0.5308
+     },
+     "atsPoints": {
+      "n": 353,
+      "mean": -0.364,
+      "low": -1.7551,
+      "high": 1.0157
+     },
+     "passesCoverRule95": false
+    },
+    "gap2": {
+     "bets": 269,
+     "decided": 269,
+     "pushes": 0,
+     "covers": 122,
+     "coverRate": {
+      "n": 269,
+      "rate": 0.4535,
+      "low": 0.3951,
+      "high": 0.5133
+     },
+     "atsPoints": {
+      "n": 269,
+      "mean": -0.5892,
+      "low": -2.1099,
+      "high": 0.9836
+     },
+     "passesCoverRule95": false
+    },
+    "gap3": {
+     "bets": 214,
+     "decided": 214,
+     "pushes": 0,
+     "covers": 100,
+     "coverRate": {
+      "n": 214,
+      "rate": 0.4673,
+      "low": 0.4016,
+      "high": 0.5341
+     },
+     "atsPoints": {
+      "n": 214,
+      "mean": 0.1028,
+      "low": -1.6359,
+      "high": 1.8832
+     },
+     "passesCoverRule95": false
+    },
+    "gap4": {
+     "bets": 155,
+     "decided": 155,
+     "pushes": 0,
+     "covers": 74,
+     "coverRate": {
+      "n": 155,
+      "rate": 0.4774,
+      "low": 0.4003,
+      "high": 0.5556
+     },
+     "atsPoints": {
+      "n": 155,
+      "mean": 0.0226,
+      "low": -2.055,
+      "high": 2.0616
+     },
+     "passesCoverRule95": false
+    }
+   },
+   "2025": {
+    "games": 285,
+    "gap0.5": {
+     "bets": 245,
+     "decided": 245,
+     "pushes": 0,
+     "covers": 127,
+     "coverRate": {
+      "n": 245,
+      "rate": 0.5184,
+      "low": 0.456,
+      "high": 0.5802
+     },
+     "atsPoints": {
+      "n": 245,
+      "mean": 0.7163,
+      "low": -1.0144,
+      "high": 2.4271
+     },
+     "passesCoverRule95": false
+    },
+    "gap1": {
+     "bets": 211,
+     "decided": 211,
+     "pushes": 0,
+     "covers": 106,
+     "coverRate": {
+      "n": 211,
+      "rate": 0.5024,
+      "low": 0.4355,
+      "high": 0.5692
+     },
+     "atsPoints": {
+      "n": 211,
+      "mean": 0.5095,
+      "low": -1.1684,
+      "high": 2.3344
+     },
+     "passesCoverRule95": false
+    },
+    "gap2": {
+     "bets": 155,
+     "decided": 155,
+     "pushes": 0,
+     "covers": 70,
+     "coverRate": {
+      "n": 155,
+      "rate": 0.4516,
+      "low": 0.3754,
+      "high": 0.5302
+     },
+     "atsPoints": {
+      "n": 155,
+      "mean": -0.2484,
+      "low": -2.4034,
+      "high": 1.7587
+     },
+     "passesCoverRule95": false
+    },
+    "gap3": {
+     "bets": 120,
+     "decided": 120,
+     "pushes": 0,
+     "covers": 56,
+     "coverRate": {
+      "n": 120,
+      "rate": 0.4667,
+      "low": 0.3798,
+      "high": 0.5556
+     },
+     "atsPoints": {
+      "n": 120,
+      "mean": 0.5083,
+      "low": -1.7669,
+      "high": 2.8502
+     },
+     "passesCoverRule95": false
+    },
+    "gap4": {
+     "bets": 83,
+     "decided": 83,
+     "pushes": 0,
+     "covers": 41,
+     "coverRate": {
+      "n": 83,
+      "rate": 0.494,
+      "low": 0.3891,
+      "high": 0.5994
+     },
+     "atsPoints": {
+      "n": 83,
+      "mean": 0.5241,
+      "low": -2.5123,
+      "high": 3.609
+     },
+     "passesCoverRule95": false
+    }
+   },
+   "2026": {
+    "games": 168,
+    "gap0.5": {
+     "bets": 159,
+     "decided": 159,
+     "pushes": 0,
+     "covers": 72,
+     "coverRate": {
+      "n": 159,
+      "rate": 0.4528,
+      "low": 0.3775,
+      "high": 0.5304
+     },
+     "atsPoints": {
+      "n": 159,
+      "mean": -1.5503,
+      "low": -3.544,
+      "high": 0.4937
+     },
+     "passesCoverRule95": false
+    },
+    "gap1": {
+     "bets": 142,
+     "decided": 142,
+     "pushes": 0,
+     "covers": 63,
+     "coverRate": {
+      "n": 142,
+      "rate": 0.4437,
+      "low": 0.3645,
+      "high": 0.5258
+     },
+     "atsPoints": {
+      "n": 142,
+      "mean": -1.662,
+      "low": -3.8521,
+      "high": 0.5493
+     },
+     "passesCoverRule95": false
+    },
+    "gap2": {
+     "bets": 114,
+     "decided": 114,
+     "pushes": 0,
+     "covers": 52,
+     "coverRate": {
+      "n": 114,
+      "rate": 0.4561,
+      "low": 0.3676,
+      "high": 0.5475
+     },
+     "atsPoints": {
+      "n": 114,
+      "mean": -1.0526,
+      "low": -3.4654,
+      "high": 1.3083
+     },
+     "passesCoverRule95": false
+    },
+    "gap3": {
+     "bets": 94,
+     "decided": 94,
+     "pushes": 0,
+     "covers": 44,
+     "coverRate": {
+      "n": 94,
+      "rate": 0.4681,
+      "low": 0.3705,
+      "high": 0.5682
+     },
+     "atsPoints": {
+      "n": 94,
+      "mean": -0.4149,
+      "low": -3.0112,
+      "high": 2.1489
+     },
+     "passesCoverRule95": false
+    },
+    "gap4": {
+     "bets": 72,
+     "decided": 72,
+     "pushes": 0,
+     "covers": 33,
+     "coverRate": {
+      "n": 72,
+      "rate": 0.4583,
+      "low": 0.3483,
+      "high": 0.5726
+     },
+     "atsPoints": {
+      "n": 72,
+      "mean": -0.5556,
+      "low": -3.3753,
+      "high": 2.3472
+     },
+     "passesCoverRule95": false
+    }
+   }
+  },
+  "winChance": {
+   "all": {
+    "games": 451,
+    "ratingsBrier": 0.21786,
+    "ratingsLogLoss": 0.62394,
+    "closingBrierRaw": 0.21194,
+    "closingLogLossRaw": 0.6106,
+    "closingBrierRecalibrated": 0.21183,
+    "closingLogLossRecalibrated": 0.61021,
+    "ratingsBetterRawBrier": false,
+    "moneylineVsClose": {
+     "anyDisagreement": {
+      "bets": 65,
+      "wins": 26,
+      "hitRate": {
+       "n": 65,
+       "rate": 0.4,
+       "low": 0.2897,
+       "high": 0.5214
+      }
+     },
+     "gap5pp": {
+      "bets": 213,
+      "wins": 90,
+      "hitRate": {
+       "n": 213,
+       "rate": 0.4225,
+       "low": 0.3581,
+       "high": 0.4897
+      }
+     },
+     "gap10pp": {
+      "bets": 88,
+      "wins": 33,
+      "hitRate": {
+       "n": 88,
+       "rate": 0.375,
+       "low": 0.2811,
+       "high": 0.4794
+      }
+     }
+    }
+   },
+   "2025": {
+    "games": 284,
+    "ratingsBrier": 0.22356,
+    "ratingsLogLoss": 0.63656,
+    "closingBrierRaw": 0.21091,
+    "closingLogLossRaw": 0.60699,
+    "closingBrierRecalibrated": 0.21109,
+    "closingLogLossRecalibrated": 0.6072,
+    "ratingsBetterRawBrier": false,
+    "moneylineVsClose": {
+     "anyDisagreement": {
+      "bets": 42,
+      "wins": 17,
+      "hitRate": {
+       "n": 42,
+       "rate": 0.4048,
+       "low": 0.2704,
+       "high": 0.5551
+      }
+     },
+     "gap5pp": {
+      "bets": 127,
+      "wins": 44,
+      "hitRate": {
+       "n": 127,
+       "rate": 0.3465,
+       "low": 0.2693,
+       "high": 0.4326
+      }
+     },
+     "gap10pp": {
+      "bets": 49,
+      "wins": 14,
+      "hitRate": {
+       "n": 49,
+       "rate": 0.2857,
+       "low": 0.1785,
+       "high": 0.4241
+      }
+     }
+    }
+   },
+   "2026": {
+    "games": 167,
+    "ratingsBrier": 0.20816,
+    "ratingsLogLoss": 0.60247,
+    "closingBrierRaw": 0.21369,
+    "closingLogLossRaw": 0.61675,
+    "closingBrierRecalibrated": 0.21308,
+    "closingLogLossRecalibrated": 0.61532,
+    "ratingsBetterRawBrier": true,
+    "moneylineVsClose": {
+     "anyDisagreement": {
+      "bets": 23,
+      "wins": 9,
+      "hitRate": {
+       "n": 23,
+       "rate": 0.3913,
+       "low": 0.2216,
+       "high": 0.5921
+      }
+     },
+     "gap5pp": {
+      "bets": 86,
+      "wins": 46,
+      "hitRate": {
+       "n": 86,
+       "rate": 0.5349,
+       "low": 0.4302,
+       "high": 0.6365
+      }
+     },
+     "gap10pp": {
+      "bets": 39,
+      "wins": 19,
+      "hitRate": {
+       "n": 39,
+       "rate": 0.4872,
+       "low": 0.3386,
+       "high": 0.638
+      }
+     }
+    }
+   }
+  }
+ },
+ "earlyPriceClv": {
+  "spreads": {
+   "moveTowardCoach": {
+    "games": 16,
+    "slopeVsLastSnapshot": 0.0881,
+    "correlationVsLastSnapshot": 0.1541,
+    "slopeVsOfficialClose": 0.0683,
+    "correlationVsOfficialClose": 0.118,
+    "meanMoveTowardCoachPointsVsOfficialClose": 0.0469,
+    "closeUsed": "nflverse spread_line (official close). last snapshot is reported only as a check."
+   },
+   "gap1": {
+    "clv90": {
+     "n": 8,
+     "mean": -0.0216,
+     "low": -0.0671,
+     "high": 0.0283
+    },
+    "clv95": {
+     "n": 8,
+     "mean": -0.0216,
+     "low": -0.075,
+     "high": 0.0385
+    },
+    "profitAtEarlyLine": {
+     "n": 8,
+     "mean": -0.5227,
+     "low": -1.0,
+     "high": 0.1932
+    },
+    "meanMoveTowardCoachPoints": 0.3125,
+    "coverRateAtEarlyLine": {
+     "n": 8,
+     "rate": 0.25,
+     "low": 0.0715,
+     "high": 0.5907
+    },
+    "passesRule90": false,
+    "passesRule95": false
+   },
+   "gap2": {
+    "clv90": {
+     "n": 4,
+     "mean": -0.0331,
+     "low": -0.088,
+     "high": 0.0059
+    },
+    "clv95": {
+     "n": 4,
+     "mean": -0.0331,
+     "low": -0.0922,
+     "high": 0.008
+    },
+    "profitAtEarlyLine": {
+     "n": 4,
+     "mean": -0.5227,
+     "low": -1.0,
+     "high": 0.4318
+    },
+    "meanMoveTowardCoachPoints": 0.0,
+    "coverRateAtEarlyLine": {
+     "n": 4,
+     "rate": 0.25,
+     "low": 0.0456,
+     "high": 0.6994
+    },
+    "passesRule90": false,
+    "passesRule95": false
+   },
+   "gap3": {
+    "clv90": {
+     "n": 2,
+     "mean": 0.008,
+     "low": -0.0004,
+     "high": 0.0165
+    },
+    "clv95": {
+     "n": 2,
+     "mean": 0.008,
+     "low": -0.0004,
+     "high": 0.0165
+    },
+    "profitAtEarlyLine": {
+     "n": 2,
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0
+    },
+    "meanMoveTowardCoachPoints": 0.625,
+    "coverRateAtEarlyLine": {
+     "n": 2,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.6576
+    },
+    "passesRule90": false,
+    "passesRule95": false
+   },
+   "gap4": {
+    "clv90": {
+     "n": 2,
+     "mean": 0.008,
+     "low": -0.0004,
+     "high": 0.0165
+    },
+    "clv95": {
+     "n": 2,
+     "mean": 0.008,
+     "low": -0.0004,
+     "high": 0.0165
+    },
+    "profitAtEarlyLine": {
+     "n": 2,
+     "mean": -1.0,
+     "low": -1.0,
+     "high": -1.0
+    },
+    "meanMoveTowardCoachPoints": 0.625,
+    "coverRateAtEarlyLine": {
+     "n": 2,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.6576
+    },
+    "passesRule90": false,
+    "passesRule95": false
+   }
+  },
+  "totals": {
+   "moveTowardCoach": {
+    "games": 16,
+    "slope": -0.0389,
+    "correlation": -0.0983,
+    "meanMoveTowardCoachPoints": 0.1406
+   },
+   "gap1": {
+    "clv90": {
+     "n": 15,
+     "mean": -0.0661,
+     "low": -0.1066,
+     "high": -0.0263
+    },
+    "clv95": {
+     "n": 15,
+     "mean": -0.0661,
+     "low": -0.1143,
+     "high": -0.0189
+    },
+    "profitAtEarlyLine": {
+     "n": 14,
+     "mean": -0.1818,
+     "low": -0.5909,
+     "high": 0.3636
+    },
+    "meanMoveTowardCoachPoints": -0.3167,
+    "passesRule90": false
+   },
+   "gap2": {
+    "clv90": {
+     "n": 11,
+     "mean": -0.0731,
+     "low": -0.1225,
+     "high": -0.0231
+    },
+    "clv95": {
+     "n": 11,
+     "mean": -0.0731,
+     "low": -0.1334,
+     "high": -0.0146
+    },
+    "profitAtEarlyLine": {
+     "n": 10,
+     "mean": -0.2364,
+     "low": -0.8091,
+     "high": 0.3364
+    },
+    "meanMoveTowardCoachPoints": -0.4318,
+    "passesRule90": false
+   },
+   "gap3": {
+    "clv90": {
+     "n": 8,
+     "mean": -0.1062,
+     "low": -0.1545,
+     "high": -0.062
+    },
+    "clv95": {
+     "n": 8,
+     "mean": -0.1062,
+     "low": -0.1636,
+     "high": -0.0561
+    },
+    "profitAtEarlyLine": {
+     "n": 7,
+     "mean": -0.4545,
+     "low": -1.0,
+     "high": 0.0909
+    },
+    "meanMoveTowardCoachPoints": -1.0312,
+    "passesRule90": false
+   },
+   "gap4": {
+    "clv90": {
+     "n": 7,
+     "mean": -0.0972,
+     "low": -0.1537,
+     "high": -0.0507
+    },
+    "clv95": {
+     "n": 7,
+     "mean": -0.0972,
+     "low": -0.1649,
+     "high": -0.0466
+    },
+    "profitAtEarlyLine": {
+     "n": 6,
+     "mean": -0.3636,
+     "low": -1.0,
+     "high": 0.2727
+    },
+    "meanMoveTowardCoachPoints": -0.8929,
+    "passesRule90": false
+   }
+  },
+  "moneyline": {
+   "games": 16,
+   "anyDisagreement": {
+    "clvPayout90": {
+     "n": 13,
+     "mean": 0.0054,
+     "low": -0.0347,
+     "high": 0.0569
+    },
+    "clvPayout95": {
+     "n": 13,
+     "mean": 0.0054,
+     "low": -0.0403,
+     "high": 0.0655
+    },
+    "clvProbabilityPoints95": {
+     "n": 13,
+     "mean": 0.0047,
+     "low": -0.0173,
+     "high": 0.0352
+    },
+    "hitRate": {
+     "n": 13,
+     "rate": 0.4615,
+     "low": 0.2321,
+     "high": 0.7086
+    },
+    "passesRule90": false
+   },
+   "gap5pp": {
+    "clvPayout90": {
+     "n": 6,
+     "mean": 0.039,
+     "low": -0.0434,
+     "high": 0.1283
+    },
+    "clvPayout95": {
+     "n": 6,
+     "mean": 0.039,
+     "low": -0.0548,
+     "high": 0.1495
+    },
+    "clvProbabilityPoints95": {
+     "n": 6,
+     "mean": 0.022,
+     "low": -0.0214,
+     "high": 0.0762
+    },
+    "hitRate": {
+     "n": 6,
+     "rate": 0.3333,
+     "low": 0.0968,
+     "high": 0.7
+    },
+    "passesRule90": false
+   },
+   "gap10pp": {
+    "clvPayout90": {
+     "n": 1,
+     "mean": 0.1164,
+     "low": 0.1164,
+     "high": 0.1164
+    },
+    "clvPayout95": {
+     "n": 1,
+     "mean": 0.1164,
+     "low": 0.1164,
+     "high": 0.1164
+    },
+    "clvProbabilityPoints95": {
+     "n": 1,
+     "mean": 0.0504,
+     "low": 0.0504,
+     "high": 0.0504
+    },
+    "hitRate": {
+     "n": 1,
+     "rate": 0.0,
+     "low": 0.0,
+     "high": 0.7935
+    },
+    "passesRule90": false
+   }
+  },
+  "matchedFinishedGames": 16,
+  "earlyRowsBuilt": 40,
+  "hoursApart": {
+   "min": 20.42,
+   "median": 70.98,
+   "max": 187.2
+  },
+  "games": [
+   {
+    "game_id": "2026_11_ARI_KC",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 10.836,
+    "earlyMargin": 15.75,
+    "lateMargin": 15.5,
+    "spread_line": 15.5,
+    "result": 27.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_BAL_CAR",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 3.794,
+    "earlyMargin": 2.5,
+    "lateMargin": 2.5,
+    "spread_line": 2.5,
+    "result": 2.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_JAX_NYG",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": -7.502,
+    "earlyMargin": -6.0,
+    "lateMargin": -6.0,
+    "spread_line": -6.0,
+    "result": 5.0,
+    "hoursApart": 20.42
+   },
+   {
+    "game_id": "2026_11_LV_DEN",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 10.388,
+    "earlyMargin": 10.0,
+    "lateMargin": 11.0,
+    "spread_line": 11.5,
+    "result": 14.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_MIA_BUF",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 16.183,
+    "earlyMargin": 16.5,
+    "lateMargin": 16.5,
+    "spread_line": 16.5,
+    "result": 17.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_MIN_SF",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 0.399,
+    "earlyMargin": 3.25,
+    "lateMargin": 4.0,
+    "spread_line": 4.5,
+    "result": 25.0,
+    "hoursApart": 76.55
+   },
+   {
+    "game_id": "2026_11_NO_CHI",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 11.397,
+    "earlyMargin": 11.5,
+    "lateMargin": 12.0,
+    "spread_line": 11.5,
+    "result": 8.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_NYJ_LAC",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 0.675,
+    "earlyMargin": 3.0,
+    "lateMargin": 3.0,
+    "spread_line": 3.0,
+    "result": -3.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_PIT_PHI",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": -2.602,
+    "earlyMargin": -3.5,
+    "lateMargin": -3.5,
+    "spread_line": -3.5,
+    "result": 3.0,
+    "hoursApart": 20.42
+   },
+   {
+    "game_id": "2026_11_TB_DET",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 7.275,
+    "earlyMargin": 6.5,
+    "lateMargin": 3.5,
+    "spread_line": 3.5,
+    "result": 10.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_TEN_DAL",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": 9.294,
+    "earlyMargin": 8.0,
+    "lateMargin": 7.5,
+    "spread_line": 7.5,
+    "result": 21.0,
+    "hoursApart": 70.98
+   },
+   {
+    "game_id": "2026_11_CIN_WAS",
+    "season": 2026,
+    "week": 11,
+    "pred_margin": -6.193,
+    "earlyMargin": -6.5,
+    "lateMargin": -6.0,
+    "spread_line": -6.0,
+    "result": 2.0,
+    "hoursApart": 96.43
+   },
+   {
+    "game_id": "2026_12_CHI_DET",
+    "season": 2026,
+    "week": 12,
+    "pred_margin": 2.472,
+    "earlyMargin": -2.5,
+    "lateMargin": -1.5,
+    "spread_line": -1.5,
+    "result": -4.0,
+    "hoursApart": 161.17
+   },
+   {
+    "game_id": "2026_12_KC_BUF",
+    "season": 2026,
+    "week": 12,
+    "pred_margin": 3.612,
+    "earlyMargin": 2.75,
+    "lateMargin": 3.0,
+    "spread_line": 3.0,
+    "result": 3.0,
+    "hoursApart": 170.85
+   },
+   {
+    "game_id": "2026_12_PHI_DAL",
+    "season": 2026,
+    "week": 12,
+    "pred_margin": 7.192,
+    "earlyMargin": 7.5,
+    "lateMargin": 8.5,
+    "spread_line": 8.5,
+    "result": -1.0,
+    "hoursApart": 161.17
+   },
+   {
+    "game_id": "2026_12_DEN_PIT",
+    "season": 2026,
+    "week": 12,
+    "pred_margin": -3.134,
+    "earlyMargin": -1.5,
+    "lateMargin": -4.75,
+    "spread_line": -4.5,
+    "result": 22.0,
+    "hoursApart": 187.2
+   }
+  ]
+ },
+ "storedLiveLogs": {
+  "notice": "These are stored live logs, not the ratings-only walk-forward. Coach's suggestions are anchored to the market, so their CLV is a different question from whether the ratings beat the close.",
+  "suggestionLog": {
+   "updatedAt": "2026-11-29T02:57:06.744973Z",
+   "byMarket": {
+    "all": {
+     "n": 269,
+     "mean": -0.0335,
+     "low": -0.0407,
+     "high": -0.027,
+     "beatClose": 0.2045,
+     "passes": false,
+     "reason": "closing line value is not clearly above zero"
+    },
+    "totals": {
+     "n": 67,
+     "mean": -0.0314,
+     "low": -0.0398,
+     "high": -0.0233,
+     "beatClose": 0.209,
+     "passes": false,
+     "reason": "only 67 scored bets; 200 are needed"
+    },
+    "h2h": {
+     "n": 82,
+     "mean": -0.0352,
+     "low": -0.0554,
+     "high": -0.0169,
+     "beatClose": 0.3171,
+     "passes": false,
+     "reason": "only 82 scored bets; 200 are needed"
+    },
+    "spreads": {
+     "n": 102,
+     "mean": -0.0312,
+     "low": -0.038,
+     "high": -0.0244,
+     "beatClose": 0.1373,
+     "passes": false,
+     "reason": "only 102 scored bets; 200 are needed"
+    },
+    "props": {
+     "n": 18,
+     "mean": -0.0462,
+     "low": -0.055,
+     "high": -0.0374,
+     "beatClose": 0.0556,
+     "passes": false,
+     "reason": "only 18 scored bets; 200 are needed"
+    }
+   }
+  },
+  "lineShopLive": {
+   "updatedAt": "2026-11-29T02:56:59.128631Z",
+   "adopted": false,
+   "adoptedReason": "only 12 scored bets; 200 are needed",
+   "clv": {
+    "n": 12,
+    "mean": 0.064,
+    "low": 0.0399,
+    "high": 0.0861
+   },
+   "beatClose": 0.9167
+  },
+  "propConsensus": {
+   "checkedAt": "2026-11-29T02:57:02.835345Z",
+   "summary": {
+    "clv": {
+     "n": 0,
+     "mean": null,
+     "low": null,
+     "high": null
+    },
+    "passes": false,
+    "reason": "only 0 scored bets; 200 are needed",
+    "byAngle": {}
+   }
+  },
+  "selfGradeProps": {
+   "updatedAt": "2026-11-29T02:56:57.677977Z",
+   "propCloses": 861,
+   "markets": {
+    "player_pass_yds": {
+     "savedPrices": 56,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_rush_yds": {
+     "savedPrices": 181,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_reception_yds": {
+     "savedPrices": 426,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_receptions": {
+     "savedPrices": 198,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_pass_attempts": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_pass_completions": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_pass_tds": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_anytime_td": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_rush_attempts": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_longest_reception": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_longest_rush": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    },
+    "player_tackles_assists": {
+     "savedPrices": 0,
+     "graded": 0,
+     "clvCount": 0,
+     "clvSum": null
+    }
+   },
+   "gradedClvTotal": 0
+  }
+ },
+ "verdict": {
+  "passesPromotionRule": false,
+  "passesEarlyClvRule": false,
+  "passesCloseCoverRule90": false,
+  "line": "Does not pass the promotion rule: there are not 200 bets with a measured closing-line value whose 90% range stays above zero.",
+  "reasons": [
+   "Earliest-saved-price CLV on spreads at a 1-point gap: n=8, mean=-0.0216, 90% range -0.0671 to 0.0283. Under 200 bets, so it cannot pass the rule.",
+   "Close test (spreads, gap of at least 1 point) on 2025 and 2026: 303 decided bets, cover rate 0.4917, 95% Wilson interval 0.4359 to 0.5478.",
+   "The 95% interval for the cover rate is not entirely above 50%, so this does not pass."
+  ]
+ },
+ "method": {
+  "payout": "\u2212110 on spreads and totals (PAYOUT = 1 + 100/110), same as model/opening_line_backtest.py",
+  "clv": "Chance the earlier-line bet wins, from historical residuals around the close in seasons before the test game, times the \u2212110 payout, minus one. A bet with no information at \u2212110 has CLV of about \u22124.5%.",
+  "intervals": "90% bootstrap is the promotion-rule range (5th to 95th percentile, 2000 draws, seed 20261129). 95% bootstrap and 95% Wilson are also reported.",
+  "gate": "200 scored bets and the low end of the 90% CLV range above zero."
+ }
+}
