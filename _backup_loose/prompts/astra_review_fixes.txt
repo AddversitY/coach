@@ -1,0 +1,692 @@
+RULES: You are auditing the repository in the current directory (Coach, an NFL betting-research app; git clone of main). Work READ-ONLY: do not modify, create or delete any file, do not run git commands that change state, do not make network calls. Never invent numbers: every claim must cite file path + line numbers and quote the relevant code or data. If you are not sure, label it UNVERIFIED. Prefer fewer, solid findings over many speculative ones.
+OUTPUT FORMAT: a numbered list of findings. For each: TITLE; SEVERITY (high/medium/low = impact on forecast accuracy or on the honesty of reported accuracy); FILES:LINES; EVIDENCE (quoted code/data); WHY IT IS WRONG; HOW TO REPRODUCE (a concrete python snippet or command a reviewer can run); SUGGESTED FIX. End with a short list of things you checked and found correct.
+
+TASK: Review this patch (already applied on branch audit-fixes in /workspace/model-audit/fixwork; the current directory is the unpatched main). For each hunk say whether it correctly fixes the described bug, whether it can break any existing caller (search the repo for callers), and whether tests are adequate. List concrete problems only, each with file:line and a reproduction. Finish with an overall verdict: SAFE TO MERGE / NEEDS CHANGES. Do not write files.
+
+=== PATCH ===
+diff --git a/tools/accuracy_scorecard.py b/tools/accuracy_scorecard.py
+index 741137f..af95cff 100644
+--- a/tools/accuracy_scorecard.py
++++ b/tools/accuracy_scorecard.py
+@@ -638,7 +638,9 @@ def _group_games(closes, schedule=None):
+     return games
+ 
+ 
+-def _book_pairs(rows, left_name, right_name, *, lined):
++def _book_pairs(rows, left_name, right_name, *, lined, market=None):
++    if market is None:
++        market = 'totals' if (left_name, right_name) == ('Over', 'Under') else 'spreads'
+     books = {}
+     for row in rows:
+         outcome = str(row.get('outcome') or '')
+@@ -662,7 +664,8 @@ def _book_pairs(rows, left_name, right_name, *, lined):
+         if lined:
+             if left_line is None or right_line is None:
+                 continue
+-            if abs(left_line - right_line) > 0.11 and abs(left_line + right_line) > 0.11:
++            difference = left_line + right_line if market == 'spreads' else left_line - right_line
++            if abs(difference) > 0.11:
+                 continue
+             point = _half(left_line)
+         else:
+@@ -818,7 +821,7 @@ def _saved_agreed(game, kickoff, market, *, fresh_only):
+         left, right, lined = NAMES[home], NAMES[away], True
+     else:
+         left, right, lined = NAMES[home], NAMES[away], False
+-    agreed = _consensus(_book_pairs(rows, left, right, lined=lined))
++    agreed = _consensus(_book_pairs(rows, left, right, lined=lined, market=market))
+     if agreed is None:
+         return None
+     latest = max((_parse_time(row.get('at')) for row in rows if _parse_time(row.get('at'))), default=None)
+@@ -1236,9 +1239,9 @@ def build_scorecard(
+             'official closing line and prices) or a saved pre-kickoff snapshot '
+             'of the books, used only when that snapshot was taken within '
+             f'{MAX_SAVED_CLOSE_MINUTES} minutes of kickoff. Game chances are '
+-            "Coach's Line version 2 worked out from the close after the game; "
+-            'its calibration was fit through Nov 30, so earlier weeks are '
+-            'partly in-sample.'
++            "Coach's Line version 2 worked out from the close after the game. "
++            f"Game weeks played on or before {(model or {}).get('asOf') or 'an unknown date'} "
++            'are in-sample for both the nudge weights and the calibration.'
+         ),
+         'lines': lines,
+         'weeks': week_rows,
+diff --git a/tools/edge_log.py b/tools/edge_log.py
+index 883c42a..4c09e09 100644
+--- a/tools/edge_log.py
++++ b/tools/edge_log.py
+@@ -132,7 +132,7 @@ def merge(log, current, key_fields):
+ def score(log, rows, now=None, group_field='angle'):
+     """CLV for every alert whose game has kicked off; summary overall and per group."""
+     now = now or datetime.now(timezone.utc)
+-    pinnacle, _ = line_shop._closing_fair(rows)
++    pinnacle, _ = line_shop._closing_fair(rows, max_minutes=line_shop.CLOSE_MAX_MINUTES)
+     consensus = consensus_closes(rows)
+     groups = {}
+     overall = []
+diff --git a/tools/line_shop.py b/tools/line_shop.py
+index 1eaeb44..3883641 100644
+--- a/tools/line_shop.py
++++ b/tools/line_shop.py
+@@ -30,6 +30,8 @@ from pathlib import Path
+ 
+ SCHEMA = 'coach-line-shop-v1'
+ SHARP_BOOK = 'pinnacle'
++CLOSE_MAX_MINUTES = 180
++_TEAM_ALIASES = {'LA': 'LAR', 'STL': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'JAC': 'JAX', 'WSH': 'WAS'}
+ # Fair chances outside this range are long shots where a no-vig split is
+ # unreliable. Chosen before testing.
+ MIN_FAIR = 0.10
+@@ -173,9 +175,9 @@ def _side(row):
+         return lowered
+     home, away = row.get('home') or '', row.get('away') or ''
+     names = _team_names()
+-    if outcome == names.get(home) or outcome == home:
++    if outcome == names.get(_TEAM_ALIASES.get(home, home)) or outcome == home:
+         return 'home'
+-    if outcome == names.get(away) or outcome == away:
++    if outcome == names.get(_TEAM_ALIASES.get(away, away)) or outcome == away:
+         return 'away'
+     return None
+ 
+@@ -316,11 +318,12 @@ def flags_from_history(history, now=None, min_edge=MIN_EDGE):
+     return _flag_rows(current, min_edge=min_edge)
+ 
+ 
+-def _closing_fair(rows):
++def _closing_fair(rows, max_minutes=None):
+     """Pinnacle's last fair chance before kickoff for each game, market and player.
+ 
+     {(game, market, player): [(line, first-side chance)]} from the last
+     Pinnacle snapshot before kickoff (every line posted in that snapshot).
++    If max_minutes is set, skip snapshots older than that at kickoff.
+     """
+     fair = _fair_table(rows)
+     last_at = {}
+@@ -332,13 +335,16 @@ def _closing_fair(rows):
+         parsed = _parse(at)
+         if kickoff is None or parsed is None or parsed >= kickoff:
+             continue
++        if max_minutes is not None and kickoff - parsed > timedelta(minutes=max_minutes):
++            continue
+         key = (game, market, player)
+-        if key not in last_at or at > last_at[key]:
++        if key not in last_at or parsed > _parse(last_at[key]):
+             last_at[key] = at
+     out = {}
+     for (game, market, player, at, line), chance in fair.items():
+-        if last_at.get((game, market, player)) == at:
+-            out.setdefault((game, market, player), []).append((line, chance))
++        key = (game, market, player)
++        if at is not None and last_at.get(key) == at:
++            out.setdefault(key, []).append((line, chance))
+     return out, last_at
+ 
+ 
+@@ -364,24 +370,31 @@ def clv_of(flag, closes):
+     return round(expected_value(chance, flag['decimal']), 4)
+ 
+ 
+-def history_clv(history, min_edge=MIN_EDGE):
+-    """Score every flag from every pre-close snapshot against Pinnacle's close."""
++def history_clv(history, min_edge=MIN_EDGE, now=None):
++    """Score the first eligible flag for each bet after kickoff."""
++    now = now or datetime.now(timezone.utc)
+     rows = [row for row in (history.get('observations') or []) if row.get('decimal')]
+-    closes, last_at = _closing_fair(rows)
++    closes, last_at = _closing_fair(rows, max_minutes=CLOSE_MAX_MINUTES)
+     by_at = {}
+     for row in rows:
+-        by_at.setdefault(row.get('at'), []).append(row)
+-    scored = []
+-    for at, group in by_at.items():
++        at = _parse(row.get('at'))
++        if at is not None:
++            by_at.setdefault(at, []).append(row)
++    scored = {}
++    for at, group in sorted(by_at.items()):
+         for flag in _flag_rows(group, min_edge=min_edge):
+-            game = (flag['away'] or '', flag['home'] or '', str(flag['kickoff'] or '')[:16])
+-            close_at = last_at.get((game, flag['market'], flag['player']))
+-            if close_at is None or at >= close_at:
+-                continue  # Only flags made before the close can be scored.
++            kickoff = _parse(flag.get('kickoff'))
++            if kickoff is None or kickoff > now:
++                continue
++            key = (_game(flag), flag['market'], flag['player'])
++            bet = (*key, flag['side'])
++            close_at = _parse(last_at.get(key))
++            if bet in scored or close_at is None or at >= close_at:
++                continue
+             value = clv_of(flag, closes)
+             if value is not None:
+-                scored.append({**flag, 'clv': value})
+-    return scored
++                scored[bet] = {**flag, 'clv': value}
++    return list(scored.values())
+ 
+ 
+ 
+@@ -405,8 +418,8 @@ def _event_codes(event_id):
+     found = _EVENT_ID.match(str(event_id or ''))
+     if not found:
+         return None, None
+-    alias = {'LA': 'LAR', 'OAK': 'LV', 'SD': 'LAC', 'STL': 'LAR', 'JAC': 'JAX'}
+-    return alias.get(found.group(1), found.group(1)), alias.get(found.group(2), found.group(2))
++    away, home = found.groups()
++    return _TEAM_ALIASES.get(away, away), _TEAM_ALIASES.get(home, home)
+ 
+ 
+ def _person(name):
+@@ -535,13 +548,13 @@ def logged_out_log(previous, history, extra_rows, now=None, min_edge=MIN_EDGE):
+     known = {_flag_key(flag): flag for flag in previous or [] if isinstance(flag, dict)}
+     # The same bet already scored from an Odds API snapshot in that hour is not counted twice.
+     taken = {_flag_key({**flag, 'player': _person(flag.get('player')) if flag.get('player') else ''})
+-             for flag in history_clv(history, min_edge=min_edge)}
++             for flag in history_clv(history, min_edge=min_edge, now=now)}
+     for flag in paired_flags(extra, sharp, now, min_edge=min_edge):
+         key = _flag_key(flag)
+         if key in known or key in taken:
+             continue
+         known[key] = {**flag, 'source': 'logged-out'}
+-    closes, last_at = _closing_fair(history_rows + extra)
++    closes, last_at = _closing_fair(history_rows + extra, max_minutes=CLOSE_MAX_MINUTES)
+     for flag in known.values():
+         if flag.get('clv') is not None:
+             continue
+@@ -722,7 +735,7 @@ def _mean(values):
+ def build_report(history, propline_results=None, now=None, extra_rows=None, previous=None):
+     now = now or datetime.now(timezone.utc)
+     flags = flags_from_history(history, now=now)
+-    scored = history_clv(history)
++    scored = history_clv(history, now=now)
+     live_clv = summarize([row['clv'] for row in scored])
+     earlier = ((previous or {}).get('loggedOut') or {}).get('flags') or []
+     logged = logged_out_log(earlier, history, extra_rows or [], now=now)
+diff --git a/tools/prediction_markets.py b/tools/prediction_markets.py
+index 6c68dfc..db89a1f 100644
+--- a/tools/prediction_markets.py
++++ b/tools/prediction_markets.py
+@@ -415,16 +415,28 @@ def main(argv=None):
+     del log['flags'][:-3000]
+     observations = [r for r in (history.get('observations') or []) if r.get('decimal')]
+     # Pinnacle closes saved by the logged-out collectors score flags too.
+-    closes, _ = line_shop._closing_fair(observations + line_shop.normalize_rows(extra, observations))
++    combined = observations + line_shop.normalize_rows(extra, observations)
++    closes, last_at = line_shop._closing_fair(combined, max_minutes=line_shop.CLOSE_MAX_MINUTES)
++    _all_closes, all_last_at = line_shop._closing_fair(combined)
++    stale_keys = set(all_last_at) - set(last_at)
+     values = []
+     for flag in log['flags']:
+         kickoff = line_shop._parse(flag.get('kickoff'))
+         if kickoff and kickoff <= now:
+-            value = line_shop.clv_of(flag, closes)
+-            # A score stays once set, even after the logged-out close rolls out of the store.
+-            if value is not None or 'clv' not in flag:
+-                flag['clv'] = value
+-            values.append(flag['clv'])
++            # Grade only against a Pinnacle close saved after the flag and
++            # within CLOSE_MAX_MINUTES of kickoff. A close that exists but fails
++            # that rule removes an older score; a close that has rolled out of
++            # the store keeps the score it already has.
++            key = (line_shop._game(flag), flag['market'], '')
++            close_at = line_shop._parse(last_at.get(key))
++            at = line_shop._parse(flag.get('at'))
++            if close_at is not None and at is not None and close_at > at:
++                value = line_shop.clv_of(flag, closes)
++                if value is not None:
++                    flag['clv'] = value
++            elif key in last_at or key in stale_keys:
++                flag['clv'] = None
++            values.append(flag.get('clv'))
+     summary = line_shop.summarize(values)
+     passes, reason = line_shop.gate(summary)
+     log.update({'schema': SCHEMA, 'current': flags, 'summary': {'clv': summary, 'passes': passes, 'reason': reason},
+diff --git a/tools/price_history.py b/tools/price_history.py
+index 4bf1a9c..38a5644 100644
+--- a/tools/price_history.py
++++ b/tools/price_history.py
+@@ -519,8 +519,9 @@ def build_grade(history, results=None):
+ 
+     [results] maps (eventId, market, player, side, line), or the older
+     (eventId, market, player, side), to 'hit', 'miss', or 'push'.
+-    CLV is the card's implied probability minus the closing implied
+-    probability, in probability points, for the same book, market, player,
++    CLV is the closing implied probability minus the card's implied
++    probability, so positive means the card beat the close. It is measured
++    in probability points for the same book, market, player,
+     side and line. laterClvSum and laterClvCount do the same against the
+     newest later price whatever its age. CLV needs a later price, not a result: a card is scored
+     against its close as soon as the game has started. A close at another
+@@ -550,7 +551,7 @@ def build_grade(history, results=None):
+             opened = _implied(card['decimal'])
+             latest = _implied(close['decimal'])
+             if opened is not None and latest is not None:
+-                bucket['laterClvSum'] = (bucket['laterClvSum'] or 0) + (opened - latest)
++                bucket['laterClvSum'] = (bucket['laterClvSum'] or 0) + (latest - opened)
+                 bucket['laterClvCount'] += 1
+         if close is not None and started and card.get('decimal'):
+             gap = (kickoff - _parse_time(close['at'])).total_seconds() / 60.0
+@@ -562,7 +563,7 @@ def build_grade(history, results=None):
+                 opened = _implied(card['decimal'])
+                 closed = _implied(close['decimal'])
+                 if opened is not None and closed is not None:
+-                    bucket['clvSum'] = (bucket['clvSum'] or 0) + (opened - closed)
++                    bucket['clvSum'] = (bucket['clvSum'] or 0) + (closed - opened)
+                     bucket['clvCount'] += 1
+         result = results.get((card['eventId'], card['market'], card['player'], card['side'], card.get('line')))
+         if result is None:
+diff --git a/tools/prop_pricing.py b/tools/prop_pricing.py
+index 35bcf31..f2b19fd 100644
+--- a/tools/prop_pricing.py
++++ b/tools/prop_pricing.py
+@@ -332,7 +332,9 @@ def _stats_index(stats):
+         latest = when if latest is None or when > latest else latest
+         by_id[(when[0], when[1], str(row.get('playerId') or ''))] = values
+         name = prop_consensus_name(row.get('name'))
+-        by_name[(when[0], when[1], name, str(row.get('team') or ''))] = (str(row.get('playerId') or ''), values)
++        team = str(row.get('team') or '')
++        team = 'LA' if team == 'LAR' else team
++        by_name[(*when, name, team)] = (str(row.get('playerId') or ''), values)
+     return by_id, by_name, latest
+ 
+ 
+@@ -348,20 +350,22 @@ def prop_consensus_name(name):
+ 
+ def _fill_results(log, stats):
+     by_id, by_name, latest = _stats_index(stats)
++    played = {(season, week, team) for season, week, _, team in by_name if team}
+     for row in log.get('scorecardRows') or []:
+         if row.get('resultStatus') != 'waiting':
+             continue
+         when = (row['season'], row['week'])
+         values = by_id.get((when[0], when[1], row.get('playerId') or ''))
++        teams = tuple('LA' if team == 'LAR' else team for team in (row.get('away'), row.get('home')))
+         if values is None:
+-            for team in (row.get('away'), row.get('home')):
+-                hit = by_name.get((when[0], when[1], prop_consensus_name(row.get('player')), str(team or '')))
++            for team in teams:
++                hit = by_name.get((*when, prop_consensus_name(row.get('player')), str(team or '')))
+                 if hit:
+                     row['playerId'] = row.get('playerId') or hit[0]
+                     values = hit[1]
+                     break
+         if values is None:
+-            if latest is not None and when <= latest:
++            if (latest is not None and when < latest) or any((*when, team) in played for team in teams):
+                 row['resultStatus'] = 'unavailable'
+             continue
+         actual = STATS[row['market']][1](values)
+diff --git a/tools/qb_news.py b/tools/qb_news.py
+index 2ad95c7..f86f3ec 100644
+--- a/tools/qb_news.py
++++ b/tools/qb_news.py
+@@ -209,7 +209,7 @@ def merge(log, alerts):
+ 
+ def score(log, history, now):
+     observations = [row for row in (history.get('observations') or []) if row.get('decimal')]
+-    closes, _ = line_shop._closing_fair(observations)
++    closes, _ = line_shop._closing_fair(observations, max_minutes=line_shop.CLOSE_MAX_MINUTES)
+     values = []
+     for alert in log.get('alerts') or []:
+         kickoff = line_shop._parse(alert.get('kickoff'))
+diff --git a/tools/suggestion_grade.py b/tools/suggestion_grade.py
+index 940154e..61daf91 100644
+--- a/tools/suggestion_grade.py
++++ b/tools/suggestion_grade.py
+@@ -28,8 +28,8 @@ SCHEMA = 'coach-suggestion-log-v1'
+ MAX_ROWS = 20000
+ 
+ 
+-def _key(row):
+-    return (row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'), row.get('line'), row.get('book'))
++def _bet_key(row):
++    return (row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'))
+ 
+ 
+ def append(log, suggestions):
+@@ -37,10 +37,10 @@ def append(log, suggestions):
+     rows = log.setdefault('rows', [])
+     last = {}
+     for row in rows:
+-        last[(row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'))] = row
++        last[_bet_key(row)] = row
+     added = 0
+     for row in suggestions:
+-        ident = (row.get('eventId'), row.get('market'), row.get('player') or '', row.get('side'))
++        ident = _bet_key(row)
+         prior = last.get(ident)
+         if prior and prior.get('line') == row.get('line') and prior.get('decimal') == row.get('decimal') \
+                 and prior.get('book') == row.get('book'):
+@@ -145,11 +145,17 @@ def summary(graded):
+     groups = {'all': graded}
+     for row in graded:
+         groups.setdefault(row['market'] if row['market'] in ('h2h', 'spreads', 'totals') else 'props', []).append(row)
+-    for name, rows in groups.items():
++    for name, all_rows in groups.items():
++        first = {}
++        for row in sorted(all_rows, key=lambda row: str(row.get('at') or '')):
++            first.setdefault(_bet_key(row), row)
++        rows = list(first.values())
+         clv = line_shop.summarize([row['clvPinnacle'] if row['clvPinnacle'] is not None else row['clvMarket'] for row in rows])
+         passes, reason = line_shop.gate(clv)
+         out[name] = {
+-            'suggestions': len(rows),
++            'suggestions': len(all_rows),
++            'rows': len(all_rows),
++            'n': len(rows),
+             'clv': clv,
+             'clvPinnacle': line_shop.summarize([row['clvPinnacle'] for row in rows], rounds=500),
+             'beatClose': line_shop._mean(
+diff --git a/tools/test_accuracy_scorecard.py b/tools/test_accuracy_scorecard.py
+index 33d4a83..975e73e 100644
+--- a/tools/test_accuracy_scorecard.py
++++ b/tools/test_accuracy_scorecard.py
+@@ -1,9 +1,12 @@
+ import json
+ import unittest
+ from datetime import datetime, timezone
++from unittest.mock import patch
+ 
+ from accuracy_scorecard import (
++    _saved_agreed,
+     apply_platt,
++    build_from_files,
+     build_scorecard,
+     fallback_closes,
+     no_vig,
+@@ -69,6 +72,34 @@ class AccuracyScorecardTests(unittest.TestCase):
+         self.assertIsNone(no_vig(1.91, None))
+         self.assertIsNone(no_vig(1.0, 1.91))
+ 
++    def test_saved_pairs_require_matching_lines_for_the_market(self):
++        kickoff = datetime(2026, 11, 15, 18, tzinfo=timezone.utc)
++        cases = [
++            ('spreads', 'Kansas City Chiefs', 'Buffalo Bills', -3, -3, 3),
++            ('totals', 'Over', 'Under', 45, -45, 45),
++        ]
++        for market, left, right, line, bad_line, good_line in cases:
++            with self.subTest(market=market):
++                saved = {'home': 'KC', 'away': 'BUF', 'rows': [
++                    close(market, left, 1.91, line), close(market, right, 1.91, bad_line),
++                ]}
++                self.assertIsNone(_saved_agreed(saved, kickoff, market, fresh_only=True))
++                saved['rows'][1]['line'] = good_line
++                self.assertEqual(_saved_agreed(saved, kickoff, market, fresh_only=True)['line'], line)
++
++    def test_close_disclosure_uses_the_model_as_of_date(self):
++        for model_file, date in [({'asOf': '2026-12-03'}, '2026-12-03'), ({}, 'an unknown date')]:
++            with self.subTest(date=date), patch('accuracy_scorecard.load_json', side_effect=lambda path: model_file if path == 'model' else {}):
++                card = build_from_files(
++                    history_path='history', results_path='results', model_path='model',
++                    props_path='props', chances_path='chances', output_path=None,
++                    now=NOW, schedule=[], fetch=False,
++                )
++                self.assertIn(
++                    f'Game weeks played on or before {date} are in-sample for both the nudge weights and the calibration.',
++                    card['closeSourceNote'],
++                )
++
+     def test_zero_residual_leaves_the_market_before_calibration(self):
+         self.assertAlmostEqual(shifted_probability(0.62, 0, 13), 0.62)
+         self.assertAlmostEqual(apply_platt(0.5, 0, 1), 0.5)
+diff --git a/tools/test_line_shop.py b/tools/test_line_shop.py
+index 7c82168..3c04f14 100644
+--- a/tools/test_line_shop.py
++++ b/tools/test_line_shop.py
+@@ -81,12 +81,45 @@ class HistoryTests(unittest.TestCase):
+         self.assertEqual(L.flags_from_history(self.history(), now=after), [])
+ 
+     def test_early_flag_is_scored_against_the_moved_close(self):
+-        scored = L.history_clv(self.history())
++        scored = L.history_clv(self.history(), now=datetime(2026, 11, 23, tzinfo=timezone.utc))
+         spread = [row for row in scored if row['market'] == 'spreads']
+         self.assertEqual(len(spread), 1)
+         # Close is KC -3.5 at 50%, so KC -3 is better than 50%: positive CLV.
+         self.assertGreater(spread[0]['clv'], 0.025)
+ 
++    def test_future_game_is_not_scored(self):
++        now = datetime(2026, 11, 22, 17, 55, tzinfo=timezone.utc)
++        self.assertEqual(L.history_clv(self.history(), now=now), [])
++        self.assertEqual(L.build_report(self.history(), now=now)['live']['clv']['n'], 0)
++
++    def test_six_hour_old_snapshot_is_not_a_close(self):
++        history = self.history()
++        for row in history['observations']:
++            if row['at'].endswith('17:50:00Z'):
++                row['at'] = '2026-11-22T12:00:00Z'
++        rows = history['observations']
++        self.assertTrue(L._closing_fair(rows)[0])
++        self.assertEqual(L._closing_fair(rows, max_minutes=L.CLOSE_MAX_MINUTES), ({}, {}))
++        now = datetime(2026, 11, 23, tzinfo=timezone.utc)
++        self.assertEqual(L.history_clv(history, now=now), [])
++        early = [row for row in rows if row['at'].endswith('10:00:00Z')]
++        flag = next(flag for flag in L._flag_rows(early) if flag['market'] == 'spreads')
++        logged = L.logged_out_log([flag], history, [], now=now)
++        self.assertIsNone(logged[0].get('clv'))
++
++    def test_repeated_flags_score_only_the_earliest_sighting(self):
++        history = self.history()
++        rows = history['observations']
++        early_at = '2026-11-22T10:00:00Z'
++        early = [row for row in rows if row['at'] == early_at and row['market'] == 'spreads']
++        for at in ('2026-11-22T11:00:00Z', '2026-11-22T12:00:00Z'):
++            rows[:0] = [{**row, 'at': at} for row in early]
++        scored = L.history_clv(history, now=datetime(2026, 11, 23, tzinfo=timezone.utc))
++        self.assertEqual([(flag['market'], flag['at']) for flag in scored], [('spreads', early_at)])
++
++    def test_event_codes_normalize_legacy_team_codes(self):
++        self.assertEqual(L._event_codes('nflverse:2026_13_WSH_LA'), ('WAS', 'LAR'))
++
+     def test_report_is_not_adopted_without_enough_bets(self):
+         report = L.build_report(self.history(), {}, now=datetime(2026, 11, 22, 9, tzinfo=timezone.utc))
+         self.assertFalse(report['adopted'])
+diff --git a/tools/test_niche_edges.py b/tools/test_niche_edges.py
+index a9b9bdc..9897e9e 100644
+--- a/tools/test_niche_edges.py
++++ b/tools/test_niche_edges.py
+@@ -21,6 +21,27 @@ class EdgeLogTests(unittest.TestCase):
+                                    {'away': 'LAR', 'home': 'SF', 'decimal': 2.0}, {'away': 'A', 'home': 'B'}])
+         self.assertEqual([(r['away'], r['home']) for r in rows], [('LA', 'SEA'), ('LA', 'SF')])
+ 
++    def test_normalized_rams_rows_form_a_moneyline_close(self):
++        rows = edge_log.normalize([
++            {**quote('pinnacle', 'h2h', outcome, None, 1.91), 'home': 'LAR'}
++            for outcome in ('Los Angeles Rams', 'Kansas City Chiefs')
++        ])
++        self.assertEqual(rows[0]['home'], 'LA')
++        self.assertEqual(edge_log.line_shop._side(rows[0]), 'home')
++        game = edge_log.line_shop._game(rows[0])
++        self.assertEqual(edge_log.consensus_closes(rows)[(game, 'h2h', '')], [(None, 0.5)])
++
++    def test_score_falls_back_to_consensus_when_pinnacle_is_stale(self):
++        rows = [
++            quote(book, 'h2h', outcome, None, 1.91, at=at)
++            for book, at in [('pinnacle', '2026-11-26T12:00:00Z'), ('fanduel', '2026-11-26T17:00:00Z')]
++            for outcome in ('Buffalo Bills', 'Kansas City Chiefs')
++        ]
++        alert = {'away': 'KC', 'home': 'BUF', 'kickoff': KICK,
++                 'bet': {'market': 'h2h', 'side': 'home', 'decimal': 2.1}}
++        edge_log.score({'alerts': [alert]}, rows, now=datetime(2026, 11, 27, tzinfo=timezone.utc))
++        self.assertEqual(alert['clvReference'], 'book consensus')
++
+     def test_best_price_prefers_the_better_number_then_the_price(self):
+         rows = [quote('fanduel', 'totals', 'Under', 47.5, 1.91), quote('draftkings', 'totals', 'Under', 48.5, 1.87),
+                 quote('pinnacle', 'totals', 'Under', 49.5, 1.95), quote('betmgm', 'totals', 'Over', 47.5, 1.95)]
+diff --git a/tools/test_prediction_markets.py b/tools/test_prediction_markets.py
+new file mode 100644
+index 0000000..fee5b9c
+--- /dev/null
++++ b/tools/test_prediction_markets.py
+@@ -0,0 +1,74 @@
++import json
++import tempfile
++import unittest
++from datetime import datetime, timezone
++from pathlib import Path
++from unittest.mock import patch
++
++import prediction_markets as P
++
++
++class PredictionMarketsTests(unittest.TestCase):
++    def test_only_a_later_close_can_score_a_flag(self):
++        at = '2026-11-22T17:50:00Z'
++        game = {'away': 'ARI', 'home': 'KC', 'kickoff': '2026-11-22T18:00:00Z', 'market': 'h2h'}
++        rows = [
++            {**game, 'at': at, 'book': 'pinnacle', 'outcome': outcome, 'decimal': 1.91}
++            for outcome in ('Kansas City Chiefs', 'Arizona Cardinals')
++        ]
++        flag = {**game, 'at': at, 'side': 'home', 'book': 'fanduel', 'kind': 'test', 'decimal': 2.1}
++        flags = [
++            flag,
++            {**flag, 'side': 'away', 'clv': 0.025},
++            {**flag, 'book': 'betmgm', 'at': '2026-11-22T17:40:00Z'},
++        ]
++        now = datetime(2026, 11, 23, tzinfo=timezone.utc)
++        with tempfile.TemporaryDirectory(dir='.') as folder:
++            history = Path(folder) / 'history.json'
++            output = Path(folder) / 'log.json'
++            history.write_text(json.dumps({'observations': rows}))
++            output.write_text(json.dumps({'flags': flags}))
++            with patch.object(P, 'live_rows', return_value=[]), patch.object(P, 'live_lines', return_value=[]), \
++                    patch.object(P, 'datetime') as clock, patch('builtins.print'):
++                clock.now.return_value = now
++                self.assertEqual(P.main(['--history', str(history), '--output', str(output)]), 0)
++            flags = json.loads(output.read_text())['flags']
++        # Same snapshot as the close: not scored, and an old score from that
++        # snapshot is removed.
++        self.assertIsNone(flags[0].get('clv'))
++        self.assertIsNone(flags[1]['clv'])
++        self.assertEqual(flags[2]['clv'], 0.05)
++
++    def run_main(self, rows, flags, now):
++        with tempfile.TemporaryDirectory(dir='.') as folder:
++            history = Path(folder) / 'history.json'
++            output = Path(folder) / 'log.json'
++            history.write_text(json.dumps({'observations': rows}))
++            output.write_text(json.dumps({'flags': flags}))
++            with patch.object(P, 'live_rows', return_value=[]), patch.object(P, 'live_lines', return_value=[]), \
++                    patch.object(P, 'datetime') as clock, patch('builtins.print'):
++                clock.now.return_value = now
++                self.assertEqual(P.main(['--history', str(history), '--output', str(output)]), 0)
++            return json.loads(output.read_text())['flags']
++
++    def test_a_close_saved_hours_before_kickoff_does_not_score(self):
++        game = {'away': 'ARI', 'home': 'KC', 'kickoff': '2026-11-22T18:00:00Z', 'market': 'h2h'}
++        rows = [
++            {**game, 'at': '2026-11-22T10:00:00Z', 'book': 'pinnacle', 'outcome': outcome, 'decimal': 1.91}
++            for outcome in ('Kansas City Chiefs', 'Arizona Cardinals')
++        ]
++        flag = {**game, 'at': '2026-11-22T09:00:00Z', 'side': 'home', 'book': 'fanduel', 'kind': 'test',
++                'decimal': 2.1, 'clv': 0.05}
++        flags = self.run_main(rows, [flag], datetime(2026, 11, 23, tzinfo=timezone.utc))
++        self.assertIsNone(flags[0]['clv'])
++
++    def test_a_score_stays_when_its_close_left_the_store(self):
++        game = {'away': 'ARI', 'home': 'KC', 'kickoff': '2026-11-22T18:00:00Z', 'market': 'h2h'}
++        flag = {**game, 'at': '2026-11-22T09:00:00Z', 'side': 'home', 'book': 'fanduel', 'kind': 'test',
++                'decimal': 2.1, 'clv': 0.05}
++        flags = self.run_main([], [flag], datetime(2026, 11, 23, tzinfo=timezone.utc))
++        self.assertEqual(flags[0]['clv'], 0.05)
++
++
++if __name__ == '__main__':
++    unittest.main()
+diff --git a/tools/test_price_history.py b/tools/test_price_history.py
+index 08dd6ec..921d074 100644
+--- a/tools/test_price_history.py
++++ b/tools/test_price_history.py
+@@ -115,7 +115,7 @@ class PriceHistoryTests(unittest.TestCase):
+         self.assertEqual(market['graded'], 1)
+         self.assertEqual(market['hits'], 1)
+         self.assertEqual(market['clvCount'], 1)
+-        self.assertAlmostEqual(market['clvSum'], (1 / 1.91) - (1 / 1.80), places=6)
++        self.assertAlmostEqual(market['clvSum'], 1 / 1.80 - 1 / 1.91, places=6)
+         empty = build_grade(empty_history())
+         self.assertEqual(empty['markets']['player_reception_yds']['graded'], 0)
+ 
+@@ -157,7 +157,7 @@ class PriceHistoryTests(unittest.TestCase):
+         self.assertEqual(market['cards'], 1)
+         self.assertEqual(market['laterCount'], 1)
+         self.assertEqual(market['clvCount'], 1)
+-        self.assertAlmostEqual(market['clvSum'], 1 / 1.91 - 1 / 1.80, places=6)
++        self.assertAlmostEqual(market['clvSum'], 1 / 1.80 - 1 / 1.91, places=6)
+         # No result was supplied, so nothing is graded. CLV does not wait for it.
+         self.assertEqual(market['graded'], 0)
+ 
+@@ -182,7 +182,7 @@ class PriceHistoryTests(unittest.TestCase):
+         self.assertEqual(market['clvCount'], 0)
+         self.assertEqual(market['staleClose'], 1)
+         self.assertEqual(market['laterClvCount'], 1)
+-        self.assertAlmostEqual(market['laterClvSum'], 1 / 1.91 - 1 / 1.80, places=6)
++        self.assertAlmostEqual(market['laterClvSum'], 1 / 1.80 - 1 / 1.91, places=6)
+ 
+     def test_a_card_with_no_later_price_is_not_its_own_close(self):
+         history = empty_history()
+diff --git a/tools/test_prop_pricing.py b/tools/test_prop_pricing.py
+index ae9b329..70b64be 100644
+--- a/tools/test_prop_pricing.py
++++ b/tools/test_prop_pricing.py
+@@ -194,6 +194,16 @@ class ScorecardTests(unittest.TestCase):
+         self.assertEqual(line['result'], 1)
+         self.assertEqual(line['market'], 'passing_yards')
+ 
++    def test_partial_week_stats_only_settle_games_with_box_scores(self):
++        stats = self.stats(260)
++        stats['rows'][0]['team'] = 'LAR'
++        waiting = {'season': 2026, 'week': 13, 'away': 'SEA', 'home': 'SF',
++                   'player': 'Missing Player', 'resultStatus': 'waiting'}
++        rows = [waiting, {**waiting, 'away': 'LA', 'home': 'ARI'}, {**waiting, 'week': 12}]
++        prop_pricing._fill_results({'scorecardRows': rows}, stats)
++        self.assertEqual([row['resultStatus'] for row in rows],
++                         ['waiting', 'unavailable', 'unavailable'])
++
+     def test_a_player_missing_from_loaded_box_scores_is_not_scored(self):
+         log = self.logged()
+         empty = {'statKeys': ['passing_yards'], 'rows': [
+diff --git a/tools/test_qb_news.py b/tools/test_qb_news.py
+index cbefebb..8d0fdb3 100644
+--- a/tools/test_qb_news.py
++++ b/tools/test_qb_news.py
+@@ -42,6 +42,14 @@ class QbNewsTests(unittest.TestCase):
+         # Best number on the Chargers: -6 beats -6.5.
+         self.assertEqual(alert['bet']['line'], -6.0)
+ 
++    def test_score_rejects_a_stale_pinnacle_close(self):
++        rows = [row('2026-11-30T12:00:00Z', outcome, line, 1.91, book='pinnacle')
++                for outcome, line in [('Los Angeles Chargers', -3), ('New England Patriots', 3)]]
++        alert = {'away': 'NE', 'home': 'LAC', 'kickoff': rows[0]['kickoff'],
++                 'bet': {'market': 'spreads', 'side': 'home', 'line': -3, 'decimal': 2.05}}
++        summary = Q.score({'alerts': [alert]}, {'observations': rows}, datetime(2026, 12, 1, tzinfo=timezone.utc))
++        self.assertEqual(summary['clv']['n'], 0)
++
+     def test_first_sighting_is_kept(self):
+         log = {'alerts': []}
+         statuses = Q.quarterback_statuses(self.payload)
+diff --git a/tools/test_suggestion_grade.py b/tools/test_suggestion_grade.py
+index b6d3c23..09f0049 100644
+--- a/tools/test_suggestion_grade.py
++++ b/tools/test_suggestion_grade.py
+@@ -40,6 +40,21 @@ class SuggestionGradeTests(unittest.TestCase):
+         self.assertGreater(graded[0]['clvMarket'], 0)  # Took -3 at even money; closed -3.5 at 50%.
+         self.assertEqual(graded[0]['result'], 'push')
+ 
++    def test_summary_counts_only_the_first_sighting_of_each_bet(self):
++        first = suggestion(clvPinnacle=None, clvMarket=0.05, profit=1.0)
++        later = suggestion(at='2026-11-22T11:00:00Z', player=None, book='betmgm', line=-3.5,
++                           decimal=1.91, clvPinnacle=0.1, clvMarket=None, profit=-1.0)
++        report = G.summary([later] * 200 + [first])
++        for group in ('all', 'spreads'):
++            summary = report[group]
++            self.assertEqual(summary['rows'], 201)
++            self.assertEqual(summary['n'], 1)
++            self.assertEqual(summary['clv']['n'], 1)
++            self.assertEqual(summary['clv']['mean'], 0.05)
++            self.assertEqual(summary['clvPinnacle']['n'], 0)
++            self.assertEqual(summary['profitPerUnit']['mean'], 1.0)
++            self.assertFalse(summary['passes'])
++
+     def test_future_games_are_not_graded(self):
+         graded = G.grade({'rows': [suggestion()]}, {'observations': []}, None,
+                          now=datetime(2026, 11, 22, 12, tzinfo=timezone.utc))

@@ -1,0 +1,425 @@
+From cf4c232d71f7ada43bff9acb3a38360cbfca41eb Mon Sep 17 00:00:00 2001
+From: "Grok Bot (model audit)" <audit@localhost>
+Date: Sat, 5 Dec 2026 21:46:37 -0500
+Subject: [PATCH 1/2] PROPOSED (needs both-season walk-forward): Elo matchup
+ features add opposing defense
+
+pass_def/run_def are EPA allowed (update_game adds them with sign +1), so
+f_pass, f_run, f_pass_sum and f_run_sum subtracted the wrong way and mixed a
+team's offense with its own defense. Changes the inputs of the fitted Elo
+model; refit and re-run the 2025 and 2026 walk-forward before merging.
+---
+ model/elo_ratings.py | 10 ++++++----
+ model/test_elo.py    | 45 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 51 insertions(+), 4 deletions(-)
+
+diff --git a/model/elo_ratings.py b/model/elo_ratings.py
+index 861e236..55161ad 100644
+--- a/model/elo_ratings.py
++++ b/model/elo_ratings.py
+@@ -374,14 +374,16 @@ def run_team_ratings(games: pd.DataFrame, team_games: pd.DataFrame, params: Para
+             neutral = str(g.location) == "Neutral"
+             h = tr.snapshot(g.home_team, g.home_qb_id if isinstance(g.home_qb_id, str) else None, season, wi)
+             a = tr.snapshot(g.away_team, g.away_qb_id if isinstance(g.away_qb_id, str) else None, season, wi)
++            # pass_def / run_def are EPA allowed (update_game adds them with sign +1),
++            # so a side's expected EPA is its offense plus the opposing defense.
+             feat = {
+                 "game_id": g.game_id, "season": int(season), "week": int(week),
+                 "home_team": g.home_team, "away_team": g.away_team,
+                 "home": 0.0 if neutral else 1.0,
+-                "f_pass": (h["pass_off"] - a["pass_def"]) - (a["pass_off"] - h["pass_def"]),
+-                "f_run": (h["run_off"] - a["run_def"]) - (a["run_off"] - h["run_def"]),
+-                "f_pass_sum": (h["pass_off"] - a["pass_def"]) + (a["pass_off"] - h["pass_def"]),
+-                "f_run_sum": (h["run_off"] - a["run_def"]) + (a["run_off"] - h["run_def"]),
++                "f_pass": (h["pass_off"] + a["pass_def"]) - (a["pass_off"] + h["pass_def"]),
++                "f_run": (h["run_off"] + a["run_def"]) - (a["run_off"] + h["run_def"]),
++                "f_pass_sum": (h["pass_off"] + a["pass_def"]) + (a["pass_off"] + h["pass_def"]),
++                "f_run_sum": (h["run_off"] + a["run_def"]) + (a["run_off"] + h["run_def"]),
+                 "f_qb": h["qb"] - a["qb"],
+                 "f_st": h["st"] - a["st"],
+                 "f_pts": h["pts"] - a["pts"] + (0.0 if neutral else tr.hfa_pts),
+diff --git a/model/test_elo.py b/model/test_elo.py
+index 9fbbd9d..7a3edf2 100644
+--- a/model/test_elo.py
++++ b/model/test_elo.py
+@@ -295,3 +295,48 @@ class NewIdeaTest(unittest.TestCase):
+         reports["both"] = {2025: _score(0.20, 0.62, 0.19, 0.59, 0.23, 0.68),
+                            2026: _score(0.20, 0.62, 0.19, 0.59, 0.23, 0.68)}
+         self.assertEqual(ship_decision(reports), "both")
++
++
++class DefenseSignTest(unittest.TestCase):
++    """pass_def / run_def are EPA allowed, so a leakier away defense helps the home side."""
++
++    def _one_game(self, away_pass_def, away_run_def=0.0):
++        from unittest.mock import patch
++        from elo_ratings import TeamRatings
++
++        def snapshot(self, team, qb, season, wi):
++            leaky = team == "AWY"
++            return {"pass_off": 0.0, "qb": 0.0, "cast": 0.0,
++                    "pass_def": away_pass_def if leaky else 0.0, "run_off": 0.0,
++                    "run_def": away_run_def if leaky else 0.0, "st": 0.0, "pts": 0.0, "qb_var": 0.01}
++
++        games = tiny_schedule().iloc[:1].copy()
++        games["home_team"], games["away_team"] = "HOM", "AWY"
++        with patch.object(TeamRatings, "snapshot", snapshot):
++            feats, _ = run_team_ratings(games, tiny_team_games(games))
++        return feats.iloc[0]
++
++    def test_a_leaky_away_defense_raises_the_home_edge(self):
++        base, leaky = self._one_game(0.0), self._one_game(0.2, 0.1)
++        self.assertGreater(leaky["f_pass"], base["f_pass"])
++        self.assertAlmostEqual(leaky["f_pass"], 0.2)
++        self.assertAlmostEqual(leaky["f_run"], 0.1)
++        # Expected EPA in the game also rises.
++        self.assertAlmostEqual(leaky["f_pass_sum"], 0.2)
++        self.assertAlmostEqual(leaky["f_run_sum"], 0.1)
++
++    def test_learned_ratings_favor_the_team_facing_a_leaky_defense(self):
++        games = tiny_schedule()
++        team_games = tiny_team_games(games, strong="none")
++        # Every offense facing BBB gains 0.3 EPA per pass.
++        opponent = {}
++        for g in games.itertuples():
++            opponent[(g.game_id, g.home_team)] = g.away_team
++            opponent[(g.game_id, g.away_team)] = g.home_team
++        leak = [opponent[(r.game_id, r.team)] == "BBB" for r in team_games.itertuples()]
++        team_games.loc[leak, "pass_epa"] = 30 * 0.3
++        feats, tr = run_team_ratings(games, team_games)
++        self.assertGreater(tr.dpass.mean["BBB"], 0)
++        late = feats[feats.season == 2021]
++        self.assertTrue((late[late.away_team == "BBB"].f_pass > 0).all())
++        self.assertTrue((late[late.home_team == "BBB"].f_pass < 0).all())
+-- 
+2.47.3
+
+
+From 2d136e66bcfffebda0303f7d1c5e5b7374ed96cf Mon Sep 17 00:00:00 2001
+From: "Grok Bot (model audit)" <audit@localhost>
+Date: Sat, 5 Dec 2026 21:46:37 -0500
+Subject: [PATCH 2/2] PROPOSED (needs both-season walk-forward): neutral sites,
+ defender snaps, late-kickoff weather
+
+- A neutral-site game no longer becomes the home team's home longitude
+  (feature_gate.walk_games, nfl_model_v2.assemble_v2), and travel_zones wraps
+  across the date line.
+- feature_gate.load_snaps uses max(offense_pct, defense_pct) like
+  build_features, so injured defenders count in injury points.
+- weather._at_kickoff reads hours after midnight from the next day.
+These change model inputs (travel_zones is the promoted feature); re-run the
+feature gate and the v2 walk-forward for 2025 and 2026 before merging.
+---
+ model/build_features.py       |  3 ++
+ model/nfl_model_v2.py         |  5 ++-
+ model/required_inputs.py      |  4 ++-
+ model/test_model_v2.py        | 23 ++++++++++++++
+ model/test_required_inputs.py | 17 ++++++++++
+ model/test_weather.py         | 34 ++++++++++++++++++++
+ model/weather.py              |  6 ++--
+ tools/feature_gate.py         |  7 ++--
+ tools/test_feature_gate.py    | 60 +++++++++++++++++++++++++++++++++++
+ 9 files changed, 153 insertions(+), 6 deletions(-)
+ create mode 100644 model/test_weather.py
+
+diff --git a/model/build_features.py b/model/build_features.py
+index 5e1a232..cda8728 100644
+--- a/model/build_features.py
++++ b/model/build_features.py
+@@ -185,6 +185,7 @@ def _lookup(schedule: pd.DataFrame) -> dict[str, dict]:
+             "away_qb_name": "" if pd.isna(getattr(row, "away_qb_name", None)) else str(row.away_qb_name),
+             "roof": "" if pd.isna(getattr(row, "roof", None)) else str(row.roof),
+             "stadium": "" if pd.isna(getattr(row, "stadium", None)) else str(row.stadium),
++            "location": "" if pd.isna(getattr(row, "location", None)) else str(row.location),
+             "temp": _finite(getattr(row, "temp", None)),
+             "wind": _finite(getattr(row, "wind", None)),
+             "date": played,
+@@ -245,6 +246,7 @@ def contexts_for(schedule_games, extra: dict[str, dict], weather: dict) -> list[
+                 temp_f=temp,
+                 precip=precip,
+                 game_lon=None,
++                neutral=info.get("location") == "Neutral",
+             )
+         )
+     return rows
+@@ -289,6 +291,7 @@ def attach_longitudes(contexts: list[GameContext], extra: dict[str, dict], cache
+                 temp_f=game.temp_f,
+                 precip=game.precip,
+                 game_lon=lon,
++                neutral=game.neutral,
+             )
+         )
+     return updated
+diff --git a/model/nfl_model_v2.py b/model/nfl_model_v2.py
+index c89bf42..76a1826 100644
+--- a/model/nfl_model_v2.py
++++ b/model/nfl_model_v2.py
+@@ -749,6 +749,8 @@ class GameContext:
+     temp_f: float | None
+     precip: float | None
+     game_lon: float | None
++    # nflverse location == "Neutral" (London, Munich, Sao Paulo, ...).
++    neutral: bool = False
+ 
+ 
+ @dataclass(frozen=True)
+@@ -931,7 +933,8 @@ def assemble_v2(
+                 last_starter[game.home] = game.home_qb_id
+             if game.away_qb_id:
+                 last_starter[game.away] = game.away_qb_id
+-            if game.game_lon is not None:
++            # A neutral site is not the home team's home; keep its last true home.
++            if game.game_lon is not None and not game.neutral:
+                 team_lon[game.home] = game.game_lon
+         for row in snap_by_week.get((season, week), []):
+             key_name = norm_name(row.name)
+diff --git a/model/required_inputs.py b/model/required_inputs.py
+index bdb1509..2aebe93 100644
+--- a/model/required_inputs.py
++++ b/model/required_inputs.py
+@@ -66,7 +66,9 @@ def travel_zones(game_longitude, away_home_longitude) -> float | None:
+     home = _finite(away_home_longitude)
+     if game is None or home is None:
+         return None
+-    return (game - home) / 15.0
++    # Wrap into [-180, 180) so a trip across the date line (Melbourne) is the short way.
++    gap = (game - home + 180.0) % 360.0 - 180.0
++    return gap / 15.0
+ 
+ 
+ def rest_record(home_days, away_days, zones) -> dict:
+diff --git a/model/test_model_v2.py b/model/test_model_v2.py
+index 430beaa..83bc665 100644
+--- a/model/test_model_v2.py
++++ b/model/test_model_v2.py
+@@ -331,5 +331,28 @@ class AdoptionTest(unittest.TestCase):
+         self.assertAlmostEqual(projected, 3.0 + 1.0 - 1.0, places=6)
+ 
+ 
++class NeutralSiteTest(unittest.TestCase):
++    def test_a_london_home_game_does_not_move_the_home_team(self):
++        games = [
++            _context(week=1, game_id="w1", home="TB", away="MIN", game_lon=-82.5),
++            _context(week=2, game_id="w2", home="TB", away="CHI", game_lon=-0.28, neutral=True),
++            _context(week=3, game_id="w3", home="CLE", away="TB", game_lon=-81.7),
++        ]
++        built, _ = assemble_v2(games, [], [], [])
++        week3 = next(row for row in built if row.game_id == "w3")
++        # Tampa to Cleveland is under 1.5 zones: no travel points.
++        self.assertEqual(week3.travel_margin, 0.0)
++
++    def test_a_true_home_game_still_sets_the_home_longitude(self):
++        games = [
++            _context(week=1, game_id="w1", home="SF", away="X", game_lon=-122.0),
++            _context(week=2, game_id="w2", home="NYG", away="SF", game_lon=-74.0),
++        ]
++        built, _ = assemble_v2(games, [], [], [])
++        week2 = next(row for row in built if row.game_id == "w2")
++        self.assertEqual(week2.travel_margin, travel_margin_points(-122.0, -74.0))
++        self.assertGreater(week2.travel_margin, 0.0)
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/model/test_required_inputs.py b/model/test_required_inputs.py
+index 75450d2..c051d43 100644
+--- a/model/test_required_inputs.py
++++ b/model/test_required_inputs.py
+@@ -8,6 +8,7 @@ from required_inputs import (
+     MISSING_SIGMA_FACTOR,
+     record_game,
+     rest_days,
++    travel_zones,
+     uncertainty_band,
+     weather_record,
+ )
+@@ -112,5 +113,21 @@ class RequiredInputTests(unittest.TestCase):
+         self.assertNotIn("weather", band["uncertainty"]["missing"])
+ 
+ 
++class TravelZoneTests(unittest.TestCase):
++    def test_a_domestic_trip_is_unchanged(self):
++        self.assertAlmostEqual(travel_zones(-74.0, -122.0), 48.0 / 15.0)
++        self.assertAlmostEqual(travel_zones(-122.0, -74.0), -48.0 / 15.0)
++
++    def test_a_trip_across_the_date_line_goes_the_short_way(self):
++        # San Francisco to Melbourne: about 92 degrees west, not 267 east.
++        zones = travel_zones(144.98, -122.39)
++        self.assertAlmostEqual(zones, (144.98 + 122.39 - 360.0) / 15.0)
++        self.assertGreaterEqual(zones, -12.0)
++        self.assertLess(zones, 12.0)
++
++    def test_missing_longitude_is_none(self):
++        self.assertIsNone(travel_zones(None, -74.0))
++
++
+ if __name__ == "__main__":
+     unittest.main()
+diff --git a/model/test_weather.py b/model/test_weather.py
+new file mode 100644
+index 0000000..7b8bc41
+--- /dev/null
++++ b/model/test_weather.py
+@@ -0,0 +1,34 @@
++"""Kickoff-hour weather lookup. No downloads."""
++
++import unittest
++from datetime import date
++
++from weather import _at_kickoff
++
++
++class KickoffWindowTest(unittest.TestCase):
++    def test_hours_past_midnight_read_the_next_day(self):
++        indexed = {
++            "2026-12-06T23:00": (30.0, 10.0, 0.1),
++            "2026-12-07T00:00": (29.0, 11.0, 0.2),
++            "2026-12-07T01:00": (28.0, 12.0, 0.3),
++            "2026-12-07T02:00": (27.0, 13.0, 0.4),
++            # The morning of game day must not be read for a late kickoff.
++            "2026-12-06T00:00": (50.0, 1.0, 9.0),
++            "2026-12-06T01:00": (50.0, 1.0, 9.0),
++            "2026-12-06T02:00": (50.0, 1.0, 9.0),
++        }
++        reading = _at_kickoff(indexed, date(2026, 12, 6), 23)
++        self.assertEqual(reading.temp_f, 30.0)
++        self.assertEqual(reading.wind, 10.0)
++        self.assertAlmostEqual(reading.precip, 1.0)
++
++    def test_an_afternoon_kickoff_reads_the_same_day(self):
++        indexed = {f"2026-12-06T{hour:02d}:00": (40.0, 5.0, 0.5) for hour in range(13, 17)}
++        reading = _at_kickoff(indexed, date(2026, 12, 6), 13)
++        self.assertEqual(reading.temp_f, 40.0)
++        self.assertAlmostEqual(reading.precip, 2.0)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/model/weather.py b/model/weather.py
+index b5980f2..34d4aa0 100644
+--- a/model/weather.py
++++ b/model/weather.py
+@@ -17,7 +17,7 @@ import urllib.error
+ import urllib.parse
+ import urllib.request
+ from dataclasses import dataclass
+-from datetime import date, datetime, timezone
++from datetime import date, datetime, timedelta, timezone
+ from pathlib import Path
+ from zoneinfo import ZoneInfo
+ 
+@@ -212,8 +212,10 @@ def _index_hours(payload: dict) -> dict[str, tuple[float | None, float | None, f
+ 
+ def _at_kickoff(indexed: dict, played_on: date, hour: int) -> WeatherObs | None:
+     hours = []
++    start = datetime(played_on.year, played_on.month, played_on.day) + timedelta(hours=hour)
+     for offset in range(4):
+-        stamp = f"{played_on.isoformat()}T{(hour + offset) % 24:02d}:00"
++        # Hours past midnight belong to the next calendar day.
++        stamp = (start + timedelta(hours=offset)).strftime("%Y-%m-%dT%H:00")
+         reading = indexed.get(stamp)
+         if reading is not None:
+             hours.append(reading)
+diff --git a/tools/feature_gate.py b/tools/feature_gate.py
+index a8a7623..0d3cb13 100644
+--- a/tools/feature_gate.py
++++ b/tools/feature_gate.py
+@@ -306,6 +306,7 @@ def load_schedule(path: Path) -> list[dict]:
+                     "roof": row.get("roof") or "",
+                     "stadium": row.get("stadium") or "",
+                     "gametime": row.get("gametime") or "",
++                    "location": row.get("location") or "",
+                 }
+             )
+     return games
+@@ -324,7 +325,8 @@ def load_snaps(cache: Path) -> dict:
+                 if row.get("game_type") not in (None, "", "REG"):
+                     continue
+                 team = canon_team(row.get("team") or "")
+-                share = _share(row.get("offense_pct"))
++                # Defenders only have defense_pct; take the larger, like build_features.
++                share = _share(max(_finite(row.get("offense_pct")) or 0.0, _finite(row.get("defense_pct")) or 0.0))
+                 if share <= 0:
+                     continue
+                 indexed.setdefault((row.get("game_id"), team), []).append(
+@@ -778,7 +780,8 @@ def walk_games(games, plays, snaps, reports, forecasts, props):
+                 if game["date"] is not None:
+                     last_date[team] = game["date"]
+             point = STADIUMS.get(game["stadium"])
+-            if point is not None:
++            # A neutral-site game (London, Munich, ...) is not the home team's home.
++            if point is not None and game.get("location") != "Neutral":
+                 home_lon[game["home"]] = point[1]
+     if upcoming:
+         soonest = min(item[0] * 100 + item[1] for item in upcoming)
+diff --git a/tools/test_feature_gate.py b/tools/test_feature_gate.py
+index d831945..1e2a62d 100644
+--- a/tools/test_feature_gate.py
++++ b/tools/test_feature_gate.py
+@@ -64,3 +64,63 @@ class CarryResearchTests(unittest.TestCase):
+ 
+ if __name__ == "__main__":
+     unittest.main()
++
++
++SCHEDULE_HEADER = "game_id,season,week,game_type,gameday,home_team,away_team,home_score,away_score,location,stadium,roof\n"
++
++
++class NeutralSiteTravelTests(unittest.TestCase):
++    def _walk(self, schedule_text):
++        with TemporaryDirectory() as directory:
++            path = Path(directory) / "games.csv"
++            path.write_text(SCHEDULE_HEADER + schedule_text, encoding="utf-8")
++            games = feature_gate.load_schedule(path)
++        with patch("builtins.print"):
++            rows, _props, _coverage, _slate = feature_gate.walk_games(games, {}, {}, {}, {}, [])
++        return {row["game_id"]: row for row in rows}
++
++    def test_load_schedule_keeps_location(self):
++        with TemporaryDirectory() as directory:
++            path = Path(directory) / "games.csv"
++            path.write_text(
++                SCHEDULE_HEADER + "g,2023,1,REG,2023-09-10,TB,MIN,20,17,Neutral,Wembley Stadium,outdoors\n",
++                encoding="utf-8",
++            )
++            games = feature_gate.load_schedule(path)
++        self.assertEqual(games[0]["location"], "Neutral")
++
++    def test_a_london_home_game_does_not_move_the_home_team_to_europe(self):
++        rows = self._walk(
++            "w1,2023,1,REG,2023-09-10,TB,MIN,20,17,Home,Raymond James Stadium,outdoors\n"
++            "w2,2023,2,REG,2023-09-17,TB,CHI,20,17,Neutral,Wembley Stadium,outdoors\n"
++            "w3,2023,3,REG,2023-09-24,CLE,TB,20,17,Home,Huntington Bank Field,outdoors\n"
++        )
++        # Tampa to Cleveland is under one zone, not the five-plus from London.
++        zones = rows["w3"]["travel_zones"]
++        self.assertIsNotNone(zones)
++        self.assertLess(abs(zones), 1.0)
++
++    def test_a_true_home_game_still_sets_the_home_longitude(self):
++        rows = self._walk(
++            "w1,2023,1,REG,2023-09-10,GB,MIN,20,17,Home,Lambeau Field,outdoors\n"
++            "w2,2023,2,REG,2023-09-17,NYG,GB,20,17,Home,MetLife Stadium,outdoors\n"
++        )
++        self.assertAlmostEqual(rows["w2"]["travel_zones"], (-74.0745 + 88.0622) / 15.0, places=6)
++
++
++class SnapShareTests(unittest.TestCase):
++    def test_a_defensive_player_gets_his_defense_share(self):
++        with TemporaryDirectory() as directory:
++            cache = Path(directory)
++            (cache / "snap_counts_2023.csv").write_text(
++                "game_id,game_type,team,player,position,offense_pct,defense_pct\n"
++                "g1,REG,KC,Chris Jones,DT,0.0,0.82\n"
++                "g1,REG,KC,Kicker Guy,K,0.0,0.0\n"
++                "g1,REG,KC,Travis Kelce,TE,0.91,0.0\n",
++                encoding="utf-8",
++            )
++            snaps = feature_gate.load_snaps(cache)
++        players = {row["name"]: row["share"] for row in snaps[("g1", "KC")]}
++        self.assertAlmostEqual(players["Chris Jones"], 0.82)
++        self.assertAlmostEqual(players["Travis Kelce"], 0.91)
++        self.assertNotIn("Kicker Guy", players)
+-- 
+2.47.3
+
