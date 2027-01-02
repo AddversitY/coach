@@ -640,7 +640,7 @@
    "group": "DL",
    "rating": 53,
    "status": "Out",
-   "reportedAt": "2027-01-01T22:53Z",
+   "reportedAt": "2027-01-02T02:03Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -740,7 +740,7 @@
    "group": "OL",
    "rating": 67,
    "status": "Out",
-   "reportedAt": "2027-01-01T20:12Z",
+   "reportedAt": "2027-01-02T02:43Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -750,7 +750,7 @@
    "group": "OL",
    "rating": 96,
    "status": "Out",
-   "reportedAt": "2027-01-01T22:39Z",
+   "reportedAt": "2027-01-02T03:16Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -760,7 +760,7 @@
    "group": "OL",
    "rating": 49,
    "status": "Out",
-   "reportedAt": "2027-01-01T22:31Z",
+   "reportedAt": "2027-01-02T03:18Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -790,7 +790,7 @@
    "group": "OL",
    "rating": 92,
    "status": "Out",
-   "reportedAt": "2027-01-01T23:11Z",
+   "reportedAt": "2027-01-02T03:29Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -820,7 +820,7 @@
    "group": "CB",
    "rating": 95,
    "status": "Out",
-   "reportedAt": "2027-01-01T23:01Z",
+   "reportedAt": "2027-01-02T02:10Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -880,7 +880,7 @@
    "group": "CB",
    "rating": 56,
    "status": "Out",
-   "reportedAt": "2027-01-01T22:46Z",
+   "reportedAt": "2027-01-02T02:00Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -1035,6 +1035,16 @@
    "expectedLineMovePoints": 0.11
   },
   {
+   "team": "DET",
+   "player": "Jack Campbell",
+   "group": "LB",
+   "rating": 63,
+   "status": "Injured Reserve",
+   "reportedAt": "2027-01-02T02:48Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.11
+  },
+  {
    "team": "IND",
    "player": "CJ Allen",
    "group": "LB",
@@ -1070,7 +1080,7 @@
    "group": "OL",
    "rating": 95,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T21:53Z",
+   "reportedAt": "2027-01-02T03:24Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1250,7 +1260,7 @@
    "group": "LB",
    "rating": 77,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T23:12Z",
+   "reportedAt": "2027-01-02T02:13Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1280,7 +1290,7 @@
    "group": "S",
    "rating": 80,
    "status": "Questionable",
-   "reportedAt": "2026-12-31T00:32Z",
+   "reportedAt": "2027-01-02T02:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1300,7 +1310,7 @@
    "group": "S",
    "rating": 71,
    "status": "Questionable",
-   "reportedAt": "2026-12-31T00:15Z",
+   "reportedAt": "2027-01-02T01:46Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1357,12 +1367,12 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2027-01-02T01:38:26.512050Z"
+  "checkedAt": "2027-01-02T08:30:21.463848Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
  "current": [
   {
-   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "loggedAt": "2027-01-02T08:30:21.463848Z",
    "team": "PIT",
    "starter": "Mason Rudolph",
    "status": "Out",
@@ -1375,7 +1385,7 @@
    "kickoff": "2027-01-03T18:01:00Z",
    "homeSpreadBeforeReport": null,
    "homeSpreadNow": 2.5,
-   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "priceAt": "2027-01-02T06:58:10.308737Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -1386,7 +1396,7 @@
    }
   },
   {
-   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "loggedAt": "2027-01-02T08:30:21.463848Z",
    "team": "NYG",
    "starter": "J.J. McCarthy",
    "status": "Injured Reserve",
@@ -1399,7 +1409,7 @@
    "kickoff": "2027-01-03T18:01:00Z",
    "homeSpreadBeforeReport": null,
    "homeSpreadNow": -3.0,
-   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "priceAt": "2027-01-02T06:58:10.308737Z",
    "bet": {
     "market": "spreads",
     "side": "home",
@@ -1410,7 +1420,7 @@
    }
   },
   {
-   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "loggedAt": "2027-01-02T08:30:21.463848Z",
    "team": "ATL",
    "starter": "Michael Penix Jr.",
    "status": "Injured Reserve",
@@ -1423,7 +1433,7 @@
    "kickoff": "2027-01-03T18:01:00Z",
    "homeSpreadBeforeReport": null,
    "homeSpreadNow": 2.5,
-   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "priceAt": "2027-01-02T06:58:10.308737Z",
    "bet": {
     "market": "spreads",
     "side": "away",
@@ -1434,7 +1444,7 @@
    }
   },
   {
-   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "loggedAt": "2027-01-02T08:30:21.463848Z",
    "team": "ARI",
    "starter": "Kedon Slovis",
    "status": "Out",
@@ -1447,7 +1457,7 @@
    "kickoff": "2027-01-03T21:06:00Z",
    "homeSpreadBeforeReport": null,
    "homeSpreadNow": 4.5,
-   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "priceAt": "2027-01-02T06:58:10.308737Z",
    "bet": {
     "market": "spreads",
     "side": "away",
