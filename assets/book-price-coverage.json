@@ -1,12 +1,12 @@
 {
   "schema": "coach-book-price-coverage-v1",
-  "updatedAt": "2027-01-02T00:00:31.814878Z",
+  "updatedAt": "2027-01-02T06:58:27.954648Z",
   "store": "Normalized prices are in the gitignored file backend/data/book-props.json, kept between runs by the GitHub Actions cache. The Worker durable object keeps the latest snapshot when BOOK_PROPS_INGEST_SECRET is set. Raw book payloads are not stored. This public file has counts only.",
   "consensusAdopted": false,
   "consensusReason": "Two-sided closes are unavailable for 2025 and 2026.",
-  "games": 14,
-  "prices": 16040,
-  "closes": 5947,
+  "games": 15,
+  "prices": 15998,
+  "closes": 6278,
   "books": [
     {
       "book": "betmgm",
@@ -20,18 +20,18 @@
     {
       "book": "betrivers",
       "status": "ok",
-      "prices": 2140,
-      "closes": 1068,
+      "prices": 2242,
+      "closes": 1161,
       "matchedPlayers": 284,
       "unmatchedPlayers": 13
     },
     {
       "book": "bovada",
       "status": "ok",
-      "prices": 7814,
-      "closes": 2140,
-      "matchedPlayers": 424,
-      "unmatchedPlayers": 20
+      "prices": 7465,
+      "closes": 2179,
+      "matchedPlayers": 408,
+      "unmatchedPlayers": 18
     },
     {
       "book": "caesars",
@@ -72,9 +72,9 @@
     {
       "book": "fanduel",
       "status": "ok",
-      "prices": 3556,
-      "closes": 1543,
-      "matchedPlayers": 434,
+      "prices": 3667,
+      "closes": 1648,
+      "matchedPlayers": 437,
       "unmatchedPlayers": 16
     },
     {
@@ -89,72 +89,72 @@
     {
       "book": "pinnacle",
       "status": "ok",
-      "prices": 2530,
-      "closes": 1196,
-      "matchedPlayers": 199,
+      "prices": 2624,
+      "closes": 1290,
+      "matchedPlayers": 201,
       "unmatchedPlayers": 3
     }
   ],
   "markets": {
-    "player_anytime_td": {
-      "market": "player_anytime_td",
-      "prices": 3270,
-      "closes": 1375
-    },
-    "player_longest_reception": {
-      "market": "player_longest_reception",
-      "prices": 872,
-      "closes": 444
-    },
-    "player_pass_attempts": {
-      "market": "player_pass_attempts",
-      "prices": 352,
-      "closes": 164
-    },
-    "player_pass_completions": {
-      "market": "player_pass_completions",
-      "prices": 256,
-      "closes": 112
-    },
-    "player_pass_tds": {
-      "market": "player_pass_tds",
-      "prices": 480,
-      "closes": 220
-    },
-    "player_pass_yds": {
-      "market": "player_pass_yds",
-      "prices": 1248,
-      "closes": 220
-    },
     "player_reception_yds": {
       "market": "player_reception_yds",
-      "prices": 4420,
-      "closes": 1326
+      "prices": 4398,
+      "closes": 1398
     },
     "player_receptions": {
       "market": "player_receptions",
-      "prices": 2260,
-      "closes": 1060
+      "prices": 2298,
+      "closes": 1138
     },
     "player_rush_attempts": {
       "market": "player_rush_attempts",
-      "prices": 412,
-      "closes": 202
+      "prices": 422,
+      "closes": 222
     },
     "player_rush_yds": {
       "market": "player_rush_yds",
       "prices": 2124,
-      "closes": 620
+      "closes": 666
+    },
+    "player_anytime_td": {
+      "market": "player_anytime_td",
+      "prices": 3258,
+      "closes": 1422
+    },
+    "player_longest_reception": {
+      "market": "player_longest_reception",
+      "prices": 850,
+      "closes": 462
+    },
+    "player_pass_attempts": {
+      "market": "player_pass_attempts",
+      "prices": 352,
+      "closes": 172
+    },
+    "player_pass_completions": {
+      "market": "player_pass_completions",
+      "prices": 252,
+      "closes": 116
+    },
+    "player_pass_tds": {
+      "market": "player_pass_tds",
+      "prices": 484,
+      "closes": 232
+    },
+    "player_pass_yds": {
+      "market": "player_pass_yds",
+      "prices": 1206,
+      "closes": 232
     },
     "player_longest_rush": {
       "market": "player_longest_rush",
-      "prices": 266,
-      "closes": 156
+      "prices": 270,
+      "closes": 166
     },
     "player_field_goals": {
       "market": "player_field_goals",
-      "prices": 80,
-      "closes": 48
+      "prices": 84,
+      "closes": 52
     }
   },
   "unmappedMarketLabels": [
@@ -176,11 +176,11 @@
     },
     {
       "label": "betrivers: First Half",
-      "count": 60
+      "count": 65
     },
     {
       "label": "betrivers: 1st Half",
-      "count": 51
+      "count": 47
     },
     {
       "label": "bovada: Winning Margin",
@@ -252,19 +252,19 @@
     },
     {
       "label": "betrivers: 2nd Half Including Overtime",
-      "count": 27
+      "count": 23
     },
     {
       "label": "betrivers: 1st TD Scorer - Inc. OT",
-      "count": 27
+      "count": 23
     },
     {
       "label": "betrivers: Player to score a touchdown in the 1st half",
-      "count": 27
+      "count": 23
     },
     {
       "label": "betrivers: Last TD Scorer",
-      "count": 27
+      "count": 23
     },
     {
       "label": "bovada: First Touchdown Scorer",
@@ -272,7 +272,7 @@
     },
     {
       "label": "pinnacle: Touchdowns",
-      "count": 18
+      "count": 19
     },
     {
       "label": "betrivers: Total Points - Including Overtime",
@@ -359,15 +359,7 @@
       "count": 11
     },
     {
-      "label": "betrivers: Total Points by Washington Commanders - Including Overtime",
-      "count": 8
-    },
-    {
-      "label": "betrivers: Total Points by Jacksonville Jaguars - Including Overtime",
-      "count": 8
-    },
-    {
-      "label": "betrivers: Player to score a TD in Quarter 1",
+      "label": "betrivers: Total Points by Kansas City Chiefs - Including Overtime",
       "count": 8
     },
     {
@@ -375,7 +367,19 @@
       "count": 7
     },
     {
+      "label": "betrivers: Total Points by Los Angeles Chargers - Including Overtime",
+      "count": 7
+    },
+    {
+      "label": "betrivers: Player to score a TD in Quarter 1",
+      "count": 7
+    },
+    {
       "label": "bovada: To Score 2+ Touchdowns",
+      "count": 6
+    },
+    {
+      "label": "bovada: Jayden Daniels (WAS)",
       "count": 6
     },
     {
@@ -408,14 +412,6 @@
     },
     {
       "label": "bovada: Washington Commanders",
-      "count": 5
-    },
-    {
-      "label": "bovada: Jayden Daniels (WAS)",
-      "count": 5
-    },
-    {
-      "label": "bovada: Bhayshul Tuten (JAX)",
       "count": 5
     },
     {
@@ -655,16 +651,20 @@
       "count": 5
     },
     {
-      "label": "fanduel: Spread",
+      "label": "fanduel: Total Points",
       "count": 5
     },
     {
-      "label": "fanduel: Total Points",
+      "label": "fanduel: Spread",
       "count": 5
     },
     {
       "label": "fanduel: Moneyline",
       "count": 5
+    },
+    {
+      "label": "bovada: Bhayshul Tuten (JAX)",
+      "count": 4
     },
     {
       "label": "bovada: Game Specials",

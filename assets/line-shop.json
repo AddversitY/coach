@@ -1,6 +1,6 @@
 {
   "schema": "coach-line-shop-v1",
-  "updatedAt": "2027-01-02T00:00:48.172736Z",
+  "updatedAt": "2027-01-02T06:58:42.464582Z",
   "notice": "Soft-book prices that pay more than Pinnacle's price with the margin removed. Research only. A flag becomes a pick only after flags like it have beaten the closing line on at least 200 bets.",
   "rule": {
     "sharpBook": "pinnacle",
@@ -138,8 +138,8 @@
       "high": 0.0293
     },
     "beatClose": 0.7602,
-    "logged": 328,
-    "waiting": 157,
+    "logged": 330,
+    "waiting": 159,
     "byGroup": {
       "game lines": {
         "n": 18,
@@ -5903,6 +5903,40 @@
         "edge": 0.1149,
         "pairedWith": "2026-12-31T20:07:50.420307Z",
         "source": "logged-out"
+      },
+      {
+        "at": "2027-01-02T06:58:10.308737Z",
+        "kickoff": "2027-01-03T01:01:00Z",
+        "away": "KC",
+        "home": "LAC",
+        "market": "player_pass_tds",
+        "player": "justin herbert",
+        "side": "over",
+        "outcome": "Over",
+        "line": 1.5,
+        "book": "fanduel",
+        "decimal": 2.85,
+        "fairChance": 0.38,
+        "edge": 0.0831,
+        "pairedWith": "2027-01-02T06:58:10.308737Z",
+        "source": "logged-out"
+      },
+      {
+        "at": "2027-01-02T06:58:10.308737Z",
+        "kickoff": "2027-01-03T01:01:00Z",
+        "away": "KC",
+        "home": "LAC",
+        "market": "h2h",
+        "player": "",
+        "side": "home",
+        "outcome": "Los Angeles Chargers",
+        "line": null,
+        "book": "fanduel",
+        "decimal": 4.4,
+        "fairChance": 0.237,
+        "edge": 0.043,
+        "pairedWith": "2027-01-02T06:58:10.308737Z",
+        "source": "logged-out"
       }
     ]
   },
@@ -6007,5 +6041,51 @@
       }
     }
   },
-  "flags": []
+  "flags": [
+    {
+      "at": "2027-01-02T06:58:10.308737Z",
+      "kickoff": "2027-01-03T18:01:00Z",
+      "away": "BUF",
+      "home": "MIA",
+      "market": "h2h",
+      "player": "",
+      "side": "home",
+      "outcome": "Miami Dolphins",
+      "line": null,
+      "book": "fanduel",
+      "decimal": 11.4,
+      "fairChance": 0.1001,
+      "edge": 0.1411
+    },
+    {
+      "at": "2027-01-02T06:58:10.308737Z",
+      "kickoff": "2027-01-03T01:01:00Z",
+      "away": "KC",
+      "home": "LAC",
+      "market": "h2h",
+      "player": "",
+      "side": "home",
+      "outcome": "Los Angeles Chargers",
+      "line": null,
+      "book": "fanduel",
+      "decimal": 4.4,
+      "fairChance": 0.2364,
+      "edge": 0.0402
+    },
+    {
+      "at": "2027-01-02T06:58:10.308737Z",
+      "kickoff": "2027-01-03T01:01:00Z",
+      "away": "KC",
+      "home": "LAC",
+      "market": "player_rush_yds",
+      "player": "Keaton Mitchell",
+      "side": "under",
+      "outcome": "Under",
+      "line": 5.5,
+      "book": "betmgm",
+      "decimal": 1.91,
+      "fairChance": 0.5381,
+      "edge": 0.0277
+    }
+  ]
 }
