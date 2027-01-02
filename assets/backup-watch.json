@@ -6782,7 +6782,7 @@
    "actual": 3
   }
  ],
- "checkedAt": "2027-01-01T20:34:11.266770Z",
+ "checkedAt": "2027-01-02T01:38:27.698052Z",
  "source": {
   "injuries": "ok",
   "prices": "ok",
@@ -6819,7 +6819,7 @@
     {
      "player": "Sam Roush",
      "status": "Out",
-     "reportedAt": "2026-12-31T20:33Z",
+     "reportedAt": "2027-01-01T20:41Z",
      "rating": 64
     }
    ],
@@ -6841,7 +6841,7 @@
     {
      "player": "CeeDee Lamb",
      "status": "Doubtful",
-     "reportedAt": "2027-01-01T16:59Z",
+     "reportedAt": "2027-01-01T21:28Z",
      "rating": 98
     }
    ],
@@ -6862,8 +6862,8 @@
    "out": [
     {
      "player": "J.J. McCarthy",
-     "status": "Out",
-     "reportedAt": "2026-12-29T20:42Z",
+     "status": "Injured Reserve",
+     "reportedAt": "2027-01-01T21:52Z",
      "rating": 63
     }
    ],
@@ -6880,13 +6880,35 @@
    "eventId": null
   },
   {
+   "team": "PHI",
+   "group": "WR",
+   "out": [
+    {
+     "player": "DeVonta Smith",
+     "status": "Out",
+     "reportedAt": "2027-01-01T21:19Z",
+     "rating": 95
+    }
+   ],
+   "backup": "Marquise Brown",
+   "backupId": "00-0035662",
+   "backupRating": 65,
+   "backupRecentSnaps": 0.5,
+   "projection": {
+    "player_reception_yds": 19.2,
+    "player_receptions": 1.6
+   },
+   "prices": [],
+   "eventId": null
+  },
+  {
    "team": "SF",
    "group": "RB",
    "out": [
     {
      "player": "Christian McCaffrey",
-     "status": "Doubtful",
-     "reportedAt": "2026-12-31T23:25Z",
+     "status": "Out",
+     "reportedAt": "2027-01-01T22:06Z",
      "rating": 97
     }
    ],

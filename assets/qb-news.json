@@ -475,6 +475,102 @@
     "decimal": 1.91
    },
    "clv": null
+  },
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "PIT",
+   "starter": "Mason Rudolph",
+   "status": "Out",
+   "reportedAt": "2026-12-28T21:58Z",
+   "backup": "Aaron Rodgers",
+   "starterRating": 70,
+   "backupRating": 65,
+   "away": "PIT",
+   "home": "TEN",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 2.5,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Tennessee Titans",
+    "line": 2.5,
+    "book": "espnbet",
+    "decimal": 2.0
+   }
+  },
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "NYG",
+   "starter": "J.J. McCarthy",
+   "status": "Injured Reserve",
+   "reportedAt": "2027-01-01T21:52Z",
+   "backup": "Jameis Winston",
+   "starterRating": 63,
+   "backupRating": 67,
+   "away": "NYG",
+   "home": "DAL",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": -3.0,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Dallas Cowboys",
+    "line": -2.5,
+    "book": "fanduel",
+    "decimal": 1.83
+   }
+  },
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "ATL",
+   "starter": "Michael Penix Jr.",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-30T17:21Z",
+   "backup": "Cooper Rush",
+   "starterRating": 54,
+   "backupRating": 41,
+   "away": "NO",
+   "home": "ATL",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 2.5,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New Orleans Saints",
+    "line": -1.5,
+    "book": "espnbet",
+    "decimal": 1.83
+   }
+  },
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "ARI",
+   "starter": "Kedon Slovis",
+   "status": "Out",
+   "reportedAt": "2027-01-01T23:11Z",
+   "backup": "Josh Johnson",
+   "starterRating": null,
+   "backupRating": 49,
+   "away": "LV",
+   "home": "ARI",
+   "kickoff": "2027-01-03T21:06:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 4.5,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Las Vegas Raiders",
+    "line": -4.5,
+    "book": "betmgm",
+    "decimal": 1.91
+   }
   }
  ],
  "starters": [
@@ -483,8 +579,8 @@
    "player": "Christian McCaffrey",
    "group": "RB",
    "rating": 97,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-31T23:25Z",
+   "status": "Out",
+   "reportedAt": "2027-01-01T22:06Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 1.13
   },
@@ -503,8 +599,8 @@
    "player": "Tommy Togiai",
    "group": "DL",
    "rating": 69,
-   "status": "Out",
-   "reportedAt": "2026-12-29T18:45Z",
+   "status": "Injured Reserve",
+   "reportedAt": "2027-01-02T01:13Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.57
   },
@@ -529,12 +625,32 @@
    "expectedLineMovePoints": 0.57
   },
   {
+   "team": "PHI",
+   "player": "Jalen Carter",
+   "group": "DL",
+   "rating": 92,
+   "status": "Doubtful",
+   "reportedAt": "2027-01-02T01:04Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
+   "team": "DAL",
+   "player": "Otito Ogbonnia",
+   "group": "DL",
+   "rating": 53,
+   "status": "Out",
+   "reportedAt": "2027-01-01T22:53Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.57
+  },
+  {
    "team": "DAL",
    "player": "CeeDee Lamb",
    "group": "WR",
    "rating": 98,
    "status": "Doubtful",
-   "reportedAt": "2027-01-01T16:59Z",
+   "reportedAt": "2027-01-01T21:28Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -554,7 +670,7 @@
    "group": "WR",
    "rating": 78,
    "status": "Out",
-   "reportedAt": "2026-12-31T20:36Z",
+   "reportedAt": "2027-01-01T20:59Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.49
   },
@@ -564,7 +680,7 @@
    "group": "RB",
    "rating": 83,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T17:07Z",
+   "reportedAt": "2027-01-01T22:04Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -574,7 +690,7 @@
    "group": "RB",
    "rating": 99,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T19:18Z",
+   "reportedAt": "2027-01-01T21:01Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.31
   },
@@ -633,8 +749,28 @@
    "player": "Damien Lewis",
    "group": "OL",
    "rating": 96,
-   "status": "Doubtful",
-   "reportedAt": "2026-12-28T19:43Z",
+   "status": "Out",
+   "reportedAt": "2027-01-01T22:39Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "NYG",
+   "player": "Francis Mauigoa",
+   "group": "OL",
+   "rating": 49,
+   "status": "Out",
+   "reportedAt": "2027-01-01T22:31Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
+   "team": "PHI",
+   "player": "Jordan Mailata",
+   "group": "OL",
+   "rating": 47,
+   "status": "Out",
+   "reportedAt": "2027-01-01T22:24Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.25
   },
@@ -649,12 +785,22 @@
    "expectedLineMovePoints": 0.25
   },
   {
+   "team": "SF",
+   "player": "Dominick Puni",
+   "group": "OL",
+   "rating": 92,
+   "status": "Out",
+   "reportedAt": "2027-01-01T23:11Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.25
+  },
+  {
    "team": "TB",
    "player": "Jacob Parrish",
    "group": "CB",
    "rating": 99,
    "status": "Out",
-   "reportedAt": "2027-01-01T20:12Z",
+   "reportedAt": "2027-01-01T23:50Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -664,7 +810,17 @@
    "group": "CB",
    "rating": 82,
    "status": "Out",
-   "reportedAt": "2027-01-01T18:51Z",
+   "reportedAt": "2027-01-01T22:44Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "SEA",
+   "player": "Josh Jobe",
+   "group": "CB",
+   "rating": 95,
+   "status": "Out",
+   "reportedAt": "2027-01-01T23:01Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -679,12 +835,32 @@
    "expectedLineMovePoints": 0.23
   },
   {
+   "team": "PHI",
+   "player": "Quinyon Mitchell",
+   "group": "CB",
+   "rating": 89,
+   "status": "Out",
+   "reportedAt": "2027-01-02T01:14Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
    "team": "LV",
    "player": "Taron Johnson",
    "group": "CB",
    "rating": 43,
+   "status": "Injured Reserve",
+   "reportedAt": "2027-01-02T00:35Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "TEN",
+   "player": "Cordale Flott",
+   "group": "CB",
+   "rating": 57,
    "status": "Out",
-   "reportedAt": "2027-01-01T20:03Z",
+   "reportedAt": "2027-01-02T00:17Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -695,6 +871,16 @@
    "rating": 65,
    "status": "Injured Reserve",
    "reportedAt": "2026-12-30T21:13Z",
+   "chanceToPlay": 0.0,
+   "expectedLineMovePoints": 0.23
+  },
+  {
+   "team": "ARI",
+   "player": "Denzel Burke",
+   "group": "CB",
+   "rating": 56,
+   "status": "Out",
+   "reportedAt": "2027-01-01T22:46Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.23
   },
@@ -714,7 +900,7 @@
    "group": "DL",
    "rating": 58,
    "status": "Questionable",
-   "reportedAt": "2026-12-31T22:48Z",
+   "reportedAt": "2027-01-02T00:51Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -734,7 +920,7 @@
    "group": "DL",
    "rating": 44,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T19:56Z",
+   "reportedAt": "2027-01-01T23:17Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -744,17 +930,7 @@
    "group": "DL",
    "rating": 50,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T11:47Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "TEN",
-   "player": "John Franklin-Myers",
-   "group": "DL",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
+   "reportedAt": "2027-01-02T00:24Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.15
   },
@@ -789,46 +965,6 @@
    "expectedLineMovePoints": 0.15
   },
   {
-   "team": "PHI",
-   "player": "Jalen Carter",
-   "group": "DL",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2027-01-01T03:59Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "PHI",
-   "player": "Moro Ojomo",
-   "group": "DL",
-   "rating": 73,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:18Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "DAL",
-   "player": "Quinnen Williams",
-   "group": "DL",
-   "rating": 79,
-   "status": "Questionable",
-   "reportedAt": "2027-01-01T02:14Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
-   "team": "DAL",
-   "player": "Otito Ogbonnia",
-   "group": "DL",
-   "rating": 53,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.15
-  },
-  {
    "team": "JAX",
    "player": "Travis Hunter",
    "group": "WR",
@@ -844,7 +980,7 @@
    "group": "WR",
    "rating": 61,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T00:36Z",
+   "reportedAt": "2027-01-01T22:38Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -874,7 +1010,7 @@
    "group": "WR",
    "rating": 55,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T20:03Z",
+   "reportedAt": "2027-01-01T21:35Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.13
   },
@@ -907,16 +1043,6 @@
    "reportedAt": "2026-12-22T19:32Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.11
-  },
-  {
-   "team": "NE",
-   "player": "Morgan Moses",
-   "group": "OL",
-   "rating": 88,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T22:51Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
   },
   {
    "team": "WAS",
@@ -959,42 +1085,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "NO",
-   "player": "David Edwards",
-   "group": "OL",
-   "rating": 67,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T22:20Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "HOU",
    "player": "Ed Ingram",
    "group": "OL",
    "rating": 92,
    "status": "Questionable",
    "reportedAt": "2026-12-29T12:07Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "SEA",
-   "player": "Abraham Lucas",
-   "group": "OL",
-   "rating": 67,
-   "status": "Questionable",
-   "reportedAt": "2026-12-31T00:02Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "SEA",
-   "player": "Quenton Nelson",
-   "group": "OL",
-   "rating": 89,
-   "status": "Questionable",
-   "reportedAt": "2026-12-31T00:02Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1009,52 +1105,22 @@
    "expectedLineMovePoints": 0.07
   },
   {
+   "team": "GB",
+   "player": "Sean Rhyan",
+   "group": "OL",
+   "rating": 63,
+   "status": "Questionable",
+   "reportedAt": "2027-01-01T22:58Z",
+   "chanceToPlay": 0.73,
+   "expectedLineMovePoints": 0.07
+  },
+  {
    "team": "ATL",
    "player": "Corey Levin",
    "group": "OL",
    "rating": 61,
    "status": "Questionable",
    "reportedAt": "2026-12-30T21:46Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "NYG",
-   "player": "Jon Runyan",
-   "group": "OL",
-   "rating": 80,
-   "status": "Questionable",
-   "reportedAt": "2026-12-31T01:33Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "NYG",
-   "player": "Francis Mauigoa",
-   "group": "OL",
-   "rating": 49,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:26Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "PHI",
-   "player": "Jordan Mailata",
-   "group": "OL",
-   "rating": 47,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:17Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "PHI",
-   "player": "Landon Dickerson",
-   "group": "OL",
-   "rating": 72,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:19Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1079,32 +1145,12 @@
    "expectedLineMovePoints": 0.07
   },
   {
-   "team": "SF",
-   "player": "Dominick Puni",
-   "group": "OL",
-   "rating": 92,
-   "status": "Questionable",
-   "reportedAt": "2026-12-31T00:53Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
    "team": "CHI",
    "player": "Darnell Wright",
    "group": "OL",
    "rating": 87,
    "status": "Questionable",
    "reportedAt": "2026-12-30T20:42Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.07
-  },
-  {
-   "team": "CHI",
-   "player": "Jonah Jackson",
-   "group": "OL",
-   "rating": 89,
-   "status": "Questionable",
-   "reportedAt": "2026-12-31T01:06Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.07
   },
@@ -1124,7 +1170,7 @@
    "group": "TE",
    "rating": 75,
    "status": "Out",
-   "reportedAt": "2027-01-01T18:31Z",
+   "reportedAt": "2027-01-01T20:28Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": 0.06
   },
@@ -1134,17 +1180,7 @@
    "group": "CB",
    "rating": 98,
    "status": "Questionable",
-   "reportedAt": "2026-12-27T20:56Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "SEA",
-   "player": "Josh Jobe",
-   "group": "CB",
-   "rating": 95,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
+   "reportedAt": "2027-01-01T23:03Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1159,22 +1195,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "PHI",
-   "player": "Quinyon Mitchell",
-   "group": "CB",
-   "rating": 89,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:17Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "NYG",
    "player": "Deonte Banks",
    "group": "CB",
    "rating": 77,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T02:18Z",
+   "reportedAt": "2027-01-02T01:25Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.06
   },
@@ -1189,62 +1215,12 @@
    "expectedLineMovePoints": 0.06
   },
   {
-   "team": "TEN",
-   "player": "Cordale Flott",
-   "group": "CB",
-   "rating": 57,
-   "status": "Questionable",
-   "reportedAt": "2026-12-27T22:45Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "ARI",
-   "player": "Denzel Burke",
-   "group": "CB",
-   "rating": 56,
-   "status": "Questionable",
-   "reportedAt": "2026-12-30T23:06Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "SF",
-   "player": "Deommodore Lenoir",
-   "group": "CB",
-   "rating": 71,
-   "status": "Questionable",
-   "reportedAt": "2026-12-29T00:46Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "SF",
-   "player": "Renardo Green",
-   "group": "CB",
-   "rating": 72,
-   "status": "Questionable",
-   "reportedAt": "2027-01-01T04:28Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
-   "team": "CHI",
-   "player": "Dillon Thieneman",
-   "group": "CB",
-   "rating": 97,
-   "status": "Questionable",
-   "reportedAt": "2027-01-01T00:23Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.06
-  },
-  {
    "team": "NE",
    "player": "Christian Elliss",
    "group": "LB",
    "rating": 66,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T19:47Z",
+   "reportedAt": "2027-01-02T00:39Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": 0.03
   },
@@ -1269,14 +1245,14 @@
    "expectedLineMovePoints": 0.03
   },
   {
-   "team": "ARI",
-   "player": "Trey McBride",
-   "group": "TE",
-   "rating": 99,
+   "team": "SF",
+   "player": "Dre Greenlaw",
+   "group": "LB",
+   "rating": 77,
    "status": "Questionable",
-   "reportedAt": "2027-01-01T17:58Z",
+   "reportedAt": "2027-01-01T23:12Z",
    "chanceToPlay": 0.73,
-   "expectedLineMovePoints": 0.02
+   "expectedLineMovePoints": 0.03
   },
   {
    "team": "CLE",
@@ -1284,7 +1260,7 @@
    "group": "S",
    "rating": 88,
    "status": "Questionable",
-   "reportedAt": "2026-12-30T20:52Z",
+   "reportedAt": "2027-01-01T22:48Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1295,16 +1271,6 @@
    "rating": 76,
    "status": "Questionable",
    "reportedAt": "2027-01-01T01:52Z",
-   "chanceToPlay": 0.73,
-   "expectedLineMovePoints": -0.01
-  },
-  {
-   "team": "DAL",
-   "player": "Malik Hooker",
-   "group": "S",
-   "rating": 42,
-   "status": "Questionable",
-   "reportedAt": "2026-12-28T00:11Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1344,7 +1310,7 @@
    "group": "S",
    "rating": 44,
    "status": "Questionable",
-   "reportedAt": "2026-12-31T01:38Z",
+   "reportedAt": "2027-01-02T00:26Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1354,7 +1320,7 @@
    "group": "S",
    "rating": 46,
    "status": "Questionable",
-   "reportedAt": "2026-12-29T12:07Z",
+   "reportedAt": "2027-01-02T00:28Z",
    "chanceToPlay": 0.73,
    "expectedLineMovePoints": -0.01
   },
@@ -1374,7 +1340,7 @@
    "group": "S",
    "rating": 60,
    "status": "Doubtful",
-   "reportedAt": "2027-01-01T15:38Z",
+   "reportedAt": "2027-01-01T23:23Z",
    "chanceToPlay": 0.0,
    "expectedLineMovePoints": -0.04
   },
@@ -1391,10 +1357,107 @@
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2027-01-01T20:34:10.143329Z"
+  "checkedAt": "2027-01-02T01:38:26.512050Z"
  },
  "notice": "A starting quarterback listed out, the line before and after, and the price on the other side when Coach first saw it. Research, not a pick.",
- "current": [],
+ "current": [
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "PIT",
+   "starter": "Mason Rudolph",
+   "status": "Out",
+   "reportedAt": "2026-12-28T21:58Z",
+   "backup": "Aaron Rodgers",
+   "starterRating": 70,
+   "backupRating": 65,
+   "away": "PIT",
+   "home": "TEN",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 2.5,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Tennessee Titans",
+    "line": 2.5,
+    "book": "espnbet",
+    "decimal": 2.0
+   }
+  },
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "NYG",
+   "starter": "J.J. McCarthy",
+   "status": "Injured Reserve",
+   "reportedAt": "2027-01-01T21:52Z",
+   "backup": "Jameis Winston",
+   "starterRating": 63,
+   "backupRating": 67,
+   "away": "NYG",
+   "home": "DAL",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": -3.0,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Dallas Cowboys",
+    "line": -2.5,
+    "book": "fanduel",
+    "decimal": 1.83
+   }
+  },
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "ATL",
+   "starter": "Michael Penix Jr.",
+   "status": "Injured Reserve",
+   "reportedAt": "2026-12-30T17:21Z",
+   "backup": "Cooper Rush",
+   "starterRating": 54,
+   "backupRating": 41,
+   "away": "NO",
+   "home": "ATL",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 2.5,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "New Orleans Saints",
+    "line": -1.5,
+    "book": "espnbet",
+    "decimal": 1.83
+   }
+  },
+  {
+   "loggedAt": "2027-01-02T01:38:26.512050Z",
+   "team": "ARI",
+   "starter": "Kedon Slovis",
+   "status": "Out",
+   "reportedAt": "2027-01-01T23:11Z",
+   "backup": "Josh Johnson",
+   "starterRating": null,
+   "backupRating": 49,
+   "away": "LV",
+   "home": "ARI",
+   "kickoff": "2027-01-03T21:06:00Z",
+   "homeSpreadBeforeReport": null,
+   "homeSpreadNow": 4.5,
+   "priceAt": "2027-01-02T00:00:13.871315Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Las Vegas Raiders",
+    "line": -4.5,
+    "book": "betmgm",
+    "decimal": 1.91
+   }
+  }
+ ],
  "summary": {
   "clv": {
    "n": 3,
