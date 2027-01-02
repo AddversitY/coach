@@ -5603,245 +5603,1115 @@
     "kickoff": "2026-12-27T18:00:00Z",
     "player": ""
    }
+  },
+  {
+   "away": "WAS",
+   "home": "JAX",
+   "kickoff": "2027-01-02T21:31:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Washington Commanders",
+    "line": null,
+    "book": "draftkings",
+    "decimal": 3.56,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-02T21:31:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "KC",
+   "home": "LAC",
+   "kickoff": "2027-01-03T01:01:00Z",
+   "angle": "fade the public (spread)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Los Angeles Chargers",
+    "line": 7.5,
+    "book": "ballybet",
+    "decimal": 1.87,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T01:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "KC",
+   "home": "LAC",
+   "kickoff": "2027-01-03T01:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Los Angeles Chargers",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 4.2,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T01:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NO",
+   "home": "ATL",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Atlanta Falcons",
+    "line": null,
+    "book": "ballybet",
+    "decimal": 2.18,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "SEA",
+   "home": "CAR",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (total)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 45.5,
+    "book": "betmgm",
+    "decimal": 1.91,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "SEA",
+   "home": "CAR",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Carolina Panthers",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 2.76,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "IND",
+   "home": "CLE",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (spread)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Indianapolis Colts",
+    "line": 6.5,
+    "book": "betmgm",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "IND",
+   "home": "CLE",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Indianapolis Colts",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 3.5,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "NYG",
+   "home": "DAL",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "follow the money (total)",
+   "bucket": "money 15+ points over bets",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "over",
+    "outcome": "Over",
+    "line": 52.5,
+    "book": "betrivers",
+    "decimal": 1.87,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "BUF",
+   "home": "MIA",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (spread)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Miami Dolphins",
+    "line": 17.5,
+    "book": "ballybet",
+    "decimal": 1.83,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "BUF",
+   "home": "MIA",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (total)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 44.5,
+    "book": "draftkings",
+    "decimal": 1.88,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "BUF",
+   "home": "MIA",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Miami Dolphins",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 11.4,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "MIN",
+   "home": "NYJ",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "New York Jets",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 2.7,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "PIT",
+   "home": "TEN",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (total)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 38.5,
+    "book": "ballybet",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "PIT",
+   "home": "TEN",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Tennessee Titans",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 2.3,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "LA",
+   "home": "TB",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "follow the money (total)",
+   "bucket": "money 15+ points over bets",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "over",
+    "outcome": "Over",
+    "line": 39.5,
+    "book": "ballybet",
+    "decimal": 1.78,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "LA",
+   "home": "TB",
+   "kickoff": "2027-01-03T18:01:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Tampa Bay Buccaneers",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 2.7,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "LV",
+   "home": "ARI",
+   "kickoff": "2027-01-03T21:06:00Z",
+   "angle": "fade the public (spread)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Arizona Cardinals",
+    "line": 5.5,
+    "book": "fanduel",
+    "decimal": 1.83,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:06:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "LV",
+   "home": "ARI",
+   "kickoff": "2027-01-03T21:06:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Arizona Cardinals",
+    "line": null,
+    "book": "betmgm",
+    "decimal": 3.0,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:06:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "DET",
+   "home": "CHI",
+   "kickoff": "2027-01-03T21:26:00Z",
+   "angle": "fade the public (spread)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Chicago Bears",
+    "line": -5.5,
+    "book": "ballybet",
+    "decimal": 1.91,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "DET",
+   "home": "CHI",
+   "kickoff": "2027-01-03T21:26:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Detroit Lions",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 3.15,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "DET",
+   "home": "CHI",
+   "kickoff": "2027-01-03T21:26:00Z",
+   "angle": "follow the money (moneyline)",
+   "bucket": "money 25+ points over bets",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Detroit Lions",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 3.15,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "PHI",
+   "home": "SF",
+   "kickoff": "2027-01-03T21:26:00Z",
+   "angle": "fade the public (total)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 38.5,
+    "book": "ballybet",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "PHI",
+   "home": "SF",
+   "kickoff": "2027-01-03T21:26:00Z",
+   "angle": "follow the money (total)",
+   "bucket": "money 15+ points over bets",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 38.5,
+    "book": "ballybet",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "PHI",
+   "home": "SF",
+   "kickoff": "2027-01-03T21:26:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Philadelphia Eagles",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 12.0,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "DEN",
+   "home": "NE",
+   "kickoff": "2027-01-04T01:21:00Z",
+   "angle": "fade the public (spread)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "New England Patriots",
+    "line": 2.5,
+    "book": "draftkings",
+    "decimal": 1.98,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-04T01:21:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "DEN",
+   "home": "NE",
+   "kickoff": "2027-01-04T01:21:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "New England Patriots",
+    "line": null,
+    "book": "ballybet",
+    "decimal": 2.25,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-04T01:21:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "HOU",
+   "home": "GB",
+   "kickoff": "2027-01-05T01:16:00Z",
+   "angle": "fade the public (spread)",
+   "bucket": "70-80%",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Houston Texans",
+    "line": 3.5,
+    "book": "betmgm",
+    "decimal": 1.91,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-05T01:16:00Z",
+    "player": ""
+   }
+  },
+  {
+   "away": "HOU",
+   "home": "GB",
+   "kickoff": "2027-01-05T01:16:00Z",
+   "angle": "fade the public (moneyline)",
+   "bucket": "80%+",
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Houston Texans",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 2.6,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-05T01:16:00Z",
+    "player": ""
+   }
   }
  ],
  "source": {
   "status": "ok",
-  "checkedAt": "2027-01-01T23:36:42.667629Z",
+  "checkedAt": "2027-01-02T06:12:15.545708Z",
   "provider": "SportsBettingDime public feed"
  },
  "current": [
   {
    "away": "WAS",
    "home": "JAX",
-   "kickoff": "2027-01-02T21:30:00Z",
+   "kickoff": "2027-01-02T21:31:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Washington Commanders",
+    "line": null,
+    "book": "draftkings",
+    "decimal": 3.56,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-02T21:31:00Z",
+    "player": ""
+   }
   },
   {
    "away": "KC",
    "home": "LAC",
-   "kickoff": "2027-01-03T01:00:00Z",
+   "kickoff": "2027-01-03T01:01:00Z",
    "angle": "fade the public (spread)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Los Angeles Chargers",
+    "line": 7.5,
+    "book": "ballybet",
+    "decimal": 1.87,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T01:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "KC",
    "home": "LAC",
-   "kickoff": "2027-01-03T01:00:00Z",
+   "kickoff": "2027-01-03T01:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Los Angeles Chargers",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 4.2,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T01:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "NO",
    "home": "ATL",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Atlanta Falcons",
+    "line": null,
+    "book": "ballybet",
+    "decimal": 2.18,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "SEA",
    "home": "CAR",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 45.5,
+    "book": "betmgm",
+    "decimal": 1.91,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "SEA",
    "home": "CAR",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Carolina Panthers",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 2.76,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "IND",
    "home": "CLE",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (spread)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Indianapolis Colts",
+    "line": 6.5,
+    "book": "betmgm",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "IND",
    "home": "CLE",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Indianapolis Colts",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 3.5,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "NYG",
    "home": "DAL",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "follow the money (total)",
    "bucket": "money 15+ points over bets",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "over",
+    "outcome": "Over",
+    "line": 52.5,
+    "book": "betrivers",
+    "decimal": 1.87,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "BUF",
    "home": "MIA",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (spread)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Miami Dolphins",
+    "line": 17.5,
+    "book": "ballybet",
+    "decimal": 1.83,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "BUF",
    "home": "MIA",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 44.5,
+    "book": "draftkings",
+    "decimal": 1.88,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "BUF",
    "home": "MIA",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Miami Dolphins",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 11.4,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "MIN",
    "home": "NYJ",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "New York Jets",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 2.7,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "PIT",
    "home": "TEN",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 38.5,
+    "book": "ballybet",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "PIT",
    "home": "TEN",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Tennessee Titans",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 2.3,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "LA",
    "home": "TB",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "follow the money (total)",
    "bucket": "money 15+ points over bets",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "over",
+    "outcome": "Over",
+    "line": 39.5,
+    "book": "ballybet",
+    "decimal": 1.78,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "LA",
    "home": "TB",
-   "kickoff": "2027-01-03T18:00:00Z",
+   "kickoff": "2027-01-03T18:01:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Tampa Bay Buccaneers",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 2.7,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T18:01:00Z",
+    "player": ""
+   }
   },
   {
    "away": "LV",
    "home": "ARI",
-   "kickoff": "2027-01-03T21:05:00Z",
+   "kickoff": "2027-01-03T21:06:00Z",
    "angle": "fade the public (spread)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Arizona Cardinals",
+    "line": 5.5,
+    "book": "fanduel",
+    "decimal": 1.83,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:06:00Z",
+    "player": ""
+   }
   },
   {
    "away": "LV",
    "home": "ARI",
-   "kickoff": "2027-01-03T21:05:00Z",
+   "kickoff": "2027-01-03T21:06:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "Arizona Cardinals",
+    "line": null,
+    "book": "betmgm",
+    "decimal": 3.0,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:06:00Z",
+    "player": ""
+   }
   },
   {
    "away": "DET",
    "home": "CHI",
-   "kickoff": "2027-01-03T21:25:00Z",
+   "kickoff": "2027-01-03T21:26:00Z",
    "angle": "fade the public (spread)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "Chicago Bears",
+    "line": -5.5,
+    "book": "ballybet",
+    "decimal": 1.91,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
   },
   {
    "away": "DET",
    "home": "CHI",
-   "kickoff": "2027-01-03T21:25:00Z",
+   "kickoff": "2027-01-03T21:26:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Detroit Lions",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 3.15,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
   },
   {
    "away": "DET",
    "home": "CHI",
-   "kickoff": "2027-01-03T21:25:00Z",
+   "kickoff": "2027-01-03T21:26:00Z",
    "angle": "follow the money (moneyline)",
    "bucket": "money 25+ points over bets",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Detroit Lions",
+    "line": null,
+    "book": "espnbet",
+    "decimal": 3.15,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
   },
   {
    "away": "PHI",
    "home": "SF",
-   "kickoff": "2027-01-03T21:25:00Z",
+   "kickoff": "2027-01-03T21:26:00Z",
    "angle": "fade the public (total)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 38.5,
+    "book": "ballybet",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
   },
   {
    "away": "PHI",
    "home": "SF",
-   "kickoff": "2027-01-03T21:25:00Z",
+   "kickoff": "2027-01-03T21:26:00Z",
    "angle": "follow the money (total)",
    "bucket": "money 15+ points over bets",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "totals",
+    "side": "under",
+    "outcome": "Under",
+    "line": 38.5,
+    "book": "ballybet",
+    "decimal": 1.93,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
   },
   {
    "away": "PHI",
    "home": "SF",
-   "kickoff": "2027-01-03T21:25:00Z",
+   "kickoff": "2027-01-03T21:26:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Philadelphia Eagles",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 12.0,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-03T21:26:00Z",
+    "player": ""
+   }
   },
   {
    "away": "DEN",
    "home": "NE",
-   "kickoff": "2027-01-04T01:20:00Z",
+   "kickoff": "2027-01-04T01:21:00Z",
    "angle": "fade the public (spread)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "home",
+    "outcome": "New England Patriots",
+    "line": 2.5,
+    "book": "draftkings",
+    "decimal": 1.98,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-04T01:21:00Z",
+    "player": ""
+   }
   },
   {
    "away": "DEN",
    "home": "NE",
-   "kickoff": "2027-01-04T01:20:00Z",
+   "kickoff": "2027-01-04T01:21:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "home",
+    "outcome": "New England Patriots",
+    "line": null,
+    "book": "ballybet",
+    "decimal": 2.25,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-04T01:21:00Z",
+    "player": ""
+   }
   },
   {
    "away": "HOU",
    "home": "GB",
-   "kickoff": "2027-01-05T01:15:00Z",
+   "kickoff": "2027-01-05T01:16:00Z",
    "angle": "fade the public (spread)",
    "bucket": "70-80%",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "spreads",
+    "side": "away",
+    "outcome": "Houston Texans",
+    "line": 3.5,
+    "book": "betmgm",
+    "decimal": 1.91,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-05T01:16:00Z",
+    "player": ""
+   }
   },
   {
    "away": "HOU",
    "home": "GB",
-   "kickoff": "2027-01-05T01:15:00Z",
+   "kickoff": "2027-01-05T01:16:00Z",
    "angle": "fade the public (moneyline)",
    "bucket": "80%+",
-   "checkedAt": "2027-01-01T23:36:42.667629Z"
+   "checkedAt": "2027-01-02T06:12:15.545708Z",
+   "bet": {
+    "market": "h2h",
+    "side": "away",
+    "outcome": "Houston Texans",
+    "line": null,
+    "book": "fanduel",
+    "decimal": 2.6,
+    "priceAt": "2027-01-02T00:00:13.871315Z",
+    "kickoff": "2027-01-05T01:16:00Z",
+    "player": ""
+   }
   }
  ],
  "summary": {
